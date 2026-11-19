@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "million-token-question"
+version = "0.1.0"
+description = "Notebook and reusable code for the USI NLP quiz challenge"
+requires-python = ">=3.10"
+dependencies = [
+    "python-dotenv>=1,<2",
+    "requests>=2,<3",
+]
+
+[dependency-groups]
+dev = ["ipykernel>=6,<7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
