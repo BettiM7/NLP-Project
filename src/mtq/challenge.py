@@ -1,4 +1,4 @@
-"""Read-only quiz session helpers; no question is requested automatically."""
+"""Quiz session helpers; callers explicitly request and answer questions."""
 
 import requests
 
@@ -22,6 +22,22 @@ class ChallengeClient:
 
     def status(self) -> dict:
         response = self.session.get(f"{BASE_URL}/api/challenge/status", timeout=self.timeout)
+        response.raise_for_status()
+        return response.json()
+
+    def request_question(self, category: str) -> dict:
+        response = self.session.post(
+            f"{BASE_URL}/api/challenge/questions",
+            json={"category": category, "mode": "text"}, timeout=self.timeout,
+        )
+        response.raise_for_status()
+        return response.json()
+
+    def answer(self, question_id: int, option_id: int, *, timeout: float) -> dict:
+        response = self.session.post(
+            f"{BASE_URL}/api/challenge/questions/{question_id}/answer",
+            json={"optionId": option_id}, timeout=timeout,
+        )
         response.raise_for_status()
         return response.json()
 

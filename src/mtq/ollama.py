@@ -15,12 +15,15 @@ class OllamaClient:
         self.model = model
         self.base_url = base_url.rstrip("/")
 
-    def generate(self, prompt: str, *, timeout: float = 120, format_schema: dict | None = None) -> str:
+    def generate(self, prompt: str, *, timeout: float = 120, format_schema: dict | None = None,
+                 max_tokens: int | None = None) -> str:
         if timeout <= 0:
             raise ValueError("timeout must be positive")
         request = {"base_url": self.base_url, "model": self.model, "prompt": prompt, "think": self.think}
         if format_schema is not None:
             request["format"] = format_schema
+        if max_tokens is not None:
+            request["num_predict"] = max_tokens
         try:
             process = subprocess.run(
                 [sys.executable, "-m", "mtq.ollama_worker"],

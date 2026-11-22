@@ -10,6 +10,8 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
+from .strategies.single import SingleCall
+
 
 def load_questions(path: str | Path) -> list[dict]:
     questions = {}
@@ -57,7 +59,7 @@ def assess(question: dict, choice: int) -> str:
     return "unknown"
 
 
-def run_local_test(client, questions: list[dict], limit: int | None = None, *, network_margin: float = 1.0, trace_path: str | Path | None = None) -> dict:
+def run_local_test(client, questions: list[dict], limit: int | None = None, *, network_margin: float = 1.0, trace_path: str | Path | None = None, strategy=None) -> dict:
     """Evaluate recorded questions and optionally save an incremental JSON trace.
 
     Outcomes compare with supplied labels, not verified server answers. A timeout
@@ -67,9 +69,12 @@ def run_local_test(client, questions: list[dict], limit: int | None = None, *, n
         raise ValueError("limit must be at least 1 or None for all questions")
     if network_margin < 0:
         raise ValueError("network_margin must not be negative")
+    strategy = strategy if strategy is not None else SingleCall(client)
     report = {
         "model": client.model,
         "think": client.think,
+        "architecture": strategy.name,
+        "architecture_config": strategy.configuration(),
         "started_at": datetime.now(timezone.utc).isoformat(),
         "network_margin_seconds": network_margin,
         "requested_questions": len(questions) if limit is None else min(limit, len(questions)),
@@ -97,37 +102,34 @@ def run_local_test(client, questions: list[dict], limit: int | None = None, *, n
     save_report()
     for question in questions[:limit]:
         options = question["options"]
-        prompt = (
-            "Answer the multiple-choice question. Return only a JSON object "
-            'with one integer field named "option_id".\n\nQuestion: '
-            + question["text"] + "\nOptions:\n"
-            + "\n".join(f'{option["id"]}: {option["text"]}' for option in options)
-        )
         time_limit = question["time_limit_ms"] / 1000
         budget = min(30.0, time_limit) - network_margin
         if budget <= 0:
             raise ValueError("network margin must be smaller than the question time limit")
-        schema = {
-            "type": "object",
-            "properties": {"option_id": {"type": "integer", "enum": [option["id"] for option in options]}},
-            "required": ["option_id"],
-            "additionalProperties": False,
-        }
         started = time.monotonic()
         raw = None
         choice = None
         error = None
+        retrieval_status = None
+        retrieval_documents = None
+        retrieval_details = {}
+        strategy_details = {}
         try:
-            raw = client.generate(prompt, timeout=budget, format_schema=schema)
+            prediction = strategy.predict(question, timeout=budget)
+            raw = prediction.get("raw_response")
+            if "strategy_details" in prediction:
+                strategy_details["strategy_details"] = prediction["strategy_details"]
+            retrieval_status = prediction.get("retrieval_status")
+            retrieval_documents = prediction.get("retrieval_documents")
+            retrieval_details = {key: prediction[key] for key in (
+                'query_status', 'search_query', 'retrieval_titles', 'retrieval_error',
+                'retrieval_seconds') if key in prediction}
             elapsed = time.monotonic() - started
             if elapsed >= budget:
                 outcome, error = "timeout", "Response exceeded the inference budget."
             else:
                 try:
-                    parsed = json.loads(raw)
-                    if not isinstance(parsed, dict) or set(parsed) != {"option_id"}:
-                        raise ValueError("response must contain only option_id")
-                    choice = parsed["option_id"]
+                    choice = prediction["option_id"]
                     if type(choice) is not int:
                         raise ValueError("option_id must be an integer")
                     outcome = assess(question, choice)
@@ -141,6 +143,9 @@ def run_local_test(client, questions: list[dict], limit: int | None = None, *, n
         except TimeoutError as exc:
             elapsed = time.monotonic() - started
             outcome, error = "timeout", str(exc) or "Inference exceeded the time budget."
+        except (ValueError, KeyError, TypeError) as exc:
+            elapsed = time.monotonic() - started
+            outcome, error = "invalid_response", f"Invalid model response: {exc}"
         except Exception as exc:
             elapsed = time.monotonic() - started
             outcome, error = "error", f"{type(exc).__name__}: {exc}"
@@ -152,6 +157,9 @@ def run_local_test(client, questions: list[dict], limit: int | None = None, *, n
             "outcome": outcome, "correct": True if outcome == "correct" else False if outcome == "wrong" else None,
             "error": error, "elapsed_seconds": round(elapsed, 3),
             "time_limit_seconds": time_limit, "inference_budget_seconds": budget, "raw_response": raw,
+            "retrieval_status": retrieval_status, "retrieval_documents": retrieval_documents,
+            **retrieval_details,
+            **strategy_details,
         })
         save_report()
         if outcome in {"timeout", "error"}:

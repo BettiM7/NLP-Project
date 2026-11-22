@@ -1,7 +1,6 @@
 # Local credentials and environment
 .env
 .env.*
-!.env.example
 .venv/
 
 # Python and notebooks
@@ -22,3 +21,5 @@ dist/
 
 # Generated local test traces
 local_test_results/
+live_results/
+local_test/wikipedia.sqlite3

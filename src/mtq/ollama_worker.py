@@ -12,6 +12,8 @@ def main():
                "stream": False, "think": request["think"]}
     if "format" in request:
         payload["format"] = request["format"]
+    if "num_predict" in request:
+        payload["options"] = {"num_predict": request["num_predict"]}
     response = requests.post(
         f'{request["base_url"]}/api/generate',
         json=payload,
