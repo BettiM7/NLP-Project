@@ -1,0 +1,149 @@
+{
+  "note": "Offline, Wikipedia categories eval set data/eval/wiki.jsonl (160 q) split by label origin; maths set data/eval/uk.jsonl (40 q). Host: vast.ai RTX 3090 #62209614 (slow: qwen3:8b decode ~30 tok/s).",
+  "wiki_columns": [
+    "probe_known right /16 (unbiased)",
+    "live_correct right /70 (biased to qwen3:8b)",
+    "live_wrong changed /9",
+    "live_wrong still known-wrong",
+    "probe_wrong elim hits /64 (lower better, unbiased)",
+    "p50 s"
+  ],
+  "wiki": {
+    "qwen3:8b no RAG (20261123-172820_offline_d3240d)": [
+      16,
+      70,
+      0,
+      9,
+      9,
+      0.2
+    ],
+    "qwen3:14b no RAG (20261123-183645_offline_53a907)": [
+      15,
+      67,
+      5,
+      4,
+      7,
+      0.23
+    ],
+    "RAG reader qwen3:8b (20261123-172856_offline_d6c8c8)": [
+      15,
+      65,
+      6,
+      3,
+      4,
+      3.1
+    ],
+    "RAG reader command-r7b (20261123-180707_offline_843089)": [
+      13,
+      65,
+      8,
+      1,
+      3,
+      2.96
+    ],
+    "RAG reader gemma3:12b (20261123-181512_offline_fecdc3)": [
+      13,
+      64,
+      8,
+      1,
+      3,
+      4.39
+    ],
+    "RAG reader qwen3:14b (20261123-182744_offline_6a8fa3)": [
+      13,
+      69,
+      8,
+      1,
+      7,
+      3.2
+    ]
+  },
+  "math": {
+    "math expert program-of-thought qwen3:8b (20261123-174009_offline_bd5426)": {
+      "answered": 40,
+      "server/gold judged": 15,
+      "accuracy": 0.8,
+      "elim_wrong": 5,
+      "p50_s": 8.7,
+      "max_s": 27.0
+    },
+    "OpenMath-Nemotron-1.5B specialist (20261123-174713_offline_f1d7fd)": {
+      "answered": 21,
+      "abstained": 19,
+      "accuracy_on_judged": 0.667,
+      "boxed_found": 5,
+      "p50_s": 28.0,
+      "note": "hit the 28 s budget on every question at 60 tok/s on this slow host"
+    }
+  },
+  "math_rerun_healthy_host": {
+    "host": "vast.ai RTX 3090 #62220347 (Norway), qwen3:8b decode 126 tok/s",
+    "math expert program-of-thought qwen3:8b (20261123-184618_offline_086009)": {
+      "probe_known": "1/3",
+      "live_correct": "11/12",
+      "live_wrong known-wrong": 1,
+      "probe_wrong elim hits": 2,
+      "p50_s": 2.6,
+      "max_s": 7.9
+    },
+    "OpenMath-Nemotron-1.5B specialist (20261123-184825_offline_28c3c8)": {
+      "probe_known": "1/3",
+      "live_correct": "11/12",
+      "live_wrong known-wrong": 0,
+      "probe_wrong elim hits": 3,
+      "p50_s": 12.5,
+      "max_s": 23.9,
+      "boxed_found": "33/40",
+      "token_limit": 8,
+      "reasoning_tokens_p50": 3267
+    },
+    "agreement": {
+      "agree": 31,
+      "disagree": 9,
+      "when_agree_expert_right/wrong": [
+        11,
+        4
+      ],
+      "when_disagree_expert_right/wrong": [
+        1,
+        2
+      ],
+      "when_disagree_nemotron_right/wrong": [
+        1,
+        2
+      ]
+    }
+  },
+  "live_ab_rag_readers": {
+    "setup": "Rehearsal, 10 q per Wikipedia category per arm, arms run sequentially, router system (RAG for these categories), titles by qwen3:8b, host vast.ai #62220347",
+    "qwen3:8b reader (20261123-190032_live_092fac)": {
+      "correct": "37/40",
+      "score": 120,
+      "p50_s": 1.95,
+      "max_s": 3.5
+    },
+    "command-r7b reader (20261123-190153_live_055ff0)": {
+      "correct": "33/40",
+      "score": 104,
+      "p50_s": 2.05,
+      "max_s": 6.2,
+      "mean_conf": 0.898,
+      "ece": 0.094
+    },
+    "qwen3:14b reader (20261123-190328_live_bdf2d8)": {
+      "correct": "39/40",
+      "score": 120,
+      "p50_s": 2.02,
+      "max_s": 15.6
+    },
+    "no-RAG control (earlier session 20261122-125032_live_e65faf, same 4 categories, 60 q)": {
+      "correct": "52/60"
+    },
+    "fisher_p": {
+      "14b vs command-r7b": 0.057,
+      "14b vs 8b": 0.615,
+      "8b vs command-r7b": 0.311,
+      "14b vs no-RAG control": 0.081
+    }
+  }
+}

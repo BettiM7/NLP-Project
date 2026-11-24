@@ -1,0 +1,5 @@
+# Local dev / API scripts. GPU stack for the L4 VM is in docs/google_cloud_manual.pdf (conda env "sandbox").
+requests>=2.32
+sympy>=1.13
+numpy>=2.0
+scipy>=1.13

@@ -1,0 +1,31 @@
+{
+  "run_id": "20261122-123641_offline_3b7224",
+  "kind": "offline",
+  "started_at": "2026-11-22T12:36:41.871+00:00",
+  "config": {
+    "system": "router",
+    "model": "qwen3:8b",
+    "experts": {
+      "letter": {
+        "system_prompt": "You are an expert quiz player. Answer the multiple-choice question. Reply with exactly one letter: A, B, C or D."
+      },
+      "math": {
+        "name": "math_think",
+        "think": true,
+        "system_prompt": "You are a careful mathematician answering a multiple-choice question.\n- Work step by step.\n- For any calculation beyond trivial mental arithmetic, call the run_python tool and print() the result; do not trust mental arithmetic for big numbers, modular arithmetic, probabilities or statistics.\n- Compare your result with every option; options may be rounded or written differently.\n- Finish with one line: 'Answer: <letter>'.",
+        "max_steps": 4,
+        "max_tokens": 2048,
+        "tool": "run_python"
+      }
+    },
+    "budget_s": 28.0,
+    "questions_file": "uk_all.jsonl",
+    "categories": null,
+    "n_questions": 27
+  },
+  "env": {
+    "python": "3.14.3",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "git": null
+  }
+}

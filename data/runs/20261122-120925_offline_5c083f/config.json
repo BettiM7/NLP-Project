@@ -1,0 +1,19 @@
+{
+  "run_id": "20261122-120925_offline_5c083f",
+  "kind": "offline",
+  "started_at": "2026-11-22T12:09:25.158+00:00",
+  "config": {
+    "solver": "letter_zero_shot",
+    "model": "qwen3:8b",
+    "system_prompt": "You are an expert quiz player. Answer the multiple-choice question. Reply with exactly one letter: A, B, C or D.",
+    "top_logprobs": 20,
+    "questions_file": "round2_text.jsonl",
+    "categories": null,
+    "n_questions": 128
+  },
+  "env": {
+    "python": "3.14.3",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "git": null
+  }
+}

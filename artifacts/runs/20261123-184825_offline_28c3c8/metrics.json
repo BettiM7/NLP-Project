@@ -1,0 +1,154 @@
+{
+  "config": {
+    "system": "router",
+    "use_rag": true,
+    "model": "qwen3:8b",
+    "experts": {
+      "letter": {
+        "system_prompt": "You are an expert quiz player. Answer the multiple-choice question. Reply with exactly one letter: A, B, C or D."
+      },
+      "math": {
+        "name": "math_specialist[nvidia_OpenMath-Nemotron-1.5B-GGUF]",
+        "model": "hf.co/bartowski/nvidia_OpenMath-Nemotron-1.5B-GGUF:Q8_0",
+        "think": null,
+        "system_prompt": "Solve the following math problem. Make sure to put the answer (and only answer) inside \\boxed{{}}. It is a multiple-choice question: if the answer is one of the options, you may box its letter.\n\n{question}\n\nOptions:\n{options}",
+        "max_steps": null,
+        "max_tokens": 6144,
+        "tool": null
+      },
+      "rag": {
+        "name": "rag_wiki",
+        "reader_model": "qwen3:8b",
+        "system_prompt": "You are an expert quiz player. Wikipedia excerpts are given as context. Use them when they are relevant; otherwise rely on your own knowledge. The questions were written from Wikipedia articles, so prefer the option that matches what the article says. Reply with exactly one letter: A, B, C or D.",
+        "k": 4,
+        "full_pages": 2,
+        "source": "wikipedia_api"
+      }
+    },
+    "budget_s": 28.0,
+    "questions_file": "uk.jsonl",
+    "categories": null,
+    "n_questions": 40
+  },
+  "by_category": [
+    {
+      "category": "university_knowledge",
+      "n": 40,
+      "answered": 40,
+      "abstain_rate": 0.0,
+      "gold": 15,
+      "accuracy": 0.8,
+      "elim_wrong": 3,
+      "late": 0,
+      "errors": 0,
+      "score": 47.0,
+      "score_per_q": 3.133,
+      "mean_conf": 0.997,
+      "ece": 0.1972,
+      "p50_s": 12.508,
+      "p95_s": 23.394,
+      "max_s": 23.9026,
+      "min_margin_s": null
+    },
+    {
+      "category": "ALL",
+      "n": 40,
+      "answered": 40,
+      "abstain_rate": 0.0,
+      "gold": 15,
+      "accuracy": 0.8,
+      "elim_wrong": 3,
+      "late": 0,
+      "errors": 0,
+      "score": 47.0,
+      "score_per_q": 3.133,
+      "mean_conf": 0.997,
+      "ece": 0.1972,
+      "p50_s": 12.508,
+      "p95_s": 23.394,
+      "max_s": 23.9026,
+      "min_margin_s": null
+    }
+  ],
+  "stages": [
+    {
+      "stage": "solve",
+      "n": 40,
+      "p50_s": 12.508,
+      "p95_s": 23.393,
+      "max_s": 23.902
+    },
+    {
+      "stage": "llm.load_s",
+      "n": 80,
+      "p50_s": 0.001,
+      "p95_s": 0.013,
+      "max_s": 0.021
+    },
+    {
+      "stage": "llm.prompt_eval_s",
+      "n": 80,
+      "p50_s": 0.244,
+      "p95_s": 0.46,
+      "max_s": 2.177
+    },
+    {
+      "stage": "llm.eval_s",
+      "n": 80,
+      "p50_s": 3.987,
+      "p95_s": 22.649,
+      "max_s": 22.727
+    },
+    {
+      "stage": "llm.wall_s",
+      "n": 80,
+      "p50_s": 4.178,
+      "p95_s": 22.836,
+      "max_s": 22.912
+    }
+  ],
+  "threshold_curve": [
+    {
+      "threshold": 0,
+      "answered": 15,
+      "score": 47.0
+    },
+    {
+      "threshold": 0.3,
+      "answered": 15,
+      "score": 47.0
+    },
+    {
+      "threshold": 0.5,
+      "answered": 15,
+      "score": 47.0
+    },
+    {
+      "threshold": 0.7,
+      "answered": 15,
+      "score": 47.0
+    },
+    {
+      "threshold": 0.9,
+      "answered": 15,
+      "score": 47.0
+    },
+    {
+      "threshold": 0.99,
+      "answered": 14,
+      "score": 48.0
+    },
+    {
+      "threshold": 0.999,
+      "answered": 14,
+      "score": 48.0
+    }
+  ],
+  "labels": {
+    "questions": 248,
+    "answer_known": 125,
+    "partially_known": 115,
+    "unknown": 8,
+    "served_more_than_once": 1
+  }
+}

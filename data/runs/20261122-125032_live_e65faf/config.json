@@ -1,0 +1,49 @@
+{
+  "run_id": "20261122-125032_live_e65faf",
+  "kind": "live",
+  "started_at": "2026-11-22T12:50:32.777+00:00",
+  "config": {
+    "system": "router",
+    "model": "qwen3:8b",
+    "experts": {
+      "letter": {
+        "system_prompt": "You are an expert quiz player. Answer the multiple-choice question. Reply with exactly one letter: A, B, C or D."
+      },
+      "math": {
+        "name": "math_pot",
+        "think": false,
+        "system_prompt": "You are a careful mathematician answering a multiple-choice question.\n- Briefly state the method, then immediately call the run_python tool with a short program that computes the quantity asked and prints it (and, if useful, prints the value of each option for comparison).\n- Do not do long calculations in your head.\n- After seeing the output, compare with the options and finish with one line: 'Answer: <letter>'.",
+        "max_steps": 4,
+        "max_tokens": 2048,
+        "tool": "run_python"
+      }
+    },
+    "mode": "text",
+    "threshold": 0.0,
+    "margin_s": 1.5,
+    "round": {
+      "id": 2,
+      "name": "Rehearsal",
+      "status": "open",
+      "practice": true,
+      "openedAt": "2026-10-29T16:00:49.984Z",
+      "closedAt": null
+    },
+    "categories": [
+      "high_school_science",
+      "university_knowledge",
+      "science_nature",
+      "ancient_history",
+      "entertainment",
+      "philosophy_psychology"
+    ],
+    "per_category": 15,
+    "ollama_url": "http://localhost:11434",
+    "base_url": "https://mai-nlp-course.usi.ch"
+  },
+  "env": {
+    "python": "3.14.3",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "git": null
+  }
+}

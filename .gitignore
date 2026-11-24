@@ -22,3 +22,13 @@ dist/
 
 # Generated local test traces
 local_test_results/
+
+# --- andrii/text additions ---
+# data and generated files (harvested questions, labels and run logs ARE committed on purpose)
+data/audio/
+*.wav
+data/cache/
+data/kaggle/
+data/vast_instance.json
+artifacts/**/*.bin
+artifacts/**/*.safetensors

@@ -1,0 +1,41 @@
+{
+  "run_id": "20261123-174713_offline_f1d7fd",
+  "kind": "offline",
+  "started_at": "2026-11-23T17:47:13.598+00:00",
+  "config": {
+    "system": "router",
+    "use_rag": true,
+    "model": "qwen3:8b",
+    "experts": {
+      "letter": {
+        "system_prompt": "You are an expert quiz player. Answer the multiple-choice question. Reply with exactly one letter: A, B, C or D."
+      },
+      "math": {
+        "name": "math_specialist[nvidia_OpenMath-Nemotron-1.5B-GGUF]",
+        "model": "hf.co/bartowski/nvidia_OpenMath-Nemotron-1.5B-GGUF:Q8_0",
+        "think": null,
+        "system_prompt": "Solve the following math problem. Make sure to put the answer (and only answer) inside \\boxed{{}}. It is a multiple-choice question: if the answer is one of the options, you may box its letter.\n\n{question}\n\nOptions:\n{options}",
+        "max_steps": null,
+        "max_tokens": 6144,
+        "tool": null
+      },
+      "rag": {
+        "name": "rag_wiki",
+        "reader_model": "qwen3:8b",
+        "system_prompt": "You are an expert quiz player. Wikipedia excerpts are given as context. Use them when they are relevant; otherwise rely on your own knowledge. The questions were written from Wikipedia articles, so prefer the option that matches what the article says. Reply with exactly one letter: A, B, C or D.",
+        "k": 4,
+        "full_pages": 2,
+        "source": "wikipedia_api"
+      }
+    },
+    "budget_s": 28.0,
+    "questions_file": "uk.jsonl",
+    "categories": null,
+    "n_questions": 40
+  },
+  "env": {
+    "python": "3.14.3",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "git": null
+  }
+}

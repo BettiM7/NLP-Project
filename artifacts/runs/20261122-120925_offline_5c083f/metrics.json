@@ -1,0 +1,220 @@
+{
+  "config": {
+    "solver": "letter_zero_shot",
+    "model": "qwen3:8b",
+    "system_prompt": "You are an expert quiz player. Answer the multiple-choice question. Reply with exactly one letter: A, B, C or D.",
+    "top_logprobs": 20,
+    "questions_file": "round2_text.jsonl",
+    "categories": null,
+    "n_questions": 128
+  },
+  "by_category": [
+    {
+      "category": "ancient_history",
+      "n": 21,
+      "answered": 21,
+      "abstain_rate": 0.0,
+      "judged": 8,
+      "accuracy": 0.625,
+      "late": 0,
+      "errors": 0,
+      "score": 14.0,
+      "score_per_q": 1.75,
+      "mean_conf": 1.0,
+      "ece": 0.3746,
+      "p50_s": 0.08,
+      "p95_s": 0.092,
+      "max_s": 0.0941,
+      "min_margin_s": null
+    },
+    {
+      "category": "entertainment",
+      "n": 21,
+      "answered": 21,
+      "abstain_rate": 0.0,
+      "judged": 7,
+      "accuracy": 0.429,
+      "late": 0,
+      "errors": 0,
+      "score": 5.0,
+      "score_per_q": 0.714,
+      "mean_conf": 0.999,
+      "ece": 0.5707,
+      "p50_s": 0.115,
+      "p95_s": 0.133,
+      "max_s": 0.1423,
+      "min_margin_s": null
+    },
+    {
+      "category": "high_school_science",
+      "n": 22,
+      "answered": 22,
+      "abstain_rate": 0.0,
+      "judged": 6,
+      "accuracy": 1.0,
+      "late": 0,
+      "errors": 0,
+      "score": 8.0,
+      "score_per_q": 1.333,
+      "mean_conf": 1.0,
+      "ece": 0.0,
+      "p50_s": 0.108,
+      "p95_s": 0.135,
+      "max_s": 0.1489,
+      "min_margin_s": null
+    },
+    {
+      "category": "philosophy_psychology",
+      "n": 21,
+      "answered": 21,
+      "abstain_rate": 0.0,
+      "judged": 3,
+      "accuracy": 1.0,
+      "late": 0,
+      "errors": 0,
+      "score": 9.0,
+      "score_per_q": 3.0,
+      "mean_conf": 1.0,
+      "ece": 0.0,
+      "p50_s": 0.082,
+      "p95_s": 0.098,
+      "max_s": 0.0997,
+      "min_margin_s": null
+    },
+    {
+      "category": "science_nature",
+      "n": 21,
+      "answered": 21,
+      "abstain_rate": 0.0,
+      "judged": 7,
+      "accuracy": 0.714,
+      "late": 0,
+      "errors": 0,
+      "score": 11.0,
+      "score_per_q": 1.571,
+      "mean_conf": 0.989,
+      "ece": 0.275,
+      "p50_s": 0.136,
+      "p95_s": 0.152,
+      "max_s": 0.1559,
+      "min_margin_s": null
+    },
+    {
+      "category": "university_knowledge",
+      "n": 22,
+      "answered": 21,
+      "abstain_rate": 0.045,
+      "judged": 10,
+      "accuracy": 0.2,
+      "late": 0,
+      "errors": 0,
+      "score": -2.0,
+      "score_per_q": -0.182,
+      "mean_conf": 0.906,
+      "ece": 0.803,
+      "p50_s": 0.071,
+      "p95_s": 0.081,
+      "max_s": 0.0862,
+      "min_margin_s": null
+    },
+    {
+      "category": "ALL",
+      "n": 128,
+      "answered": 127,
+      "abstain_rate": 0.008,
+      "judged": 41,
+      "accuracy": 0.585,
+      "late": 0,
+      "errors": 0,
+      "score": 45.0,
+      "score_per_q": 1.071,
+      "mean_conf": 0.975,
+      "ece": 0.4134,
+      "p50_s": 0.09,
+      "p95_s": 0.148,
+      "max_s": 0.1559,
+      "min_margin_s": null
+    }
+  ],
+  "stages": [
+    {
+      "stage": "solve",
+      "n": 128,
+      "p50_s": 0.09,
+      "p95_s": 0.148,
+      "max_s": 0.156
+    },
+    {
+      "stage": "llm.load_s",
+      "n": 128,
+      "p50_s": 0.001,
+      "p95_s": 0.05,
+      "max_s": 0.068
+    },
+    {
+      "stage": "llm.prompt_eval_s",
+      "n": 128,
+      "p50_s": 0.025,
+      "p95_s": 0.032,
+      "max_s": 0.06
+    },
+    {
+      "stage": "llm.eval_s",
+      "n": 128,
+      "p50_s": 0.0,
+      "p95_s": 0.0,
+      "max_s": 0.0
+    },
+    {
+      "stage": "llm.wall_s",
+      "n": 128,
+      "p50_s": 0.09,
+      "p95_s": 0.148,
+      "max_s": 0.156
+    }
+  ],
+  "threshold_curve": [
+    {
+      "threshold": 0,
+      "answered": 41,
+      "score": 45.0
+    },
+    {
+      "threshold": 0.3,
+      "answered": 41,
+      "score": 45.0
+    },
+    {
+      "threshold": 0.5,
+      "answered": 41,
+      "score": 45.0
+    },
+    {
+      "threshold": 0.7,
+      "answered": 39,
+      "score": 43.0
+    },
+    {
+      "threshold": 0.9,
+      "answered": 39,
+      "score": 43.0
+    },
+    {
+      "threshold": 0.99,
+      "answered": 37,
+      "score": 41.0
+    },
+    {
+      "threshold": 0.999,
+      "answered": 32,
+      "score": 46.0
+    }
+  ],
+  "labels": {
+    "questions": 128,
+    "answer_known": 25,
+    "partially_known": 95,
+    "unknown": 8,
+    "served_more_than_once": 1
+  }
+}
