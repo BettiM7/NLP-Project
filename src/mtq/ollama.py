@@ -4,6 +4,27 @@ import json
 import subprocess
 import sys
 
+import requests
+
+
+def pull_model(model: str, base_url: str) -> None:
+    """Download a model on the Ollama server and wait for it to finish."""
+    try:
+        with requests.post(f"{base_url.rstrip('/')}/api/pull", json={"model": model},
+                           stream=True, timeout=(5, 120)) as response:
+            response.raise_for_status()
+            for line in response.iter_lines():
+                if not line:
+                    continue
+                event = json.loads(line)
+                if event.get("error"):
+                    raise RuntimeError(f"Ollama could not pull {model}: {event['error']}")
+                if event.get("status") == "success":
+                    return
+    except (requests.RequestException, ValueError) as exc:
+        raise RuntimeError(f"Ollama model pull failed for {model} ({type(exc).__name__})") from None
+    raise RuntimeError(f"Ollama ended the pull for {model} before reporting success")
+
 
 class OllamaClient:
     def __init__(self, model: str, base_url: str = "http://127.0.0.1:11434", *, think: bool = False):

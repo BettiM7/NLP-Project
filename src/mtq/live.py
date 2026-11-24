@@ -7,16 +7,21 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
+from .architecture_hash import architecture_sha256
 
-def run_live(client, strategy, *, category: str, count: int, round_id: int,
+def run_live(client, strategy, *, category: str | list[str], count: int, round_id: int,
              practice: bool, trace_path: str | Path, margin: float = 2.0,
              confidence_threshold: float = 0.8) -> dict:
-    """Play text questions in a specified round; stop on any uncertain operation.
+    """Play count questions per category, cycling topics in a specified round.
 
     The caller logs in and warms the model before invoking this function. A
     failed or timed-out answer is not retried; inspect status and the trace.
     """
-    if not category or type(count) is not int or count < 1:
+    categories = [category] if isinstance(category, str) else category
+    if (not isinstance(categories, list) or not categories
+            or any(not isinstance(item, str) or not item.strip() for item in categories)
+            or len(set(categories)) != len(categories)
+            or type(count) is not int or count < 1):
         raise ValueError("Specify a category and a positive question count")
     if type(round_id) is not int or type(practice) is not bool:
         raise ValueError("Specify an integer round ID and a boolean practice flag")
@@ -31,10 +36,12 @@ def run_live(client, strategy, *, category: str, count: int, round_id: int,
     with path.open('x', encoding='utf-8'):
         pass
     report = {"started_at": datetime.now(timezone.utc).isoformat(), "round_id": round_id,
-              "practice": practice, "category": category, "architecture": strategy.name,
+              "practice": practice, "category": categories[0] if len(categories) == 1 else None,
+              "categories": categories, "questions_per_category": count, "architecture": strategy.name,
+              "architecture_sha256": architecture_sha256(strategy),
               "architecture_config": strategy.configuration(),
               "confidence_threshold": confidence_threshold if strategy.supports_confidence else None,
-              "requested_questions": count, "questions": [],
+              "requested_questions": count * len(categories), "questions": [],
               "stop_reason": None}
 
     def save():
@@ -74,7 +81,8 @@ def run_live(client, strategy, *, category: str, count: int, round_id: int,
 
     save()
     last_request = None
-    for _ in range(count):
+    for question_index in range(count * len(categories)):
+        selected_category = categories[question_index % len(categories)]
         try:
             status = client.status()
         except Exception:
@@ -89,10 +97,11 @@ def run_live(client, strategy, *, category: str, count: int, round_id: int,
         request_started = time.monotonic()
         last_request = request_started
         try:
-            served = client.request_question(category)
+            served = client.request_question(selected_category)
         except Exception:
             return stop('question_request_failed_or_uncertain; inspect status before restarting')
-        entry = {'served': served, 'model_response': None, 'option_id': None, 'confidence': None,
+        entry = {'served': served, 'requested_category': selected_category,
+                 'model_response': None, 'option_id': None, 'confidence': None,
                  'answer': None, 'outcome': 'served'}
         report['questions'].append(entry)
         save()

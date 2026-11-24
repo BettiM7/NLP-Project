@@ -1,4 +1,4 @@
-"""Run local Ollama predictions against recorded rehearsal questions.
+"""Run predictions against recorded rehearsal questions.
 
 The answered dataset supplies a proposed correct option without a server outcome.
 Such labels are treated as reference answers, not independently verified truth.
@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .strategies.single import SingleCall
+from .architecture_hash import architecture_sha256
 
 
 def load_questions(path: str | Path) -> list[dict]:
@@ -74,6 +75,7 @@ def run_local_test(client, questions: list[dict], limit: int | None = None, *, n
         "model": client.model,
         "think": client.think,
         "architecture": strategy.name,
+        "architecture_sha256": architecture_sha256(strategy),
         "architecture_config": strategy.configuration(),
         "started_at": datetime.now(timezone.utc).isoformat(),
         "network_margin_seconds": network_margin,
@@ -94,6 +96,15 @@ def run_local_test(client, questions: list[dict], limit: int | None = None, *, n
             "accuracy_on_assessed": counts["correct"] / assessed if assessed else None,
             "total_elapsed_seconds": round(sum(q["elapsed_seconds"] for q in report["questions"]), 3),
         }
+        fallback_rows = [item for item in report["questions"]
+                         if "fallback_status" in item.get("strategy_details", {})]
+        if fallback_rows:
+            report["summary"]["fallback"] = {
+                "statuses": dict(Counter(item["strategy_details"]["fallback_status"] for item in fallback_rows)),
+                "answers_changed": sum(item["strategy_details"]["answer_changed"] for item in fallback_rows),
+                "corrected": sum(item.get("elephant_outcome") == "wrong" and item["outcome"] == "correct" for item in fallback_rows),
+                "regressed": sum(item.get("elephant_outcome") == "correct" and item["outcome"] == "wrong" for item in fallback_rows),
+            }
         if trace_path is not None:
             path = Path(trace_path)
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -161,6 +172,12 @@ def run_local_test(client, questions: list[dict], limit: int | None = None, *, n
             **retrieval_details,
             **strategy_details,
         })
+        if "strategy_details" in strategy_details:
+            details = strategy_details["strategy_details"]
+            if "elephant_option_id" in details:
+                report["questions"][-1]["elephant_outcome"] = assess(question, details["elephant_option_id"])
+            if details.get("fallback_option_id") is not None:
+                report["questions"][-1]["fallback_outcome"] = assess(question, details["fallback_option_id"])
         save_report()
         if outcome in {"timeout", "error"}:
             break

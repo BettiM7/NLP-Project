@@ -8,8 +8,8 @@ import sys
 import time
 
 from ..runtime import has_cuda_gpu
+from ..vllm import api_base_url
 from .single import SingleCall
-from .verification import BoundedVerification
 
 
 class ElephantDecision:
@@ -18,51 +18,70 @@ class ElephantDecision:
     think = False
     supports_confidence = False
 
-    def __init__(self, llm=None, *, cascade=False, decision_margin=0.15):
-        if not has_cuda_gpu():
+    def __init__(self, llm=None, *, cascade=False, decision_margin=0.15, base_url=None, model=None):
+        if base_url is None and not has_cuda_gpu():
             raise RuntimeError("Elephant-1 requires a Linux runtime with a visible CUDA GPU")
+        self.base_url = api_base_url(base_url or "http://127.0.0.1:8000")
+        self.model = model or self.model
         if cascade and llm is None:
-            raise ValueError("The Elephant cascade also needs a local Ollama model")
+            raise ValueError("The Elephant cascade also needs a local chat model")
         if not 0 <= decision_margin <= 1:
             raise ValueError("decision_margin must be between 0 and 1")
         self.baseline = SingleCall(llm) if cascade else None
-        self.verifier = BoundedVerification(llm) if cascade else None
         self.decision_margin = decision_margin
 
     def configuration(self):
         config = {"model": self.model, "think": self.think, "backend": "vLLM /v1/systemone"}
         if self.baseline is not None:
-            config.update(baseline=self.baseline.configuration(), decision_margin=self.decision_margin,
-                          decision_seconds=5.0, verification_seconds=self.verifier.verification_seconds)
+            config.update(fallback=self.baseline.configuration(), decision_margin=self.decision_margin)
         return config
 
     def predict(self, question, *, timeout):
-        if self.baseline is None:
-            return self._score(question, timeout)
         deadline = time.monotonic() + timeout
-        baseline = self.baseline.predict(question, timeout=timeout)
-        details = {"baseline_option_id": baseline["option_id"], "elephant_status": "budget"}
-        result = {**baseline, "strategy_details": details}
-        remaining = min(5.0, deadline - time.monotonic() - 0.1)
+        decision = self._score(question, timeout)
+        if self.baseline is None:
+            return decision
+        details = decision["strategy_details"]
+        details.update(fallback_status="not_needed", fallback_option_id=None,
+                       answer_changed=False)
+        if details["elephant_margin"] >= self.decision_margin:
+            return decision
+        remaining = deadline - time.monotonic() - 0.25
         if remaining <= 0:
-            return result
+            details["fallback_status"] = "budget"
+            return decision
         try:
-            decision = self._score(question, remaining)
-        except TimeoutError:
-            details["elephant_status"] = "timeout"
-            return result
-        except (RuntimeError, ValueError, KeyError, TypeError):
-            details["elephant_status"] = "failed"
-            return result
-
-        details.update(decision["strategy_details"])
-        disagree = baseline["option_id"] != decision["option_id"]
-        if disagree or details["elephant_margin"] < self.decision_margin:
-            details["elephant_status"] = "verify"
-            verified = self.verifier.verify(question, baseline, deadline)
-            return {**verified, "strategy_details": {**details, **verified["strategy_details"]}}
-        details["elephant_status"] = "accepted_baseline"
-        return result
+            if hasattr(self.baseline, "predict_with_baseline"):
+                fallback = self.baseline.predict_with_baseline(question, decision["option_id"], timeout=remaining)
+            else:
+                fallback = self.baseline.predict(question, timeout=remaining)
+            details["fallback_raw_response"] = fallback.get("raw_response")
+            if "strategy_details" in fallback:
+                details["tools"] = fallback["strategy_details"]
+            choice = fallback["option_id"]
+            if choice is None:
+                details.update(fallback_status="inconclusive",
+                               fallback_failure_reason="Fallback returned no supported option")
+                return decision
+            if type(choice) is not int or choice not in {o["id"] for o in question["options"]}:
+                raise ValueError("Fallback returned an invalid option")
+        except TimeoutError as exc:
+            details["fallback_status"] = "timeout"
+            if hasattr(exc, "tool_details"):
+                details["tools"] = exc.tool_details
+            return decision
+        except (RuntimeError, ValueError, KeyError, TypeError) as exc:
+            details["fallback_status"] = "failed"
+            details["fallback_failure_reason"] = str(exc)
+            if hasattr(exc, "tool_details"):
+                details["tools"] = exc.tool_details
+            return decision
+        details.update(fallback_status="used", fallback_option_id=choice,
+                       answer_changed=choice != decision["option_id"],
+                       fallback_raw_response=fallback.get("raw_response"))
+        if "strategy_details" in fallback:
+            details["tools"] = fallback["strategy_details"]
+        return {**decision, "option_id": choice}
 
     def _score(self, question, timeout):
         if timeout <= 0:
@@ -77,7 +96,7 @@ class ElephantDecision:
         }}}
         try:
             process = subprocess.run(
-                [sys.executable, "-m", "mtq.elephant_worker"], input=json.dumps(payload),
+                [sys.executable, "-m", "mtq.elephant_worker", self.base_url], input=json.dumps(payload),
                 capture_output=True, text=True, check=True, timeout=timeout,
             )
         except subprocess.TimeoutExpired as exc:

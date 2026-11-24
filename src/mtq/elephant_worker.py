@@ -1,23 +1,20 @@
-"""Send a structured decision request to vLLM on the notebook's loopback interface."""
+"""Send a structured decision request to a self-hosted vLLM server."""
 
 import json
 import sys
 
-import requests
+from .vllm import server_request
 
 
 def main():
     payload = json.load(sys.stdin)
-    with requests.Session() as session:
-        session.trust_env = False
-        try:
-            response = session.post("http://127.0.0.1:8000/v1/systemone", json=payload,
-                                    timeout=120, allow_redirects=False)
-        except requests.RequestException:
-            sys.exit("Cannot reach local vLLM at 127.0.0.1:8000")
-        if response.status_code != 200:
-            sys.exit(f"vLLM /v1/systemone returned HTTP {response.status_code}; check the server model and build")
-        print(json.dumps(response.json()))
+    base_url = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8000"
+    try:
+        response = server_request("/systemone", base_url=base_url, payload=payload,
+                                  key_env="VLLM_API_KEY")
+    except (ConnectionError, RuntimeError) as exc:
+        sys.exit(f"{exc}; check the Elephant-1 server model and build")
+    print(json.dumps(response))
 
 
 if __name__ == "__main__":

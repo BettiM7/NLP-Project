@@ -14,7 +14,7 @@ def locate_project(project_dir_override=None):
     if override:
         candidates = [Path(override).expanduser().resolve()]
     else:
-        candidates = [kernel_dir, *kernel_dir.parents, Path("/content/NLP_code")]
+        candidates = [kernel_dir, *kernel_dir.parents, Path("/content/NLP_code"), Path("/content/NLP-Project")]
 
     project_dir = next(
         (path for path in candidates
@@ -54,7 +54,8 @@ def install_dependencies(project_dir, install_dependencies_flag):
     if install_dependencies_flag:
         # Keep these requirements in sync with pyproject.toml.
         subprocess.run(
-            [sys.executable, "-m", "pip", "install", "python-dotenv>=1,<2", "requests>=2,<3"],
+            [sys.executable, "-m", "pip", "install", "python-dotenv>=1,<2", "requests>=2,<3",
+             "sympy>=1.13,<2", "pint>=0.24,<1"],
             check=True,
         )
 
@@ -63,50 +64,67 @@ def install_dependencies(project_dir, install_dependencies_flag):
 
 
 def setup_ollama(needs_ollama, bootstrap_ollama, ollama_base_url,
-                 ollama_model, prefetch_models, think):
+                 ollama_model, prefetch_models, think, *, remote=False):
+    if not needs_ollama:
+        return
+
     import requests
     from mtq.runtime import start_local_server
 
-    OLLAMA_COMPARISON_MODELS = ("ministral-3:14b", "qwen3.5:9b", "gemma4:12b")
-    if needs_ollama:
+    if bootstrap_ollama and not remote:
+        if shutil.which("ollama") is None:
+            subprocess.run(["bash", "-o", "pipefail", "-c", "curl -fsSL https://ollama.com/install.sh | sh"],
+                           check=True)
         os.environ["OLLAMA_HOST"] = ollama_base_url
-        if bootstrap_ollama:
-            if shutil.which("ollama") is None:
-                subprocess.run(["bash", "-o", "pipefail", "-c", "curl -fsSL https://ollama.com/install.sh | sh"],
-                               check=True)
-            start_local_server(["ollama", "serve"], ollama_base_url + "/",
-                               Path(tempfile.gettempdir()) / "mtq-ollama.log", startup_seconds=60)
-    if needs_ollama:
+        start_local_server(["ollama", "serve"], ollama_base_url + "/",
+                           Path(tempfile.gettempdir()) / "mtq-ollama.log", startup_seconds=60)
+
+    try:
         response = requests.get(f"{ollama_base_url}/api/tags", timeout=5)
         response.raise_for_status()
         models = [model["name"] for model in response.json().get("models", [])]
-        if bootstrap_ollama:
-            models_to_pull = (ollama_model,)
-            if prefetch_models:
-                models_to_pull += OLLAMA_COMPARISON_MODELS
-            for model in dict.fromkeys(models_to_pull):
-                if model not in models:
-                    subprocess.run(["ollama", "pull", model], check=True)
-        elif ollama_model not in models:
-            raise ValueError(f"Pull {ollama_model} or choose an installed model: {models}")
-        print(f"Selected: {ollama_model}. Thinking: {think}")
+    except requests.RequestException:
+        hint = "Check OLLAMA_BASE_URL and the Vast SSH tunnel." if remote else "Check that Ollama is running."
+        raise ConnectionError(f"Could not list Ollama models. {hint}") from None
+
+    if bootstrap_ollama or remote:
+        from mtq.ollama import pull_model
+
+        models_to_pull = [ollama_model]
+        if prefetch_models:
+            models_to_pull += ["ministral-3:14b", "qwen3.5:9b", "gemma4:12b"]
+        for model in dict.fromkeys(models_to_pull):
+            if model not in models:
+                print(f"Pulling {model} on the Ollama server...")
+                pull_model(model, ollama_base_url)
+    elif ollama_model not in models:
+        raise ValueError(f"Pull {ollama_model} or choose an installed model: {models}")
+    print(f"Selected: {ollama_model}. Thinking: {think}")
 
 
-def setup_elephant(architecture_id, gpu_memory_utilization):
+def setup_elephant(architecture_id, gpu_memory_utilization, *, base_url=None, model="baselabs/elephant-1"):
     from mtq.runtime import start_local_server
 
-    if architecture_id == 5:
-        from mtq.runtime import ensure_vllm_executable
+    if architecture_id not in (5, 7):
+        return
+    if base_url:
+        from mtq.vllm import VLLMClient
 
-        vllm_url = "http://127.0.0.1:8000"
-        vllm_executable = ensure_vllm_executable(Path(tempfile.gettempdir()) / "mtq-vllm")
-        try:
-            start_local_server(
-                [vllm_executable, "serve", "baselabs/elephant-1", "--host", "127.0.0.1",
-                 "--port", "8000", "--max-model-len", "2048", "--no-enable-prefix-caching",
-                 "--gpu-memory-utilization", str(gpu_memory_utilization)],
-                vllm_url + "/health", Path(tempfile.gettempdir()) / "mtq-elephant.log",
-                startup_seconds=900,
-            )
-        except FileNotFoundError as exc:
-            raise RuntimeError(f"vLLM executable not found at {vllm_executable}. Check MTQ_VLLM_EXECUTABLE.") from exc
+        VLLMClient(model, base_url=base_url).check_model(
+            key_env="VLLM_API_KEY",
+        )
+        return
+    from mtq.runtime import ensure_vllm_executable
+
+    vllm_url = "http://127.0.0.1:8000"
+    vllm_executable = ensure_vllm_executable(Path(tempfile.gettempdir()) / "mtq-vllm")
+    try:
+        start_local_server(
+            [vllm_executable, "serve", model, "--host", "127.0.0.1",
+             "--port", "8000", "--max-model-len", "2048", "--no-enable-prefix-caching",
+             "--gpu-memory-utilization", str(gpu_memory_utilization)],
+            vllm_url + "/health", Path(tempfile.gettempdir()) / "mtq-elephant.log",
+            startup_seconds=900,
+        )
+    except FileNotFoundError as exc:
+        raise RuntimeError(f"vLLM executable not found at {vllm_executable}. Check MTQ_VLLM_EXECUTABLE.") from exc

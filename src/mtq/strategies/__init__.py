@@ -4,13 +4,15 @@ from .wikipedia import WikipediaRAG
 from .verification import BoundedVerification
 from .elephant import ElephantDecision
 from .evidence import EvidenceGatedRetrieval
+from .tools import ElephantTools
 
 ARCHITECTURES = {1: ('single_call_confidence', SingleCallConfidence),
                  2: ('single_call', SingleCall),
                  3: ('wikipedia_rag', WikipediaRAG),
                  4: ('bounded_verification', BoundedVerification),
                  5: ('elephant_decision', ElephantDecision),
-                 6: ('evidence_gated_retrieval', EvidenceGatedRetrieval)}
+                 6: ('evidence_gated_retrieval', EvidenceGatedRetrieval),
+                 7: ('elephant_tools', ElephantTools)}
 
 
 def create_strategy(architecture_id, llm, **options):
