@@ -9,7 +9,8 @@ and is reached only through an SSH tunnel (no public port).
     python scripts/vast.py up                          # pick best offer, ask, rent, wait, pull models
     python scripts/vast.py up --yes --models qwen3:8b qwen3:14b
     python scripts/vast.py up --machine 12345           # a specific machine from `offers`
-    python scripts/vast.py tunnel                      # localhost:11434 -> instance Ollama (keep open)
+    python scripts/vast.py tunnel                      # localhost:11434 -> Ollama, :11500 -> ASR (keep open)
+    python scripts/vast.py asr                         # install + start the Whisper server (scripts/asr_server.py)
     python scripts/vast.py ssh "ollama list"           # run a command on the instance
     python scripts/vast.py stop | start | destroy      # current instance (or pass --id)
 
@@ -226,9 +227,10 @@ def decode_speed(host: str, port: int, model: str) -> float | None:
 
 def cmd_tunnel(a: argparse.Namespace) -> None:
     st = load_state()
-    print(f"tunnel localhost:{a.local_port} -> instance {st['id']} Ollama (Ctrl+C to close)")
+    print(f"tunnel localhost:{a.local_port} -> instance {st['id']} Ollama, localhost:{a.asr_port} -> ASR (Ctrl+C to close)")
     cmd = ssh_cmd(st["host"], st["port"], "-N", "-o", "ExitOnForwardFailure=yes", "-o", "ServerAliveInterval=15",
-                  "-o", "ServerAliveCountMax=3", "-L", f"{a.local_port}:127.0.0.1:11434")
+                  "-o", "ServerAliveCountMax=3", "-L", f"{a.local_port}:127.0.0.1:11434",
+                  "-L", f"{a.asr_port}:127.0.0.1:{ASR_PORT}")
     # Some hosts reset idle-ish SSH connections (~every 25 min): reconnect instead of exiting.
     # Exit codes other than 255 (ssh's own connection error), e.g. port already in use, stop the loop.
     while True:
@@ -241,9 +243,43 @@ def cmd_tunnel(a: argparse.Namespace) -> None:
         time.sleep(wait)
 
 
+ASR_PORT = 11500
+ASR_SETUP = """set -e
+command -v python3 >/dev/null
+if [ ! -x /root/asr/bin/pip ]; then
+  rm -rf /root/asr
+  PYV=$(python3 -c 'import sys; print(f"{sys.version_info[0]}.{sys.version_info[1]}")')
+  (python3 -m venv /root/asr 2>/dev/null) || (rm -rf /root/asr && apt-get update -qq &&     DEBIAN_FRONTEND=noninteractive apt-get install -y -qq python3-venv "python$PYV-venv" >/dev/null && python3 -m venv /root/asr)
+  /root/asr/bin/pip install -q --upgrade pip
+fi
+# idempotent (fast when satisfied); faster-whisper 1.1.1 imports requests without declaring it
+/root/asr/bin/pip install -q faster-whisper==1.1.1 'av<14' requests nvidia-cublas-cu12 'nvidia-cudnn-cu12==9.*'
+LIBS=$(/root/asr/bin/python -c 'import os, nvidia.cublas.lib as a, nvidia.cudnn.lib as b; print(list(a.__path__)[0] + ":" + list(b.__path__)[0])')
+# stop a running server: only processes named exactly "python" (pgrep -f would match this very shell)
+asr_pids() { for p in $(pgrep -x python || true); do grep -qa asr_server /proc/$p/cmdline 2>/dev/null && echo $p; done; }
+for p in $(asr_pids); do kill $p; done
+for i in $(seq 1 20); do [ -z "$(asr_pids)" ] && break; sleep 0.5; done
+cd /root && LD_LIBRARY_PATH=$LIBS nohup /root/asr/bin/python asr_server.py --model {model} --port {port} {extra} > /root/asr.log 2>&1 < /dev/null &
+echo $! > /root/asr.pid
+for i in $(seq 1 180); do grep -q -E '^ready|no device worked' /root/asr.log && break; sleep 2; done
+tail -3 /root/asr.log
+"""
+
+
+def cmd_asr(a: argparse.Namespace) -> None:
+    """Copy scripts/asr_server.py to the instance, install faster-whisper (+ CUDA libs) once, start it."""
+    st = load_state()
+    src = (Path(__file__).parent / "asr_server.py").read_bytes()
+    subprocess.run(ssh_cmd(st["host"], st["port"]) + ["cat > /root/asr_server.py"], input=src, check=True)
+    extra = ("--resident " if a.asr_resident else "") + (a.asr_args or "")
+    r = remote(st["host"], st["port"], ASR_SETUP.replace("{model}", a.asr_model).replace("{port}", str(ASR_PORT))
+               .replace("{extra}", extra), timeout=1800)
+    print(r.stdout.strip() or r.stderr.strip()[-2000:])
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("cmd", choices=["status", "offers", "up", "tunnel", "ssh", "setup", "stop", "start", "destroy"])
+    p.add_argument("cmd", choices=["status", "offers", "up", "tunnel", "ssh", "setup", "asr", "stop", "start", "destroy"])
     p.add_argument("command", nargs="?", help="for `ssh`: the remote command")
     p.add_argument("--id", type=int, help="instance id (default: data/vast_instance.json)")
     p.add_argument("--attach", type=int, help="adopt an already rented instance: wait for it, set it up, save it")
@@ -254,12 +290,19 @@ def main() -> None:
     p.add_argument("--models", nargs="*", default=["qwen3:8b"])
     p.add_argument("--wait", type=float, default=600, help="max seconds to wait for the instance to boot")
     p.add_argument("--local-port", type=int, default=11434)
+    p.add_argument("--asr-port", type=int, default=11500, help="local port of the ASR tunnel")
+    p.add_argument("--asr-model", default="large-v3-turbo", help="faster-whisper model for `asr`")
+    p.add_argument("--asr-resident", action="store_true",
+                   help="`asr`: keep Whisper on the GPU instead of swapping (with a 2-model ensemble there is room)")
+    p.add_argument("--asr-args", default="", help='`asr`: extra asr_server.py arguments, written with "=": --asr-args="--device cpu --cpu-threads 16"')
     p.add_argument("--yes", action="store_true", help="rent without the confirmation prompt")
     a = p.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
 
     if a.cmd == "tunnel":
         return cmd_tunnel(a)
+    if a.cmd == "asr":
+        return cmd_asr(a)
     s = session()
     if a.cmd == "status":
         u = call(s, "GET", "/users/current/")

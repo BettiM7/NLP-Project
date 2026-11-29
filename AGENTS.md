@@ -240,6 +240,52 @@ Rules for where things go:
     (+9 unjudged). The weight was chosen on these same questions, so confirm it live.
   - Cost: about +2 s on the ~12% of questions that escalate. The RAG call is hard-bounded (worker
     thread + timeout), so a network hang returns the base answer.
+- **Voice, simplest pipeline** (`mtq.asr`, `play.py --mode voice`): the 5 WAVs are downloaded in parallel,
+  transcribed by Whisper large-v3-turbo (faster-whisper, int8_float16), and the text goes to the unchanged system.
+  - Whisper runs as a small HTTP service on the GPU host (`scripts/asr_server.py`, installed and started by
+    `scripts/vast.py asr`, port 11500 in the same tunnel).
+  - With the 3-model ensemble VRAM is shared (~23 of 24 GB), so Whisper **swaps**: its weights are parked in host RAM
+    and moved to the GPU only for a request (~0.3 s in, ~0.5 s out). If that hits CUDA out-of-memory, one
+    Ollama model (`--asr-evict`, default `gemma4:12b`) is unloaded and reloaded in the background
+    (5–9 s, with the solvers' `num_ctx`).
+  - Measured on the A5000 host: 5 clips in 1.5–2.0 s, swap included.
+  - `scripts/agent/voice_offline.py` checks the pipeline without the quiz server, using Windows SAPI speech
+    of stored questions with known answers (WER, timings, accuracy).
+  - `--asr-option-context` (off by default) gives Whisper the question transcript as `initial_prompt` for the
+    option clips. A/B on saved clips (`scripts/agent/asr_context_ab.py`, beam1 vs beam1+ctx): SAPI option WER 0.350 → 0.462 (it
+    also produced a Cyrillic word and "Did you see the reasoning?"), live clips almost unchanged.
+  - Beam size (`--asr-beam`, default 5 since this A/B), same A/B with `--a beam1 --b beam5`: SAPI WER question 0.293 → 0.236,
+    options 0.350 → 0.264; ASR 1.09 → 1.12 s mean per question (5 clips). Live clips: 5 of 60 option
+    transcripts changed, mostly punctuation.
+  - **Voice setup since 2026-11-29: the 2-model ensemble `qwen3.5:9b:v2,gemma4:12b:v3` + Whisper resident on the
+    GPU** (`vast.py asr --asr-resident`, no swapping). The 3-model ensemble + swap ran into CUDA OOM on the 3090
+    (2 of 6 mock voice questions failed with HTTP 500). Text mode keeps the 3-model ensemble; switching modes
+    means restarting the ASR server (resident for voice, stopped or parked for text).
+  - True/False option sets: `mtq.asr.snap_true_false` snaps misheard "Vals vals" / "Fruz, Fruz" to True/False
+    (only when the set is clearly a True/False one; resolves duplicates for Statement 1/2 pairs). Offline +2 / 120.
+  - Final check 2026-11-29 (escalate on): offline Kokoro voice 120 q: 105 correct (0.875), est. score +294, p50
+    1.48 s, max 36.7 s, 0 late (same questions as original text: 113, so ASR costs ~8, mostly LaTeX read aloud,
+    transliterations, rare terms). Live Rehearsal voice 30 q (pair): 26/30, +84, p50 1.8 s, max 23 s
+    (`data/runs/20261129-192501_live_1b8a9b`); live text 30 q (3 models): 28/30, +70, p50 1.08 s, max 22 s
+    (`…192733_live_a00521`).
+  - Ensemble size (text, offline, 801 store questions, escalate on): 3 models 0.977 acc on 614 gold, est. score
+    1770, p50 1.07 s; qwen3.5+gemma4 0.966, 1740, p50 0.41 s (`artifacts/runs/20261129-174310_offline_0ac349`,
+    `…171513_offline_fb7ccb`). Re-scoring logged member logprobs for every subset: `scripts/agent/ensemble_pairs.py`.
+    qwen3.5:9b must stay loaded anyway (math + RAG expert), so only pairs with it save VRAM.
+  - ASR model comparison (`scripts/asr_bench.py` on the host, `scripts/agent/asr_bench_report.py`), 120 questions
+    voiced with Kokoro-82M (`scripts/agent/kokoro_set.py`, `data/audio/kokoro/`; 24 kHz neural TTS, much closer to
+    the server's voice than SAPI): WER question / options / short options (≤3 words), time per question:
+    whisper-large-v3-turbo b5 0.025 / 0.049 / 0.166, 0.87 s; b1 same; large-v3 0.028 / 0.050 / 0.154, 1.60 s;
+    distil-large-v3.5 0.027 / 0.058 / 0.201; parakeet-tdt-0.6b-v3 (onnx-asr) 0.025 / 0.054 / 0.189, 0.14 s;
+    parakeet v2 0.023 / 0.061 / 0.249; canary-1b-v2 0.027 / 0.064 / 0.251, 0.30 s; Qwen3-ASR-1.7B 0.021 / 0.077 /
+    0.213, 0.80 s (spells numbers as words). Turbo on the host CPU: 40 s per question. 0.5 s silence padding (`--pad`): no gain for Whisper (short 0.166 → 0.154, options equal), parakeet v2 short
+    0.249 → 0.192.
+    onnx-asr on onnxruntime 1.24 needs real model folders (not HF-cache symlinks) and `onnxruntime.preload_dlls()`.
+  - Transcript post-processing (`mtq.asr_fix`, play.py `--asr-fix`, off by default), `scripts/agent/asr_postproc_eval.py` on
+    60 SAPI questions with known answers (ensemble + escalate): original text 59, raw transcript 41, tidy 39,
+    speech hint 39, LLM rewrite (qwen3.5:9b, p50 1.2 s) 45 (+7 / −3 vs raw, sign test p ≈ 0.34). The rewrite can
+    invent plausible options ("Kirlingian Word" → "Hellenistic World"). The sample is biased towards questions
+    the system already answered correctly in text mode, and SAPI is harder to recognise than the server's voice.
 - **Ollama gotcha:** every call must use the same `num_ctx`, currently 8192. A different value makes
   Ollama reload the model, which costs about 4 s.
 - Model-written code runs through `mtq.pytool.run_python`: Markdown fences are stripped, imports are

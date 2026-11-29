@@ -13,6 +13,7 @@ back to the fast letter solver while time remains.
 from __future__ import annotations
 
 import json
+import threading
 import time
 
 import requests
@@ -67,19 +68,31 @@ class MathExpert:
         read_timeout = max(0.5, deadline - time.monotonic())
         with self.session.post(f"{self.base_url}/api/chat", json=body, stream=True, timeout=(5, read_timeout)) as r:
             r.raise_for_status()
-            for line in r.iter_lines():
-                if line:
-                    chunk = json.loads(line)
-                    msg = chunk.get("message") or {}
-                    out["message"]["content"] += msg.get("content") or ""
-                    out["message"]["thinking"] += msg.get("thinking") or ""
-                    out["message"]["tool_calls"] += msg.get("tool_calls") or []
-                    if chunk.get("done"):
-                        out.update({k: v for k, v in chunk.items() if k != "message"})
+            # The loop below only sees the clock when a chunk arrives; if the stream stalls (e.g. Ollama busy
+            # reloading another model) it would overrun. Closing the response at the deadline ends it on time.
+            cutoff = threading.Timer(max(0.0, deadline - time.monotonic()), r.close)
+            cutoff.daemon = True
+            cutoff.start()
+            try:
+                for line in r.iter_lines():
+                    if line:
+                        chunk = json.loads(line)
+                        msg = chunk.get("message") or {}
+                        out["message"]["content"] += msg.get("content") or ""
+                        out["message"]["thinking"] += msg.get("thinking") or ""
+                        out["message"]["tool_calls"] += msg.get("tool_calls") or []
+                        if chunk.get("done"):
+                            out.update({k: v for k, v in chunk.items() if k != "message"})
+                            break
+                    if time.monotonic() > deadline:  # out of time: stop generating, keep the partial output
+                        out["done_reason"] = "deadline"
                         break
-                if time.monotonic() > deadline:  # out of time: stop generating, keep the partial output
-                    out["done_reason"] = "deadline"
-                    break
+            except Exception:  # closed by the cutoff timer (or a dropped tunnel) mid-stream
+                if time.monotonic() < deadline:
+                    raise
+                out["done_reason"] = "deadline"
+            finally:
+                cutoff.cancel()
         if not out["message"]["tool_calls"]:
             del out["message"]["tool_calls"]
         return body, out, time.monotonic() - t

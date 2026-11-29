@@ -11,7 +11,9 @@ Safety:
 - Refuses the Competition round unless --competition is given AND the round really is the competition.
 - Run ONE process per team account (this, the harvester, or a teammate's bot: never two at once).
 - Models are loaded and warmed up before the first question is requested.
-Text mode only for now: voice needs the ASR step.
+Voice mode (--mode voice): the 5 recordings are transcribed by the Whisper server on the GPU host
+(scripts/asr_server.py, started with `scripts/vast.py asr`, tunnelled to --asr-url) and the transcripts
+go through the same system (mtq.asr). Recordings are kept in data/audio/<question id>/.
 """
 
 from __future__ import annotations
@@ -29,6 +31,8 @@ sys.path.insert(0, str(ROOT / "src"))
 from mtq.client import ApiError, QuizClient, Served  # noqa: E402
 from mtq.config import CATEGORIES, SAFE_RATE_TIME, credentials  # noqa: E402
 from mtq.labels import build_labels, save_labels  # noqa: E402
+from mtq.asr import RemoteWhisper, voice_to_text  # noqa: E402
+from mtq.asr_fix import llm_fix, tidy  # noqa: E402
 from mtq.llm import Answer  # noqa: E402
 from mtq.metrics import format_table, load_events, stage_timings, summarize  # noqa: E402
 from mtq import questions  # noqa: E402
@@ -67,7 +71,17 @@ def main() -> None:
         print(f"warming up {a.model} ... {solver.warm_up():.1f}s")
     except Exception as e:  # never request a question without a working model
         sys.exit(f"model not reachable at {a.ollama_url} ({type(e).__name__}). Is the SSH tunnel open? No question was requested.")
-    config = {**solver.config(), "mode": "text",
+    a.asr = None
+    if a.mode == "voice":
+        a.asr = RemoteWhisper(a.asr_url, beam_size=a.asr_beam, evict=None if a.asr_evict == "none" else a.asr_evict,
+                              option_context=a.asr_option_context)
+        try:
+            print(f"ASR: {a.asr.config()}")
+        except Exception as e:
+            sys.exit(f"ASR server not reachable at {a.asr_url} ({type(e).__name__}). Run `scripts/vast.py asr` and the tunnel. "
+                     "No question was requested.")
+    config = {**solver.config(), "mode": a.mode, "asr": a.asr.config() if a.asr else None,
+              "asr_fix": a.asr_fix if a.asr else None,
               "threshold": a.threshold, "margin_s": a.margin, "round": rnd, "categories": a.categories or CATEGORIES,
               "per_category": a.per_category, "ollama_url": a.ollama_url, "base_url": client.base}
     logger = RunLogger("live", config)
@@ -93,7 +107,7 @@ def main() -> None:
             next_request = time.monotonic() + SAFE_RATE_TIME
             t = time.monotonic()
             try:
-                served = client.request_question(category, "text")
+                served = client.request_question(category, a.mode)
             except ApiError as e:
                 if e.code == "category_exhausted":
                     print(f"[{category}] exhausted"); wanted.remove(category); continue
@@ -137,8 +151,25 @@ def play_one(client: QuizClient, solver: System, logger: RunLogger, served: Serv
     trace.rec["request_s"] = None if request_s is None else round(request_s, 4)
     submitted = False
     try:
-        if q.get("mode") != "text":
-            raise RuntimeError("voice questions not supported yet")
+        if q.get("mode") == "voice":
+            if a.asr is None:
+                raise RuntimeError("voice question but no ASR (run with --mode voice)")
+            with trace.span("asr") as sp:
+                q, info = voice_to_text(client, q, a.asr, budget_s=(trace.remaining() or 0) - a.margin - 5.0)
+                sp.update(download_s=info["download_s"], asr_s=info["asr_wall_s"])
+            trace.rec["asr"] = info
+            if a.asr_fix:  # LLM rewrite of the transcript (mtq.asr_fix); on failure/timeout q stays as heard
+                with trace.span("asr_fix") as sp:
+                    fix_timeout = min(15.0, (trace.remaining() or 0) - a.margin - 20.0)
+                    if fix_timeout >= 2.0:
+                        fixed, fix_info = llm_fix(q, model=a.asr_fix, base_url=a.ollama_url, timeout=fix_timeout)
+                        q = tidy(fixed) if "error" not in fix_info else q
+                    else:
+                        fix_info = {"skipped": "no time"}
+                    sp.update(fix_s=fix_info.get("fix_s"), error=fix_info.get("error"))
+                trace.rec["asr_fix"] = fix_info
+            trace.rec["text"] = q["text"]  # the trace now shows what the system answered
+            trace.rec["options"] = [{"id": o["id"], "text": o["text"]} for o in q["options"]]
         expert, why = solver.choose(q)
         trace.rec["route"] = {"expert": expert, "reason": why}
         budget = (trace.remaining() or 0) - a.margin
@@ -170,7 +201,12 @@ def play_one(client: QuizClient, solver: System, logger: RunLogger, served: Serv
     rec = logger.write(trace)
     if logger_is_official(logger):  # the single question store (data/questions/questions.jsonl)
         d, r = rec.get("decision") or {}, rec.get("result") or {}
-        questions.record(text=q.get("text"), options=[o.get("text") for o in q["options"]], category=q["category"],
+        voice = q.get("mode") == "voice"  # voice: keyed by served id; options = transcripts (what we chose from)
+        audio = {"dir": (rec.get("asr") or {}).get("audio_dir"), "transcript": q.get("text")} if voice else None
+        if voice and a.asr_fix:  # options/transcript are the LLM-rewritten text; raw Whisper text is in the run log
+            audio["rewritten_by"] = a.asr_fix
+        questions.record(text=None if voice else q.get("text"), options=[o.get("text") for o in q["options"]],
+                         category=q["category"], audio=audio,
                          mode=q.get("mode", "text"), ts=served.payload.get("servedAt"), source="live",
                          run_id=logger.run_id, served_id=q["id"], round_id=a.round_id,
                          chosen_text=d.get("option_text"),
@@ -213,6 +249,15 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--margin", type=float, default=1.5, help="seconds kept for the answer to reach the server")
     p.add_argument("--competition", action="store_true", help="allow playing the Competition round")
     p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--mode", choices=["text", "voice"], default="text", help="question mode to request")
+    p.add_argument("--asr-url", default=os.environ.get("ASR_URL", "http://localhost:11500"))
+    p.add_argument("--asr-beam", type=int, default=5, help="Whisper beam size (5: lower WER than greedy 1 at ~+0.03 s)")
+    p.add_argument("--asr-evict", default="gemma4:12b",
+                   help="Ollama model unloaded while Whisper uses the GPU, reloaded right after ('none' = no swap)")
+    p.add_argument("--asr-option-context", action="store_true",
+                   help="give the question transcript to Whisper as context for the option clips")
+    p.add_argument("--asr-fix", nargs="?", const="qwen3.5:9b", default=None, metavar="MODEL",
+                   help="voice: an LLM rewrites the transcript before answering (mtq.asr_fix; default model qwen3.5:9b)")
     return p.parse_args()
 
 
