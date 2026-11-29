@@ -31,6 +31,20 @@
         }
       }
     },
+    "reviews": {
+      "type": "array",
+      "description": "optional: manual answer reviews from imported team logs; never used to derive `answer`",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source": {"type": "string"},
+          "status": {"type": "string", "description": "curated | unresolved | claimed (marked correct by hand, no server points)"},
+          "text": {"type": ["string", "null"], "description": "option the reviewer believes is correct"},
+          "note": {"type": ["string", "null"]},
+          "url": {"type": ["string", "null"]}
+        }
+      }
+    },
     "answer": {
       "type": "object",
       "description": "DERIVED from servings on every save (mtq.questions.annotate_answer); do not edit",

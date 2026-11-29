@@ -30,6 +30,9 @@ def main() -> None:
     p.add_argument("--model", default="qwen3:8b")
     p.add_argument("--math-think", action="store_true", help="math expert uses thinking mode (slower)")
     p.add_argument("--no-rag", action="store_true", help="answer the Wikipedia categories without retrieval")
+    p.add_argument("--escalate", action="store_true",
+                   help="Wikipedia categories: letter/ensemble answer first, RAG only when disputed, probabilities blended")
+    p.add_argument("--rag-weight", type=float, default=0.5, help="weight of the RAG probabilities in --escalate")
     p.add_argument("--rag-reader", help="Ollama model that answers from the retrieved passages (default: --model)")
     p.add_argument("--math-model", help="maths specialist model replacing the tool-calling math expert")
     p.add_argument("--letter-mode", choices=["logprob", "structured", "ensemble"], default="logprob",
@@ -64,7 +67,7 @@ def main() -> None:
     solver = System(a.model, mode=a.system, math_think=a.math_think, use_rag=not a.no_rag,
                     rag_reader=a.rag_reader, math_model=a.math_model,
                     letter_mode=a.letter_mode, letter_prompt=a.letter_prompt,
-                    ensemble=a.ensemble)
+                    ensemble=a.ensemble, escalate=a.escalate, rag_weight=a.rag_weight)
     config = {**solver.config(), "budget_s": a.budget, "questions_file": Path(a.questions).name if a.questions else "questions.jsonl",
               "categories": a.categories, "n_questions": len(questions)}
     logger = RunLogger("offline", config)
@@ -85,7 +88,7 @@ def main() -> None:
         info = trace.rec.get("solver_info") or {}
         print(f"  {i + 1}/{len(questions)} {q['category'][:14]:<14} {trace.rec.get('route', {}).get('expert', '?'):<6} "
               f"{trace.to_dict()['total_s']:6.2f}s steps={info.get('steps', 1)} py={info.get('tool_runs', 0)} "
-              f"fb={info.get('fallback')}") if (trace.rec.get('route', {}).get('expert') == 'math' or i % 25 == 0) else None
+              f"fb={info.get('fallback')}") if (trace.rec.get('route', {}).get('expert') in ('math', 'escalate') or i % 25 == 0) else None
 
     from mtq.metrics import load_events
     events = load_events([logger.dir])

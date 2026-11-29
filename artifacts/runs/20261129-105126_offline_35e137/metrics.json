@@ -1,0 +1,199 @@
+{
+  "config": {
+    "system": "router",
+    "letter_mode": "ensemble",
+    "letter_name": "ensemble[qwen3.5:9b:v2+ministral-3:14b:v3+gemma4:12b:v3]",
+    "letter_prompt": "v1",
+    "use_rag": false,
+    "model": "qwen3.5:9b",
+    "experts": {
+      "letter": {
+        "system_prompt": {
+          "qwen3.5:9b:v2": "You are an expert quiz player. The questions were written from Wikipedia articles and textbooks.\n- Prefer the option stating the specific fact the source would state over vague or generic statements.\n- When a question asks how something influenced, related to or connects with something else, options claiming there was no influence or no connection are usually wrong.\n- For 'what term describes' questions, choose the most precise technical term, not a broader one.\n- If the question lacks the data needed to compute an exact answer, an option saying so may be correct.\n- Check simple facts (colours, arithmetic, units) before answering.\nReply with exactly one letter: A, B, C or D.",
+          "ministral-3:14b:v3": "You are an expert quiz player. Many questions were generated from a specific Wikipedia article: the correct option is the one that article would state, which is often more specific or less obvious than the popular belief. Distractors are plausible-sounding generalisations. Reply with exactly one letter: A, B, C or D.",
+          "gemma4:12b:v3": "You are an expert quiz player. Many questions were generated from a specific Wikipedia article: the correct option is the one that article would state, which is often more specific or less obvious than the popular belief. Distractors are plausible-sounding generalisations. Reply with exactly one letter: A, B, C or D."
+        }
+      },
+      "math": {
+        "name": "math_think",
+        "model": "qwen3.5:9b",
+        "think": true,
+        "system_prompt": "You are a careful mathematician answering a multiple-choice question.\n- Work step by step.\n- For any calculation beyond trivial mental arithmetic, call the run_python tool and print() the result; do not trust mental arithmetic for big numbers, modular arithmetic, probabilities or statistics.\n- Compare your result with every option; options may be rounded or written differently.\n- Finish with one line: 'Answer: <letter>'.",
+        "max_steps": 4,
+        "max_tokens": 2048,
+        "tool": "run_python"
+      },
+      "rag": null
+    },
+    "budget_s": 28.0,
+    "questions_file": "math_judged_20261129.jsonl",
+    "categories": null,
+    "n_questions": 62
+  },
+  "by_category": [
+    {
+      "category": "high_school_science",
+      "n": 2,
+      "answered": 2,
+      "abstain_rate": 0.0,
+      "gold": 2,
+      "accuracy": 1.0,
+      "elim_wrong": 0,
+      "late": 0,
+      "errors": 0,
+      "score": 4.0,
+      "score_per_q": 2.0,
+      "mean_conf": 0.998,
+      "ece": 0.0021,
+      "p50_s": 27.377,
+      "p95_s": 27.377,
+      "max_s": 27.3767,
+      "min_margin_s": null
+    },
+    {
+      "category": "science_nature",
+      "n": 3,
+      "answered": 3,
+      "abstain_rate": 0.0,
+      "gold": 2,
+      "accuracy": 1.0,
+      "elim_wrong": 1,
+      "late": 0,
+      "errors": 0,
+      "score": 8.0,
+      "score_per_q": 4.0,
+      "mean_conf": 0.958,
+      "ece": 0.0422,
+      "p50_s": 27.099,
+      "p95_s": 27.213,
+      "max_s": 27.2135,
+      "min_margin_s": null
+    },
+    {
+      "category": "university_knowledge",
+      "n": 57,
+      "answered": 53,
+      "abstain_rate": 0.07,
+      "gold": 47,
+      "accuracy": 0.915,
+      "elim_wrong": 3,
+      "late": 0,
+      "errors": 0,
+      "score": 149.4,
+      "score_per_q": 3.179,
+      "mean_conf": 0.964,
+      "ece": 0.0621,
+      "p50_s": 26.843,
+      "p95_s": 28.017,
+      "max_s": 28.0239,
+      "min_margin_s": null
+    },
+    {
+      "category": "ALL",
+      "n": 62,
+      "answered": 58,
+      "abstain_rate": 0.065,
+      "gold": 51,
+      "accuracy": 0.922,
+      "elim_wrong": 4,
+      "late": 0,
+      "errors": 0,
+      "score": 161.4,
+      "score_per_q": 3.165,
+      "mean_conf": 0.965,
+      "ece": 0.0555,
+      "p50_s": 26.853,
+      "p95_s": 28.015,
+      "max_s": 28.0239,
+      "min_margin_s": null
+    }
+  ],
+  "stages": [
+    {
+      "stage": "solve",
+      "n": 62,
+      "p50_s": 26.853,
+      "p95_s": 28.015,
+      "max_s": 28.024
+    },
+    {
+      "stage": "tool:run_python",
+      "n": 38,
+      "p50_s": 0.049,
+      "p95_s": 1.177,
+      "max_s": 1.273
+    },
+    {
+      "stage": "llm.load_s",
+      "n": 128,
+      "p50_s": 0.002,
+      "p95_s": 0.003,
+      "max_s": 0.005
+    },
+    {
+      "stage": "llm.prompt_eval_s",
+      "n": 128,
+      "p50_s": 0.221,
+      "p95_s": 0.694,
+      "max_s": 0.779
+    },
+    {
+      "stage": "llm.eval_s",
+      "n": 128,
+      "p50_s": 1.873,
+      "p95_s": 20.459,
+      "max_s": 26.451
+    },
+    {
+      "stage": "llm.wall_s",
+      "n": 156,
+      "p50_s": 4.816,
+      "p95_s": 26.06,
+      "max_s": 26.809
+    }
+  ],
+  "threshold_curve": [
+    {
+      "threshold": 0,
+      "answered": 51,
+      "score": 161.4
+    },
+    {
+      "threshold": 0.3,
+      "answered": 51,
+      "score": 161.4
+    },
+    {
+      "threshold": 0.5,
+      "answered": 51,
+      "score": 161.4
+    },
+    {
+      "threshold": 0.7,
+      "answered": 48,
+      "score": 158.4
+    },
+    {
+      "threshold": 0.9,
+      "answered": 47,
+      "score": 159.4
+    },
+    {
+      "threshold": 0.99,
+      "answered": 40,
+      "score": 131.2
+    },
+    {
+      "threshold": 0.999,
+      "answered": 29,
+      "score": 96.6
+    }
+  ],
+  "labels": {
+    "questions": 681,
+    "answer_known": 502,
+    "partially_known": 171,
+    "unknown": 8,
+    "served_more_than_once": 1
+  }
+}

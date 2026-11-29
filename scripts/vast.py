@@ -227,9 +227,18 @@ def decode_speed(host: str, port: int, model: str) -> float | None:
 def cmd_tunnel(a: argparse.Namespace) -> None:
     st = load_state()
     print(f"tunnel localhost:{a.local_port} -> instance {st['id']} Ollama (Ctrl+C to close)")
-    cmd = ssh_cmd(st["host"], st["port"], "-N", "-o", "ExitOnForwardFailure=yes", "-o", "ServerAliveInterval=30",
-                  "-L", f"{a.local_port}:127.0.0.1:11434")
-    raise SystemExit(subprocess.call(cmd))
+    cmd = ssh_cmd(st["host"], st["port"], "-N", "-o", "ExitOnForwardFailure=yes", "-o", "ServerAliveInterval=15",
+                  "-o", "ServerAliveCountMax=3", "-L", f"{a.local_port}:127.0.0.1:11434")
+    # Some hosts reset idle-ish SSH connections (~every 25 min): reconnect instead of exiting.
+    # Exit codes other than 255 (ssh's own connection error), e.g. port already in use, stop the loop.
+    while True:
+        started = time.monotonic()
+        code = subprocess.call(cmd)
+        if code != 255:
+            raise SystemExit(code)
+        wait = 2.0 if time.monotonic() - started > 60 else 10.0  # fast-failing reconnects back off
+        print(f"{time.strftime('%H:%M:%S')} tunnel dropped (ssh exit 255), reconnecting in {wait:.0f}s", flush=True)
+        time.sleep(wait)
 
 
 def main() -> None:

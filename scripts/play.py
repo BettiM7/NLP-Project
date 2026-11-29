@@ -62,7 +62,7 @@ def main() -> None:
     solver = System(a.model, base_url=a.ollama_url, mode=a.system, math_think=a.math_think, use_rag=not a.no_rag,
                     rag_reader=a.rag_reader, math_model=a.math_model,
                     letter_mode=a.letter_mode, letter_prompt=a.letter_prompt,
-                    ensemble=a.ensemble)
+                    ensemble=a.ensemble, escalate=a.escalate, rag_weight=a.rag_weight)
     try:
         print(f"warming up {a.model} ... {solver.warm_up():.1f}s")
     except Exception as e:  # never request a question without a working model
@@ -181,7 +181,8 @@ def play_one(client: QuizClient, solver: System, logger: RunLogger, served: Serv
     outcome = r.get("outcome") or (f"skip({d.get('abstain_reason')})" if d else f"error({rec['error']['type']})")
     pts = r.get("points")
     info = rec.get("solver_info") or {}
-    extra = f" steps={info.get('steps')} py={info.get('tool_runs')}" + (f" fb={info['fallback']}" if info.get("fallback") else "") if info else ""
+    extra = f" steps={info.get('steps')} py={info.get('tool_runs')}" + (f" fb={info['fallback']}" if info.get("fallback") else "") + (
+        (" esc=" + ("changed" if info["escalation"].get("changed") else "kept")) if (info.get("escalation") or {}).get("triggered") else "") if info else ""
     print(f"[{q['category']:<22}] #{q['id']:<6} {(rec.get('route') or {}).get('expert', '?'):<6} {outcome:<20} {'' if pts is None else f'{pts:+d}':>3}  "
           f"conf={d.get('confidence', 0):.2f}  solve={sum(s['dur_s'] for s in rec['spans'] if s['name'] == 'solve'):.2f}s  "
           f"margin={rec.get('deadline_margin_s')}  total={r.get('score_total')}{extra}")
@@ -194,6 +195,9 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--model", default="qwen3:8b")
     p.add_argument("--math-think", action="store_true", help="math expert uses thinking mode (slower)")
     p.add_argument("--no-rag", action="store_true", help="answer the Wikipedia categories without retrieval")
+    p.add_argument("--escalate", action="store_true",
+                   help="Wikipedia categories: letter/ensemble answer first, RAG only when disputed, probabilities blended")
+    p.add_argument("--rag-weight", type=float, default=0.5, help="weight of the RAG probabilities in --escalate")
     p.add_argument("--rag-reader", help="Ollama model that answers from the retrieved passages (default: --model)")
     p.add_argument("--math-model", help="maths specialist model replacing the tool-calling math expert")
     p.add_argument("--letter-mode", choices=["logprob", "structured", "ensemble"], default="logprob",

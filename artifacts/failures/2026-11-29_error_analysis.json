@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-29",
+  "hardware": "vast.ai 63152690 RTX A5000 (Ollama via SSH tunnel)",
+  "question_store": {"questions": 681, "answer_known": 502, "added": "120 from Mike's Rehearsal logs 2026-11-23/25 (team:mike); 6 hand-edited 'correct' lines restored to the server's 'wrong' verdict from origin/mike live_results/live_20261123T154012_472081Z.json"},
+  "runs": {
+    "full": {"run_id": "20261129-102138_offline_5a0471", "config": "router, letter=ensemble[qwen3.5:9b v2 + ministral-3:14b v3 + gemma4:12b v3], math=qwen3.5:9b program-of-thought, no RAG, budget 28 s"},
+    "disputed_rag": {"run_id": "20261129-104814_offline_276aed", "config": "same + RAG (reader qwen3.5:9b) on the 68 letter-route questions where the ensemble was not unanimous", "questions": "data/eval/disputed_20261129.jsonl"},
+    "math_think": {"run_id": "20261129-105126_offline_35e137", "config": "same, math expert in thinking mode, on the 62 judged math-route questions", "questions": "data/eval/math_judged_20261129.jsonl"}
+  },
+  "caveat": "Known answers come from questions some system (ours live, Mike's, or a random probe) already answered correctly, so gold accuracy is optimistic; 'elimination' errors are picks of an option the server already graded wrong. Blend weight below was chosen on the same 62 questions.",
+  "full_run": {
+    "judged": 542, "errors": 59, "errors_gold": 19, "errors_elimination": 40,
+    "gold_accuracy": 0.962,
+    "by_agreement_letter_route": {"unanimous": [412, 15], "2-1": [62, 30], "split": [6, 5], "format": "[n, errors]"},
+    "by_route": {"letter": [480, 50], "math": [62, 9]},
+    "by_category_errors": {"ancient_history": [99, 17], "entertainment": [100, 16], "science_nature": [106, 12], "university_knowledge": [57, 8], "high_school_science": [79, 4], "philosophy_psychology": [101, 2]},
+    "member_accuracy_when_disputed": {"qwen3.5:9b": "26/62", "ministral-3:14b": "22/54", "gemma4:12b": "24/61"},
+    "majority_vote_vs_prob_average_on_2-1": "32/61 vs 32/61",
+    "reviewed_questions": [11, 7],
+    "latency": {"letter_p50_s": 0.51, "math_p50_s": 10.5, "math_p95_s": 27.3, "math_max_s": 27.7}
+  },
+  "disputed_rag": {
+    "rag_routed": 62,
+    "override": {"fixed": 8, "broken": 6, "moved_off_known_wrong_to_unjudged": 11},
+    "blend_rag_weight": {"0.0": [29, 33, 0], "0.25": [33, 26, 3], "0.5": [33, 20, 9], "0.75": [31, 22, 9], "1.0": [31, 20, 11], "format": "[correct, wrong, unjudged]"},
+    "latency_s": {"p50": 1.8, "p95": 2.9, "max": 5.9}
+  },
+  "escalation_implemented": {
+    "run_id": "20261129-112359_offline_0471fc",
+    "config": "router + ensemble + --escalate (RAG only when not unanimous, rag_weight 0.5), disputed set (68)",
+    "ensemble_vs_escalation": {"ensemble": {"correct": 33, "known_wrong": 35}, "escalation": {"correct": 37, "known_wrong": 22, "unjudged": 9}},
+    "per_question": {"fixed": 8, "broken": 4, "wrong_to_unjudged": 9, "both_right": 29, "both_wrong": 18},
+    "latency_s": {"p50": 1.6, "p95": 5.4, "max": 21.4, "max_note": "tunnel reconnect during retrieval; RAG call is now hard-bounded"}
+  },
+  "math_think": {
+    "vs_program_of_thought": {"both_right": 46, "both_wrong": 5, "fixed": 1, "broken": 3, "abstained_was_right": 4, "unjudged_was_wrong": 3},
+    "latency_s": {"p50": 26.9, "p95": 28.0, "over_25s": "32/62"},
+    "fallbacks": {"deadline_cut": 28, "token_limit": 2, "read_timeout": 1}
+  }
+}

@@ -12,7 +12,7 @@ Requirements: `VAST_API_KEY` in `.env` (vast.ai → Account → API Keys) and pr
 ```bash
 python scripts/vast.py offers          # best matching offers, nothing rented
 python scripts/vast.py up              # picks the best offer, asks [y/N], rents, waits, pulls qwen3:8b, warms up
-python scripts/vast.py tunnel          # keep this open: Ollama is now http://localhost:11434
+python scripts/vast.py tunnel          # keep this open: Ollama is now http://localhost:11434 (reconnects by itself if the host resets SSH)
 ```
 
 `up` performs these steps:

@@ -133,7 +133,7 @@ class Trace:
         for k in ("fallback", "steps", "tool_runs", "tool_errors", "stated_letter", "picked_letter", "stated_vs_picked",
                   "n_passages", "boxed", "boxed_matched", "decided_by", "reasoning_chars",
                   "verbal_confidence", "token_confidence", "justification", "parse_error", "blind",
-                  "members", "unanimous"):
+                  "members", "unanimous", "escalation"):
             if k in answer.raw:
                 self.rec.setdefault("solver_info", {})[k] = answer.raw[k]
 

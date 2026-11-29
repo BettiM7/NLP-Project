@@ -172,8 +172,10 @@ Rules for where things go:
     schema and usage are in [docs/question_store.md](docs/question_store.md), with a JSON Schema in
     `data/questions/questions.schema.json`. Never commit it.
   - `scripts/harvest_questions.py` and `scripts/play.py` append to it, the latter only for the official
-    server. Teammates' exports are merged with `scripts/agent/import_team_questions.py`, with source
-    `team:<name>:<file>`; it doesn't re-import data that's already ours. Nothing else writes questions.
+    server. Teammates' exports are merged with `scripts/agent/import_team_questions.py` and their live
+    logs with `scripts/agent/import_rehearsal_log.py`, with source `team:<name>:<file>`; neither re-imports
+    data that's already ours. Manual answer corrections in those files go to the optional `reviews` field
+    and never override the server's grading. Nothing else writes questions.
   - Each question has an **`answer`** field: `server_correct` / `deduced` / `conflict` / `unknown`, plus
     the options known to be wrong. It's derived from the servings on every save and never edited by hand.
   - Everything else is derived from it: the label store `data/labels/labels.jsonl`, the eval sets
@@ -230,6 +232,14 @@ Rules for where things go:
     without it Wikipedia allows about 10 requests/min, with it about 200/min.
   - Requests are throttled globally (at most 2 concurrent), honour `Retry-After` on 429, use about 3–4
     requests per question, and are cached in `data/cache/wiki/`. Errors are never cached.
+- **Escalation** (`mtq.escalation`, `--escalate`, needs RAG on): for the Wikipedia categories the letter
+  answer (ensemble) comes first. RAG runs only when the ensemble is not unanimous (single model:
+  confidence < 0.8), and the two probability vectors are averaged (`--rag-weight`, default 0.5).
+  - Why: unanimous ≈ 4% errors, disputed ≈ 50%, and no member is better on disputed questions.
+  - Offline on the 68 disputed questions: ensemble 33 correct / 35 known wrong → escalation 37 / 22
+    (+9 unjudged). The weight was chosen on these same questions, so confirm it live.
+  - Cost: about +2 s on the ~12% of questions that escalate. The RAG call is hard-bounded (worker
+    thread + timeout), so a network hang returns the base answer.
 - **Ollama gotcha:** every call must use the same `num_ctx`, currently 8192. A different value makes
   Ollama reload the model, which costs about 4 s.
 - Model-written code runs through `mtq.pytool.run_python`: Markdown fences are stripped, imports are

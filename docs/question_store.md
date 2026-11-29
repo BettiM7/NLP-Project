@@ -51,13 +51,14 @@ is case-folding and whitespace collapsing only; look-alike Unicode characters ar
 | `first_seen`, `last_seen` | ISO-8601 UTC | First and last serving time (server `servedAt` when known) |
 | `servings` | list | Every time the question was served (below) |
 | `answer` | object | What we know about the correct answer (below). **Derived** from `servings` |
+| `reviews` | list, optional | Manual answer reviews that came with imported team logs (`source`, `status` curated/unresolved/claimed, `text`, `note`, `url`). Kept for reference only: they **never** change `answer`, because some contradict the server's grading |
 
 ### Serving fields (`servings[]`)
 
 | field | meaning |
 |---|---|
 | `ts` | When it was served (UTC). Can be null for imported data without timestamps |
-| `source` | Where the serving comes from: `harvest:skip` (harvester, not answered), `harvest:probe` (harvester, answered option 0 as a random guess), `live` (our play loop on the official server), `team:<name>:<file>` (merged from a teammate's export) |
+| `source` | Where the serving comes from: `harvest:skip` (harvester, not answered), `harvest:probe` (harvester, answered option 0 as a random guess), `live` (our play loop on the official server), `team:<name>:<file>` (merged from a teammate's export or live log; `scripts/agent/import_team_questions.py`, `scripts/agent/import_rehearsal_log.py`) |
 | `run_id` | Our run log `data/runs/<run_id>/` with the full trace (prompts, model calls, timings), when available |
 | `served_id`, `round_id` | The server's question id for that serving and the round (2 = Rehearsal) |
 | `chosen_text` | Text of the option we submitted; null if skipped |
