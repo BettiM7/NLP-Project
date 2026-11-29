@@ -131,7 +131,9 @@ class Trace:
             self.add_retrieval(log.get("query", ""), docs, source=log.get("source", "?"), dur_s=log.get("dur_s", 0.0),
                                **{k: v for k, v in log.items() if k not in ("query", "docs", "source", "dur_s")})
         for k in ("fallback", "steps", "tool_runs", "tool_errors", "stated_letter", "picked_letter", "stated_vs_picked",
-                  "n_passages", "boxed", "boxed_matched", "decided_by", "reasoning_chars"):
+                  "n_passages", "boxed", "boxed_matched", "decided_by", "reasoning_chars",
+                  "verbal_confidence", "token_confidence", "justification", "parse_error", "blind",
+                  "members", "unanimous"):
             if k in answer.raw:
                 self.rec.setdefault("solver_info", {})[k] = answer.raw[k]
 

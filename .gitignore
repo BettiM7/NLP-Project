@@ -32,3 +32,13 @@ data/kaggle/
 data/vast_instance.json
 artifacts/**/*.bin
 artifacts/**/*.safetensors
+
+# THE question store is shared separately (not via git): see docs/question_store.md
+data/questions/questions.jsonl
+data/questions/*.tmp
+# derived copies of the question store (answers included): rebuilt locally, never committed
+data/labels/
+data/eval/*.jsonl
+data/questions/legacy/
+# share bundles of the question store (contain questions.jsonl)
+data/*.zip

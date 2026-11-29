@@ -1,0 +1,218 @@
+{
+  "config": {
+    "system": "router",
+    "use_rag": true,
+    "model": "qwen3:8b",
+    "experts": {
+      "letter": {
+        "system_prompt": "You are an expert quiz player. Answer the multiple-choice question. Reply with exactly one letter: A, B, C or D."
+      },
+      "math": {
+        "name": "math_pot",
+        "model": "qwen3:8b",
+        "think": false,
+        "system_prompt": "You are a careful mathematician answering a multiple-choice question.\n- Briefly state the method, then immediately call the run_python tool with a short program that computes the quantity asked and prints it (and, if useful, prints the value of each option for comparison).\n- Do not do long calculations in your head.\n- After seeing the output, compare with the options and finish with one line: 'Answer: <letter>'.",
+        "max_steps": 4,
+        "max_tokens": 2048,
+        "tool": "run_python"
+      },
+      "rag": {
+        "name": "rag_wiki[ministral-3:14b]",
+        "reader_model": "ministral-3:14b",
+        "system_prompt": "You are an expert quiz player. Wikipedia excerpts are given as context. Use them when they are relevant; otherwise rely on your own knowledge. The questions were written from Wikipedia articles, so prefer the option that matches what the article says. Reply with exactly one letter: A, B, C or D.",
+        "k": 4,
+        "full_pages": 2,
+        "source": "wikipedia_api"
+      }
+    },
+    "budget_s": 28.0,
+    "questions_file": "wiki.jsonl",
+    "categories": null,
+    "n_questions": 160
+  },
+  "by_category": [
+    {
+      "category": "ancient_history",
+      "n": 40,
+      "answered": 40,
+      "abstain_rate": 0.0,
+      "gold": 22,
+      "accuracy": 0.818,
+      "elim_wrong": 1,
+      "late": 0,
+      "errors": 0,
+      "score": 48.0,
+      "score_per_q": 2.182,
+      "mean_conf": 0.944,
+      "ece": 0.1512,
+      "p50_s": 0.834,
+      "p95_s": 1.018,
+      "max_s": 1.3366,
+      "min_margin_s": null
+    },
+    {
+      "category": "entertainment",
+      "n": 40,
+      "answered": 40,
+      "abstain_rate": 0.0,
+      "gold": 21,
+      "accuracy": 0.952,
+      "elim_wrong": 2,
+      "late": 0,
+      "errors": 0,
+      "score": 65.0,
+      "score_per_q": 3.095,
+      "mean_conf": 0.974,
+      "ece": 0.061,
+      "p50_s": 0.885,
+      "p95_s": 1.219,
+      "max_s": 6.2441,
+      "min_margin_s": null
+    },
+    {
+      "category": "philosophy_psychology",
+      "n": 40,
+      "answered": 40,
+      "abstain_rate": 0.0,
+      "gold": 22,
+      "accuracy": 0.955,
+      "elim_wrong": 0,
+      "late": 0,
+      "errors": 0,
+      "score": 58.0,
+      "score_per_q": 2.636,
+      "mean_conf": 0.979,
+      "ece": 0.0265,
+      "p50_s": 0.838,
+      "p95_s": 0.965,
+      "max_s": 0.9927,
+      "min_margin_s": null
+    },
+    {
+      "category": "science_nature",
+      "n": 40,
+      "answered": 40,
+      "abstain_rate": 0.0,
+      "gold": 21,
+      "accuracy": 0.952,
+      "elim_wrong": 2,
+      "late": 0,
+      "errors": 0,
+      "score": 61.0,
+      "score_per_q": 2.905,
+      "mean_conf": 0.98,
+      "ece": 0.0571,
+      "p50_s": 0.83,
+      "p95_s": 1.028,
+      "max_s": 1.0898,
+      "min_margin_s": null
+    },
+    {
+      "category": "ALL",
+      "n": 160,
+      "answered": 160,
+      "abstain_rate": 0.0,
+      "gold": 86,
+      "accuracy": 0.919,
+      "elim_wrong": 5,
+      "late": 0,
+      "errors": 0,
+      "score": 232.0,
+      "score_per_q": 2.698,
+      "mean_conf": 0.969,
+      "ece": 0.0727,
+      "p50_s": 0.837,
+      "p95_s": 1.018,
+      "max_s": 6.2441,
+      "min_margin_s": null
+    }
+  ],
+  "stages": [
+    {
+      "stage": "solve",
+      "n": 160,
+      "p50_s": 0.837,
+      "p95_s": 1.018,
+      "max_s": 6.244
+    },
+    {
+      "stage": "retrieve:wikipedia_api",
+      "n": 159,
+      "p50_s": 0.448,
+      "p95_s": 0.586,
+      "max_s": 5.898
+    },
+    {
+      "stage": "llm.load_s",
+      "n": 320,
+      "p50_s": 0.002,
+      "p95_s": 0.007,
+      "max_s": 0.061
+    },
+    {
+      "stage": "llm.prompt_eval_s",
+      "n": 320,
+      "p50_s": 0.11,
+      "p95_s": 0.245,
+      "max_s": 0.293
+    },
+    {
+      "stage": "llm.eval_s",
+      "n": 320,
+      "p50_s": 0.166,
+      "p95_s": 0.336,
+      "max_s": 0.571
+    },
+    {
+      "stage": "llm.wall_s",
+      "n": 320,
+      "p50_s": 0.386,
+      "p95_s": 0.529,
+      "max_s": 0.792
+    }
+  ],
+  "threshold_curve": [
+    {
+      "threshold": 0,
+      "answered": 86,
+      "score": 232.0
+    },
+    {
+      "threshold": 0.3,
+      "answered": 86,
+      "score": 232.0
+    },
+    {
+      "threshold": 0.5,
+      "answered": 85,
+      "score": 233.0
+    },
+    {
+      "threshold": 0.7,
+      "answered": 82,
+      "score": 228.0
+    },
+    {
+      "threshold": 0.9,
+      "answered": 79,
+      "score": 229.0
+    },
+    {
+      "threshold": 0.99,
+      "answered": 70,
+      "score": 204.0
+    },
+    {
+      "threshold": 0.999,
+      "answered": 45,
+      "score": 127.0
+    }
+  ],
+  "labels": {
+    "questions": 368,
+    "answer_known": 234,
+    "partially_known": 126,
+    "unknown": 8,
+    "served_more_than_once": 1
+  }
+}

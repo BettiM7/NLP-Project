@@ -164,10 +164,24 @@ Rules for where things go:
 - **`scripts/`** is for scripts the user asked for. **Scripts an agent writes on its own** for
   analysis, discovery or one-off checks go to **`scripts/agent/`**, with a docstring that says what
   they do and how to run them. Scripts import `mtq` by adding `src/` to `sys.path` (see `harvest_questions.py`).
-- **`data/`** holds inputs and raw collected data. Harvested questions are in `data/questions/round<id>_<mode>.jsonl`
-  (one line per serving: question, options, mode, category, policy, outcome), with voice
-  recordings in `data/audio/<question_id>/`. `data/audio/` is git-ignored. Run logs:
-  `data/runs/<run_id>/`. Label store: `data/labels/`.
+- **`data/`** holds inputs and raw collected data.
+  - **One source file for all questions:** `data/questions/questions.jsonl` (`mtq.questions`). It has one
+    line per unique question (`qkey`) with every serving: time, source (`harvest:skip|probe`, `live`),
+    run id, served id, round, chosen option text, outcome and points.
+  - **This file is not in git (it's git-ignored) and is shared separately** by Andrii. Its location,
+    schema and usage are in [docs/question_store.md](docs/question_store.md), with a JSON Schema in
+    `data/questions/questions.schema.json`. Never commit it.
+  - `scripts/harvest_questions.py` and `scripts/play.py` append to it, the latter only for the official
+    server. Teammates' exports are merged with `scripts/agent/import_team_questions.py`, with source
+    `team:<name>:<file>`; it doesn't re-import data that's already ours. Nothing else writes questions.
+  - Each question has an **`answer`** field: `server_correct` / `deduced` / `conflict` / `unknown`, plus
+    the options known to be wrong. It's derived from the servings on every save and never edited by hand.
+  - Everything else is derived from it: the label store `data/labels/labels.jsonl`, the eval sets
+    `data/eval/*.jsonl`, the mock server's bank and analyses.
+  - Run logs (`data/runs/<run_id>/`) keep their own copies of each question for per-run analysis.
+    Copies like these are fine, but they are never the source.
+  - `data/questions/legacy/` holds the archived first harvest. Voice recordings go in
+    `data/audio/<question_id>/`, which is git-ignored.
 - **`artifacts/`** holds derived values and results: one subfolder or file per experiment, with the
   config that produced it.
 - **`docs/reports/`** only holds reports the user requested.
@@ -222,6 +236,14 @@ Rules for where things go:
   whitelisted, file/OS/network builtins are refused, and it runs in a `python -I` subprocess with a
   timeout. This is a guard, not a sandbox.
 
+**Model size check (rule: LLMs no larger than 14B):** check the real parameter count, not the name.
+Use `curl localhost:11434/api/show -d '{"model":"<tag>"}'` and look at `details.parameter_size`.
+- Measured: `qwen3:14b` **14.8B** and `phi4:14b` **14.7B** are over 14B despite the "14b" tag.
+- Within the limit: `ministral-3:14b` 13.9B, `gemma4:12b` 11.9B, `qwen3.5:9b` 9.0B, `qwen3:8b` 8.2B,
+  `qwen3:4b`.
+- Use >14.0B models only after the instructors confirm the "14B class" reading. `qwen3:14b` was only
+  ever used offline and in Rehearsal.
+
 Candidate open models (all ≤ 14B; check licences and the HF availability): Qwen3 (8B/14B), Qwen2.5-14B-Instruct,
 Phi-4 (14B), Gemma 3 12B, Llama 3.1 8B, Mistral-Nemo 12B, DeepSeek-R1-Distill-Qwen-14B (reasoning).
 Benchmark before choosing; don't assume bigger is better.
@@ -244,7 +266,8 @@ Benchmark before choosing; don't assume bigger is better.
   Never lose these logs: they're the main dataset.
 - **Identify questions by `qkey`** (hash of the text plus the option set), never by served id. Rehearsal
   questions are **served again** once a category runs out, with new ids and reshuffled option ids.
-- **The label store** (`mtq.labels`, snapshot in `data/labels/labels.jsonl`) is rebuilt from all logs.
+- **The label store** (`mtq.labels`, snapshot in `data/labels/labels.jsonl`) is rebuilt from the question
+  store `data/questions/questions.jsonl`.
   - A `correct` outcome gives the answer text and difficulty (points).
   - A `wrong` outcome eliminates that option; three eliminations deduce the answer.
   - Always log the chosen **option text**, because option ids change between servings.

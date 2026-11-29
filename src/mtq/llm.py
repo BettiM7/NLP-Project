@@ -23,6 +23,27 @@ SYSTEM_PROMPT = (
     "Reply with exactly one letter: A, B, C or D."
 )
 
+# Prompt variants for the one-letter answer, derived from failure analysis of qwen3.5:9b traces
+# (docs/reports, artifacts/benchmarks). Select with OllamaLetterSolver(system=SYSTEM_PROMPTS[...]).
+SYSTEM_PROMPTS = {
+    "v1": SYSTEM_PROMPT,
+    "v2": (
+        "You are an expert quiz player. The questions were written from Wikipedia articles and textbooks.\n"
+        "- Prefer the option stating the specific fact the source would state over vague or generic statements.\n"
+        "- When a question asks how something influenced, related to or connects with something else, options "
+        "claiming there was no influence or no connection are usually wrong.\n"
+        "- For 'what term describes' questions, choose the most precise technical term, not a broader one.\n"
+        "- If the question lacks the data needed to compute an exact answer, an option saying so may be correct.\n"
+        "- Check simple facts (colours, arithmetic, units) before answering.\n"
+        "Reply with exactly one letter: A, B, C or D."
+    ),
+    "v3": (
+        "You are an expert quiz player. Many questions were generated from a specific Wikipedia article: the correct "
+        "option is the one that article would state, which is often more specific or less obvious than the "
+        "popular belief. Distractors are plausible-sounding generalisations. Reply with exactly one letter: A, B, C or D."
+    ),
+}
+
 
 @dataclass
 class Answer:

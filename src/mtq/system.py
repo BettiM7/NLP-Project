@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
-from mtq.llm import OllamaLetterSolver
+from mtq.llm import SYSTEM_PROMPTS, OllamaLetterSolver
 from mtq.math_expert import MathExpert
 from mtq.math_specialist import MathSpecialist
 from mtq.rag_expert import RagExpert
+from mtq.structured import StructuredSolver
+from mtq.ensemble import EnsembleSolver, parse_members
+from mtq.blind_expert import BlindExpert
 from mtq.router import route
 
 
@@ -14,7 +17,10 @@ class System:
 
     def __init__(self, model: str = "qwen3:8b", base_url: str = "http://localhost:11434", mode: str = "router",
                  math_think: bool = False, use_rag: bool = True, rag_reader: str | None = None,
-                 math_model: str | None = None):
+                 math_model: str | None = None, letter_mode: str = "logprob", matcher_model: str = "qwen3:4b",
+                 letter_prompt: str = "v1", ensemble: str | None = None):
+        """letter_mode: "logprob" (one model), "structured" (JSON with confidence) or "ensemble"
+        (several models in parallel, averaged probabilities; members like "qwen3.5:9b:v2,gemma4:12b:v3")."""
         """math_model: a maths specialist (e.g. OpenMath-Nemotron) replaces the tool-calling math expert."""
         from mtq import wiki
         if use_rag and not wiki.CONTACT:  # ~8 req/min: retrieval would eat the whole 30 s deadline
@@ -22,14 +28,24 @@ class System:
                   "(Wikipedia categories use the letter baseline).")
             use_rag = False
         self.mode, self.use_rag = mode, use_rag
-        self.experts = {"letter": OllamaLetterSolver(model, base_url=base_url),
+        self.letter_mode, self.letter_prompt = letter_mode, letter_prompt
+        if letter_mode == "ensemble":
+            letter = EnsembleSolver(parse_members(ensemble), base_url=base_url)
+        elif letter_mode == "structured":
+            letter = StructuredSolver(model, base_url=base_url)
+        else:
+            letter = OllamaLetterSolver(model, base_url=base_url, system=SYSTEM_PROMPTS[letter_prompt])
+        self.experts = {"letter": letter,
                         "math": (MathSpecialist(math_model, scorer_model=model, base_url=base_url) if math_model
                                  else MathExpert(model, base_url=base_url, think=math_think)),
-                        "rag": RagExpert(model, base_url=base_url, reader_model=rag_reader)}
+                        "rag": RagExpert(model, base_url=base_url, reader_model=rag_reader),
+                        "blind": BlindExpert(model, matcher_model=matcher_model, base_url=base_url)}
 
     def choose(self, question: dict) -> tuple[str, str]:
         if self.mode == "letter":
             return "letter", "forced"
+        if self.mode == "blind":
+            return "blind", "forced"
         expert, why = route(question)
         if expert == "rag" and not self.use_rag:
             return "letter", why + "|rag_off"
@@ -37,7 +53,9 @@ class System:
 
     def warm_up(self) -> float:
         """Load every model the experts will call, so no question pays a model-load cost."""
-        t = self.experts["letter"].warm_up()
+        t = (self.experts["letter"].fallback if self.letter_mode == "structured" else self.experts["letter"]).warm_up()
+        if self.letter_mode == "ensemble" and self.mode == "router":  # the math expert's model too
+            OllamaLetterSolver(self.experts["math"].model, base_url=self.experts["math"].base_url).warm_up()
         rag = self.experts["rag"]
         if self.use_rag and rag.reader_model != rag.model:
             t += rag.scorer.warm_up()
@@ -52,7 +70,8 @@ class System:
     def config(self) -> dict:
         math = self.experts["math"]
         rag = self.experts["rag"]
-        return {"system": self.mode, "use_rag": self.use_rag, "model": self.experts["letter"].model,
+        return {"system": self.mode, "letter_mode": self.letter_mode,
+                "letter_name": getattr(self.experts["letter"], "name", None), "letter_prompt": getattr(self, "letter_prompt", "v1"), "use_rag": self.use_rag, "model": self.experts["letter"].model,
                 "experts": {"letter": {"system_prompt": self.experts["letter"].system},
                             "math": {"name": math.name, "model": math.model, "think": getattr(math, "think", None),
                                      "system_prompt": math.system, "max_steps": getattr(math, "max_steps", None),

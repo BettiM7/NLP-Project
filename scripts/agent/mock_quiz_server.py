@@ -1,6 +1,6 @@
 """Local mock of the quiz server for testing clients without touching the real one.
 
-Serves the harvested questions (data/questions/*_text.jsonl) like the Rehearsal round does: new served
+Serves the stored questions (data/questions/questions.jsonl) like the Rehearsal round does: new served
 ids, reshuffled option ids, deadlines, one open question at a time, repeats after a category is used
 up, scores. The "true" answer is the known one from the label store when available, else a fixed
 random option per question; difficulty is the known points or random 1/3/5.
@@ -39,9 +39,9 @@ class State:
         self.rng = random.Random(seed)
         labels = build_labels()
         self.bank: dict[str, list[dict]] = {}
-        for path in sorted((ROOT / "data" / "questions").glob("*_text.jsonl")):
-            for line in path.read_text(encoding="utf-8").splitlines():
-                r = json.loads(line) if line.strip() else None
+        from mtq import questions as qstore
+        for _ in [0]:
+            for r in qstore.as_rows():
                 if not r or not r.get("text"):
                     continue
                 texts = [o["text"] for o in r["options"]]

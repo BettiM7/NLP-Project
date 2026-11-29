@@ -1,0 +1,459 @@
+{
+  "host": "vast.ai RTX 3090 #62220347 (Norway)",
+  "eval_sets": {
+    "all": "data/eval/all.jsonl (360 q, 234 judged)",
+    "wiki": "data/eval/wiki.jsonl (160 q)",
+    "uk": "data/eval/uk.jsonl (40 q)"
+  },
+  "letter_baseline_all360": {
+    "columns": [
+      "probe_known right/25",
+      "probe_wrong elim hits/95",
+      "unbiased err est",
+      "live_correct kept/209",
+      "live_wrong not-known-wrong/34",
+      "agree with mike labels /120",
+      "ECE",
+      "AUROC logprob",
+      "p50 s"
+    ],
+    "qwen3:8b (20261124-102543_offline_5826a6)": [
+      23,
+      16,
+      50,
+      195,
+      9,
+      "100/120",
+      0.064,
+      0.783,
+      0.1
+    ],
+    "qwen3:14b (20261124-102622_offline_7912d2)": [
+      22,
+      11,
+      36,
+      195,
+      19,
+      "101/120",
+      0.065,
+      null,
+      1.09
+    ],
+    "ministral-3:14b (20261124-103317_offline_afede4)": [
+      22,
+      5,
+      18,
+      190,
+      20,
+      "104/120",
+      0.041,
+      0.909,
+      0.54
+    ],
+    "qwen3.5:9b (20261124-103650_offline_3da9d9)": [
+      21,
+      4,
+      16,
+      191,
+      18,
+      "103/120",
+      0.034,
+      0.904,
+      0.2
+    ],
+    "gemma4:12b (20261124-103815_offline_ca8cd8)": [
+      22,
+      11,
+      36,
+      190,
+      18,
+      "100/120",
+      0.07,
+      null,
+      0.19
+    ]
+  },
+  "wiki160_rag_vs_norag": {
+    "columns": [
+      "probe_known right/16",
+      "probe_wrong elim/64",
+      "unbiased err est",
+      "live_correct kept/70",
+      "live_wrong not-known-wrong/10"
+    ],
+    "no RAG qwen3:8b": [
+      16,
+      9,
+      27,
+      69,
+      1
+    ],
+    "no RAG ministral-3:14b": [
+      15,
+      4,
+      13,
+      69,
+      5
+    ],
+    "no RAG qwen3.5:9b": [
+      14,
+      2,
+      8,
+      66,
+      5
+    ],
+    "no RAG gemma4:12b": [
+      15,
+      1,
+      4,
+      68,
+      6
+    ],
+    "RAG qwen3:8b": [
+      15,
+      4,
+      13,
+      65,
+      7
+    ],
+    "RAG qwen3:14b": [
+      13,
+      7,
+      24,
+      69,
+      9
+    ],
+    "RAG command-r7b": [
+      13,
+      3,
+      12,
+      65,
+      9
+    ],
+    "RAG ministral-3:14b (20261124-104009_offline_c6e28c)": [
+      12,
+      3,
+      13,
+      67,
+      8
+    ],
+    "RAG qwen3.5:9b (20261124-104244_offline_67de78)": [
+      13,
+      4,
+      15,
+      68,
+      8
+    ],
+    "RAG gemma4:12b (20261124-104510_offline_c6b207)": [
+      13,
+      6,
+      21,
+      68,
+      8
+    ],
+    "note": "RAG rows lose 1 probe_known point to routing (formula question routed to math)"
+  },
+  "math_uk40": {
+    "columns": [
+      "probe_known /3",
+      "probe_wrong elim /17",
+      "live_correct /12",
+      "live_wrong not-known-wrong /8",
+      "p50/p95/max s"
+    ],
+    "math expert qwen3:8b": [
+      "1/3",
+      "2/17",
+      "11/12",
+      "7/8",
+      "2.6/7.3/7.9"
+    ],
+    "math expert qwen3.5:9b (20261124-104806_offline_6d412c)": [
+      "2/3",
+      "0/17",
+      "12/12",
+      "7/8",
+      "6.8/20.8/25.1"
+    ],
+    "math expert ministral-3:14b (20261124-105419_offline_83c4c6)": [
+      "1/3",
+      "1/17",
+      "11/12",
+      "6/8",
+      "7.7/24.3/27.6"
+    ],
+    "letter qwen3.5:9b": [
+      "2/3",
+      "2/17",
+      "10/12",
+      "6/8",
+      "0.2/0.2/0.4"
+    ]
+  },
+  "structured_vs_logprob_all360": {
+    "qwen3.5:9b structured (20261124-110219_offline_f70309)": {
+      "accuracy_judged": 0.923,
+      "elim_wrong": 21,
+      "AUROC token": 0.766,
+      "AUROC verbal": 0.576,
+      "AUROC agree(vs one-token)": 0.618,
+      "p50_s": 1.3,
+      "fallbacks": 4,
+      "verbal_mode": "0.95 on 308/360"
+    },
+    "qwen3.5:9b one-token": {
+      "accuracy_judged": 0.906,
+      "elim_wrong": 17,
+      "AUROC logprob": 0.904
+    },
+    "ministral-3:14b structured (20261124-111043_offline_5d5950)": {
+      "accuracy_judged": 0.91,
+      "elim_wrong": 15,
+      "AUROC token": 0.691,
+      "AUROC verbal": 0.594,
+      "AUROC agree(vs one-token)": 0.676,
+      "p50_s": 1.42
+    },
+    "ministral-3:14b one-token": {
+      "accuracy_judged": 0.906,
+      "elim_wrong": 16,
+      "AUROC logprob": 0.909
+    },
+    "skip_thresholds": "no threshold in 0.5-0.99 improved the score for any signal"
+  },
+  "blind_match_qwen3.5_9b__matcher_qwen3_4b (20261124-113023_offline_009a48)": {
+    "paths": {
+      "agree": 131,
+      "reveal_after_disagree": 42,
+      "reveal_after_no_match": 1,
+      "mc_only_not_blindable": 185,
+      "mc_only_other": 1
+    },
+    "accuracy_known": {
+      "agree": "84 right / 12 wrong",
+      "reveal_after_disagree": "12 / 10",
+      "mc_only": "118 / 16"
+    },
+    "disagreements_known": {
+      "mc_wrong_blind_right": 6,
+      "mc_right_blind_wrong": 10,
+      "both_wrong": 1,
+      "reveal_sided_with_blind": 12,
+      "reveal_sided_with_mc": 29
+    },
+    "changes_vs_mc": {
+      "wrong->right": 3,
+      "right->wrong": 1
+    },
+    "policies_unbiased": {
+      "columns": [
+        "probe_known /25",
+        "probe_wrong elim /95",
+        "err est",
+        "live_correct",
+        "live_wrong elim"
+      ],
+      "mc_only": [
+        21,
+        4,
+        16,
+        191,
+        13
+      ],
+      "as_run": [
+        22,
+        6,
+        21,
+        192,
+        13
+      ],
+      "blind_match_else_mc": [
+        23,
+        11,
+        35,
+        185,
+        13
+      ],
+      "blind_if_mc_unsure": [
+        24,
+        8,
+        25,
+        191,
+        14
+      ]
+    },
+    "confidence_auroc": {
+      "mc_logprob": 0.904,
+      "agreement": 0.633,
+      "mix_0.5": 0.782
+    },
+    "latency": {
+      "p50": 0.38,
+      "p95": 3.72,
+      "max": 26.0
+    },
+    "observed_failure_modes": [
+      "qwen3:4b matcher maps paraphrases to the wrong option (melting ice/burning wood -> wrong pair)",
+      "reveal step anchors on the MC choice (sided with MC 29/42)",
+      "51% of questions not answerable blind (options-dependent wording or sentence options)"
+    ]
+  },
+  "blind_replay_matchers_reveal": {
+    "columns": [
+      "match ok/wrong/NONE on 109 known",
+      "final right/wrong on 109 known",
+      "probe_wrong elim",
+      "changed vs MC"
+    ],
+    "qwen3:4b v1 + reveal v1": [
+      "90/18/1",
+      "96/13",
+      4,
+      13
+    ],
+    "qwen3:4b v2 + reveal v2": [
+      "91/17/1",
+      "96/13",
+      4,
+      15
+    ],
+    "qwen3.5:9b v2 + reveal v2": [
+      "72/9/28",
+      "97/12",
+      4,
+      18
+    ],
+    "ministral-3:14b v2 + reveal v2": [
+      "73/10/26",
+      "97/12",
+      4,
+      17
+    ],
+    "MC only": [
+      "-",
+      "94/15",
+      2,
+      0
+    ]
+  },
+  "mc_prompt_variants_and_ensembles_all360": {
+    "columns": [
+      "probe_known /25",
+      "probe_wrong elim /95",
+      "err est",
+      "live_correct /209",
+      "live_wrong elim",
+      "known acc",
+      "AUROC"
+    ],
+    "qwen3.5 v1": [
+      21,
+      4,
+      16,
+      191,
+      13,
+      0.906,
+      0.904
+    ],
+    "qwen3.5 v2 (20261124-120224_offline_0f3b07)": [
+      22,
+      4,
+      15,
+      192,
+      14,
+      0.915,
+      0.894
+    ],
+    "qwen3.5 v3 (20261124-120345_offline_aab03d)": [
+      22,
+      5,
+      18,
+      191,
+      14,
+      0.91,
+      0.892
+    ],
+    "ministral v1": [
+      22,
+      5,
+      18,
+      190,
+      11,
+      0.906,
+      0.909
+    ],
+    "ministral v2 (20261124-120521_offline_327a55)": [
+      21,
+      5,
+      19,
+      189,
+      12,
+      0.897,
+      0.882
+    ],
+    "ministral v3 (20261124-120618_offline_d5bd76)": [
+      21,
+      3,
+      13,
+      187,
+      10,
+      0.889,
+      0.872
+    ],
+    "gemma4 v1": [
+      22,
+      11,
+      36,
+      190,
+      13,
+      0.906,
+      0.918
+    ],
+    "gemma4 v2 (20261124-120719_offline_3256b0)": [
+      22,
+      11,
+      36,
+      194,
+      14,
+      0.923,
+      0.9
+    ],
+    "gemma4 v3 (20261124-120923_offline_bae90b)": [
+      21,
+      2,
+      10,
+      190,
+      15,
+      0.902,
+      0.882
+    ],
+    "ENSEMBLE qwen3.5 v2 + ministral v3 + gemma4 v3 (avg probs)": [
+      22,
+      1,
+      6,
+      194,
+      16,
+      0.923,
+      0.884
+    ],
+    "ENSEMBLE qwen3.5 v1 + gemma4 v3": [
+      22,
+      2,
+      9,
+      192,
+      16,
+      0.915,
+      0.894
+    ],
+    "ENSEMBLE qwen3.5 v2 + ministral v1 + gemma4 v3": [
+      22,
+      2,
+      9,
+      193,
+      15,
+      0.919,
+      0.91
+    ],
+    "note": "ensembles computed offline from the logged per-option probabilities of the single runs (no new model calls)"
+  }
+}

@@ -32,11 +32,16 @@ def main() -> None:
     p.add_argument("--no-rag", action="store_true", help="answer the Wikipedia categories without retrieval")
     p.add_argument("--rag-reader", help="Ollama model that answers from the retrieved passages (default: --model)")
     p.add_argument("--math-model", help="maths specialist model replacing the tool-calling math expert")
-    p.add_argument("--system", choices=["router", "letter"], default="router")
+    p.add_argument("--letter-mode", choices=["logprob", "structured", "ensemble"], default="logprob",
+                   help="baseline answer: one token + logprobs, or JSON {justification, answer, confidence}")
+    p.add_argument("--letter-prompt", choices=["v1", "v2", "v3"], default="v1", help="system prompt of the one-letter answer")
+    p.add_argument("--ensemble", help='members for --letter-mode ensemble, e.g. "qwen3.5:9b:v2,ministral-3:14b:v3,gemma4:12b:v3"')
+    p.add_argument("--system", choices=["router", "letter", "blind"], default="router")
     p.add_argument("--budget", type=float, default=28.0, help="seconds per question (like the live deadline minus margin)")
     p.add_argument("--limit", type=int, default=None, help="max questions (after category filter)")
     p.add_argument("--categories", nargs="*")
-    p.add_argument("--questions", default=str(DATA_DIR / "questions" / "round2_text.jsonl"))
+    p.add_argument("--questions", default=None,
+                   help="eval set JSONL (data/eval/*.jsonl); default: all questions in the question store")
     a = p.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
 
@@ -46,7 +51,10 @@ def main() -> None:
 
     # one item per question (qkey), regardless of how often it was served
     items = {}
-    for line in Path(a.questions).read_text(encoding="utf-8").splitlines():
+    from mtq import questions as qstore
+    lines = ([json.dumps(r) for r in qstore.as_rows()] if a.questions is None
+             else Path(a.questions).read_text(encoding="utf-8").splitlines())
+    for line in lines:
         r = json.loads(line) if line.strip() else None
         if r and r.get("text") and (not a.categories or r["category"] in a.categories):
             q = {"id": r["question_id"], "category": r["category"], "mode": r["mode"], "text": r["text"], "options": r["options"]}
@@ -54,8 +62,10 @@ def main() -> None:
     questions = list(items.values())[: a.limit]
 
     solver = System(a.model, mode=a.system, math_think=a.math_think, use_rag=not a.no_rag,
-                    rag_reader=a.rag_reader, math_model=a.math_model)
-    config = {**solver.config(), "budget_s": a.budget, "questions_file": Path(a.questions).name,
+                    rag_reader=a.rag_reader, math_model=a.math_model,
+                    letter_mode=a.letter_mode, letter_prompt=a.letter_prompt,
+                    ensemble=a.ensemble)
+    config = {**solver.config(), "budget_s": a.budget, "questions_file": Path(a.questions).name if a.questions else "questions.jsonl",
               "categories": a.categories, "n_questions": len(questions)}
     logger = RunLogger("offline", config)
     print(f"run {logger.run_id}: {len(questions)} questions, warm-up {solver.warm_up():.1f}s")

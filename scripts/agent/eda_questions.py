@@ -18,7 +18,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT = ROOT / "data" / "questions" / "round2_text.jsonl"
+DEFAULT = ROOT / "data" / "questions" / "legacy" / "round2_text.jsonl"  # first harvest (archived); new data: data/questions/questions.jsonl
 
 # Surface patterns worth counting: they hint at how each category was generated.
 PATTERNS = {

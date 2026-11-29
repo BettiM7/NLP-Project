@@ -7,9 +7,8 @@ Usage (from the project root, with MTQ_USERNAME / MTQ_PASSWORD in .env):
     python scripts/harvest_questions.py --mode voice --per-category 5
     python scripts/harvest_questions.py --policy probe         # answer instantly instead of skipping
 
-Output (append-only JSONL, one line per serving; the script resumes from it):
-
-    data/questions/round<id>_<mode>.jsonl
+Output: every serving is added to THE question store data/questions/questions.jsonl (mtq.questions);
+the script resumes from it (counts unique questions per category already stored).
     data/audio/<question_id>/question.wav, option_<k>.wav     (voice mode)
 
 Policies:
@@ -37,9 +36,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from mtq.client import ApiError, QuizClient, Served  # noqa: E402
 from mtq.config import CATEGORIES, DATA_DIR, ROOT, SAFE_RATE_TIME, credentials  # noqa: E402
+from mtq import questions  # noqa: E402
 from mtq.tracing import question_key  # noqa: E402
 
-EXPIRY_BUFFER = 0.5  # seconds to wait after a deadline before requesting the next question
+EXPIRY_BUFFER = 0.5
+MAX_DUP_STREAK = 20  # consecutive repeats after which a category is considered fully harvested  # seconds to wait after a deadline before requesting the next question
 
 
 def main() -> None:
@@ -64,8 +65,7 @@ def main() -> None:
     if not rnd.get("practice"):
         sys.exit("The open round is NOT the Rehearsal round. Refusing to harvest (competition questions are served once).")
 
-    out_path = DATA_DIR / "questions" / f"round{rnd['id']}_{args.mode}.jsonl"
-    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path = questions.FILE
     seen = load_seen(out_path)
     counts = Counter(cat for cat, _ in seen)
     print(f"output: {rel(out_path)}  (already stored: {dict(counts) or 'nothing'})")
@@ -73,6 +73,7 @@ def main() -> None:
     wanted = [c for c in (args.categories or CATEGORIES) if c in categories]
     quota = {c: args.per_category for c in wanted}
     next_request = 0.0
+    dup_streak: dict[str, int] = {}
 
     # A question left open by an earlier run blocks new requests: store it and let it expire.
     pending = client.pending()
@@ -105,7 +106,13 @@ def main() -> None:
                 served = client.pending()
                 if served is None:
                     continue
-            handle(client, served, args, rnd, out_path, seen, counts)
+            if handle(client, served, args, rnd, out_path, seen, counts):
+                dup_streak[category] = dup_streak.get(category, 0) + 1
+                if dup_streak[category] >= MAX_DUP_STREAK:  # the server is only repeating known questions
+                    print(f"[{category}] {MAX_DUP_STREAK} repeats in a row: no new questions left, stopping this category")
+                    wanted.remove(category)
+            else:
+                dup_streak[category] = 0
     except KeyboardInterrupt:
         print("\ninterrupted; any open question will simply expire")
     print(f"done. stored per category: {dict(counts)}")
@@ -148,8 +155,11 @@ def handle(client: QuizClient, served: Served, args, rnd: dict, out_path: Path,
             "elapsed_ms": result.get("elapsedMs"),
         }
 
-    with out_path.open("a", encoding="utf-8") as f:
-        f.write(json.dumps(record, ensure_ascii=False) + "\n")
+    ans = record["answer"] or {}
+    questions.record(text=record["text"], options=[o["text"] for o in record["options"]], category=record["category"],
+                     mode=record["mode"], ts=record["served_at"], source=f"harvest:{args.policy}",
+                     served_id=record["question_id"], round_id=record["round_id"], chosen_text=ans.get("option_text"),
+                     outcome=ans.get("outcome") or "skipped", points=ans.get("points"), audio=record.get("audio"))
     seen.add(key)
     if not duplicate:
         counts[q["category"]] += 1
@@ -160,6 +170,7 @@ def handle(client: QuizClient, served: Served, args, rnd: dict, out_path: Path,
 
     if record["answer"] is None:  # unanswered: the next question can only be served after expiry
         time.sleep(max(0.0, served.remaining()) + EXPIRY_BUFFER)
+    return duplicate
 
 
 def save_audio(client: QuizClient, q: dict) -> dict:
@@ -190,15 +201,10 @@ def identity(q: dict) -> str:
     return f"id:{q.get('id', q.get('question_id'))}"
 
 
-def load_seen(path: Path) -> set[tuple[str, int]]:
-    if not path.exists():
-        return set()
-    seen = set()
-    for line in path.read_text(encoding="utf-8").splitlines():
-        if line.strip():
-            r = json.loads(line)
-            seen.add((r["category"], identity(r)))
-    return seen
+def load_seen(path: Path) -> set[tuple[str, str]]:
+    """(category, identity) of every question already in the store."""
+    return {(q["category"], q["qkey"] if q.get("text") else f"id:{q['servings'][0]['served_id']}")
+            for q in questions.load().values()}
 
 
 def parse_args() -> argparse.Namespace:

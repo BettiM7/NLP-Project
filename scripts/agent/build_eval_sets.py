@@ -40,27 +40,16 @@ def main() -> None:
                                       "options": [{"id": i, "text": t} for i, t in enumerate(options)], "sets": set()})
         item["sets"].add(s)
 
-    for path in (DATA_DIR / "questions").glob("*.jsonl"):
-        for line in path.read_text(encoding="utf-8").splitlines():
-            r = json.loads(line) if line.strip() else None
-            if not r or not r.get("text") or r["category"] not in a.categories:
-                continue
-            opts = [o["text"] for o in r["options"]]
-            outcome = (r.get("answer") or {}).get("outcome")
-            if outcome in ("correct", "wrong"):
-                note(question_key(r["text"], opts), r, opts, "probe_known" if outcome == "correct" else "probe_wrong")
-    for cfg_path in (DATA_DIR / "runs").glob("*/config.json"):
-        cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
-        if (cfg.get("config") or {}).get("base_url", "").rstrip("/") != OFFICIAL_BASE:
+    from mtq import questions  # the single question store
+    for q in questions.load().values():
+        if not q.get("text") or q["category"] not in a.categories:
             continue
-        for line in (cfg_path.parent / "events.jsonl").read_text(encoding="utf-8").splitlines():
-            ev = json.loads(line) if line.strip() else None
-            if not ev or ev["category"] not in a.categories or not ev.get("text"):
+        for s in q["servings"]:
+            if s.get("outcome") not in ("correct", "wrong"):
                 continue
-            outcome = (ev.get("result") or {}).get("outcome")
-            if outcome in ("correct", "wrong"):
-                opts = [o["text"] for o in ev["options"]]
-                note(ev["qkey"], ev, opts, "live_correct" if outcome == "correct" else "live_wrong")
+            kind = "probe" if (s.get("source") or "").startswith("harvest") else "live"
+            label = {"probe": ("probe_known", "probe_wrong"), "live": ("live_correct", "live_wrong")}[kind]
+            note(q["qkey"], q, q["options"], label[0] if s["outcome"] == "correct" else label[1])
 
     out = DATA_DIR / "eval" / f"{a.name}.jsonl"
     out.parent.mkdir(parents=True, exist_ok=True)

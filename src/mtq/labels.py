@@ -7,7 +7,7 @@ Rehearsal questions are served again once a category runs out, with option ids r
 several servings the wrong options get eliminated, and after three distinct wrong ones the answer
 is deduced. Questions are matched by `question_key` (text + option set), never by served id.
 
-Sources: harvester files (data/questions/*.jsonl) and live run logs (data/runs/*/events.jsonl).
+Source: the question store data/questions/questions.jsonl (mtq.questions); explicit log files only for special analyses.
 """
 
 from __future__ import annotations
@@ -90,11 +90,21 @@ def _servings(paths: Iterable[Path]) -> Iterator[dict]:
             yield item
 
 
+def _store_servings() -> Iterator[dict]:
+    """Servings from THE question store (data/questions/questions.jsonl)."""
+    from mtq import questions
+    for q in questions.load().values():
+        if not q.get("text"):
+            continue
+        for s in q["servings"]:
+            yield {"text": q["text"], "options": q["options"], "category": q["category"],
+                   "chosen": s.get("chosen_text"), "outcome": s.get("outcome"), "points": s.get("points")}
+
+
 def build_labels(paths: Iterable[Path] | None = None) -> dict[str, Label]:
-    if paths is None:
-        paths = list((DATA_DIR / "questions").glob("*.jsonl")) + list((DATA_DIR / "runs").glob("*/events.jsonl"))
+    """Labels from the question store (default) or, for special analyses, from explicit log files."""
     labels: dict[str, Label] = {}
-    for s in _servings(paths):
+    for s in (_store_servings() if paths is None else _servings(paths)):
         key = question_key(s["text"], s["options"])
         lab = labels.setdefault(key, Label(key, s["category"], s["text"], s["options"]))
         lab.servings += 1

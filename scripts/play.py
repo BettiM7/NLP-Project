@@ -17,6 +17,7 @@ Text mode only for now: voice needs the ASR step.
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import sys
 import time
@@ -30,6 +31,7 @@ from mtq.config import CATEGORIES, SAFE_RATE_TIME, credentials  # noqa: E402
 from mtq.labels import build_labels, save_labels  # noqa: E402
 from mtq.llm import Answer  # noqa: E402
 from mtq.metrics import format_table, load_events, stage_timings, summarize  # noqa: E402
+from mtq import questions  # noqa: E402
 from mtq.system import System  # noqa: E402
 from mtq.tracing import RunLogger, Trace  # noqa: E402
 
@@ -58,7 +60,9 @@ def main() -> None:
         sys.exit("--competition given but the open round is the Rehearsal round. Drop the flag.")
 
     solver = System(a.model, base_url=a.ollama_url, mode=a.system, math_think=a.math_think, use_rag=not a.no_rag,
-                    rag_reader=a.rag_reader, math_model=a.math_model)
+                    rag_reader=a.rag_reader, math_model=a.math_model,
+                    letter_mode=a.letter_mode, letter_prompt=a.letter_prompt,
+                    ensemble=a.ensemble)
     try:
         print(f"warming up {a.model} ... {solver.warm_up():.1f}s")
     except Exception as e:  # never request a question without a working model
@@ -67,6 +71,7 @@ def main() -> None:
               "threshold": a.threshold, "margin_s": a.margin, "round": rnd, "categories": a.categories or CATEGORIES,
               "per_category": a.per_category, "ollama_url": a.ollama_url, "base_url": client.base}
     logger = RunLogger("live", config)
+    a.round_id = rnd.get("id")
     print(f"run {logger.run_id}")
 
     wanted = [c for c in (a.categories or CATEGORIES) if c in categories]
@@ -117,6 +122,13 @@ def main() -> None:
     print(f"\nlogs: {shown}")
 
 
+def logger_is_official(logger: RunLogger) -> bool:
+    """Only servings from the real quiz server enter the question store (not the mock server)."""
+    from mtq.labels import OFFICIAL_BASE
+    cfg = json.loads((logger.dir / "config.json").read_text(encoding="utf-8"))["config"]
+    return (cfg.get("base_url") or "").rstrip("/") == OFFICIAL_BASE
+
+
 def play_one(client: QuizClient, solver: System, logger: RunLogger, served: Served,
              a: argparse.Namespace, request_s: float | None) -> None:
     """Solve, decide, submit (or abstain and wait for expiry); always write the trace."""
@@ -156,6 +168,14 @@ def play_one(client: QuizClient, solver: System, logger: RunLogger, served: Serv
     except Exception as e:
         trace.fail(e)
     rec = logger.write(trace)
+    if logger_is_official(logger):  # the single question store (data/questions/questions.jsonl)
+        d, r = rec.get("decision") or {}, rec.get("result") or {}
+        questions.record(text=q.get("text"), options=[o.get("text") for o in q["options"]], category=q["category"],
+                         mode=q.get("mode", "text"), ts=served.payload.get("servedAt"), source="live",
+                         run_id=logger.run_id, served_id=q["id"], round_id=a.round_id,
+                         chosen_text=d.get("option_text"),
+                         outcome=r.get("outcome") or ("skipped" if d.get("abstained") else None),
+                         points=r.get("points"))
 
     d, r = rec.get("decision") or {}, rec.get("result") or {}
     outcome = r.get("outcome") or (f"skip({d.get('abstain_reason')})" if d else f"error({rec['error']['type']})")
@@ -176,7 +196,11 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--no-rag", action="store_true", help="answer the Wikipedia categories without retrieval")
     p.add_argument("--rag-reader", help="Ollama model that answers from the retrieved passages (default: --model)")
     p.add_argument("--math-model", help="maths specialist model replacing the tool-calling math expert")
-    p.add_argument("--system", choices=["router", "letter"], default="router",
+    p.add_argument("--letter-mode", choices=["logprob", "structured", "ensemble"], default="logprob",
+                   help="baseline answer: one token + logprobs, or JSON {justification, answer, confidence}")
+    p.add_argument("--letter-prompt", choices=["v1", "v2", "v3"], default="v1", help="system prompt of the one-letter answer")
+    p.add_argument("--ensemble", help='members for --letter-mode ensemble, e.g. "qwen3.5:9b:v2,ministral-3:14b:v3,gemma4:12b:v3"')
+    p.add_argument("--system", choices=["router", "letter", "blind"], default="router",
                    help="router: math expert for quantitative questions, baseline otherwise; letter: baseline only")
     p.add_argument("--ollama-url", default=os.environ.get("OLLAMA_URL", "http://localhost:11434"))
     p.add_argument("--categories", nargs="*", choices=CATEGORIES)
