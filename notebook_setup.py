@@ -64,7 +64,7 @@ def install_dependencies(project_dir, install_dependencies_flag):
 
 
 def setup_ollama(needs_ollama, bootstrap_ollama, ollama_base_url,
-                 ollama_model, prefetch_models, think, *, remote=False):
+                 ollama_model, prefetch_models, think, *, remote=False, source_model=None):
     if not needs_ollama:
         return
 
@@ -82,30 +82,38 @@ def setup_ollama(needs_ollama, bootstrap_ollama, ollama_base_url,
     try:
         response = requests.get(f"{ollama_base_url}/api/tags", timeout=5)
         response.raise_for_status()
-        models = [model["name"] for model in response.json().get("models", [])]
+        models = {model["name"].casefold(): model["name"] for model in response.json().get("models", [])}
     except requests.RequestException:
         hint = "Check OLLAMA_BASE_URL and the Vast SSH tunnel." if remote else "Check that Ollama is running."
         raise ConnectionError(f"Could not list Ollama models. {hint}") from None
 
-    if bootstrap_ollama or remote:
-        from mtq.ollama import pull_model
+    from mtq.ollama import copy_model, pull_model
 
-        models_to_pull = [ollama_model]
-        if prefetch_models:
-            models_to_pull += ["ministral-3:14b", "qwen3.5:9b", "gemma4:12b"]
-        for model in dict.fromkeys(models_to_pull):
-            if model not in models:
+    can_pull = bootstrap_ollama or remote
+    if ollama_model.casefold() not in models:
+        source = source_model or ollama_model
+        if source.casefold() not in models:
+            if not can_pull:
+                raise ValueError(f"Run 'ollama pull {source}' or choose an installed model: {list(models.values())}")
+            print(f"Pulling {source} on the Ollama server...")
+            pull_model(source, ollama_base_url)
+            models[source.casefold()] = source
+        if source_model:
+            copy_model(models[source.casefold()], ollama_model, ollama_base_url)
+
+    if can_pull and prefetch_models:
+        models_to_pull = ["ministral-3:14b", "qwen3.5:9b", "gemma4:12b"]
+        for model in models_to_pull:
+            if model.casefold() not in models:
                 print(f"Pulling {model} on the Ollama server...")
                 pull_model(model, ollama_base_url)
-    elif ollama_model not in models:
-        raise ValueError(f"Pull {ollama_model} or choose an installed model: {models}")
     print(f"Selected: {ollama_model}. Thinking: {think}")
 
 
 def setup_elephant(architecture_id, gpu_memory_utilization, *, base_url=None, model="baselabs/elephant-1"):
     from mtq.runtime import start_local_server
 
-    if architecture_id not in (5, 7):
+    if architecture_id not in (5, 7, "7b", "7c", 8):
         return
     if base_url:
         from mtq.vllm import VLLMClient
@@ -113,18 +121,47 @@ def setup_elephant(architecture_id, gpu_memory_utilization, *, base_url=None, mo
         VLLMClient(model, base_url=base_url).check_model(
             key_env="VLLM_API_KEY",
         )
-        return
+        return base_url
     from mtq.runtime import ensure_vllm_executable
 
-    vllm_url = "http://127.0.0.1:8000"
-    vllm_executable = ensure_vllm_executable(Path(tempfile.gettempdir()) / "mtq-vllm")
+    quantized = architecture_id == "7c"
+    port = "8001" if quantized else "8000"
+    vllm_url = f"http://127.0.0.1:{port}"
+    env_name = "mtq-vllm-bnb" if quantized else "mtq-vllm"
+    vllm_executable = ensure_vllm_executable(Path(tempfile.gettempdir()) / env_name,
+                                            bitsandbytes=quantized)
+    quantization_args = ["--quantization", "bitsandbytes", "--max-num-seqs", "1",
+                         "--enforce-eager"] if quantized else []
     try:
         start_local_server(
             [vllm_executable, "serve", model, "--host", "127.0.0.1",
-             "--port", "8000", "--max-model-len", "2048", "--no-enable-prefix-caching",
-             "--gpu-memory-utilization", str(gpu_memory_utilization)],
+             "--port", port, "--max-model-len", "2048", "--no-enable-prefix-caching",
+             "--gpu-memory-utilization", str(gpu_memory_utilization), *quantization_args],
             vllm_url + "/health", Path(tempfile.gettempdir()) / "mtq-elephant.log",
             startup_seconds=900,
         )
     except FileNotFoundError as exc:
         raise RuntimeError(f"vLLM executable not found at {vllm_executable}. Check MTQ_VLLM_EXECUTABLE.") from exc
+    return vllm_url
+
+
+def setup_parakeet(has_cuda, project_dir, base_url=None):
+    """Connect to a Parakeet worker, or start one in this CUDA runtime, and return its client."""
+    from mtq.speech import DEFAULT_PARAKEET_URL, ParakeetClient
+
+    if not base_url:
+        if not has_cuda:
+            raise RuntimeError("Set PARAKEET_BASE_URL in .env to the tunnelled Parakeet worker "
+                               "(see VASTAI_setup.md, section 7), or run on a CUDA runtime.")
+        from mtq.runtime import ensure_parakeet_python, start_local_server
+
+        python = ensure_parakeet_python(Path(tempfile.gettempdir()) / "mtq-parakeet")
+        worker = Path(project_dir) / "src" / "mtq" / "parakeet_worker.py"
+        # -I keeps src/mtq off the worker's import path; it needs only NeMo and the standard library.
+        start_local_server([python, "-I", str(worker), "--port", DEFAULT_PARAKEET_URL.rsplit(":", 1)[1]],
+                           DEFAULT_PARAKEET_URL + "/health",
+                           Path(tempfile.gettempdir()) / "mtq-parakeet.log", startup_seconds=900)
+        base_url = DEFAULT_PARAKEET_URL
+    client = ParakeetClient(base_url)
+    print("Parakeet worker:", client.health())
+    return client

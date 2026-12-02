@@ -9,13 +9,64 @@ from pathlib import Path
 
 from .architecture_hash import architecture_sha256
 
+MODES = ("text", "voice")
+
+
+def _transcribe_voice_question(client, transcriber, question, category, deadline, margin):
+    """Download and transcribe a voice question into the text shape strategies expect.
+
+    Returns the text question, the transcript details for the trace and the raw
+    recordings (question first, then options in served order).
+    """
+    options = question['options']
+    addresses = [question['audio'], *(option['audio'] for option in options)]
+    if not all(isinstance(address, str) for address in addresses):
+        raise ValueError('Invalid voice question')
+
+    def remaining():
+        left = deadline - time.monotonic() - margin
+        if left <= 0:
+            raise TimeoutError('No transcription time remains')
+        return left
+
+    started = time.monotonic()
+    recordings = [client.download_audio(address, timeout=min(client.timeout, remaining()))
+                  for address in addresses]
+    downloaded = time.monotonic()
+    result = transcriber.transcribe(recordings, timeout=remaining())
+    texts = [text.strip() for text in result['texts']]
+    details = {'question_text': texts[0], 'option_texts': texts[1:],
+               'download_seconds': round(downloaded - started, 3),
+               'transcription_seconds': round(time.monotonic() - downloaded, 3),
+               'worker_seconds': result.get('seconds'),
+               'audio_bytes': sum(len(item) for item in recordings)}
+    text_question = {'id': question['id'], 'category': question.get('category', category),
+                     'mode': 'voice', 'text': texts[0],
+                     'options': [{'id': option['id'], 'text': text}
+                                 for option, text in zip(options, texts[1:])]}
+    return text_question, details, recordings
+
+
+def _save_recordings(audio_dir, question_id, option_ids, recordings):
+    directory = Path(audio_dir)
+    directory.mkdir(parents=True, exist_ok=True)
+    names = [f'{question_id}_question.wav', *(f'{question_id}_option{i}.wav' for i in option_ids)]
+    for name, data in zip(names, recordings):
+        (directory / name).write_bytes(data)
+
+
 def run_live(client, strategy, *, category: str | list[str], count: int, round_id: int,
              practice: bool, trace_path: str | Path, margin: float = 2.0,
-             confidence_threshold: float = 0.8) -> dict:
+             confidence_threshold: float = 0.8, progress_callback=None,
+             mode: str = "text", transcriber=None, audio_dir: str | Path | None = None,
+             transcript_repair=None) -> dict:
     """Play count questions per category, cycling topics in a specified round.
 
     The caller logs in and warms the model before invoking this function. A
     failed or timed-out answer is not retried; inspect status and the trace.
+    In voice mode, ``transcriber`` turns the five recordings into text before the
+    strategy runs, ``transcript_repair`` optionally cleans or repairs the transcripts, and
+    ``audio_dir`` keeps the recordings for offline tests.
     """
     categories = [category] if isinstance(category, str) else category
     if (not isinstance(categories, list) or not categories
@@ -27,6 +78,10 @@ def run_live(client, strategy, *, category: str | list[str], count: int, round_i
         raise ValueError("Specify an integer round ID and a boolean practice flag")
     if margin <= 0:
         raise ValueError("margin must be positive")
+    if mode not in MODES:
+        raise ValueError("mode must be 'text' or 'voice'")
+    if mode == "voice" and transcriber is None:
+        raise ValueError("Voice mode needs a transcriber")
     if (type(confidence_threshold) not in (int, float) or
             not math.isfinite(confidence_threshold) or not 0 <= confidence_threshold <= 1):
         raise ValueError('confidence_threshold must be between 0 and 1')
@@ -36,11 +91,13 @@ def run_live(client, strategy, *, category: str | list[str], count: int, round_i
     with path.open('x', encoding='utf-8'):
         pass
     report = {"started_at": datetime.now(timezone.utc).isoformat(), "round_id": round_id,
-              "practice": practice, "category": categories[0] if len(categories) == 1 else None,
+              "practice": practice, "mode": mode, "category": categories[0] if len(categories) == 1 else None,
               "categories": categories, "questions_per_category": count, "architecture": strategy.name,
               "architecture_sha256": architecture_sha256(strategy),
               "architecture_config": strategy.configuration(),
               "confidence_threshold": confidence_threshold if strategy.supports_confidence else None,
+              "transcript_repair": (transcript_repair.configuration()
+                                    if transcript_repair is not None else None),
               "requested_questions": count * len(categories), "questions": [],
               "stop_reason": None}
 
@@ -56,7 +113,8 @@ def run_live(client, strategy, *, category: str | list[str], count: int, round_i
             'correct': correct,
             'wrong': wrong,
             'late': sum(answer.get('outcome') == 'late' for answer in answers),
-            'skipped': sum(entry.get('outcome') == 'skipped_low_confidence' for entry in entries),
+            'skipped': sum(entry.get('outcome') in {'skipped_low_confidence', 'abstained'}
+                           for entry in entries),
             'assessed': assessed,
             'accuracy_on_assessed': correct / assessed if assessed else None,
             'uncertain_submissions': sum(entry.get('outcome') in
@@ -97,7 +155,8 @@ def run_live(client, strategy, *, category: str | list[str], count: int, round_i
         request_started = time.monotonic()
         last_request = request_started
         try:
-            served = client.request_question(selected_category)
+            served = (client.request_question(selected_category, mode='voice') if mode == 'voice'
+                      else client.request_question(selected_category))
         except Exception:
             return stop('question_request_failed_or_uncertain; inspect status before restarting')
         entry = {'served': served, 'requested_category': selected_category,
@@ -109,11 +168,27 @@ def run_live(client, strategy, *, category: str | list[str], count: int, round_i
             question = served['question']
             options = question['options']
             ids = [o['id'] for o in options]
-            if (question.get('mode', 'text') != 'text' or not ids or
+            if (question.get('mode', 'text') != mode or not ids or
                     any(type(i) is not int for i in ids)):
-                raise ValueError('Invalid text question')
+                raise ValueError(f'Invalid {mode} question')
             # Starting at request initiation conservatively includes the outbound trip.
             deadline = request_started + served['remainingMs'] / 1000
+            if mode == 'voice':
+                question, entry['transcript'], recordings = _transcribe_voice_question(
+                    client, transcriber, question, selected_category, deadline, margin)
+                if audio_dir is not None:
+                    try:
+                        _save_recordings(audio_dir, question['id'], ids, recordings)
+                    except OSError as exc:
+                        entry['audio_save_error'] = type(exc).__name__
+                save()
+                if transcript_repair is not None:
+                    question, entry['transcript']['repair'] = transcript_repair.apply(
+                        question, timeout=deadline - time.monotonic() - margin)
+                    save()
+                if not all([question['text'], *(option['text'] for option in question['options'])]):
+                    # An empty transcript gives the model nothing to answer; leave it unanswered.
+                    raise ValueError('Empty transcription')
             budget = deadline - time.monotonic() - margin
             if budget <= 0:
                 raise TimeoutError('No inference time remains')
@@ -131,6 +206,9 @@ def run_live(client, strategy, *, category: str | list[str], count: int, round_i
                     if key in prediction:
                         entry[key] = prediction[key]
             choice = prediction['option_id']
+            if choice is None and getattr(strategy, 'supports_abstention', False) is True:
+                entry['outcome'] = 'abstained'
+                return stop('abstained; allow the question to expire before restarting')
             if type(choice) is not int or choice not in ids:
                 raise ValueError('Invalid strategy choice')
             entry['option_id'] = choice
@@ -152,6 +230,7 @@ def run_live(client, strategy, *, category: str | list[str], count: int, round_i
         except Exception as exc:
             entry['outcome'] = 'inference_or_validation_failed'
             entry['error_type'] = type(exc).__name__
+            entry['error_message'] = str(exc)[:300]
             save()
             return stop('question_unanswered; allow it to expire before restarting')
         try:
@@ -170,6 +249,9 @@ def run_live(client, strategy, *, category: str | list[str], count: int, round_i
         except Exception as exc:
             entry['outcome'] = 'answer_submission_uncertain'
             entry['error_type'] = type(exc).__name__
+            entry['error_message'] = str(exc)[:300]
             save()
             return stop('answer_submission_uncertain; inspect status before restarting')
+        if progress_callback is not None:
+            progress_callback(question_index + 1)
     return stop('completed')

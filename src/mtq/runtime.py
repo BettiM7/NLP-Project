@@ -22,7 +22,7 @@ def has_cuda_gpu():
         return False
 
 
-def ensure_vllm_executable(env_dir):
+def ensure_vllm_executable(env_dir, *, bitsandbytes=False):
     """Install the Elephant-compatible CUDA build in a separate environment."""
     override = os.getenv("MTQ_VLLM_EXECUTABLE")
     if override:
@@ -42,12 +42,47 @@ def ensure_vllm_executable(env_dir):
     python = env_dir / "bin" / "python"
     if not python.is_file():
         subprocess.run([*uv_command, "venv", "--python", "3.12", str(env_dir)], check=True)
+    if bitsandbytes:
+        subprocess.run(
+            [*uv_command, "pip", "install", "--python", str(python), "--no-deps",
+             "vllm-bnb-plugin==0.0.3", "bitsandbytes>=0.48.1"],
+            check=True,
+        )
     subprocess.run(
         [*uv_command, "pip", "install", "--python", str(python), "--prerelease", "allow", "vllm",
          "--torch-backend=auto", "--extra-index-url", "https://wheels.vllm.ai/nightly"],
         check=True,
     )
     return str(executable)
+
+
+PARAKEET_REQUIREMENTS = ("nemo_toolkit[asr]>=2.4,<3",)
+
+
+def ensure_parakeet_python(env_dir):
+    """Install NeMo for the Parakeet worker in its own environment, apart from vLLM's PyTorch."""
+    override = os.getenv("MTQ_PARAKEET_PYTHON")
+    if override:
+        return override
+    python = env_dir / "bin" / "python"
+    ready = env_dir / ".mtq-parakeet-ready"
+    if python.is_file() and ready.is_file():
+        return str(python)
+    uv = shutil.which("uv")
+    if uv:
+        uv_command = [uv]
+    else:
+        uv_command = [sys.executable, "-m", "uv"]
+        subprocess.run([sys.executable, "-m", "pip", "install", "uv"], check=True)
+    if not python.is_file():
+        subprocess.run([*uv_command, "venv", "--python", "3.12", str(env_dir)], check=True)
+    subprocess.run(
+        [*uv_command, "pip", "install", "--python", str(python), "--torch-backend=auto",
+         *PARAKEET_REQUIREMENTS],
+        check=True,
+    )
+    ready.touch()
+    return str(python)
 
 
 def start_local_server(command, health_url, log_path, *, startup_seconds):

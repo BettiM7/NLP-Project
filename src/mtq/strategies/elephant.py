@@ -9,6 +9,7 @@ import time
 
 from ..runtime import has_cuda_gpu
 from ..vllm import api_base_url
+from .fallback import apply_fallback
 from .single import SingleCall
 
 
@@ -36,52 +37,19 @@ class ElephantDecision:
             config.update(fallback=self.baseline.configuration(), decision_margin=self.decision_margin)
         return config
 
+    def should_route(self, question, details):
+        return details["elephant_margin"] < self.decision_margin
+
     def predict(self, question, *, timeout):
-        deadline = time.monotonic() + timeout
+        started = time.monotonic()
+        deadline = started + timeout
         decision = self._score(question, timeout)
+        details = decision["strategy_details"]
+        details["elephant_seconds"] = round(time.monotonic() - started, 3)
         if self.baseline is None:
             return decision
-        details = decision["strategy_details"]
-        details.update(fallback_status="not_needed", fallback_option_id=None,
-                       answer_changed=False)
-        if details["elephant_margin"] >= self.decision_margin:
-            return decision
-        remaining = deadline - time.monotonic() - 0.25
-        if remaining <= 0:
-            details["fallback_status"] = "budget"
-            return decision
-        try:
-            if hasattr(self.baseline, "predict_with_baseline"):
-                fallback = self.baseline.predict_with_baseline(question, decision["option_id"], timeout=remaining)
-            else:
-                fallback = self.baseline.predict(question, timeout=remaining)
-            details["fallback_raw_response"] = fallback.get("raw_response")
-            if "strategy_details" in fallback:
-                details["tools"] = fallback["strategy_details"]
-            choice = fallback["option_id"]
-            if choice is None:
-                details.update(fallback_status="inconclusive",
-                               fallback_failure_reason="Fallback returned no supported option")
-                return decision
-            if type(choice) is not int or choice not in {o["id"] for o in question["options"]}:
-                raise ValueError("Fallback returned an invalid option")
-        except TimeoutError as exc:
-            details["fallback_status"] = "timeout"
-            if hasattr(exc, "tool_details"):
-                details["tools"] = exc.tool_details
-            return decision
-        except (RuntimeError, ValueError, KeyError, TypeError) as exc:
-            details["fallback_status"] = "failed"
-            details["fallback_failure_reason"] = str(exc)
-            if hasattr(exc, "tool_details"):
-                details["tools"] = exc.tool_details
-            return decision
-        details.update(fallback_status="used", fallback_option_id=choice,
-                       answer_changed=choice != decision["option_id"],
-                       fallback_raw_response=fallback.get("raw_response"))
-        if "strategy_details" in fallback:
-            details["tools"] = fallback["strategy_details"]
-        return {**decision, "option_id": choice}
+        return apply_fallback(question, decision, self.baseline, deadline=deadline,
+                              route=self.should_route(question, details))
 
     def _score(self, question, timeout):
         if timeout <= 0:
