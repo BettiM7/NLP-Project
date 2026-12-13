@@ -29,7 +29,6 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 from mtq import questions  # noqa: E402
 from mtq.asr import RemoteWhisper, clean, snap_true_false  # noqa: E402
-from mtq.asr_fix import llm_fix, tidy  # noqa: E402
 from mtq.labels import build_labels  # noqa: E402
 from mtq.config import DATA_DIR  # noqa: E402
 from mtq.system import System  # noqa: E402
@@ -113,7 +112,6 @@ def main() -> None:
     p.add_argument("--escalate", action="store_true")
     p.add_argument("--no-rag", action="store_true")
     p.add_argument("--no-asr", action="store_true", help="answer the ORIGINAL text (upper bound: perfect ASR)")
-    p.add_argument("--asr-fix", nargs="?", const="qwen3.5:9b", default=None, help="LLM rewrite of transcripts")
     p.add_argument("--asr-url", default="http://localhost:11500")
     p.add_argument("--asr-beam", type=int, default=5)
     p.add_argument("--asr-evict", default="gemma4:12b")
@@ -133,7 +131,7 @@ def main() -> None:
     print(f"{len(picked)} questions; ASR: {asr.config() if asr else 'none (original text)'}")
     print(f"warm-up LLMs {solver.warm_up():.1f}s")
     logger = RunLogger("offline_voice", {**solver.config(), "mode": "voice", "asr": asr.config() if asr else None,
-                                         "asr_fix": a.asr_fix, "tts": a.audio_dir or "Windows SAPI",
+                                         "tts": a.audio_dir or "Windows SAPI",
                                          "deadline_s": a.deadline, "margin_s": a.margin})
     totals = {"q_err": 0, "q_words": 0, "o_err": 0, "o_words": 0, "correct": 0, "judged": 0, "score": 0.0, "late": 0}
     per_cat: dict[str, list] = {}
@@ -143,6 +141,7 @@ def main() -> None:
         served = {"id": i, "category": q["category"], "mode": "voice", "text": None,
                   "options": [{"id": k, "text": None} for k in range(4)]}
         trace = logger.new_trace({**served, "qkey": q["qkey"]}, source="offline_voice")
+        trace.rec["qkey"] = q["qkey"]  # new_trace derives qkey from the text, which a voice question doesn't have
         start = time.monotonic()
         out: dict = {}
         if asr:
@@ -155,12 +154,6 @@ def main() -> None:
         else:
             texts = [q["text"]] + list(q["options"])
         text_q = {**served, "text": texts[0], "options": [{"id": k, "text": t} for k, t in enumerate(texts[1:])]}
-        if asr and a.asr_fix:
-            with trace.span("asr_fix") as sp:
-                fixed, info = llm_fix(text_q, model=a.asr_fix, timeout=15)
-                text_q = tidy(fixed) if "error" not in info else text_q
-                sp.update(fix_s=info.get("fix_s"))
-            trace.rec["asr_fix"] = info
         trace.rec.update(text=text_q["text"], options=text_q["options"],
                          asr={"raw_texts": out.get("texts"), "swap": out.get("steps"), "per_clip_asr_s": out.get("asr_s"),
                               "audio_s": out.get("audio_s"), "asr_server_s": out.get("total_s")} if asr else None)

@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
-from mtq.config import ARTIFACTS_DIR, DATA_DIR  # noqa: E402
+from mtq.config import ARTIFACTS_DIR  # noqa: E402
 from mtq.labels import build_labels, coverage, save_labels  # noqa: E402
 from mtq.system import System  # noqa: E402
 from mtq.metrics import format_table, stage_timings, summarize, threshold_curve  # noqa: E402

@@ -20,7 +20,6 @@ import re
 import threading
 import time
 from collections import Counter
-from pathlib import Path
 from urllib.parse import quote
 
 import requests

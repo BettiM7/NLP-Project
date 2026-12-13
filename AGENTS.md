@@ -150,9 +150,12 @@ nlp-one-milion-tokens/
 │   ├── system.py              # System = router + experts, shared by play.py and eval_offline.py
 │   ├── tracing.py             # RunLogger / Trace: per-question JSONL traces, LangChain callback
 │   ├── labels.py              # label store from server feedback (answers, eliminations, difficulty)
+│   ├── ensemble.py            # several letter solvers in parallel, averaged probabilities
+│   ├── escalation.py          # letter answer first, RAG only when the ensemble disagrees
+│   ├── asr.py                 # voice: clip download, Whisper client, True/False snapping
 │   └── metrics.py             # accuracy, score, latency, calibration from run logs
-├── scripts/                   # scripts the user asked for (e.g. harvest_questions.py)
-│   └── agent/                 # scripts agents wrote on their own for analysis/discovery
+├── scripts/                   # play.py, vast.py, asr_server.py, harvest_questions.py, ...
+│   └── agent/                 # evaluation (eval_offline, voice_offline, mock server) + question-store pipeline
 ├── data/                      # all data (questions, audio, datasets, indexes)
 └── artifacts/                 # computed values: metrics, thresholds, tables, plots, small model outputs
 ```
@@ -164,6 +167,9 @@ Rules for where things go:
 - **`scripts/`** is for scripts the user asked for. **Scripts an agent writes on its own** for
   analysis, discovery or one-off checks go to **`scripts/agent/`**, with a docstring that says what
   they do and how to run them. Scripts import `mtq` by adding `src/` to `sys.path` (see `harvest_questions.py`).
+  One-off analysis scripts are deleted once their result is in `artifacts/` or a report (the 2026-12 cleanup
+  removed them; they stay in git history at commit `5002a4c`). Only evaluation tools and the question-store
+  pipeline stay in `scripts/agent/`.
 - **`data/`** holds inputs and raw collected data.
   - **One source file for all questions:** `data/questions/questions.jsonl` (`mtq.questions`). It has one
     line per unique question (`qkey`) with every serving: time, source (`harvest:skip|probe`, `live`),
@@ -252,7 +258,7 @@ Rules for where things go:
   - `scripts/agent/voice_offline.py` checks the pipeline without the quiz server, using Windows SAPI speech
     of stored questions with known answers (WER, timings, accuracy).
   - `--asr-option-context` (off by default) gives Whisper the question transcript as `initial_prompt` for the
-    option clips. A/B on saved clips (`scripts/agent/asr_context_ab.py`, beam1 vs beam1+ctx): SAPI option WER 0.350 → 0.462 (it
+    option clips. A/B on saved clips (script removed, commit `5002a4c`; beam1 vs beam1+ctx): SAPI option WER 0.350 → 0.462 (it
     also produced a Cyrillic word and "Did you see the reasoning?"), live clips almost unchanged.
   - Beam size (`--asr-beam`, default 5 since this A/B), same A/B with `--a beam1 --b beam5`: SAPI WER question 0.293 → 0.236,
     options 0.350 → 0.264; ASR 1.09 → 1.12 s mean per question (5 clips). Live clips: 5 of 60 option
@@ -270,9 +276,9 @@ Rules for where things go:
     (`…192733_live_a00521`).
   - Ensemble size (text, offline, 801 store questions, escalate on): 3 models 0.977 acc on 614 gold, est. score
     1770, p50 1.07 s; qwen3.5+gemma4 0.966, 1740, p50 0.41 s (`artifacts/runs/20261129-174310_offline_0ac349`,
-    `…171513_offline_fb7ccb`). Re-scoring logged member logprobs for every subset: `scripts/agent/ensemble_pairs.py`.
+    `…171513_offline_fb7ccb`). Re-scoring logged member logprobs for every subset: `artifacts/ensemble/2026-11-29_pairs.json`.
     qwen3.5:9b must stay loaded anyway (math + RAG expert), so only pairs with it save VRAM.
-  - ASR model comparison (`scripts/asr_bench.py` on the host, `scripts/agent/asr_bench_report.py`), 120 questions
+  - ASR model comparison (`artifacts/asr/bench_summary.json`; scripts in commit `5002a4c`), 120 questions
     voiced with Kokoro-82M (`scripts/agent/kokoro_set.py`, `data/audio/kokoro/`; 24 kHz neural TTS, much closer to
     the server's voice than SAPI): WER question / options / short options (≤3 words), time per question:
     whisper-large-v3-turbo b5 0.025 / 0.049 / 0.166, 0.87 s; b1 same; large-v3 0.028 / 0.050 / 0.154, 1.60 s;
@@ -281,7 +287,7 @@ Rules for where things go:
     0.213, 0.80 s (spells numbers as words). Turbo on the host CPU: 40 s per question. 0.5 s silence padding (`--pad`): no gain for Whisper (short 0.166 → 0.154, options equal), parakeet v2 short
     0.249 → 0.192.
     onnx-asr on onnxruntime 1.24 needs real model folders (not HF-cache symlinks) and `onnxruntime.preload_dlls()`.
-  - Transcript post-processing (`mtq.asr_fix`, play.py `--asr-fix`, off by default), `scripts/agent/asr_postproc_eval.py` on
+  - Transcript post-processing (removed in the cleanup; code in commit `5002a4c`, results `artifacts/asr/2026-11-29_postproc_eval.json`) on
     60 SAPI questions with known answers (ensemble + escalate): original text 59, raw transcript 41, tidy 39,
     speech hint 39, LLM rewrite (qwen3.5:9b, p50 1.2 s) 45 (+7 / −3 vs raw, sign test p ≈ 0.34). The rewrite can
     invent plausible options ("Kirlingian Word" → "Hellenistic World"). The sample is biased towards questions
@@ -345,7 +351,7 @@ Benchmark before choosing; don't assume bigger is better.
   - It answers or skips (`--threshold`) within the deadline, keeping `--margin` seconds of safety.
   - It traces every question and prints metrics at the end.
   - It refuses the Competition round without `--competition`.
-  - It's text-only until ASR exists.
+  - `--mode voice` transcribes the recordings first (see the voice section in §6).
   - **Only run it when the user asks.** One process per team account.
 - **Testing clients:** `scripts/agent/mock_quiz_server.py` (port 18765) mimics the server with our
   harvested questions, including repeats, reshuffled ids and scores. Run it with

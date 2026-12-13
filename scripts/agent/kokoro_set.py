@@ -19,13 +19,34 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+import random  # noqa: E402
+from collections import defaultdict  # noqa: E402
+
+from mtq import questions  # noqa: E402
 from mtq.config import DATA_DIR  # noqa: E402
-from asr_postproc_eval import pick  # noqa: E402
 import vast  # noqa: E402
 
 KOKORO_DIR = DATA_DIR / "audio" / "kokoro"
 VOICES = ["af_heart", "am_michael", "bf_emma", "af_bella"]
+# Kokoro in its own CPU venv on the host (the GPU is busy with the LLMs); espeak-ng for unknown words.
+INSTALL = ("[ -x /root/tts/bin/python ] || ((apt-get install -y -qq espeak-ng >/dev/null 2>&1 || "
+           "(apt-get update -qq && apt-get install -y -qq espeak-ng >/dev/null)) && python3 -m venv /root/tts && "
+           "/root/tts/bin/pip -q install torch --index-url https://download.pytorch.org/whl/cpu && "
+           "/root/tts/bin/pip -q install 'kokoro>=0.9.4' soundfile)")
+
+
+def pick(n: int, seed: int) -> list[dict]:
+    """n stored questions with a known answer, round-robin over categories."""
+    by_cat: dict[str, list] = defaultdict(list)
+    for q in sorted(questions.load().values(), key=lambda q: q["qkey"]):
+        if q["answer"]["text"] and q.get("text") and q["mode"] == "text":
+            by_cat[q["category"]].append(q)
+    rng, picked = random.Random(seed), []
+    while len(picked) < n and any(by_cat.values()):
+        for c in sorted(by_cat):
+            if by_cat[c] and len(picked) < n:
+                picked.append(by_cat[c].pop(rng.randrange(len(by_cat[c]))))
+    return picked
 
 
 def main() -> None:
@@ -51,6 +72,7 @@ def main() -> None:
     st = vast.load_state()
     ssh = vast.ssh_cmd(st["host"], st["port"])
     jobs_text = "".join(json.dumps(j, ensure_ascii=False) + "\n" for j in todo)
+    subprocess.run(ssh + [INSTALL], check=True)
     subprocess.run(ssh + ["mkdir -p /root/kokoro && cat > /root/kokoro/jobs.jsonl"], input=jobs_text.encode(), check=True)
     subprocess.run(ssh + ["cat > /root/tts_kokoro.py"], input=(ROOT / "scripts" / "tts_kokoro.py").read_bytes(), check=True)
     r = subprocess.run(ssh + ["cd /root/kokoro && rm -rf out && /root/tts/bin/python /root/tts_kokoro.py jobs.jsonl out cpu"

@@ -72,19 +72,30 @@ src/mtq/            the system (imported by scripts and notebooks)
   rag_expert.py, wiki.py   Wikipedia retrieval (polite: throttled, cached, 429 backoff)
   escalation.py       letter answer first, RAG only when the ensemble disagrees
   asr.py              voice: download clips, RemoteWhisper client, True/False snapping
-  asr_fix.py          experimental transcript post-processing (LLM rewrite; off by default)
   tracing.py, metrics.py, labels.py, questions.py   logs, metrics, label store, question store
+  structured.py, blind_expert.py, math_specialist.py   earlier alternatives, still selectable (see AGENTS.md)
+  challenge.py, local_test.py, ollama*.py   the shared skeleton from master
 scripts/
   play.py             LIVE play (only when the team decides to run it; refuses the Competition round
                       without --competition)
   vast.py             rent / tunnel / set up / destroy the vast.ai GPU host; `asr` starts the Whisper service
   asr_server.py       Whisper HTTP service that runs on the GPU host
-  asr_bench.py, tts_kokoro.py   host-side ASR benchmark and Kokoro TTS
-  agent/              analysis and evaluation scripts (eval_offline.py, voice_offline.py, mock_quiz_server.py, ...)
+  tts_kokoro.py       Kokoro TTS on the GPU host (builds the offline voice test set)
+  harvest_questions.py, gcp_create_vm.sh, vm_setup.sh
+  agent/
+    eval_offline.py     offline text evaluation over the question store
+    voice_offline.py    offline voice evaluation (Kokoro or Windows-SAPI speech -> Whisper -> system)
+    kokoro_set.py       builds the Kokoro voice test set (data/audio/kokoro/)
+    mock_quiz_server.py local copy of the quiz server (text and voice) for testing clients
+    import_rehearsal_log.py, import_team_questions.py, build_eval_sets.py   question-store pipeline
 data/runs/          one folder per run: config.json + events.jsonl (every prompt, logprob, timing, result)
 artifacts/          computed results (metrics, benchmarks, ASR comparison, error analyses)
 docs/               course documents, setup guides, reports
 ```
+
+The one-off analysis and benchmark scripts behind the numbers in the reports (ASR benchmark, ensemble
+re-scoring, error taxonomy, transcript-rewrite experiment, ...) were removed to keep the branch small; they
+are in git history at commit `5002a4c` (`git show 5002a4c:scripts/asr_bench.py`).
 
 Not in git: `.env` (credentials), `data/questions/questions.jsonl` (the question store, shared by Andrii),
 `data/audio/` (recordings and synthetic speech), derived label/eval files.

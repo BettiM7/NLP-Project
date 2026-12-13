@@ -32,7 +32,6 @@ from mtq.client import ApiError, QuizClient, Served  # noqa: E402
 from mtq.config import CATEGORIES, SAFE_RATE_TIME, credentials  # noqa: E402
 from mtq.labels import build_labels, save_labels  # noqa: E402
 from mtq.asr import RemoteWhisper, voice_to_text  # noqa: E402
-from mtq.asr_fix import llm_fix, tidy  # noqa: E402
 from mtq.llm import Answer  # noqa: E402
 from mtq.metrics import format_table, load_events, stage_timings, summarize  # noqa: E402
 from mtq import questions  # noqa: E402
@@ -81,7 +80,6 @@ def main() -> None:
             sys.exit(f"ASR server not reachable at {a.asr_url} ({type(e).__name__}). Run `scripts/vast.py asr` and the tunnel. "
                      "No question was requested.")
     config = {**solver.config(), "mode": a.mode, "asr": a.asr.config() if a.asr else None,
-              "asr_fix": a.asr_fix if a.asr else None,
               "threshold": a.threshold, "margin_s": a.margin, "round": rnd, "categories": a.categories or CATEGORIES,
               "per_category": a.per_category, "ollama_url": a.ollama_url, "base_url": client.base}
     logger = RunLogger("live", config)
@@ -158,16 +156,6 @@ def play_one(client: QuizClient, solver: System, logger: RunLogger, served: Serv
                 q, info = voice_to_text(client, q, a.asr, budget_s=(trace.remaining() or 0) - a.margin - 5.0)
                 sp.update(download_s=info["download_s"], asr_s=info["asr_wall_s"])
             trace.rec["asr"] = info
-            if a.asr_fix:  # LLM rewrite of the transcript (mtq.asr_fix); on failure/timeout q stays as heard
-                with trace.span("asr_fix") as sp:
-                    fix_timeout = min(15.0, (trace.remaining() or 0) - a.margin - 20.0)
-                    if fix_timeout >= 2.0:
-                        fixed, fix_info = llm_fix(q, model=a.asr_fix, base_url=a.ollama_url, timeout=fix_timeout)
-                        q = tidy(fixed) if "error" not in fix_info else q
-                    else:
-                        fix_info = {"skipped": "no time"}
-                    sp.update(fix_s=fix_info.get("fix_s"), error=fix_info.get("error"))
-                trace.rec["asr_fix"] = fix_info
             trace.rec["text"] = q["text"]  # the trace now shows what the system answered
             trace.rec["options"] = [{"id": o["id"], "text": o["text"]} for o in q["options"]]
         expert, why = solver.choose(q)
@@ -203,8 +191,6 @@ def play_one(client: QuizClient, solver: System, logger: RunLogger, served: Serv
         d, r = rec.get("decision") or {}, rec.get("result") or {}
         voice = q.get("mode") == "voice"  # voice: keyed by served id; options = transcripts (what we chose from)
         audio = {"dir": (rec.get("asr") or {}).get("audio_dir"), "transcript": q.get("text")} if voice else None
-        if voice and a.asr_fix:  # options/transcript are the LLM-rewritten text; raw Whisper text is in the run log
-            audio["rewritten_by"] = a.asr_fix
         questions.record(text=None if voice else q.get("text"), options=[o.get("text") for o in q["options"]],
                          category=q["category"], audio=audio,
                          mode=q.get("mode", "text"), ts=served.payload.get("servedAt"), source="live",
@@ -256,8 +242,6 @@ def parse_args() -> argparse.Namespace:
                    help="Ollama model unloaded while Whisper uses the GPU, reloaded right after ('none' = no swap)")
     p.add_argument("--asr-option-context", action="store_true",
                    help="give the question transcript to Whisper as context for the option clips")
-    p.add_argument("--asr-fix", nargs="?", const="qwen3.5:9b", default=None, metavar="MODEL",
-                   help="voice: an LLM rewrites the transcript before answering (mtq.asr_fix; default model qwen3.5:9b)")
     return p.parse_args()
 
 

@@ -3,7 +3,7 @@
 Serves the stored questions (data/questions/questions.jsonl) like the Rehearsal round does: new served
 ids, reshuffled option ids, deadlines, one open question at a time, repeats after a category is used
 up, scores. Voice mode (60 s) serves only questions with synthetic speech in data/audio/tts/<qkey>/
-(made by voice_offline.py / asr_postproc_eval.py), with the real server's audio endpoints. The "true" answer is the known one from the label store when available, else a fixed
+(made by voice_offline.py), with the real server's audio endpoints. The "true" answer is the known one from the label store when available, else a fixed
 random option per question; difficulty is the known points or random 1/3/5.
 
     python scripts/agent/mock_quiz_server.py --port 18765 --deadline 30

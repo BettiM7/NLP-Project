@@ -25,7 +25,6 @@ Run only ONE process per team account at a time. Stop with Ctrl+C: the open ques
 from __future__ import annotations
 
 import argparse
-import json
 import sys
 import time
 from collections import Counter

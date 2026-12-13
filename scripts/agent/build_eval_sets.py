@@ -22,8 +22,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 from mtq.config import DATA_DIR  # noqa: E402
-from mtq.labels import OFFICIAL_BASE  # noqa: E402
-from mtq.tracing import question_key  # noqa: E402
 
 PRIORITY = ["probe_known", "live_wrong", "live_correct", "probe_wrong"]
 

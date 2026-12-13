@@ -77,7 +77,7 @@ GPU. Details and a diagram: [README.md](../../README.md).
 |---|---|---|
 | **Thinking mode for the math expert** | fixed 1, broke 3, 4 abstains; p50 26.9 s (too close to the 30 s deadline) | `artifacts/failures/2026-11-29_error_analysis.json` |
 | **Question transcript as Whisper context** for the option clips (`initial_prompt`) | SAPI option WER 0.350 → 0.462 (worse); produced a Cyrillic word and "Did you see the reasoning?" for "Deductive reasoning"; live clips unchanged | `artifacts/asr/2026-11-29_ab_beam1_vs_beam1-ctx.json` |
-| **LLM rewrite of transcripts** (`mtq.asr_fix.llm_fix`) | SAPI 60 q: raw 41 → 45 correct (+7 / −3, sign test p ≈ 0.34, not significant). It **invents plausible options** ("Kirlingian Word" → "Hellenistic World"). Not tested on the Kokoro voice, where WER is already low. Available as `play.py --asr-fix`, off. | `artifacts/asr/2026-11-29_postproc_eval.json` |
+| **LLM rewrite of transcripts** (`mtq.asr_fix.llm_fix`, removed in the 2026-12 cleanup) | SAPI 60 q: raw 41 → 45 correct (+7 / −3, sign test p ≈ 0.34, not significant). It **invents plausible options** ("Kirlingian Word" → "Hellenistic World"). Not tested on the Kokoro voice, where WER is already low. Code in commit `5002a4c`. | `artifacts/asr/2026-11-29_postproc_eval.json` |
 | Tidy options (strip "?", "!") / tell the models the text was transcribed | 39 and 39 vs 41 raw: no help | same |
 | **Other ASR models** (§5) | none beat Whisper large-v3-turbo on options | `artifacts/asr/bench_summary.json` |
 | Whisper on the host CPU (Threadripper, default 4 threads) | 40 s per question: unusable | `artifacts/asr/bench/res_fw_turbo_cpu.json` |
@@ -97,7 +97,7 @@ fixable by a better ASR model:
 ## 5. ASR model comparison (Kokoro set, 120 questions, RTX 3090)
 
 WER after normalisation (lower case, number words 0–20 as digits). "Short" = options of ≤ 3 words. Time = the
-5 clips of one question, model warm. Script: `scripts/asr_bench.py` (host) + `scripts/agent/asr_bench_report.py`.
+5 clips of one question, model warm. Scripts `scripts/asr_bench.py` (host) + `scripts/agent/asr_bench_report.py`, removed in the cleanup (commit `5002a4c`); results in `artifacts/asr/`.
 
 | Model | Runtime | WER question | WER options | WER short | p50 time |
 |---|---|---|---|---|---|
