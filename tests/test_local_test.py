@@ -21,7 +21,7 @@ class LocalTestTests(unittest.TestCase):
         self.assertEqual(len(calls), 1)
         self.assertTrue(any(kw.arg == 'strategy' and isinstance(kw.value, ast.Name)
                             and kw.value.id == 'local_strategy' for kw in calls[0].keywords))
-        self.assertIn('create_strategy(ARCHITECTURE_ID, llm)', source)
+        self.assertIn('build_strategy(ARCHITECTURE_ID, llm', source)
 
     def test_selected_architecture_runs_and_is_recorded(self):
         question = {"question_id": 1, "category": "test", "text": "Q", "options": [{"id": 0, "text": "A"}], "evidence": {"A": "correct"}, "time_limit_ms": 30000}

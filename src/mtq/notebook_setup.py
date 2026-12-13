@@ -110,6 +110,30 @@ def setup_ollama(needs_ollama, bootstrap_ollama, ollama_base_url,
     print(f"Selected: {ollama_model}. Thinking: {think}")
 
 
+def start_chat_model(model_tag, *, think, bootstrap, source_model=None, reasoning=False,
+                     prefetch=None, keep_alive="10m"):
+    """Reach (or start) Ollama, make sure the model is present, and return a client and its URL.
+
+    ``OLLAMA_BASE_URL`` selects a remote server, such as Vast.ai over an SSH tunnel; without it
+    Ollama runs in this runtime. ``reasoning`` applies the 7c settings: a 2,048-token context
+    and streamed output.
+    """
+    from mtq.ollama import OllamaClient
+
+    endpoint = os.getenv("OLLAMA_BASE_URL")
+    base_url = (endpoint or "http://127.0.0.1:11434").rstrip("/")
+    if prefetch is None:
+        prefetch = not endpoint and not reasoning
+    if reasoning and bootstrap and not endpoint:
+        os.environ.setdefault("OLLAMA_CONTEXT_LENGTH", "2048")
+    setup_ollama(True, bootstrap, base_url, model_tag, prefetch, think,
+                 remote=bool(endpoint), source_model=source_model)
+    client = OllamaClient(model=model_tag, base_url=base_url, think=think, keep_alive=keep_alive,
+                          allow_default_thinking=source_model is not None,
+                          context_length=2048 if reasoning else None, stream=reasoning)
+    return client, base_url
+
+
 def setup_elephant(architecture_id, gpu_memory_utilization, *, base_url=None, model="baselabs/elephant-1"):
     from mtq.runtime import start_local_server
 

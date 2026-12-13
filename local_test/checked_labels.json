@@ -1,0 +1,132 @@
+[
+ {
+  "qkey": "1771d0f541702120",
+  "option_text": "78",
+  "note": "50*0.9**(t/9)=20 gives t=78.27, nearest day 78"
+ },
+ {
+  "qkey": "4e57b130931878dc",
+  "option_text": "While the survey design does incorporate chance, the procedure could easily result in selection bias.",
+  "note": "Starting from one random point and taking consecutive listings is not random sampling; it risks selection bias"
+ },
+ {
+  "qkey": "c6c8aad76cd1ffbb",
+  "option_text": "\\frac{1}{49}",
+  "note": "b**(-3/2)=343 gives b=343**(-2/3)=1/49"
+ },
+ {
+  "qkey": "7ad69c68755e8d6d",
+  "option_text": "22",
+  "note": "(20*-8) mod 26 = 22"
+ },
+ {
+  "qkey": "c0fb7fadb13f733d",
+  "option_text": "-1/144",
+  "note": "f''(8)/2 for x**(2/3): (-2/9)*8**(-4/3)/2 = -1/144"
+ },
+ {
+  "qkey": "db0988f974864bf1",
+  "option_text": "In repeated samplings of the same size, 95 percent of the intervals constructed will contain the true mean weight of the oranges of this variety.",
+  "note": "Confidence level describes the long-run coverage of the interval procedure"
+ },
+ {
+  "qkey": "b4f9a2cb3f9092ec",
+  "option_text": "None of the above is a true statement.",
+  "note": "Each of the three statements misstates a design principle, so none is true"
+ },
+ {
+  "qkey": "fba5a5b475ae5ebf",
+  "option_text": "6",
+  "note": "2*3 = 6"
+ },
+ {
+  "qkey": "04d17c4ff61e7349",
+  "option_text": "0",
+  "note": "(12*16) mod 24 = 0"
+ },
+ {
+  "qkey": "095554d689ccb93c",
+  "option_text": "-1.5",
+  "note": "Excluded points 0, -1 and -1/2 sum to -1.5"
+ },
+ {
+  "qkey": "5a0811978f67781b",
+  "option_text": "True, False",
+  "note": "The trivial homomorphism always exists; homomorphisms need not be injective"
+ },
+ {
+  "qkey": "11b3b454678bffe9",
+  "option_text": "None of the above.",
+  "note": "Each listed count violates independence or fixed-probability trials"
+ },
+ {
+  "qkey": "1a929f4b54539d0d",
+  "option_text": "-\\frac{5}{6}",
+  "note": "(4+3x)/3 = 1/2 gives x = -5/6"
+ },
+ {
+  "qkey": "695e8328c4e887e4",
+  "option_text": "x+11",
+  "note": "5x+3-4x+8 = x+11"
+ },
+ {
+  "qkey": "4478ea1d985b91ca",
+  "option_text": "13",
+  "note": "(48-(-36))/7 + 1 = 13"
+ },
+ {
+  "qkey": "f95aabf7658982a8",
+  "option_text": "Mr. Em's class is more homogeneous than Mr. Bee's.",
+  "note": "A smaller standard deviation means a more homogeneous class"
+ },
+ {
+  "qkey": "a7dc307a37ec5525",
+  "option_text": "0.235",
+  "note": "P(A)+P(not A)P(B|not A) = 0.15+0.85*0.10 = 0.235"
+ },
+ {
+  "qkey": "124a801ece8c2707",
+  "option_text": "0.0132",
+  "note": "P(Z > 500/225) = 0.0131"
+ },
+ {
+  "qkey": "3523aeb7c8f326b6",
+  "option_text": "Sunday",
+  "note": "10**(10**10) mod 7 = 4; Wednesday + 4 = Sunday"
+ },
+ {
+  "qkey": "b90fbc80a0d0804b",
+  "option_text": "40",
+  "note": "|180-5.5m| = 110 at m=12.73 and m=52.73; difference 40 minutes"
+ },
+ {
+  "qkey": "22b32192c2f18964",
+  "option_text": "Five",
+  "note": "Z(400..404)=99 and Z(405)=100: five values"
+ },
+ {
+  "qkey": "adb9b2165c9b4602",
+  "option_text": "1",
+  "note": "64a-16b=4, so f(-2)=64a-16b-2-1=1"
+ },
+ {
+  "qkey": "bef2283b0aecafb9",
+  "option_text": "μ = 3.977, σ = 3.861",
+  "note": "z(0.4)=-0.2533, z(0.7)=0.5244: mu=3.977, sigma=3.857 (closest option)"
+ },
+ {
+  "qkey": "c2f4692aa582d7c6",
+  "option_text": "-48",
+  "note": "Subtracting gives x+y=2; 725x+727y=726(x+y)-(x-y) gives x-y=-48"
+ },
+ {
+  "qkey": "1806fcdb8b00bc6d",
+  "option_text": "1",
+  "note": "(1,1) has order lcm(11,15)=165, the whole group, so the quotient has order 1"
+ },
+ {
+  "qkey": "9379585ba0ba551f",
+  "option_text": "(-inf, 8)",
+  "note": "The chord through (-2,5) and (2,9) has value 8 at x=1, so f(1)<8"
+ }
+]

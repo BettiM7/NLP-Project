@@ -4,7 +4,7 @@ import subprocess
 import unittest
 from unittest.mock import Mock, patch
 
-from notebook_setup import setup_ollama
+from mtq.notebook_setup import setup_ollama
 
 from mtq.challenge import ChallengeClient
 from mtq.ollama import OllamaClient
