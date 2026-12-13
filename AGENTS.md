@@ -294,6 +294,13 @@ Rules for where things go:
     the system already answered correctly in text mode, and SAPI is harder to recognise than the server's voice.
 - **Ollama gotcha:** every call must use the same `num_ctx`, currently 8192. A different value makes
   Ollama reload the model, which costs about 4 s.
+- **Ollama memory (since 2026-12-13):** with Ollama 0.40.22 and an f16 KV cache the 3-model ensemble needs ~26 GB;
+  Ollama then silently moves qwen3.5 to the CPU (4 tok/s, math expert times out). `scripts/vast.py` starts Ollama
+  with `OLLAMA_FLASH_ATTENTION=1 OLLAMA_KV_CACHE_TYPE=q8_0`: all three fit (23.8 GB, qwen3.5 fully on the GPU,
+  gemma4 39/49 layers). On every new host check `curl localhost:11434/api/ps` before playing.
+- **Final live metrics (2026-12-13, Rehearsal, 10 q per category):** text 53/60, +146, p50 0.95 s, max 14.3 s
+  (`data/runs/20261213-140023_live_1e107e`); voice 47/60, +128, p50 2.4 s, max 43.9 s (`…141429_live_216550`).
+  0 late, 0 errors. Details: `docs/reports/session_2026-12-13_65641244.md`.
 - Model-written code runs through `mtq.pytool.run_python`: Markdown fences are stripped, imports are
   whitelisted, file/OS/network builtins are refused, and it runs in a `python -I` subprocess with a
   timeout. This is a guard, not a sandbox.

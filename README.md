@@ -47,18 +47,21 @@ through an SSH tunnel.
 `qwen3.5:9b` also runs the math and RAG experts, so it is always loaded. All models are ≤ 14.0B real
 parameters (checked with Ollama `/api/show`; `qwen3:14b` and `phi4:14b` are 14.7–14.8B and not used).
 
-### Results of the current system (2026-11-29)
+### Results of the current system
 
-| Run | n | Correct | Score | Time per question (p50 / max) | Late |
-|---|---|---|---|---|---|
-| Live Rehearsal, text (3 models) | 30 | 28 | +70 | 1.08 s / 22 s | 0 |
-| Live Rehearsal, voice (2 models + Whisper) | 30 | 26 | +84 | 1.8 s / 23 s | 0 |
-| Offline text, whole question store (3 models) | 801 | 0.977 of 614 with a known answer | ≈ +1770 | 1.07 s / 28 s | 0 |
-| Offline voice, 120 questions spoken by Kokoro TTS | 120 | 105 | ≈ +294 | 1.5 s / 37 s | 0 |
+| Run | Date | n | Correct | Score | Time per question (p50 / max) | Late |
+|---|---|---|---|---|---|---|
+| **Live Rehearsal, text** (3 models) | 2026-12-13 | 60 | 53 (0.883) | **+146** | 0.95 s / 14.3 s | 0 |
+| **Live Rehearsal, voice** (2 models + Whisper) | 2026-12-13 | 60 | 47 (0.783) | **+128** | 2.4 s / 43.9 s | 0 |
+| Live Rehearsal, text | 2026-11-29 | 30 | 28 | +70 | 1.08 s / 22 s | 0 |
+| Live Rehearsal, voice | 2026-11-29 | 30 | 26 | +84 | 1.8 s / 23 s | 0 |
+| Offline text, whole question store (3 models) | 2026-11-29 | 801 | 0.977 of 614 with a known answer | ≈ +1770 | 1.07 s / 28 s | 0 |
+| Offline voice, 120 questions spoken by Kokoro TTS | 2026-11-29 | 120 | 105 | ≈ +294 | 1.5 s / 37 s | 0 |
 
+Per category and run ids: [docs/reports/session_2026-12-13_65641244.md](docs/reports/session_2026-12-13_65641244.md).
 Offline scores are estimates (points of the known difficulty, else 3; −1 for wrong). The offline sets are
 biased towards questions our own earlier systems answered correctly (that is how answers become known),
-so offline accuracy is optimistic. Live samples of 30 are small.
+so offline accuracy is optimistic. Live samples of 60 per mode are still small.
 
 ## Repository layout
 
@@ -110,16 +113,21 @@ with it, ~10 without), and `VAST_API_KEY` for the GPU host.
 # 1. GPU host (costs money while it exists; destroy it when done)
 python scripts/vast.py up --yes --disk 50 --models qwen3.5:9b ministral-3:14b gemma4:12b
 python scripts/vast.py tunnel            # keep open: Ollama on :11434, ASR on :11500
+#    Ollama runs with flash attention + 8-bit KV cache (set by vast.py): without them the 3 models don't fit and
+#    Ollama silently moves qwen3.5 to the CPU. Check: all 3 listed and qwen3.5 size_vram == size
+curl -s localhost:11434/api/ps
 
-# 2a. text mode (3-model ensemble)
+# 2a. text mode (3-model ensemble; the ASR server must NOT be running)
 python scripts/play.py --mode text --model qwen3.5:9b --letter-mode ensemble \
     --ensemble "qwen3.5:9b:v2,ministral-3:14b:v3,gemma4:12b:v3" --escalate --per-category 5
 
 # 2b. voice mode (2-model ensemble + Whisper resident on the GPU)
+python scripts/vast.py ssh "curl -s localhost:11434/api/generate -d '{\"model\":\"ministral-3:14b\",\"keep_alive\":0}'"
 python scripts/vast.py asr --asr-resident
 python scripts/play.py --mode voice --model qwen3.5:9b --letter-mode ensemble \
     --ensemble "qwen3.5:9b:v2,gemma4:12b:v3" --escalate --per-category 5 --margin 3
-#    back to text mode: stop the ASR server first (it holds ~1.5 GB of VRAM), or restart it without --asr-resident
+#    back to text mode: stop the ASR server (it holds ~1.5 GB of VRAM):
+python scripts/vast.py ssh "for p in \$(pgrep -x python); do grep -qa asr_server /proc/\$p/cmdline && kill \$p; done"
 
 # offline evaluation (no quiz server)
 python scripts/agent/eval_offline.py --model qwen3.5:9b --letter-mode ensemble --escalate      # text, question store

@@ -39,7 +39,11 @@ API = "https://console.vast.ai/api/v0"
 STATE = DATA_DIR / "vast_instance.json"
 KEY = Path(os.path.expanduser("~/.ssh/vast_mtq"))
 IMAGE = "ollama/ollama:latest"
-ONSTART = "export OLLAMA_KEEP_ALIVE=2h OLLAMA_HOST=127.0.0.1:11434; nohup ollama serve > /root/ollama.log 2>&1 &"
+# Flash attention + 8-bit KV cache: with Ollama 0.40.22 the 3-model ensemble no longer fits in 24 GB with an f16
+# KV cache (gemma4 takes ~10 GB) and Ollama silently moved qwen3.5 to the CPU (4 tok/s, math expert timed out).
+# With these two settings all three stay loaded (qwen3.5 fully on the GPU, ~99 tok/s).
+ONSTART = ("export OLLAMA_KEEP_ALIVE=2h OLLAMA_HOST=127.0.0.1:11434 OLLAMA_FLASH_ATTENTION=1 OLLAMA_KV_CACHE_TYPE=q8_0; "
+           "nohup ollama serve > /root/ollama.log 2>&1 &")
 EU = {"AT", "BE", "BG", "CH", "CZ", "DE", "DK", "EE", "ES", "FI", "FR", "GB", "GR", "HR", "HU", "IE", "IT", "LT",
       "LU", "LV", "NL", "NO", "PL", "PT", "RO", "SE", "SI", "SK"}
 
@@ -259,7 +263,9 @@ LIBS=$(/root/asr/bin/python -c 'import os, nvidia.cublas.lib as a, nvidia.cudnn.
 asr_pids() { for p in $(pgrep -x python || true); do grep -qa asr_server /proc/$p/cmdline 2>/dev/null && echo $p; done; }
 for p in $(asr_pids); do kill $p; done
 for i in $(seq 1 20); do [ -z "$(asr_pids)" ] && break; sleep 0.5; done
-cd /root && LD_LIBRARY_PATH=$LIBS nohup /root/asr/bin/python asr_server.py --model {model} --port {port} {extra} > /root/asr.log 2>&1 < /dev/null &
+cd /root
+# not "cd /root && cmd &": that backgrounds a subshell which keeps the SSH output open (the call never returns)
+LD_LIBRARY_PATH=$LIBS setsid nohup /root/asr/bin/python asr_server.py --model {model} --port {port} {extra} > /root/asr.log 2>&1 < /dev/null & disown
 echo $! > /root/asr.pid
 for i in $(seq 1 180); do grep -q -E '^ready|no device worked' /root/asr.log && break; sleep 2; done
 tail -3 /root/asr.log
