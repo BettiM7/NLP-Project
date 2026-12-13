@@ -1,7 +1,6 @@
-"""Run local Ollama predictions against recorded rehearsal questions.
+"""Evaluate recorded questions using explicit recorded correct/wrong outcomes.
 
-The answered dataset supplies a proposed correct option without a server outcome.
-Such labels are treated as reference answers, not independently verified truth.
+Proposed answers without an outcome never become ground truth automatically.
 """
 
 import json
@@ -9,6 +8,8 @@ import time
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
+
+from mtq.solving import answer_schema, build_prompt, validate_choice
 
 
 def load_questions(path: str | Path) -> list[dict]:
@@ -22,24 +23,32 @@ def load_questions(path: str | Path) -> list[dict]:
                 raise ValueError(f"Line {line_number}: only text questions are supported")
             key = (row["round_id"], row["question_id"])
             options = {option["id"]: option["text"] for option in row["options"]}
+            if len(row['options']) != 4 or set(options) != {0, 1, 2, 3} or len(set(options.values())) != 4:
+                raise ValueError(f'Line {line_number}: expected four distinct options with ids 0-3')
             if key not in questions:
                 questions[key] = {**row, "evidence": {}}
             question = questions[key]
             if question["text"] != row["text"]:
                 raise ValueError(f"Line {line_number}: conflicting question text for {key}")
+            if {o['text'] for o in question['options']} != set(options.values()):
+                raise ValueError(f'Line {line_number}: conflicting option texts for {key}')
             answer = row.get("answer")
-            if answer and answer.get("outcome", "correct") in {"correct", "wrong"}:
+            if answer and answer.get("outcome") in {"correct", "wrong"}:
                 option_id = answer["option_id"]
                 option_text = answer.get("option_text")
                 if option_text is None:
                     option_text = options[option_id]
                 if options.get(option_id) != option_text:
                     raise ValueError(f"Line {line_number}: answer does not match its option")
-                outcome = answer.get("outcome", "correct")
+                outcome = answer["outcome"]
                 previous = question["evidence"].get(option_text)
                 if previous is not None and previous != outcome:
                     raise ValueError(f"Line {line_number}: conflicting answer evidence for {key}")
                 question["evidence"][option_text] = outcome
+                if list(question['evidence'].values()).count('correct') > 1:
+                    raise ValueError(f'Line {line_number}: multiple recorded correct options for {key}')
+                if list(question['evidence'].values()).count('wrong') == 4:
+                    raise ValueError(f'Line {line_number}: all four options recorded wrong for {key}')
     return list(questions.values())
 
 
@@ -60,7 +69,7 @@ def assess(question: dict, choice: int) -> str:
 def run_local_test(client, questions: list[dict], limit: int | None = None, *, network_margin: float = 1.0, trace_path: str | Path | None = None) -> dict:
     """Evaluate recorded questions and optionally save an incremental JSON trace.
 
-    Outcomes compare with supplied labels, not verified server answers. A timeout
+    Outcomes compare with explicit recorded outcomes. A timeout
     or request error ends the run so an overlapping inference is not started.
     """
     if limit is not None and limit < 1:
@@ -68,8 +77,10 @@ def run_local_test(client, questions: list[dict], limit: int | None = None, *, n
     if network_margin < 0:
         raise ValueError("network_margin must not be negative")
     report = {
-        "model": client.model,
+            "model": client.model,
         "think": client.think,
+        "generation_options": getattr(client, 'options', {}),
+        "label_policy": 'explicit_recorded_outcomes_only',
         "started_at": datetime.now(timezone.utc).isoformat(),
         "network_margin_seconds": network_margin,
         "requested_questions": len(questions) if limit is None else min(limit, len(questions)),
@@ -87,6 +98,8 @@ def run_local_test(client, questions: list[dict], limit: int | None = None, *, n
             "timeout": counts["timeout"], "error": counts["error"],
             "assessed": assessed,
             "accuracy_on_assessed": counts["correct"] / assessed if assessed else None,
+            "assessment_coverage": assessed / len(report['questions']) if report['questions'] else None,
+            "correct_fraction_of_attempts": counts['correct'] / len(report['questions']) if report['questions'] else None,
             "total_elapsed_seconds": round(sum(q["elapsed_seconds"] for q in report["questions"]), 3),
         }
         if trace_path is not None:
@@ -97,22 +110,12 @@ def run_local_test(client, questions: list[dict], limit: int | None = None, *, n
     save_report()
     for question in questions[:limit]:
         options = question["options"]
-        prompt = (
-            "Answer the multiple-choice question. Return only a JSON object "
-            'with one integer field named "option_id".\n\nQuestion: '
-            + question["text"] + "\nOptions:\n"
-            + "\n".join(f'{option["id"]}: {option["text"]}' for option in options)
-        )
+        prompt = build_prompt(question)
         time_limit = question["time_limit_ms"] / 1000
         budget = min(30.0, time_limit) - network_margin
         if budget <= 0:
             raise ValueError("network margin must be smaller than the question time limit")
-        schema = {
-            "type": "object",
-            "properties": {"option_id": {"type": "integer", "enum": [option["id"] for option in options]}},
-            "required": ["option_id"],
-            "additionalProperties": False,
-        }
+        schema = answer_schema(question)
         started = time.monotonic()
         raw = None
         choice = None
@@ -124,12 +127,7 @@ def run_local_test(client, questions: list[dict], limit: int | None = None, *, n
                 outcome, error = "timeout", "Response exceeded the inference budget."
             else:
                 try:
-                    parsed = json.loads(raw)
-                    if not isinstance(parsed, dict) or set(parsed) != {"option_id"}:
-                        raise ValueError("response must contain only option_id")
-                    choice = parsed["option_id"]
-                    if type(choice) is not int:
-                        raise ValueError("option_id must be an integer")
+                    choice = validate_choice(raw, question)
                     outcome = assess(question, choice)
                     if outcome == "wrong":
                         error = "Selected option differs from the reference or is recorded as wrong."
@@ -148,6 +146,8 @@ def run_local_test(client, questions: list[dict], limit: int | None = None, *, n
         reference = [option for option in options if question["evidence"].get(option["text"]) == "correct"]
         report["questions"].append({
             "question_id": question["question_id"], "category": question["category"],
+            "prompt": prompt, "format_schema": schema,
+            "generation_metadata": getattr(client, 'last_metadata', {}),
             "option_id": choice, "reference_option_id": reference[0]["id"] if len(reference) == 1 else None,
             "outcome": outcome, "correct": True if outcome == "correct" else False if outcome == "wrong" else None,
             "error": error, "elapsed_seconds": round(elapsed, 3),

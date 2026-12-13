@@ -22,3 +22,6 @@ dist/
 
 # Generated local test traces
 local_test_results/
+local_models/
+local_corpus/
+local_audio/
