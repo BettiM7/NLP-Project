@@ -1,0 +1,57 @@
+% Compile twice with pdflatex MTQ_Report.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=23mm,top=21mm,bottom=23mm]{geometry}
+\usepackage{microtype,xcolor,fancyhdr,titlesec,hyperref}
+\definecolor{ink}{HTML}{19232E}
+\definecolor{blue}{HTML}{2454C6}
+\definecolor{teal}{HTML}{00766E}
+\hypersetup{colorlinks=true,urlcolor=teal,pdftitle={The Million Token Question - Project report},pdfauthor={Michelangelo Bettini, Mehmet Fatih Tekin, Andrii Zhuravlov}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.07}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\sffamily USI\quad Natural Language Processing 2026}
+\fancyfoot[R]{\small\sffamily Project report\quad\textcolor{blue}{\thepage}}
+\titleformat{\section}{\sffamily\bfseries\Large}{\textcolor{blue}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{12pt}{3pt}
+\newcommand{\file}[1]{{\small\ttfamily #1}}
+\newcommand{\branch}[2]{\href{https://github.com/BettiM7/NLP-Project/tree/#1}{\textsf{\textbf{#2}}}}
+\newcommand{\topic}[1]{\textsf{\textbf{#1}}}
+\begin{document}
+\color{ink}
+{\sffamily\bfseries\fontsize{26}{30}\selectfont The Million Token Question\par}
+{\sffamily Michelangelo Bettini, Mehmet Fatih Tekin and Andrii Zhuravlov\par}
+
+\section{Overall objective}
+The goal was to maximise the team’s score on a live multiple-choice quiz spanning six categories. Each question offers four options. The server allows 30 seconds for text and 60 seconds for voice, including audio download, transcription and answer submission. A correct answer earns one, three or five points depending on difficulty. A wrong answer costs one point, while a skipped or late answer earns zero. With one 24\,GB GPU and a limit of 14 billion parameters per language model, the team explored when an open-weight model could answer directly and when an extra check justified its cost.
+
+\section{Architecture}
+The repository contains three implementations on separate Git branches. Each keeps reusable Python code in \file{src/mtq/} and tests in \file{tests/}. The quiz client requests one question at a time. For voice questions, the system transcribes five WAV files, one for the question and one per option. The solver then receives text in either mode. Because the server shuffles the choices, the client must submit the option ID from the current question.
+
+\branch{mike}{Michelangelo’s branch (mike).} The entry point, \file{main.ipynb}, selects a strategy from \file{strategies/}. The live runner in \file{live.py} and the offline evaluator in \file{local\_test.py} call the same prediction interface. The final strategy, \file{strategies/ensemble.py}, combines model scores and votes. A separate process in \file{program\_worker.py} runs generated Python under time and import restrictions. For voice, Parakeet TDT 0.6B v2 transcribes the clips and Ministral corrects individual words.
+
+\branch{fatih}{Fatih’s branch (fatih).} The script \file{scripts/run\_final\_quiz.py} connects the quiz client to the text and speech pipelines. The module \file{checked\_hybrid.py} coordinates the maths solver, two model calls and optional retrieval. The retriever in \file{selective\_v4.py} searches a fixed index under \file{local\_corpus/}. If retrieval fails, \file{reliable\_hybrid.py} can keep a valid answer that both calls selected before the deadline.
+
+\branch{andrii/text}{Andrii’s branch (andrii/text).} The runner in \file{scripts/play.py} reserves time for submission. The \file{System} class in \file{system.py} uses \file{router.py} to select an expert. The modules \file{math\_expert.py} and \file{escalation.py} handle calculations and optional Wikipedia searches. For each question, \file{tracing.py} records model calls, tool outputs, timings and the server verdict under \file{data/runs/}.
+
+\newpage
+\section{Approach}
+\topic{Michelangelo used the gap between the two highest probabilities.}
+Elephant-1 scores all four choices in one vLLM call. A gap of at least 0.60 ends the search. Otherwise, the category determines which checks run in parallel for up to 14 seconds. Averaging four option orders reduces sensitivity to position. On the \href{https://github.com/BettiM7/NLP-Project/blob/mike/README.md}{validation set}, rotations broke seven correct entertainment answers and fixed only one, so entertainment keeps the original answer. Science and nature uses rotations alone. The other categories add three Ministral 3 14B votes. University questions give those votes double weight and allow two Python programs. Only calculations matching one option count. A different answer must lead by at least 0.10 after log-linear pooling to replace Elephant’s averaged choice.
+
+\topic{Fatih used one language model with two prompts.}
+A verified calculation can settle a question immediately. Otherwise, Qwen3.5 9B drafts an answer and then checks every option without seeing the draft. This avoids loading a second language model. Disagreement or a request for evidence triggers a local search combining keyword matches with Nomic embeddings. Qwen reviews up to five passages. The fixed index keeps retrieval independent of network delays, but its coverage limits which claims the system can verify. For voice, Whisper small.en runs on the CPU and retries suspect clips once.
+
+\topic{Andrii routed questions by category and content.}
+For university questions and mathematical expressions, Qwen3.5 9B can run Python before scoring the options. For other text questions, Qwen, Gemma 4 12B and Ministral 3 14B average their probabilities. In four Wikipedia-based categories, disagreement triggers a search. Qwen reads the four highest-ranked passages according to BM25. The system gives the new scores and the ensemble average equal weight. This saves retrieval time on unanimous answers. In voice mode, removing Ministral leaves room for Whisper large-v3-turbo on the GPU.
+
+\section{Future improvements}
+A useful next experiment would replay the same held-out questions through all three systems. The Competition runs used different questions, so their scores cannot isolate the effect of each design choice. A paired evaluation could count how often each extra check corrects an answer, changes a correct answer to a wrong one, or consumes the remaining time.
+
+A second experiment could test when agreement is misleading. In a \href{https://github.com/BettiM7/NLP-Project/blob/fatih/docs/dec13-live-candidate.md}{40-question rehearsal}, both Qwen calls agreed on all four wrong text answers. Testing retrieval on a sample of unanimous decisions could reveal which categories benefit from checking an external source.
+
+Finally, comparing each voice recording with a manually verified transcript would help separate recognition errors from reasoning errors. Short options, proper names and spoken formulas would be useful starting points.
+\end{document}
