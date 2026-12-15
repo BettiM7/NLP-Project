@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mtq/questions.schema.json",
+  "title": "Question store line (data/questions/questions.jsonl)",
+  "description": "One JSON object per line = one unique quiz question with all its servings. See docs/question_store.md.",
+  "type": "object",
+  "required": ["qkey", "category", "mode", "text", "options", "first_seen", "last_seen", "servings", "answer"],
+  "properties": {
+    "qkey": {"type": "string", "description": "16 hex chars of sha1(normalised text + sorted normalised options), or 'voice:<served_id>' for untranscribed voice questions"},
+    "category": {"type": "string", "enum": ["high_school_science", "university_knowledge", "science_nature", "ancient_history", "entertainment", "philosophy_psychology"]},
+    "mode": {"type": "string", "enum": ["text", "voice"]},
+    "text": {"type": ["string", "null"]},
+    "options": {"type": "array", "items": {"type": ["string", "null"]}, "minItems": 2, "maxItems": 4, "description": "option texts in the order of the first serving; refer to options by text"},
+    "first_seen": {"type": ["string", "null"], "description": "ISO-8601 UTC"},
+    "last_seen": {"type": ["string", "null"], "description": "ISO-8601 UTC"},
+    "servings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["ts", "source", "run_id", "served_id", "round_id", "chosen_text", "outcome", "points"],
+        "properties": {
+          "ts": {"type": ["string", "null"]},
+          "source": {"type": "string", "description": "harvest:skip | harvest:probe | live | team:<name>:<file>"},
+          "run_id": {"type": ["string", "null"], "description": "data/runs/<run_id>/ with the full trace"},
+          "served_id": {"type": ["integer", "null"]},
+          "round_id": {"type": ["integer", "null"]},
+          "chosen_text": {"type": ["string", "null"]},
+          "outcome": {"type": ["string", "null"], "enum": ["correct", "wrong", "late", "skipped", null]},
+          "points": {"type": ["integer", "null"], "description": "+1/+3/+5 correct (easy/medium/hard), -1 wrong"},
+          "audio": {"type": "object", "description": "voice mode: paths of the recordings"}
+        }
+      }
+    },
+    "reviews": {
+      "type": "array",
+      "description": "optional: manual answer reviews from imported team logs; never used to derive `answer`",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source": {"type": "string"},
+          "status": {"type": "string", "description": "curated | unresolved | claimed (marked correct by hand, no server points)"},
+          "text": {"type": ["string", "null"], "description": "option the reviewer believes is correct"},
+          "note": {"type": ["string", "null"]},
+          "url": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "answer": {
+      "type": "object",
+      "description": "DERIVED from servings on every save (mtq.questions.annotate_answer); do not edit",
+      "required": ["status", "text", "points", "wrong"],
+      "properties": {
+        "status": {"type": "string", "enum": ["server_correct", "deduced", "conflict", "unknown"]},
+        "text": {"type": ["string", "null"]},
+        "points": {"type": ["integer", "null"]},
+        "wrong": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

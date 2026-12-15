@@ -1,0 +1,44 @@
+# Local credentials and environment
+.env
+.env.*
+!.env.example
+.venv/
+
+# Python and notebooks
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Local artifacts
+.DS_Store
+cookies.txt
+.idea/
+*.egg-info/
+build/
+dist/
+
+# Generated local test traces
+local_test_results/
+
+# --- andrii/text additions ---
+# data and generated files (harvested questions, labels and run logs ARE committed on purpose)
+data/audio/
+*.wav
+data/cache/
+data/kaggle/
+data/vast_instance.json
+artifacts/**/*.bin
+artifacts/**/*.safetensors
+
+# THE question store is shared separately (not via git): see docs/question_store.md
+data/questions/questions.jsonl
+data/questions/*.tmp
+# derived copies of the question store (answers included): rebuilt locally, never committed
+data/labels/
+data/eval/*.jsonl
+data/questions/legacy/
+# share bundles of the question store (contain questions.jsonl)
+data/*.zip

@@ -1,0 +1,64 @@
+{
+ "n": 120,
+ "correct": 113,
+ "accuracy": 0.942,
+ "score_est": 334.0,
+ "late": 0,
+ "wer_q": 0.0,
+ "wer_o": 0.0,
+ "time_p50": 0.33,
+ "time_p95": 13.08,
+ "time_max": 28.41,
+ "per_category": {
+  "ancient_history": {
+   "correct": 18,
+   "n": 20,
+   "score_est": 56.0
+  },
+  "entertainment": {
+   "correct": 18,
+   "n": 20,
+   "score_est": 56.0
+  },
+  "high_school_science": {
+   "correct": 19,
+   "n": 20,
+   "score_est": 32.0
+  },
+  "philosophy_psychology": {
+   "correct": 20,
+   "n": 20,
+   "score_est": 60.0
+  },
+  "science_nature": {
+   "correct": 18,
+   "n": 20,
+   "score_est": 56.0
+  },
+  "university_knowledge": {
+   "correct": 20,
+   "n": 20,
+   "score_est": 74.0
+  }
+ },
+ "config": {
+  "n": null,
+  "seed": 0,
+  "audio_dir": "data/audio/kokoro",
+  "model": "qwen3.5:9b",
+  "letter_mode": "ensemble",
+  "ensemble": "qwen3.5:9b:v2,gemma4:12b:v3",
+  "escalate": true,
+  "no_rag": false,
+  "no_asr": true,
+  "asr_fix": null,
+  "asr_url": "http://localhost:11500",
+  "asr_beam": 5,
+  "asr_evict": "gemma4:12b",
+  "asr_option_context": false,
+  "deadline": 60.0,
+  "margin": 3.0,
+  "tag": "text_pair"
+ },
+ "run": "20261129-191057_offline_voice_480023"
+}

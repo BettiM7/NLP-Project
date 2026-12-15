@@ -1,0 +1,4199 @@
+{
+  "model": "elephant-4bit",
+  "think": false,
+  "architecture": "elephant_tools",
+  "architecture_sha256": "c97d93cb21446639ec29677bf83a7b6bd06f5b7590faf9aa8ba14d980b789e1f",
+  "architecture_config": {
+    "model": "elephant-4bit",
+    "think": false,
+    "backend": "vLLM /v1/systemone",
+    "fallback": {
+      "model": "ministral-3:14b",
+      "think": false,
+      "tools": [
+        "calculator",
+        "symbolic",
+        "units"
+      ],
+      "selection_timeout_seconds": 8,
+      "review_timeout_seconds": 5,
+      "argument_retries": 1,
+      "retry_timeout_seconds": 4,
+      "direct_override_check_seconds": 5,
+      "passage_index": "/Users/mike/Documents/USI/3rd_semester/NLP/Project/NLP_code/local_test/wikipedia.sqlite3"
+    },
+    "decision_margin": 0.15
+  },
+  "started_at": "2026-11-23T15:24:58.678424+00:00",
+  "network_margin_seconds": 1.0,
+  "requested_questions": 128,
+  "questions": [
+    {
+      "question_id": 91,
+      "category": "high_school_science",
+      "option_id": 1,
+      "reference_option_id": 1,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 1.202,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.007500764919189613, \"B\": 0.982406275168295, \"C\": 0.0025921949933257076, \"D\": 0.007500764919189613}, \"confidence\": 0.8193635548784228}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.9749055102491054,
+        "elephant_probabilities": {
+          "0": 0.007500764919189613,
+          "1": 0.982406275168295,
+          "2": 0.0025921949933257076,
+          "3": 0.007500764919189613
+        },
+        "elephant_label_mass": 0.8340373790243334,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 92,
+      "category": "university_knowledge",
+      "option_id": 0,
+      "reference_option_id": 0,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 7.388,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.14847624912470192, \"B\": 0.31432422186358155, \"C\": 0.3791473845375637, \"D\": 0.15805214447415286}, \"confidence\": 0.08471808112384731}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.06482316267398214,
+        "elephant_probabilities": {
+          "0": 0.14847624912470192,
+          "1": 0.31432422186358155,
+          "2": 0.3791473845375637,
+          "3": 0.15805214447415286
+        },
+        "elephant_label_mass": 0.22344366486182088,
+        "fallback_status": "used",
+        "fallback_option_id": 0,
+        "answer_changed": true,
+        "fallback_raw_response": "{\"option_id\": 0}",
+        "tools": {
+          "stage": "complete",
+          "tool": "calculator",
+          "stage_seconds": {
+            "selection": 5.214,
+            "execution": 0.0,
+            "review": 1.469
+          },
+          "request": {
+            "tool": "calculator",
+            "option_id": null,
+            "expression": "log(20/50)/log(45/50)*9",
+            "operation": "evaluate",
+            "variable": "",
+            "source": "",
+            "target": "",
+            "entity": "",
+            "relation": ""
+          },
+          "result": 78.27046531975499
+        }
+      },
+      "elephant_outcome": "wrong",
+      "fallback_outcome": "correct"
+    },
+    {
+      "question_id": 93,
+      "category": "science_nature",
+      "option_id": 1,
+      "reference_option_id": 1,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.671,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.002038893237460765, \"B\": 0.9921824638152702, \"C\": 0.0023103687179970795, \"D\": 0.0034682742292719594}, \"confidence\": 0.8913543540036172}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.9887141895859982,
+        "elephant_probabilities": {
+          "0": 0.002038893237460765,
+          "1": 0.9921824638152702,
+          "2": 0.0023103687179970795,
+          "3": 0.0034682742292719594
+        },
+        "elephant_label_mass": 0.8983774522440806,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 94,
+      "category": "ancient_history",
+      "option_id": 2,
+      "reference_option_id": 2,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.661,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.001983900142657073, \"B\": 0.0007073813804051503, \"C\": 0.9960672254910108, \"D\": 0.0012414929859270636}, \"confidence\": 0.899616492534406}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.9940833253483538,
+        "elephant_probabilities": {
+          "0": 0.001983900142657073,
+          "1": 0.0007073813804051503,
+          "2": 0.9960672254910108,
+          "3": 0.0012414929859270636
+        },
+        "elephant_label_mass": 0.9031684503934366,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 95,
+      "category": "entertainment",
+      "option_id": 0,
+      "reference_option_id": 0,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.658,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.9852511410302489, \"B\": 0.0020246491477467956, \"C\": 0.010282016775527753, \"D\": 0.002442193046476593}, \"confidence\": 0.8422865500613671}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.9749691242547212,
+        "elephant_probabilities": {
+          "0": 0.9852511410302489,
+          "1": 0.0020246491477467956,
+          "2": 0.010282016775527753,
+          "3": 0.002442193046476593
+        },
+        "elephant_label_mass": 0.8548952799796935,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 96,
+      "category": "philosophy_psychology",
+      "option_id": 3,
+      "reference_option_id": 3,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.74,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.1772709440725082, \"B\": 0.017012175943084504, \"C\": 0.05937832849404677, \"D\": 0.7463385514903605}, \"confidence\": 0.32766386362052685}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.5690676074178523,
+        "elephant_probabilities": {
+          "0": 0.1772709440725082,
+          "1": 0.017012175943084504,
+          "2": 0.05937832849404677,
+          "3": 0.7463385514903605
+        },
+        "elephant_label_mass": 0.4390284582864119,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 97,
+      "category": "high_school_science",
+      "option_id": 3,
+      "reference_option_id": 3,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.657,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.0010931553975697377, \"B\": 0.0007513139848021635, \"C\": 0.004323513467463059, \"D\": 0.9938320171501651}, \"confidence\": 0.9024605359493217}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.989508503682702,
+        "elephant_probabilities": {
+          "0": 0.0010931553975697377,
+          "1": 0.0007513139848021635,
+          "2": 0.004323513467463059,
+          "3": 0.9938320171501651
+        },
+        "elephant_label_mass": 0.9080614433585537,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 98,
+      "category": "university_knowledge",
+      "option_id": 1,
+      "reference_option_id": 1,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.699,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.0018042907011514844, \"B\": 0.9643146201445524, \"C\": 0.0028832483308283098, \"D\": 0.0309978408234678}, \"confidence\": 0.7961162046848455}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.9333167793210846,
+        "elephant_probabilities": {
+          "0": 0.0018042907011514844,
+          "1": 0.9643146201445524,
+          "2": 0.0028832483308283098,
+          "3": 0.0309978408234678
+        },
+        "elephant_label_mass": 0.8255772421717575,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 99,
+      "category": "science_nature",
+      "option_id": 1,
+      "reference_option_id": 1,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.736,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.0009683414273459772, \"B\": 0.9975768982682314, \"C\": 0.0003912453040240674, \"D\": 0.001063515000398557}, \"confidence\": 0.938000195467219}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.9965133832678328,
+        "elephant_probabilities": {
+          "0": 0.0009683414273459772,
+          "1": 0.9975768982682314,
+          "2": 0.0003912453040240674,
+          "3": 0.001063515000398557
+        },
+        "elephant_label_mass": 0.940278586137634,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 100,
+      "category": "ancient_history",
+      "option_id": 3,
+      "reference_option_id": 2,
+      "outcome": "wrong",
+      "correct": false,
+      "error": "Selected option differs from the reference or is recorded as wrong.",
+      "elapsed_seconds": 0.657,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.04172821650952272, \"B\": 0.025309442688152422, \"C\": 0.33863659962074183, \"D\": 0.594325741181583}, \"confidence\": 0.2074671967744966}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.25568914156084116,
+        "elephant_probabilities": {
+          "0": 0.04172821650952272,
+          "1": 0.025309442688152422,
+          "2": 0.33863659962074183,
+          "3": 0.594325741181583
+        },
+        "elephant_label_mass": 0.34907994454695784,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "wrong"
+    },
+    {
+      "question_id": 101,
+      "category": "entertainment",
+      "option_id": 2,
+      "reference_option_id": 2,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.691,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.04160379411038705, \"B\": 0.019047604920012593, \"C\": 0.9177648369198601, \"D\": 0.02158376404974034}, \"confidence\": 0.38791086252246415}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.876161042809473,
+        "elephant_probabilities": {
+          "0": 0.04160379411038705,
+          "1": 0.019047604920012593,
+          "2": 0.9177648369198601,
+          "3": 0.02158376404974034
+        },
+        "elephant_label_mass": 0.4226691271201283,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 102,
+      "category": "philosophy_psychology",
+      "option_id": 1,
+      "reference_option_id": 1,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.748,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.004803995534629658, \"B\": 0.9745228724265408, \"C\": 0.002824123284623949, \"D\": 0.01784900875420553}, \"confidence\": 0.8274000716349705}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.9566738636723353,
+        "elephant_probabilities": {
+          "0": 0.004803995534629658,
+          "1": 0.9745228724265408,
+          "2": 0.002824123284623949,
+          "3": 0.01784900875420553
+        },
+        "elephant_label_mass": 0.8490309412387237,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 103,
+      "category": "high_school_science",
+      "option_id": 2,
+      "reference_option_id": 3,
+      "outcome": "wrong",
+      "correct": false,
+      "error": "Selected option differs from the reference or is recorded as wrong.",
+      "elapsed_seconds": 4.409,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.03841588689031793, \"B\": 0.014132415001315499, \"C\": 0.5471489643950086, \"D\": 0.40030273371335795}, \"confidence\": 0.249519570989953}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.14684623068165065,
+        "elephant_probabilities": {
+          "0": 0.03841588689031793,
+          "1": 0.014132415001315499,
+          "2": 0.5471489643950086,
+          "3": 0.40030273371335795
+        },
+        "elephant_label_mass": 0.4560359010563984,
+        "fallback_status": "used",
+        "fallback_option_id": 2,
+        "answer_changed": false,
+        "fallback_raw_response": "{\n  \"tool\": \"none\",\n  \"option_id\": 2,\n  \"expression\": \"\",\n  \"operation\": \"\",\n  \"variable\": \"\",\n  \"source\": \"\",\n  \"target\": \"\",\n  \"entity\": \"\",\n  \"relation\": \"\"\n}",
+        "tools": {
+          "stage": "complete",
+          "tool": "none",
+          "stage_seconds": {
+            "selection": 3.753
+          },
+          "request": {
+            "tool": "none",
+            "option_id": 2,
+            "expression": "",
+            "operation": "",
+            "variable": "",
+            "source": "",
+            "target": "",
+            "entity": "",
+            "relation": ""
+          }
+        }
+      },
+      "elephant_outcome": "wrong",
+      "fallback_outcome": "wrong"
+    },
+    {
+      "question_id": 104,
+      "category": "university_knowledge",
+      "option_id": 1,
+      "reference_option_id": 1,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 1.436,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.08350402680274042, \"B\": 0.6568100476313778, \"C\": 0.018059012287462036, \"D\": 0.2416269132784197}, \"confidence\": 0.24304681735524872}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.41518313435295817,
+        "elephant_probabilities": {
+          "0": 0.08350402680274042,
+          "1": 0.6568100476313778,
+          "2": 0.018059012287462036,
+          "3": 0.2416269132784197
+        },
+        "elephant_label_mass": 0.3700412596179621,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 105,
+      "category": "science_nature",
+      "option_id": 1,
+      "reference_option_id": 1,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 4.503,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.03000634939835572, \"B\": 0.46937827782680974, \"C\": 0.11148711301503937, \"D\": 0.3891282597597951}, \"confidence\": 0.20137916288799868}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.08025001806701465,
+        "elephant_probabilities": {
+          "0": 0.03000634939835572,
+          "1": 0.46937827782680974,
+          "2": 0.11148711301503937,
+          "3": 0.3891282597597951
+        },
+        "elephant_label_mass": 0.42903383560988556,
+        "fallback_status": "used",
+        "fallback_option_id": 1,
+        "answer_changed": false,
+        "fallback_raw_response": "{\"tool\": \"none\", \"option_id\": 1, \"expression\": \"\", \"operation\": \"\", \"variable\": \"\", \"source\": \"\", \"target\": \"\", \"entity\": \"\", \"relation\": \"\"}",
+        "tools": {
+          "stage": "complete",
+          "tool": "none",
+          "stage_seconds": {
+            "selection": 3.83
+          },
+          "request": {
+            "tool": "none",
+            "option_id": 1,
+            "expression": "",
+            "operation": "",
+            "variable": "",
+            "source": "",
+            "target": "",
+            "entity": "",
+            "relation": ""
+          }
+        }
+      },
+      "elephant_outcome": "correct",
+      "fallback_outcome": "correct"
+    },
+    {
+      "question_id": 106,
+      "category": "ancient_history",
+      "option_id": 1,
+      "reference_option_id": 2,
+      "outcome": "wrong",
+      "correct": false,
+      "error": "Selected option differs from the reference or is recorded as wrong.",
+      "elapsed_seconds": 1.061,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.07198760475186201, \"B\": 0.5842003956361368, \"C\": 0.11503586484632009, \"D\": 0.22877613476568112}, \"confidence\": 0.19807028169131902}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.35542426087045564,
+        "elephant_probabilities": {
+          "0": 0.07198760475186201,
+          "1": 0.5842003956361368,
+          "2": 0.11503586484632009,
+          "3": 0.22877613476568112
+        },
+        "elephant_label_mass": 0.33904510022736284,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "wrong"
+    },
+    {
+      "question_id": 107,
+      "category": "entertainment",
+      "option_id": 3,
+      "reference_option_id": 0,
+      "outcome": "wrong",
+      "correct": false,
+      "error": "Selected option differs from the reference or is recorded as wrong.",
+      "elapsed_seconds": 0.691,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.14303352512219444, \"B\": 0.11857895720228702, \"C\": 0.05601273324126864, \"D\": 0.6823747844342498}, \"confidence\": 0.19657244413676853}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.5393412593120553,
+        "elephant_probabilities": {
+          "0": 0.14303352512219444,
+          "1": 0.11857895720228702,
+          "2": 0.05601273324126864,
+          "3": 0.6823747844342498
+        },
+        "elephant_label_mass": 0.28807108442575996,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "wrong"
+    },
+    {
+      "question_id": 108,
+      "category": "philosophy_psychology",
+      "option_id": 2,
+      "reference_option_id": 2,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.776,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.0006648207197502889, \"B\": 0.0005018330074903534, \"C\": 0.9965128939556043, \"D\": 0.002320452317155133}, \"confidence\": 0.9228399794107559}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.9941924416384491,
+        "elephant_probabilities": {
+          "0": 0.0006648207197502889,
+          "1": 0.0005018330074903534,
+          "2": 0.9965128939556043,
+          "3": 0.002320452317155133
+        },
+        "elephant_label_mass": 0.9260692811987533,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 109,
+      "category": "high_school_science",
+      "option_id": 0,
+      "reference_option_id": 0,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.751,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.9927692832913374, \"B\": 0.0011266495482874345, \"C\": 0.0021716738439825052, \"D\": 0.003932393316392612}, \"confidence\": 0.8929996177005676}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.9888368899749448,
+        "elephant_probabilities": {
+          "0": 0.9927692832913374,
+          "1": 0.0011266495482874345,
+          "2": 0.0021716738439825052,
+          "3": 0.003932393316392612
+        },
+        "elephant_label_mass": 0.899503673945267,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 110,
+      "category": "university_knowledge",
+      "option_id": 0,
+      "reference_option_id": 1,
+      "outcome": "wrong",
+      "correct": false,
+      "error": "Selected option differs from the reference or is recorded as wrong.",
+      "elapsed_seconds": 8.852,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.47597973542106914, \"B\": 0.32713576907666436, \"C\": 0.06051401809588607, \"D\": 0.13637047740638045}, \"confidence\": 0.10612171462224}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.14884396634440478,
+        "elephant_probabilities": {
+          "0": 0.47597973542106914,
+          "1": 0.32713576907666436,
+          "2": 0.06051401809588607,
+          "3": 0.13637047740638045
+        },
+        "elephant_label_mass": 0.22295427037111326,
+        "fallback_status": "timeout",
+        "fallback_option_id": null,
+        "answer_changed": false,
+        "tools": {
+          "stage": "retry",
+          "tool": "calculator",
+          "stage_seconds": {
+            "selection": 4.189,
+            "execution": 0.0,
+            "retry": 4.006
+          },
+          "request": {
+            "tool": "calculator",
+            "option_id": null,
+            "expression": "powmod(20, -8, 26)",
+            "operation": "modular power tower remainder",
+            "variable": "",
+            "source": "",
+            "target": "",
+            "entity": "",
+            "relation": ""
+          },
+          "attempts": [
+            {
+              "request": {
+                "tool": "calculator",
+                "option_id": null,
+                "expression": "powmod(20, -8, 26)",
+                "operation": "modular power tower remainder",
+                "variable": "",
+                "source": "",
+                "target": "",
+                "entity": "",
+                "relation": ""
+              },
+              "failure_reason": "Invalid powmod arguments"
+            }
+          ],
+          "elapsed_seconds": 8.194,
+          "failure_reason": "TimeoutError: Ollama exceeded the 4s generation budget"
+        }
+      },
+      "elephant_outcome": "wrong"
+    },
+    {
+      "question_id": 111,
+      "category": "science_nature",
+      "option_id": 1,
+      "reference_option_id": 1,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 1.672,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.0032481008887851343, \"B\": 0.9586923736998929, \"C\": 0.009109524218653688, \"D\": 0.02895000119266832}, \"confidence\": 0.7650027045477629}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.9297423725072246,
+        "elephant_probabilities": {
+          "0": 0.0032481008887851343,
+          "1": 0.9586923736998929,
+          "2": 0.009109524218653688,
+          "3": 0.02895000119266832
+        },
+        "elephant_label_mass": 0.797964733562424,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 112,
+      "category": "ancient_history",
+      "option_id": 2,
+      "reference_option_id": 2,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.657,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.2196461716292706, \"B\": 0.0072846411470254575, \"C\": 0.7666405139750138, \"D\": 0.0064286732486902596}, \"confidence\": 0.41831972186896865}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.5469943423457432,
+        "elephant_probabilities": {
+          "0": 0.2196461716292706,
+          "1": 0.0072846411470254575,
+          "2": 0.7666405139750138,
+          "3": 0.0064286732486902596
+        },
+        "elephant_label_mass": 0.5456530332580395,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 113,
+      "category": "entertainment",
+      "option_id": 3,
+      "reference_option_id": 3,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.659,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.10022163516081732, \"B\": 0.01023828459042653, \"C\": 0.05039460295474171, \"D\": 0.8391454772940145}, \"confidence\": 0.3951547715446869}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.7389238421331972,
+        "elephant_probabilities": {
+          "0": 0.10022163516081732,
+          "1": 0.01023828459042653,
+          "2": 0.05039460295474171,
+          "3": 0.8391454772940145
+        },
+        "elephant_label_mass": 0.47090138985070773,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 114,
+      "category": "philosophy_psychology",
+      "option_id": 1,
+      "reference_option_id": 1,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.737,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.0044412612790414975, \"B\": 0.9894889981426552, \"C\": 0.0034588577619422277, \"D\": 0.0026108828163610596}, \"confidence\": 0.8244311956975356}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.9850477368636137,
+        "elephant_probabilities": {
+          "0": 0.0044412612790414975,
+          "1": 0.9894889981426552,
+          "2": 0.0034588577619422277,
+          "3": 0.0026108828163610596
+        },
+        "elephant_label_mass": 0.8331888451969194,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 115,
+      "category": "high_school_science",
+      "option_id": 1,
+      "reference_option_id": 1,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.657,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.005200413913701596, \"B\": 0.9910234887418538, \"C\": 0.002783580980337949, \"D\": 0.0009925163641068102}, \"confidence\": 0.8197333043556695}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.9858230748281521,
+        "elephant_probabilities": {
+          "0": 0.005200413913701596,
+          "1": 0.9910234887418538,
+          "2": 0.002783580980337949,
+          "3": 0.0009925163641068102
+        },
+        "elephant_label_mass": 0.8271583001492282,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 116,
+      "category": "university_knowledge",
+      "option_id": 0,
+      "reference_option_id": 0,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.703,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.9285560086741573, \"B\": 0.05936059610700853, \"C\": 0.008288598365007815, \"D\": 0.0037947968538262333}, \"confidence\": 0.5933440033832451}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.8691954125671488,
+        "elephant_probabilities": {
+          "0": 0.9285560086741573,
+          "1": 0.05936059610700853,
+          "2": 0.008288598365007815,
+          "3": 0.0037947968538262333
+        },
+        "elephant_label_mass": 0.6389964610001866,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 117,
+      "category": "science_nature",
+      "option_id": 1,
+      "reference_option_id": 1,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.737,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.02078886720679378, \"B\": 0.9409761480284051, \"C\": 0.009819965537863904, \"D\": 0.028415019226937156}, \"confidence\": 0.739340278515754}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.912561128801468,
+        "elephant_probabilities": {
+          "0": 0.02078886720679378,
+          "1": 0.9409761480284051,
+          "2": 0.009819965537863904,
+          "3": 0.028415019226937156
+        },
+        "elephant_label_mass": 0.7857162799130119,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 118,
+      "category": "ancient_history",
+      "option_id": 1,
+      "reference_option_id": 1,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.661,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.0013507313340459421, \"B\": 0.9867298795435432, \"C\": 0.010961577182627061, \"D\": 0.0009578119397838925}, \"confidence\": 0.8683397185737091}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.9757683023609162,
+        "elephant_probabilities": {
+          "0": 0.0013507313340459421,
+          "1": 0.9867298795435432,
+          "2": 0.010961577182627061,
+          "3": 0.0009578119397838925
+        },
+        "elephant_label_mass": 0.8800176589112707,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 119,
+      "category": "entertainment",
+      "option_id": 2,
+      "reference_option_id": 2,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.682,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.09242348725189568, \"B\": 0.019987980889531184, \"C\": 0.8768897366544324, \"D\": 0.010698795204140738}, \"confidence\": 0.45763610484468414}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.7844662494025367,
+        "elephant_probabilities": {
+          "0": 0.09242348725189568,
+          "1": 0.019987980889531184,
+          "2": 0.8768897366544324,
+          "3": 0.010698795204140738
+        },
+        "elephant_label_mass": 0.5218855754780386,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 120,
+      "category": "philosophy_psychology",
+      "option_id": 3,
+      "reference_option_id": 3,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.746,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.000798177355111797, \"B\": 0.002458559337640188, \"C\": 0.004889429075956463, \"D\": 0.9918538342312916}, \"confidence\": 0.8932067144092272}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.9869644051553351,
+        "elephant_probabilities": {
+          "0": 0.000798177355111797,
+          "1": 0.002458559337640188,
+          "2": 0.004889429075956463,
+          "3": 0.9918538342312916
+        },
+        "elephant_label_mass": 0.900542684398132,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 121,
+      "category": "high_school_science",
+      "option_id": 0,
+      "reference_option_id": 0,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.659,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.9905799284411114, \"B\": 0.0019729708228548516, \"C\": 0.006674474260534701, \"D\": 0.000772626475499114}, \"confidence\": 0.8957563814614318}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.9839054541805767,
+        "elephant_probabilities": {
+          "0": 0.9905799284411114,
+          "1": 0.0019729708228548516,
+          "2": 0.006674474260534701,
+          "3": 0.000772626475499114
+        },
+        "elephant_label_mass": 0.904274713975979,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 122,
+      "category": "university_knowledge",
+      "option_id": 3,
+      "reference_option_id": 3,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.696,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.315998369963033, \"B\": 0.020201104752860726, \"C\": 0.1092061144886218, \"D\": 0.5545944107954844}, \"confidence\": 0.15727081187896497}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.23859604083245145,
+        "elephant_probabilities": {
+          "0": 0.315998369963033,
+          "1": 0.020201104752860726,
+          "2": 0.1092061144886218,
+          "3": 0.5545944107954844
+        },
+        "elephant_label_mass": 0.2835780686166365,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 123,
+      "category": "science_nature",
+      "option_id": 3,
+      "reference_option_id": 3,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.74,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.005800566430050732, \"B\": 0.07522290794962183, \"C\": 0.002573985750281625, \"D\": 0.9164025398700458}, \"confidence\": 0.7214926898113914}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.841179631920424,
+        "elephant_probabilities": {
+          "0": 0.005800566430050732,
+          "1": 0.07522290794962183,
+          "2": 0.002573985750281625,
+          "3": 0.9164025398700458
+        },
+        "elephant_label_mass": 0.7873097884622904,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 124,
+      "category": "ancient_history",
+      "option_id": 1,
+      "reference_option_id": 1,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.669,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.04166516145569662, \"B\": 0.6517527053517465, \"C\": 0.017368623354652835, \"D\": 0.2892135098379041}, \"confidence\": 0.30967031352214586}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.36253919551384234,
+        "elephant_probabilities": {
+          "0": 0.04166516145569662,
+          "1": 0.6517527053517465,
+          "2": 0.017368623354652835,
+          "3": 0.2892135098379041
+        },
+        "elephant_label_mass": 0.4751346806531765,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 125,
+      "category": "entertainment",
+      "option_id": 3,
+      "reference_option_id": 3,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.675,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.004432746355531798, \"B\": 0.005022959675608469, \"C\": 0.0029528456626066787, \"D\": 0.987591448306253}, \"confidence\": 0.8592277664740511}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.9825684886306445,
+        "elephant_probabilities": {
+          "0": 0.004432746355531798,
+          "1": 0.005022959675608469,
+          "2": 0.0029528456626066787,
+          "3": 0.987591448306253
+        },
+        "elephant_label_mass": 0.8700234980240572,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 126,
+      "category": "philosophy_psychology",
+      "option_id": 1,
+      "reference_option_id": 1,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.752,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.004171350293735412, \"B\": 0.9892921236232558, \"C\": 0.004303763165930956, \"D\": 0.0022327629170779263}, \"confidence\": 0.878226696957601}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.9849883604573249,
+        "elephant_probabilities": {
+          "0": 0.004171350293735412,
+          "1": 0.9892921236232558,
+          "2": 0.004303763165930956,
+          "3": 0.0022327629170779263
+        },
+        "elephant_label_mass": 0.88773242603117,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 127,
+      "category": "high_school_science",
+      "option_id": 1,
+      "reference_option_id": 1,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.654,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.0007068982015674565, \"B\": 0.9953866290739289, \"C\": 0.0026264454446630454, \"D\": 0.001280027279840562}, \"confidence\": 0.9036748937562114}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.9927601836292659,
+        "elephant_probabilities": {
+          "0": 0.0007068982015674565,
+          "1": 0.9953866290739289,
+          "2": 0.0026264454446630454,
+          "3": 0.001280027279840562
+        },
+        "elephant_label_mass": 0.9078632034639216,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 128,
+      "category": "university_knowledge",
+      "option_id": 2,
+      "reference_option_id": 2,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.726,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.0008533749178091458, \"B\": 0.0009670004680014636, \"C\": 0.99619546848395, \"D\": 0.0019841561302395266}, \"confidence\": 0.9290547326713313}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.9942113123537105,
+        "elephant_probabilities": {
+          "0": 0.0008533749178091458,
+          "1": 0.0009670004680014636,
+          "2": 0.99619546848395,
+          "3": 0.0019841561302395266
+        },
+        "elephant_label_mass": 0.93260284960461,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 129,
+      "category": "science_nature",
+      "option_id": 3,
+      "reference_option_id": 3,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.743,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.006459626784187857, \"B\": 0.05080890033993083, \"C\": 0.042122057844528694, \"D\": 0.9006094150313526}, \"confidence\": 0.522302499990676}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.8498005146914218,
+        "elephant_probabilities": {
+          "0": 0.006459626784187857,
+          "1": 0.05080890033993083,
+          "2": 0.042122057844528694,
+          "3": 0.9006094150313526
+        },
+        "elephant_label_mass": 0.5799434152845196,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 130,
+      "category": "ancient_history",
+      "option_id": 1,
+      "reference_option_id": 0,
+      "outcome": "wrong",
+      "correct": false,
+      "error": "Selected option differs from the reference or is recorded as wrong.",
+      "elapsed_seconds": 0.657,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.13997030184352827, \"B\": 0.7566723028027064, \"C\": 0.028436691638764208, \"D\": 0.0749207037150012}, \"confidence\": 0.2992219504914338}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.6167020009591782,
+        "elephant_probabilities": {
+          "0": 0.13997030184352827,
+          "1": 0.7566723028027064,
+          "2": 0.028436691638764208,
+          "3": 0.0749207037150012
+        },
+        "elephant_label_mass": 0.39544456613929013,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "wrong"
+    },
+    {
+      "question_id": 131,
+      "category": "entertainment",
+      "option_id": 0,
+      "reference_option_id": 1,
+      "outcome": "wrong",
+      "correct": false,
+      "error": "Selected option differs from the reference or is recorded as wrong.",
+      "elapsed_seconds": 0.657,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.5960980160713355, \"B\": 0.23343533714441195, \"C\": 0.1035863029357028, \"D\": 0.06688034384854974}, \"confidence\": 0.17565813065057231}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.36266267892692355,
+        "elephant_probabilities": {
+          "0": 0.5960980160713355,
+          "1": 0.23343533714441195,
+          "2": 0.1035863029357028,
+          "3": 0.06688034384854974
+        },
+        "elephant_label_mass": 0.2946799451007587,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "wrong"
+    },
+    {
+      "question_id": 132,
+      "category": "philosophy_psychology",
+      "option_id": 1,
+      "reference_option_id": 1,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.749,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.001404946954023973, \"B\": 0.9947580403198917, \"C\": 0.001128906592393949, \"D\": 0.00270810613369043}, \"confidence\": 0.9221771050733855}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.9920499341862012,
+        "elephant_probabilities": {
+          "0": 0.001404946954023973,
+          "1": 0.9947580403198917,
+          "2": 0.001128906592393949,
+          "3": 0.00270810613369043
+        },
+        "elephant_label_mass": 0.9270365935185949,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 133,
+      "category": "high_school_science",
+      "option_id": 1,
+      "reference_option_id": 1,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.848,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.007441867985854226, \"B\": 0.9746924158501509, \"C\": 0.004804831098937686, \"D\": 0.013060885065057216}, \"confidence\": 0.7916995009697435}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.9616315307850937,
+        "elephant_probabilities": {
+          "0": 0.007441867985854226,
+          "1": 0.9746924158501509,
+          "2": 0.004804831098937686,
+          "3": 0.013060885065057216
+        },
+        "elephant_label_mass": 0.8122557312392787,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 134,
+      "category": "university_knowledge",
+      "option_id": 3,
+      "reference_option_id": 3,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.723,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.009612114892004699, \"B\": 0.03461454717749867, \"C\": 0.005476817974804609, \"D\": 0.9502965199556921}, \"confidence\": 0.708133906908533}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.9156819727781934,
+        "elephant_probabilities": {
+          "0": 0.009612114892004699,
+          "1": 0.03461454717749867,
+          "2": 0.005476817974804609,
+          "3": 0.9502965199556921
+        },
+        "elephant_label_mass": 0.7451715249273457,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 135,
+      "category": "science_nature",
+      "option_id": 1,
+      "reference_option_id": 1,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.679,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.009599259367627115, \"B\": 0.9490255938011012, \"C\": 0.006806894164404499, \"D\": 0.034568252666867146}, \"confidence\": 0.6721333538997961}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.914457341134234,
+        "elephant_probabilities": {
+          "0": 0.009599259367627115,
+          "1": 0.9490255938011012,
+          "2": 0.006806894164404499,
+          "3": 0.034568252666867146
+        },
+        "elephant_label_mass": 0.7082352238865576,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 136,
+      "category": "ancient_history",
+      "option_id": 3,
+      "reference_option_id": 2,
+      "outcome": "wrong",
+      "correct": false,
+      "error": "Selected option differs from the reference or is recorded as wrong.",
+      "elapsed_seconds": 0.668,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.1373441273340779, \"B\": 0.09149091289124223, \"C\": 0.15563128542642357, \"D\": 0.6155336743482563}, \"confidence\": 0.16465751883038526}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.45990238892183277,
+        "elephant_probabilities": {
+          "0": 0.1373441273340779,
+          "1": 0.09149091289124223,
+          "2": 0.15563128542642357,
+          "3": 0.6155336743482563
+        },
+        "elephant_label_mass": 0.26750367314140705,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "wrong"
+    },
+    {
+      "question_id": 137,
+      "category": "entertainment",
+      "option_id": 2,
+      "reference_option_id": 3,
+      "outcome": "wrong",
+      "correct": false,
+      "error": "Selected option differs from the reference or is recorded as wrong.",
+      "elapsed_seconds": 0.782,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.10540511328030307, \"B\": 0.0497898500014929, \"C\": 0.7788442022968298, \"D\": 0.06596083442137418}, \"confidence\": 0.2921818937098522}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.6734390890165267,
+        "elephant_probabilities": {
+          "0": 0.10540511328030307,
+          "1": 0.0497898500014929,
+          "2": 0.7788442022968298,
+          "3": 0.06596083442137418
+        },
+        "elephant_label_mass": 0.375148062793818,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "wrong"
+    },
+    {
+      "question_id": 138,
+      "category": "philosophy_psychology",
+      "option_id": 2,
+      "reference_option_id": 2,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.656,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.0008529184697194663, \"B\": 0.0023184727773955215, \"C\": 0.9956628074277446, \"D\": 0.00116580132514046}, \"confidence\": 0.8853106621136466}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.9933443346503491,
+        "elephant_probabilities": {
+          "0": 0.0008529184697194663,
+          "1": 0.0023184727773955215,
+          "2": 0.9956628074277446,
+          "3": 0.00116580132514046
+        },
+        "elephant_label_mass": 0.8891671512776615,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 139,
+      "category": "high_school_science",
+      "option_id": 0,
+      "reference_option_id": 0,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 1.124,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.5912055139764668, \"B\": 0.016255211696395978, \"C\": 0.010828305412186783, \"D\": 0.3817109689149504}, \"confidence\": 0.2838611491038513}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.20949454506151644,
+        "elephant_probabilities": {
+          "0": 0.5912055139764668,
+          "1": 0.016255211696395978,
+          "2": 0.010828305412186783,
+          "3": 0.3817109689149504
+        },
+        "elephant_label_mass": 0.48013954943449755,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 140,
+      "category": "university_knowledge",
+      "option_id": 3,
+      "reference_option_id": 3,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.8,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.007246562751745387, \"B\": 0.005301698565319508, \"C\": 0.008211431372191968, \"D\": 0.9792403073107431}, \"confidence\": 0.6831497236156218}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.9710288759385511,
+        "elephant_probabilities": {
+          "0": 0.007246562751745387,
+          "1": 0.005301698565319508,
+          "2": 0.008211431372191968,
+          "3": 0.9792403073107431
+        },
+        "elephant_label_mass": 0.6976323569561127,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 141,
+      "category": "science_nature",
+      "option_id": 2,
+      "reference_option_id": 2,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.658,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.0009360598299087775, \"B\": 0.0009657735585331126, \"C\": 0.994931517024715, \"D\": 0.003166649586843008}, \"confidence\": 0.9174610678818096}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.9917648674378721,
+        "elephant_probabilities": {
+          "0": 0.0009360598299087775,
+          "1": 0.0009657735585331126,
+          "2": 0.994931517024715,
+          "3": 0.003166649586843008
+        },
+        "elephant_label_mass": 0.9221348928873252,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 142,
+      "category": "ancient_history",
+      "option_id": 1,
+      "reference_option_id": 1,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.687,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.00406243630993845, \"B\": 0.9940453015045893, \"C\": 0.0011639074897363763, \"D\": 0.0007283546957360439}, \"confidence\": 0.8632450567988207}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.9899828651946508,
+        "elephant_probabilities": {
+          "0": 0.00406243630993845,
+          "1": 0.9940453015045893,
+          "2": 0.0011639074897363763,
+          "3": 0.0007283546957360439
+        },
+        "elephant_label_mass": 0.8684162135188517,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 143,
+      "category": "entertainment",
+      "option_id": 0,
+      "reference_option_id": 0,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 4.976,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.3835837181276167, \"B\": 0.06261832063473752, \"C\": 0.3835837181276167, \"D\": 0.17021424311002906}, \"confidence\": 0.09269498965190041}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.0,
+        "elephant_probabilities": {
+          "0": 0.3835837181276167,
+          "1": 0.06261832063473752,
+          "2": 0.3835837181276167,
+          "3": 0.17021424311002906
+        },
+        "elephant_label_mass": 0.24165517270746403,
+        "fallback_status": "inconclusive",
+        "fallback_option_id": null,
+        "answer_changed": false,
+        "fallback_raw_response": "{\n  \"tool\": \"none\",\n  \"option_id\": null,\n  \"expression\": \"\",\n  \"operation\": \"\",\n  \"variable\": \"\",\n  \"source\": \"\",\n  \"target\": \"\",\n  \"entity\": \"\",\n  \"relation\": \"\"\n}",
+        "tools": {
+          "stage": "complete",
+          "tool": "none",
+          "stage_seconds": {
+            "selection": 4.197
+          },
+          "request": {
+            "tool": "none",
+            "option_id": null,
+            "expression": "",
+            "operation": "",
+            "variable": "",
+            "source": "",
+            "target": "",
+            "entity": "",
+            "relation": ""
+          }
+        },
+        "fallback_failure_reason": "Fallback returned no supported option"
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 144,
+      "category": "philosophy_psychology",
+      "option_id": 2,
+      "reference_option_id": 2,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.728,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.015501084296268643, \"B\": 0.014113897864377934, \"C\": 0.900913994333562, \"D\": 0.0694710235057915}, \"confidence\": 0.5612695947173468}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.8314429708277705,
+        "elephant_probabilities": {
+          "0": 0.015501084296268643,
+          "1": 0.014113897864377934,
+          "2": 0.900913994333562,
+          "3": 0.0694710235057915
+        },
+        "elephant_label_mass": 0.6230001956319235,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 145,
+      "category": "high_school_science",
+      "option_id": 0,
+      "reference_option_id": 0,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.81,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.8214568702277896, \"B\": 0.07883281274980126, \"C\": 0.07640738208435786, \"D\": 0.023302934938051245}, \"confidence\": 0.29207553982001183}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.7426240574779883,
+        "elephant_probabilities": {
+          "0": 0.8214568702277896,
+          "1": 0.07883281274980126,
+          "2": 0.07640738208435786,
+          "3": 0.023302934938051245
+        },
+        "elephant_label_mass": 0.3555579731642142,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 146,
+      "category": "university_knowledge",
+      "option_id": 2,
+      "reference_option_id": 2,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.659,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.038634556110602666, \"B\": 0.16265755674695478, \"C\": 0.7759958032704756, \"D\": 0.02271208387196694}, \"confidence\": 0.27925990985196103}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.6133382465235208,
+        "elephant_probabilities": {
+          "0": 0.038634556110602666,
+          "1": 0.16265755674695478,
+          "2": 0.7759958032704756,
+          "3": 0.02271208387196694
+        },
+        "elephant_label_mass": 0.3598729640998125,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 147,
+      "category": "science_nature",
+      "option_id": 0,
+      "reference_option_id": 0,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.684,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.9959669573312928, \"B\": 0.0023191807186716804, \"C\": 0.0009370337153191571, \"D\": 0.0007768282347163451}, \"confidence\": 0.908487753046117}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.9936477766126212,
+        "elephant_probabilities": {
+          "0": 0.9959669573312928,
+          "1": 0.0023191807186716804,
+          "2": 0.0009370337153191571,
+          "3": 0.0007768282347163451
+        },
+        "elephant_label_mass": 0.9121665597023644,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 148,
+      "category": "ancient_history",
+      "option_id": 2,
+      "reference_option_id": 2,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.75,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.0010312486352838804, \"B\": 0.0005350047440751776, \"C\": 0.9980170845070083, \"D\": 0.0004166621136326649}, \"confidence\": 0.9185981523584087}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.9969858358717244,
+        "elephant_probabilities": {
+          "0": 0.0010312486352838804,
+          "1": 0.0005350047440751776,
+          "2": 0.9980170845070083,
+          "3": 0.0004166621136326649
+        },
+        "elephant_label_mass": 0.9204232739283914,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 149,
+      "category": "entertainment",
+      "option_id": 3,
+      "reference_option_id": 3,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.67,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.0006455258504466524, \"B\": 0.0008033699009636681, \"C\": 0.000245013976695029, \"D\": 0.9983060902718948}, \"confidence\": 0.9501221993370584}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.9975027203709311,
+        "elephant_probabilities": {
+          "0": 0.0006455258504466524,
+          "1": 0.0008033699009636681,
+          "2": 0.000245013976695029,
+          "3": 0.9983060902718948
+        },
+        "elephant_label_mass": 0.9517343514134897,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 150,
+      "category": "philosophy_psychology",
+      "option_id": 2,
+      "reference_option_id": 2,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.673,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.0005355316920081396, \"B\": 0.0002609973020313531, \"C\": 0.999000206102759, \"D\": 0.0002032649032015418}, \"confidence\": 0.9491678685395798}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.9984646744107508,
+        "elephant_probabilities": {
+          "0": 0.0005355316920081396,
+          "1": 0.0002609973020313531,
+          "2": 0.999000206102759,
+          "3": 0.0002032649032015418
+        },
+        "elephant_label_mass": 0.95011779050819,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 151,
+      "category": "high_school_science",
+      "option_id": 2,
+      "reference_option_id": 2,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.851,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.0019845799538071945, \"B\": 0.0008535572020541766, \"C\": 0.9964086012571469, \"D\": 0.0007532615869915844}, \"confidence\": 0.8790820606549227}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.9944240213033397,
+        "elephant_probabilities": {
+          "0": 0.0019845799538071945,
+          "1": 0.0008535572020541766,
+          "2": 0.9964086012571469,
+          "3": 0.0007532615869915844
+        },
+        "elephant_label_mass": 0.882250574258195,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 152,
+      "category": "university_knowledge",
+      "option_id": 2,
+      "reference_option_id": 1,
+      "outcome": "wrong",
+      "correct": false,
+      "error": "Selected option differs from the reference or is recorded as wrong.",
+      "elapsed_seconds": 7.106,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.11369233661058491, \"B\": 0.350197050820784, \"C\": 0.42241827595804615, \"D\": 0.11369233661058491}, \"confidence\": 0.10963057219957087}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.07222122513726215,
+        "elephant_probabilities": {
+          "0": 0.11369233661058491,
+          "1": 0.350197050820784,
+          "2": 0.42241827595804615,
+          "3": 0.11369233661058491
+        },
+        "elephant_label_mass": 0.25953084522900516,
+        "fallback_status": "inconclusive",
+        "fallback_option_id": null,
+        "answer_changed": false,
+        "fallback_raw_response": "{\"option_id\": null}",
+        "tools": {
+          "stage": "complete",
+          "tool": "symbolic",
+          "stage_seconds": {
+            "selection": 4.553,
+            "execution": 0.195,
+            "review": 1.699
+          },
+          "request": {
+            "tool": "symbolic",
+            "option_id": null,
+            "expression": "1/(1+1/(1+1/x))",
+            "operation": "domain",
+            "variable": "x",
+            "source": "",
+            "target": "",
+            "entity": "",
+            "relation": ""
+          },
+          "result": {
+            "result": "Union(Interval.open(-oo, -1), Interval.open(-1, -1/2), Interval.open(-1/2, 0), Interval.open(0, oo))",
+            "domain": "Union(Interval.open(-oo, -1), Interval.open(-1, -1/2), Interval.open(-1/2, 0), Interval.open(0, oo))"
+          }
+        },
+        "fallback_failure_reason": "Fallback returned no supported option"
+      },
+      "elephant_outcome": "wrong"
+    },
+    {
+      "question_id": 153,
+      "category": "science_nature",
+      "option_id": 3,
+      "reference_option_id": 3,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 1.178,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.0018059937655107243, \"B\": 0.0009666788028236607, \"C\": 0.001363235615152744, \"D\": 0.9958640918165129}, \"confidence\": 0.912387262658203}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.9940580980510022,
+        "elephant_probabilities": {
+          "0": 0.0018059937655107243,
+          "1": 0.0009666788028236607,
+          "2": 0.001363235615152744,
+          "3": 0.9958640918165129
+        },
+        "elephant_label_mass": 0.9161764844778735,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 154,
+      "category": "ancient_history",
+      "option_id": 0,
+      "reference_option_id": 0,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 9.232,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.3273138743621941, \"B\": 0.307482929215934, \"C\": 0.3273138743621941, \"D\": 0.037889322059677794}, \"confidence\": 0.09235238602709771}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.0,
+        "elephant_probabilities": {
+          "0": 0.3273138743621941,
+          "1": 0.307482929215934,
+          "2": 0.3273138743621941,
+          "3": 0.037889322059677794
+        },
+        "elephant_label_mass": 0.282152371961183,
+        "fallback_status": "inconclusive",
+        "fallback_option_id": null,
+        "answer_changed": false,
+        "fallback_raw_response": "{\"tool\": \"none\", \"option_id\": 1, \"expression\": \"\", \"operation\": \"\", \"variable\": \"\", \"source\": \"\", \"target\": \"\", \"entity\": \"\", \"relation\": \"\"}",
+        "tools": {
+          "stage": "complete",
+          "tool": "none",
+          "stage_seconds": {
+            "selection": 3.565,
+            "override_check": 5.007
+          },
+          "request": {
+            "tool": "none",
+            "option_id": 1,
+            "expression": "",
+            "operation": "",
+            "variable": "",
+            "source": "",
+            "target": "",
+            "entity": "",
+            "relation": ""
+          },
+          "override_check": {
+            "baseline_option_id": 0,
+            "verification_status": "timeout"
+          }
+        },
+        "fallback_failure_reason": "Fallback returned no supported option"
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 155,
+      "category": "entertainment",
+      "option_id": 0,
+      "reference_option_id": 0,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 1.684,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.9668889721617031, \"B\": 0.005234825566082779, \"C\": 0.02136135659457606, \"D\": 0.006514845677638051}, \"confidence\": 0.6903407009316644}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.945527615567127,
+        "elephant_probabilities": {
+          "0": 0.9668889721617031,
+          "1": 0.005234825566082779,
+          "2": 0.02136135659457606,
+          "3": 0.006514845677638051
+        },
+        "elephant_label_mass": 0.7139813575371003,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 156,
+      "category": "philosophy_psychology",
+      "option_id": 3,
+      "reference_option_id": 3,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.745,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.0008804565407874978, \"B\": 0.0007530943880598433, \"C\": 0.0021791508668684767, \"D\": 0.9961872982042842}, \"confidence\": 0.9110184763580795}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.9940081473374157,
+        "elephant_probabilities": {
+          "0": 0.0008804565407874978,
+          "1": 0.0007530943880598433,
+          "2": 0.0021791508668684767,
+          "3": 0.9961872982042842
+        },
+        "elephant_label_mass": 0.9145052120221479,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 157,
+      "category": "high_school_science",
+      "option_id": 1,
+      "reference_option_id": 1,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.696,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.0044550718701149225, \"B\": 0.9324290326660329, \"C\": 0.007119184577646705, \"D\": 0.05599671088620554}, \"confidence\": 0.6831927444844321}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.8764323217798274,
+        "elephant_probabilities": {
+          "0": 0.0044550718701149225,
+          "1": 0.9324290326660329,
+          "2": 0.007119184577646705,
+          "3": 0.05599671088620554
+        },
+        "elephant_label_mass": 0.7327021366237644,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 158,
+      "category": "university_knowledge",
+      "option_id": 1,
+      "reference_option_id": 1,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.738,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.009120508570282352, \"B\": 0.9598486888171959, \"C\": 0.027228808989418662, \"D\": 0.0038019936231030466}, \"confidence\": 0.7003962358321429}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.9326198798277772,
+        "elephant_probabilities": {
+          "0": 0.009120508570282352,
+          "1": 0.9598486888171959,
+          "2": 0.027228808989418662,
+          "3": 0.0038019936231030466
+        },
+        "elephant_label_mass": 0.7296944237067495,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 159,
+      "category": "science_nature",
+      "option_id": 0,
+      "reference_option_id": 0,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.662,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.9156793166062804, \"B\": 0.008433115962588682, \"C\": 0.009555972307540524, \"D\": 0.06633159512359023}, \"confidence\": 0.575354820339975}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.8493477214826902,
+        "elephant_probabilities": {
+          "0": 0.9156793166062804,
+          "1": 0.008433115962588682,
+          "2": 0.009555972307540524,
+          "3": 0.06633159512359023
+        },
+        "elephant_label_mass": 0.6283365911030656,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 160,
+      "category": "ancient_history",
+      "option_id": 1,
+      "reference_option_id": 0,
+      "outcome": "wrong",
+      "correct": false,
+      "error": "Selected option differs from the reference or is recorded as wrong.",
+      "elapsed_seconds": 0.679,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.2726115446878526, \"B\": 0.5771186446329909, \"C\": 0.05895638119167172, \"D\": 0.0913134294874847}, \"confidence\": 0.18700346875773824}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.3045070999451383,
+        "elephant_probabilities": {
+          "0": 0.2726115446878526,
+          "1": 0.5771186446329909,
+          "2": 0.05895638119167172,
+          "3": 0.0913134294874847
+        },
+        "elephant_label_mass": 0.3240295050191283,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "wrong"
+    },
+    {
+      "question_id": 161,
+      "category": "entertainment",
+      "option_id": 2,
+      "reference_option_id": 3,
+      "outcome": "wrong",
+      "correct": false,
+      "error": "Selected option differs from the reference or is recorded as wrong.",
+      "elapsed_seconds": 0.754,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.2233816007725105, \"B\": 0.17396976560537514, \"C\": 0.44424735947156435, \"D\": 0.15840127415054997}, \"confidence\": 0.10314433142671296}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.22086575869905384,
+        "elephant_probabilities": {
+          "0": 0.2233816007725105,
+          "1": 0.17396976560537514,
+          "2": 0.44424735947156435,
+          "3": 0.15840127415054997
+        },
+        "elephant_label_mass": 0.23217770286671807,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "wrong"
+    },
+    {
+      "question_id": 162,
+      "category": "philosophy_psychology",
+      "option_id": 2,
+      "reference_option_id": 2,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.657,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.028010233599657885, \"B\": 0.010631485505437648, \"C\": 0.9275714898336491, \"D\": 0.03378679106125527}, \"confidence\": 0.6160086527382941}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.8937846987723939,
+        "elephant_probabilities": {
+          "0": 0.028010233599657885,
+          "1": 0.010631485505437648,
+          "2": 0.9275714898336491,
+          "3": 0.03378679106125527
+        },
+        "elephant_label_mass": 0.6641090843022452,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 163,
+      "category": "high_school_science",
+      "option_id": 0,
+      "reference_option_id": 0,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.682,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.9975373836563083, \"B\": 0.0006450287404183879, \"C\": 0.0010634726045407076, \"D\": 0.0007541149987326183}, \"confidence\": 0.8967631848683357}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.9964739110517675,
+        "elephant_probabilities": {
+          "0": 0.9975373836563083,
+          "1": 0.0006450287404183879,
+          "2": 0.0010634726045407076,
+          "3": 0.0007541149987326183
+        },
+        "elephant_label_mass": 0.8989770203713053,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 164,
+      "category": "university_knowledge",
+      "option_id": 1,
+      "reference_option_id": 2,
+      "outcome": "wrong",
+      "correct": false,
+      "error": "Selected option differs from the reference or is recorded as wrong.",
+      "elapsed_seconds": 0.75,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.006986733079044563, \"B\": 0.6488897580264072, \"C\": 0.3262822609576004, \"D\": 0.017841247936947732}, \"confidence\": 0.32403437287296866}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.32260749706880687,
+        "elephant_probabilities": {
+          "0": 0.006986733079044563,
+          "1": 0.6488897580264072,
+          "2": 0.3262822609576004,
+          "3": 0.017841247936947732
+        },
+        "elephant_label_mass": 0.4993673715216534,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "wrong"
+    },
+    {
+      "question_id": 165,
+      "category": "science_nature",
+      "option_id": 0,
+      "reference_option_id": 0,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.666,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.9953036496150761, \"B\": 0.0012799202092110982, \"C\": 0.002709591104162793, \"D\": 0.0007068390715499946}, \"confidence\": 0.8979322636521586}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.9925940585109133,
+        "elephant_probabilities": {
+          "0": 0.9953036496150761,
+          "1": 0.0012799202092110982,
+          "2": 0.002709591104162793,
+          "3": 0.0007068390715499946
+        },
+        "elephant_label_mass": 0.9021691661629344,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 166,
+      "category": "ancient_history",
+      "option_id": 3,
+      "reference_option_id": 3,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.681,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.000827681386551558, \"B\": 0.0007536124783765868, \"C\": 0.001546312404466845, \"D\": 0.9968723937306049}, \"confidence\": 0.9378078806566071}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.995326081326138,
+        "elephant_probabilities": {
+          "0": 0.000827681386551558,
+          "1": 0.0007536124783765868,
+          "2": 0.001546312404466845,
+          "3": 0.9968723937306049
+        },
+        "elephant_label_mass": 0.9407501768075249,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 167,
+      "category": "entertainment",
+      "option_id": 1,
+      "reference_option_id": 1,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.744,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.0009984676926833274, \"B\": 0.9969657914564258, \"C\": 0.0012820578951469573, \"D\": 0.0007536829557439653}, \"confidence\": 0.9222205979771625}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.9956837335612789,
+        "elephant_probabilities": {
+          "0": 0.0009984676926833274,
+          "1": 0.9969657914564258,
+          "2": 0.0012820578951469573,
+          "3": 0.0007536829557439653
+        },
+        "elephant_label_mass": 0.9250273237860336,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 168,
+      "category": "philosophy_psychology",
+      "option_id": 0,
+      "reference_option_id": 0,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.659,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.9910822396540497, \"B\": 0.004448413905115412, \"C\": 0.0013149486386769607, \"D\": 0.003154397802157829}, \"confidence\": 0.8015926008298793}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.9866338257489343,
+        "elephant_probabilities": {
+          "0": 0.9910822396540497,
+          "1": 0.004448413905115412,
+          "2": 0.0013149486386769607,
+          "3": 0.003154397802157829
+        },
+        "elephant_label_mass": 0.8088053329557048,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 169,
+      "category": "high_school_science",
+      "option_id": 2,
+      "reference_option_id": 2,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.691,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.0008037321282543702, \"B\": 0.00028657965249329396, \"C\": 0.9987562931850743, \"D\": 0.00015339503417803631}, \"confidence\": 0.9416263196553241}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.99795256105682,
+        "elephant_probabilities": {
+          "0": 0.0008037321282543702,
+          "1": 0.00028657965249329396,
+          "2": 0.9987562931850743,
+          "3": 0.00015339503417803631
+        },
+        "elephant_label_mass": 0.9427988850537697,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 170,
+      "category": "university_knowledge",
+      "option_id": 3,
+      "reference_option_id": 2,
+      "outcome": "wrong",
+      "correct": false,
+      "error": "Selected option differs from the reference or is recorded as wrong.",
+      "elapsed_seconds": 9.453,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.3100208722948307, \"B\": 0.03941472142622931, \"C\": 0.22681611547056912, \"D\": 0.4237482908083709}, \"confidence\": 0.1391714683220144}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.11372741851354018,
+        "elephant_probabilities": {
+          "0": 0.3100208722948307,
+          "1": 0.03941472142622931,
+          "2": 0.22681611547056912,
+          "3": 0.4237482908083709
+        },
+        "elephant_label_mass": 0.3284295685453303,
+        "fallback_status": "inconclusive",
+        "fallback_option_id": null,
+        "answer_changed": false,
+        "fallback_raw_response": "{\n  \"tool\": \"none\",\n  \"option_id\": 0,\n  \"expression\": \"\",\n  \"operation\": \"\",\n  \"variable\": \"\",\n  \"source\": \"\",\n  \"target\": \"\",\n  \"entity\": \"\",\n  \"relation\": \"\"\n}",
+        "tools": {
+          "stage": "complete",
+          "tool": "none",
+          "stage_seconds": {
+            "selection": 3.704,
+            "override_check": 5.005
+          },
+          "request": {
+            "tool": "none",
+            "option_id": 0,
+            "expression": "",
+            "operation": "",
+            "variable": "",
+            "source": "",
+            "target": "",
+            "entity": "",
+            "relation": ""
+          },
+          "override_check": {
+            "baseline_option_id": 3,
+            "verification_status": "timeout"
+          }
+        },
+        "fallback_failure_reason": "Fallback returned no supported option"
+      },
+      "elephant_outcome": "wrong"
+    },
+    {
+      "question_id": 171,
+      "category": "science_nature",
+      "option_id": 1,
+      "reference_option_id": 1,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.723,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.002796691218481843, \"B\": 0.9956912497783056, \"C\": 0.0008267003451080838, \"D\": 0.0006853586581043873}, \"confidence\": 0.934182860618692}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.9928945585598238,
+        "elephant_probabilities": {
+          "0": 0.002796691218481843,
+          "1": 0.9956912497783056,
+          "2": 0.0008267003451080838,
+          "3": 0.0006853586581043873
+        },
+        "elephant_label_mass": 0.9382254396899555,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 172,
+      "category": "ancient_history",
+      "option_id": 2,
+      "reference_option_id": 2,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.66,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.1478423956477597, \"B\": 0.0171139994881819, \"C\": 0.7508055470568912, \"D\": 0.08423805780716724}, \"confidence\": 0.35165100195616594}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.6029631514091315,
+        "elephant_probabilities": {
+          "0": 0.1478423956477597,
+          "1": 0.0171139994881819,
+          "2": 0.7508055470568912,
+          "3": 0.08423805780716724
+        },
+        "elephant_label_mass": 0.4683649492663113,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 173,
+      "category": "entertainment",
+      "option_id": 2,
+      "reference_option_id": 2,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.682,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.03378114769888269, \"B\": 0.005021118150659347, \"C\": 0.9274165864515753, \"D\": 0.03378114769888269}, \"confidence\": 0.6395260323265368}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.8936354387526926,
+        "elephant_probabilities": {
+          "0": 0.03378114769888269,
+          "1": 0.005021118150659347,
+          "2": 0.9274165864515753,
+          "3": 0.03378114769888269
+        },
+        "elephant_label_mass": 0.6895779541462076,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 174,
+      "category": "philosophy_psychology",
+      "option_id": 0,
+      "reference_option_id": 0,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.75,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.9659229843279823, \"B\": 0.00889584260938187, \"C\": 0.018253083872369243, \"D\": 0.00692808919026657}, \"confidence\": 0.6350312943279566}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.9476699004556131,
+        "elephant_probabilities": {
+          "0": 0.9659229843279823,
+          "1": 0.00889584260938187,
+          "2": 0.018253083872369243,
+          "3": 0.00692808919026657
+        },
+        "elephant_label_mass": 0.6574347071467238,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 175,
+      "category": "high_school_science",
+      "option_id": 1,
+      "reference_option_id": 1,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 1.067,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.0005868047726799662, \"B\": 0.9966870694239176, \"C\": 0.0019240587760415578, \"D\": 0.0008020670273608427}, \"confidence\": 0.9064793563982334}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.9947630106478761,
+        "elephant_probabilities": {
+          "0": 0.0005868047726799662,
+          "1": 0.9966870694239176,
+          "2": 0.0019240587760415578,
+          "3": 0.0008020670273608427
+        },
+        "elephant_label_mass": 0.9094924417171139,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 176,
+      "category": "university_knowledge",
+      "option_id": 2,
+      "reference_option_id": 2,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.661,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.3160988446204351, \"B\": 0.1092408376010883, \"C\": 0.4895834679113729, \"D\": 0.08507684986710375}, \"confidence\": 0.17550031337685384}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.17348462329093783,
+        "elephant_probabilities": {
+          "0": 0.3160988446204351,
+          "1": 0.1092408376010883,
+          "2": 0.4895834679113729,
+          "3": 0.08507684986710375
+        },
+        "elephant_label_mass": 0.3584686266584146,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 177,
+      "category": "science_nature",
+      "option_id": 0,
+      "reference_option_id": 0,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.658,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.7708000729248604, \"B\": 0.17198872321149075, \"C\": 0.026375324945799743, \"D\": 0.030835878917849162}, \"confidence\": 0.30733802855469394}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.5988113497133697,
+        "elephant_probabilities": {
+          "0": 0.7708000729248604,
+          "1": 0.17198872321149075,
+          "2": 0.026375324945799743,
+          "3": 0.030835878917849162
+        },
+        "elephant_label_mass": 0.3987259982844527,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 178,
+      "category": "ancient_history",
+      "option_id": 1,
+      "reference_option_id": 1,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 4.303,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.014605867426922837, \"B\": 0.4403955090356527, \"C\": 0.10460311450177169, \"D\": 0.4403955090356527}, \"confidence\": 0.15558873318247787}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.0,
+        "elephant_probabilities": {
+          "0": 0.014605867426922837,
+          "1": 0.4403955090356527,
+          "2": 0.10460311450177169,
+          "3": 0.4403955090356527
+        },
+        "elephant_label_mass": 0.3532931875785364,
+        "fallback_status": "used",
+        "fallback_option_id": 1,
+        "answer_changed": false,
+        "fallback_raw_response": "{\"tool\": \"none\", \"option_id\": 1, \"expression\": \"\", \"operation\": \"\", \"variable\": \"\", \"source\": \"\", \"target\": \"\", \"entity\": \"\", \"relation\": \"\"}",
+        "tools": {
+          "stage": "complete",
+          "tool": "none",
+          "stage_seconds": {
+            "selection": 3.551
+          },
+          "request": {
+            "tool": "none",
+            "option_id": 1,
+            "expression": "",
+            "operation": "",
+            "variable": "",
+            "source": "",
+            "target": "",
+            "entity": "",
+            "relation": ""
+          }
+        }
+      },
+      "elephant_outcome": "correct",
+      "fallback_outcome": "correct"
+    },
+    {
+      "question_id": 179,
+      "category": "entertainment",
+      "option_id": 3,
+      "reference_option_id": 3,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 1.344,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.027394366764918347, \"B\": 0.07926820966510524, \"C\": 0.04112380542787618, \"D\": 0.8522136181421002}, \"confidence\": 0.4004516414125523}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.7729454084769949,
+        "elephant_probabilities": {
+          "0": 0.027394366764918347,
+          "1": 0.07926820966510524,
+          "2": 0.04112380542787618,
+          "3": 0.8522136181421002
+        },
+        "elephant_label_mass": 0.46989584874925105,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 180,
+      "category": "philosophy_psychology",
+      "option_id": 1,
+      "reference_option_id": 1,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.66,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.0005020753890115461, \"B\": 0.9969941649540774, \"C\": 0.0005180129726802102, \"D\": 0.00198574668423086}, \"confidence\": 0.9083047915498085}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.9950084182698465,
+        "elephant_probabilities": {
+          "0": 0.0005020753890115461,
+          "1": 0.9969941649540774,
+          "2": 0.0005180129726802102,
+          "3": 0.00198574668423086
+        },
+        "elephant_label_mass": 0.9110432372406572,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 181,
+      "category": "high_school_science",
+      "option_id": 3,
+      "reference_option_id": 3,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.731,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.0028649879691868786, \"B\": 0.006661296604215375, \"C\": 0.0018497752605391472, \"D\": 0.9886239401660586}, \"confidence\": 0.813103075881279}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.9819626435618433,
+        "elephant_probabilities": {
+          "0": 0.0028649879691868786,
+          "1": 0.006661296604215375,
+          "2": 0.0018497752605391472,
+          "3": 0.9886239401660586
+        },
+        "elephant_label_mass": 0.8224594234939349,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 182,
+      "category": "university_knowledge",
+      "option_id": 3,
+      "reference_option_id": 3,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.658,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.011090132468636832, \"B\": 0.01772198122423144, \"C\": 0.0036004388692738934, \"D\": 0.9675874474378579}, \"confidence\": 0.6146991770077389}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.9498654662136264,
+        "elephant_probabilities": {
+          "0": 0.011090132468636832,
+          "1": 0.01772198122423144,
+          "2": 0.0036004388692738934,
+          "3": 0.9675874474378579
+        },
+        "elephant_label_mass": 0.6352905658661071,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 183,
+      "category": "science_nature",
+      "option_id": 3,
+      "reference_option_id": 3,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.691,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.00447479677617439, \"B\": 0.022025721676981823, \"C\": 0.06575667428662421, \"D\": 0.9077428072602196}, \"confidence\": 0.6128305615794922}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.8419861329735954,
+        "elephant_probabilities": {
+          "0": 0.00447479677617439,
+          "1": 0.022025721676981823,
+          "2": 0.06575667428662421,
+          "3": 0.9077428072602196
+        },
+        "elephant_label_mass": 0.6751147535160961,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 184,
+      "category": "ancient_history",
+      "option_id": 2,
+      "reference_option_id": 1,
+      "outcome": "wrong",
+      "correct": false,
+      "error": "Selected option differs from the reference or is recorded as wrong.",
+      "elapsed_seconds": 9.708,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.03553732412203121, \"B\": 0.4329332364962071, \"C\": 0.4608550313315876, \"D\": 0.0706744080501741}, \"confidence\": 0.17350518185955802}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.027921794835380542,
+        "elephant_probabilities": {
+          "0": 0.03553732412203121,
+          "1": 0.4329332364962071,
+          "2": 0.4608550313315876,
+          "3": 0.0706744080501741
+        },
+        "elephant_label_mass": 0.3764853805723564,
+        "fallback_status": "inconclusive",
+        "fallback_option_id": null,
+        "answer_changed": false,
+        "fallback_raw_response": "{\n  \"tool\": \"none\",\n  \"option_id\": 1,\n  \"expression\": \"\",\n  \"operation\": \"\",\n  \"variable\": \"\",\n  \"source\": \"\",\n  \"target\": \"\",\n  \"entity\": \"\",\n  \"relation\": \"\"\n}",
+        "tools": {
+          "stage": "complete",
+          "tool": "none",
+          "stage_seconds": {
+            "selection": 3.961,
+            "override_check": 5.006
+          },
+          "request": {
+            "tool": "none",
+            "option_id": 1,
+            "expression": "",
+            "operation": "",
+            "variable": "",
+            "source": "",
+            "target": "",
+            "entity": "",
+            "relation": ""
+          },
+          "override_check": {
+            "baseline_option_id": 2,
+            "verification_status": "timeout"
+          }
+        },
+        "fallback_failure_reason": "Fallback returned no supported option"
+      },
+      "elephant_outcome": "wrong"
+    },
+    {
+      "question_id": 185,
+      "category": "entertainment",
+      "option_id": 3,
+      "reference_option_id": 3,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.728,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.013565612068156204, \"B\": 0.023808390634734375, \"C\": 0.011603282894562588, \"D\": 0.9510227144025468}, \"confidence\": 0.7080647523628272}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.9272143237678124,
+        "elephant_probabilities": {
+          "0": 0.013565612068156204,
+          "1": 0.023808390634734375,
+          "2": 0.011603282894562588,
+          "3": 0.9510227144025468
+        },
+        "elephant_label_mass": 0.7445298010654234,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 186,
+      "category": "philosophy_psychology",
+      "option_id": 3,
+      "reference_option_id": 3,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.837,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.0004433458613340702, \"B\": 0.001596549777477728, \"C\": 0.0003675466284707142, \"D\": 0.9975925577327176}, \"confidence\": 0.9302070385853998}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.9959960079552399,
+        "elephant_probabilities": {
+          "0": 0.0004433458613340702,
+          "1": 0.001596549777477728,
+          "2": 0.0003675466284707142,
+          "3": 0.9975925577327176
+        },
+        "elephant_label_mass": 0.9324518626116572,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 187,
+      "category": "high_school_science",
+      "option_id": 0,
+      "reference_option_id": 0,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.657,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.9369046452520773, \"B\": 0.017704727421294527, \"C\": 0.03867067076905353, \"D\": 0.006719956557574593}, \"confidence\": 0.6216626409262458}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.8982339744830238,
+        "elephant_probabilities": {
+          "0": 0.9369046452520773,
+          "1": 0.017704727421294527,
+          "2": 0.03867067076905353,
+          "3": 0.006719956557574593
+        },
+        "elephant_label_mass": 0.6635281872884571,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 188,
+      "category": "university_knowledge",
+      "option_id": 1,
+      "reference_option_id": 1,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.657,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.1187764616846088, \"B\": 0.46977001883966407, \"C\": 0.3033063204238322, \"D\": 0.10814719905189493}, \"confidence\": 0.11351556171285611}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.16646369841583186,
+        "elephant_probabilities": {
+          "0": 0.1187764616846088,
+          "1": 0.46977001883966407,
+          "2": 0.3033063204238322,
+          "3": 0.10814719905189493
+        },
+        "elephant_label_mass": 0.24164071175346716,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 189,
+      "category": "science_nature",
+      "option_id": 2,
+      "reference_option_id": 2,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.732,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.0009962073396212363, \"B\": 0.0031659403777822403, \"C\": 0.994709001476771, \"D\": 0.0011288508058256224}, \"confidence\": 0.9186235990358821}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.9915430610989887,
+        "elephant_probabilities": {
+          "0": 0.0009962073396212363,
+          "1": 0.0031659403777822403,
+          "2": 0.994709001476771,
+          "3": 0.0011288508058256224
+        },
+        "elephant_label_mass": 0.923509888492081,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 190,
+      "category": "ancient_history",
+      "option_id": 0,
+      "reference_option_id": 0,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.661,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.7689785694935123, \"B\": 0.2069677742301698, \"C\": 0.0035610764141262227, \"D\": 0.020492579862191655}, \"confidence\": 0.414011927736696}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.5620107952633425,
+        "elephant_probabilities": {
+          "0": 0.7689785694935123,
+          "1": 0.2069677742301698,
+          "2": 0.0035610764141262227,
+          "3": 0.020492579862191655
+        },
+        "elephant_label_mass": 0.5383920230824962,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 191,
+      "category": "entertainment",
+      "option_id": 2,
+      "reference_option_id": 2,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.678,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.20722599388574156, \"B\": 0.10099388350320486, \"C\": 0.4971093170002824, \"D\": 0.1946708056107711}, \"confidence\": 0.1327779542854941}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.2898833231145408,
+        "elephant_probabilities": {
+          "0": 0.20722599388574156,
+          "1": 0.10099388350320486,
+          "2": 0.4971093170002824,
+          "3": 0.1946708056107711
+        },
+        "elephant_label_mass": 0.2671001120773978,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 192,
+      "category": "philosophy_psychology",
+      "option_id": 2,
+      "reference_option_id": 2,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.741,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.03817167408782087, \"B\": 0.0072851897509479974, \"C\": 0.9248150064904899, \"D\": 0.029728129670741343}, \"confidence\": 0.5914169660723906}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.886643332402669,
+        "elephant_probabilities": {
+          "0": 0.03817167408782087,
+          "1": 0.0072851897509479974,
+          "2": 0.9248150064904899,
+          "3": 0.029728129670741343
+        },
+        "elephant_label_mass": 0.6394975880816574,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 193,
+      "category": "high_school_science",
+      "option_id": 1,
+      "reference_option_id": 1,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.659,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.004060247382528909, \"B\": 0.9935099773618283, \"C\": 0.001403183948576857, \"D\": 0.0010265913070658893}, \"confidence\": 0.9117035432317314}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.9894497299792995,
+        "elephant_probabilities": {
+          "0": 0.004060247382528909,
+          "1": 0.9935099773618283,
+          "2": 0.001403183948576857,
+          "3": 0.0010265913070658893
+        },
+        "elephant_label_mass": 0.9176591720323473,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 194,
+      "category": "university_knowledge",
+      "option_id": 1,
+      "reference_option_id": 1,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.695,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.006676485175532105, \"B\": 0.9908781532455895, \"C\": 0.0017416652185786353, \"D\": 0.0007036963602998665}, \"confidence\": 0.8779633555848984}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.9842016680700574,
+        "elephant_probabilities": {
+          "0": 0.006676485175532105,
+          "1": 0.9908781532455895,
+          "2": 0.0017416652185786353,
+          "3": 0.0007036963602998665
+        },
+        "elephant_label_mass": 0.8860457289417045,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 195,
+      "category": "science_nature",
+      "option_id": 0,
+      "reference_option_id": 0,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.737,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.9980112238451995, \"B\": 0.0008549300817051838, \"C\": 0.0007544731490312197, \"D\": 0.00037937292406407314}, \"confidence\": 0.896847073849014}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.9971562937634942,
+        "elephant_probabilities": {
+          "0": 0.9980112238451995,
+          "1": 0.0008549300817051838,
+          "2": 0.0007544731490312197,
+          "3": 0.00037937292406407314
+        },
+        "elephant_label_mass": 0.8986342562296905,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 196,
+      "category": "ancient_history",
+      "option_id": 0,
+      "reference_option_id": 0,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.66,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.9953068594269967, \"B\": 0.000907602422639336, \"C\": 0.0005171362721040699, \"D\": 0.003268401878260015}, \"confidence\": 0.9052448471751456}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.9920384575487367,
+        "elephant_probabilities": {
+          "0": 0.9953068594269967,
+          "1": 0.000907602422639336,
+          "2": 0.0005171362721040699,
+          "3": 0.003268401878260015
+        },
+        "elephant_label_mass": 0.9095133210438234,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 197,
+      "category": "entertainment",
+      "option_id": 0,
+      "reference_option_id": 0,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.685,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.9918402932328602, \"B\": 0.0014452928501413943, \"C\": 0.0047389328133179386, \"D\": 0.0019754811036804716}, \"confidence\": 0.8631127158975613}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.9871013604195422,
+        "elephant_probabilities": {
+          "0": 0.9918402932328602,
+          "1": 0.0014452928501413943,
+          "2": 0.0047389328133179386,
+          "3": 0.0019754811036804716
+        },
+        "elephant_label_mass": 0.870213402083397,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 198,
+      "category": "philosophy_psychology",
+      "option_id": 0,
+      "reference_option_id": 0,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.748,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.9907837847417161, \"B\": 0.004177638637890022, \"C\": 0.0028712462464847324, \"D\": 0.0021673303739089666}, \"confidence\": 0.8308223488677571}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.9866061461038261,
+        "elephant_probabilities": {
+          "0": 0.9907837847417161,
+          "1": 0.004177638637890022,
+          "2": 0.0028712462464847324,
+          "3": 0.0021673303739089666
+        },
+        "elephant_label_mass": 0.8385506118111745,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 199,
+      "category": "high_school_science",
+      "option_id": 3,
+      "reference_option_id": 3,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.664,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.007077129566778373, \"B\": 0.003449117485706897, \"C\": 0.0027714437590711477, \"D\": 0.9867023091884436}, \"confidence\": 0.8577051815397666}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.9796251796216652,
+        "elephant_probabilities": {
+          "0": 0.007077129566778373,
+          "1": 0.003449117485706897,
+          "2": 0.0027714437590711477,
+          "3": 0.9867023091884436
+        },
+        "elephant_label_mass": 0.8692643906399932,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 200,
+      "category": "university_knowledge",
+      "option_id": 0,
+      "reference_option_id": 0,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.684,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.7464051122702395, \"B\": 0.026351326570604905, \"C\": 0.026351326570604905, \"D\": 0.20089223458855068}, \"confidence\": 0.27743846730917227}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.5455128776816889,
+        "elephant_probabilities": {
+          "0": 0.7464051122702395,
+          "1": 0.026351326570604905,
+          "2": 0.026351326570604905,
+          "3": 0.20089223458855068
+        },
+        "elephant_label_mass": 0.3716995807616124,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 201,
+      "category": "science_nature",
+      "option_id": 1,
+      "reference_option_id": 1,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.74,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.0013223271448557653, \"B\": 0.9966437547946765, \"C\": 0.0009376703536220164, \"D\": 0.0010962477068457814}, \"confidence\": 0.9184940528109073}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.9953214276498207,
+        "elephant_probabilities": {
+          "0": 0.0013223271448557653,
+          "1": 0.9966437547946765,
+          "2": 0.0009376703536220164,
+          "3": 0.0010962477068457814
+        },
+        "elephant_label_mass": 0.9215871251810842,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 202,
+      "category": "ancient_history",
+      "option_id": 2,
+      "reference_option_id": 2,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.661,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.06172979881765419, \"B\": 0.1961768949257998, \"C\": 0.533264088640321, \"D\": 0.208829217616225}, \"confidence\": 0.1875701998977463}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.32443487102409607,
+        "elephant_probabilities": {
+          "0": 0.06172979881765419,
+          "1": 0.1961768949257998,
+          "2": 0.533264088640321,
+          "3": 0.208829217616225
+        },
+        "elephant_label_mass": 0.3517397925219369,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 203,
+      "category": "entertainment",
+      "option_id": 1,
+      "reference_option_id": 1,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.713,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.0021131115925170285, \"B\": 0.9966619363377528, \"C\": 0.00047149892804982817, \"D\": 0.0007534531416802264}, \"confidence\": 0.9347691424702289}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.9945488247452358,
+        "elephant_probabilities": {
+          "0": 0.0021131115925170285,
+          "1": 0.9966619363377528,
+          "2": 0.00047149892804982817,
+          "3": 0.0007534531416802264
+        },
+        "elephant_label_mass": 0.9378999120855867,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 204,
+      "category": "philosophy_psychology",
+      "option_id": 1,
+      "reference_option_id": 1,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.747,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.0156379000650169, \"B\": 0.9674824164662, \"C\": 0.003079285098478253, \"D\": 0.013800398370304858}, \"confidence\": 0.6652042319466706}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.9518445164011832,
+        "elephant_probabilities": {
+          "0": 0.0156379000650169,
+          "1": 0.9674824164662,
+          "2": 0.003079285098478253,
+          "3": 0.013800398370304858
+        },
+        "elephant_label_mass": 0.687562089630918,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 205,
+      "category": "high_school_science",
+      "option_id": 1,
+      "reference_option_id": 1,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.657,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.003041805827750273, \"B\": 0.9557070669285974, \"C\": 0.006439502987879859, \"D\": 0.03481162425577246}, \"confidence\": 0.7394012051945329}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.920895442672825,
+        "elephant_probabilities": {
+          "0": 0.003041805827750273,
+          "1": 0.9557070669285974,
+          "2": 0.006439502987879859,
+          "3": 0.03481162425577246
+        },
+        "elephant_label_mass": 0.7736692871496522,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 206,
+      "category": "university_knowledge",
+      "option_id": 3,
+      "reference_option_id": 3,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.668,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.08378329935512294, \"B\": 0.12577362900267514, \"C\": 0.15171195588247874, \"D\": 0.6387311157597232}, \"confidence\": 0.19098550351262022}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.4870191598772444,
+        "elephant_probabilities": {
+          "0": 0.08378329935512294,
+          "1": 0.12577362900267514,
+          "2": 0.15171195588247874,
+          "3": 0.6387311157597232
+        },
+        "elephant_label_mass": 0.29900767130384304,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 207,
+      "category": "science_nature",
+      "option_id": 2,
+      "reference_option_id": 2,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.733,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.005190587401336552, \"B\": 0.005190587401336552, \"C\": 0.9891508795508323, \"D\": 0.000467945646494518}, \"confidence\": 0.9157772046254302}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.9839602921494957,
+        "elephant_probabilities": {
+          "0": 0.005190587401336552,
+          "1": 0.005190587401336552,
+          "2": 0.9891508795508323,
+          "3": 0.000467945646494518
+        },
+        "elephant_label_mass": 0.9258215541811775,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 208,
+      "category": "ancient_history",
+      "option_id": 0,
+      "reference_option_id": 0,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.661,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.9941267017124449, \"B\": 0.0006842817821626094, \"C\": 0.0005852972249343835, \"D\": 0.004603719280458096}, \"confidence\": 0.8859413134224668}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.9895229824319868,
+        "elephant_probabilities": {
+          "0": 0.9941267017124449,
+          "1": 0.0006842817821626094,
+          "2": 0.0005852972249343835,
+          "3": 0.004603719280458096
+        },
+        "elephant_label_mass": 0.8911754526826189,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 209,
+      "category": "entertainment",
+      "option_id": 3,
+      "reference_option_id": 3,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.685,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.020045574952604745, \"B\": 0.004335159611326076, \"C\": 0.009769432992245003, \"D\": 0.9658498324438242}, \"confidence\": 0.779448288162527}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.9458042574912194,
+        "elephant_probabilities": {
+          "0": 0.020045574952604745,
+          "1": 0.004335159611326076,
+          "2": 0.009769432992245003,
+          "3": 0.9658498324438242
+        },
+        "elephant_label_mass": 0.8070077376214292,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 210,
+      "category": "philosophy_psychology",
+      "option_id": 1,
+      "reference_option_id": 1,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.743,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.0033726351276138662, \"B\": 0.9954494967639059, \"C\": 0.00047092538102655424, \"D\": 0.0007069427274536622}, \"confidence\": 0.9246548063457839}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.992076861636292,
+        "elephant_probabilities": {
+          "0": 0.0033726351276138662,
+          "1": 0.9954494967639059,
+          "2": 0.00047092538102655424,
+          "3": 0.0007069427274536622
+        },
+        "elephant_label_mass": 0.9288816854614246,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 211,
+      "category": "high_school_science",
+      "option_id": 2,
+      "reference_option_id": 2,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.674,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.0003567190617151487, \"B\": 0.0003797254645861537, \"C\": 0.9989387590719052, \"D\": 0.00032479640179340673}, \"confidence\": 0.9297642174226308}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.998559033607319,
+        "elephant_probabilities": {
+          "0": 0.0003567190617151487,
+          "1": 0.0003797254645861537,
+          "2": 0.9989387590719052,
+          "3": 0.00032479640179340673
+        },
+        "elephant_label_mass": 0.930751969506576,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 212,
+      "category": "university_knowledge",
+      "option_id": 2,
+      "reference_option_id": 2,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 9.94,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.11194719720688202, \"B\": 0.09280748618318878, \"C\": 0.4713153608106992, \"D\": 0.3239299557992301}, \"confidence\": 0.1647434953719304}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.14738540501146907,
+        "elephant_probabilities": {
+          "0": 0.11194719720688202,
+          "1": 0.09280748618318878,
+          "2": 0.4713153608106992,
+          "3": 0.3239299557992301
+        },
+        "elephant_label_mass": 0.34953983907623704,
+        "fallback_status": "timeout",
+        "fallback_option_id": null,
+        "answer_changed": false,
+        "tools": {
+          "stage": "retry",
+          "tool": "calculator",
+          "stage_seconds": {
+            "selection": 5.254,
+            "execution": 0.0,
+            "retry": 4.007
+          },
+          "request": {
+            "tool": "calculator",
+            "option_id": null,
+            "expression": "1 - norm.cdf(3000, 2500, 225)",
+            "operation": "norm.cdf",
+            "variable": "",
+            "source": "",
+            "target": "",
+            "entity": "",
+            "relation": ""
+          },
+          "attempts": [
+            {
+              "request": {
+                "tool": "calculator",
+                "option_id": null,
+                "expression": "1 - norm.cdf(3000, 2500, 225)",
+                "operation": "norm.cdf",
+                "variable": "",
+                "source": "",
+                "target": "",
+                "entity": "",
+                "relation": ""
+              },
+              "failure_reason": "Unsupported expression"
+            }
+          ],
+          "elapsed_seconds": 9.261,
+          "failure_reason": "TimeoutError: Ollama exceeded the 4s generation budget"
+        }
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 213,
+      "category": "science_nature",
+      "option_id": 1,
+      "reference_option_id": 1,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 1.674,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.2791316669826632, \"B\": 0.4898913320430142, \"C\": 0.0906207844037708, \"D\": 0.14035621657055172}, \"confidence\": 0.1805334070933903}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.21075966506035104,
+        "elephant_probabilities": {
+          "0": 0.2791316669826632,
+          "1": 0.4898913320430142,
+          "2": 0.0906207844037708,
+          "3": 0.14035621657055172
+        },
+        "elephant_label_mass": 0.36851725124530027,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 214,
+      "category": "ancient_history",
+      "option_id": 1,
+      "reference_option_id": 1,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.806,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.0037847974738009905, \"B\": 0.9555071330095445, \"C\": 0.008012416314912306, \"D\": 0.032695653201742086}, \"confidence\": 0.6386429743389007}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.9228114798078024,
+        "elephant_probabilities": {
+          "0": 0.0037847974738009905,
+          "1": 0.9555071330095445,
+          "2": 0.008012416314912306,
+          "3": 0.032695653201742086
+        },
+        "elephant_label_mass": 0.6683811687803709,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 215,
+      "category": "entertainment",
+      "option_id": 1,
+      "reference_option_id": 1,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.655,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.2927947046104001, \"B\": 0.5138707098597977, \"C\": 0.1259294332607232, \"D\": 0.067405152269079}, \"confidence\": 0.12597158617137544}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.22107600524939758,
+        "elephant_probabilities": {
+          "0": 0.2927947046104001,
+          "1": 0.5138707098597977,
+          "2": 0.1259294332607232,
+          "3": 0.067405152269079
+        },
+        "elephant_label_mass": 0.2451425694329708,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 216,
+      "category": "philosophy_psychology",
+      "option_id": 2,
+      "reference_option_id": 2,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.687,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.0004031836159440181, \"B\": 0.0029791463563800602, \"C\": 0.9963879429280981, \"D\": 0.00022972709957781026}, \"confidence\": 0.9351082184650953}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.993408796571718,
+        "elephant_probabilities": {
+          "0": 0.0004031836159440181,
+          "1": 0.0029791463563800602,
+          "2": 0.9963879429280981,
+          "3": 0.00022972709957781026
+        },
+        "elephant_label_mass": 0.938498127262641,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 217,
+      "category": "high_school_science",
+      "option_id": 2,
+      "reference_option_id": 2,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 0.748,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.004546876934860522, \"B\": 0.009329585705779162, \"C\": 0.981852141771747, \"D\": 0.004271395587613272}, \"confidence\": 0.7078053300257386}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.9725225560659678,
+        "elephant_probabilities": {
+          "0": 0.004546876934860522,
+          "1": 0.009329585705779162,
+          "2": 0.981852141771747,
+          "3": 0.004271395587613272
+        },
+        "elephant_label_mass": 0.7208879014598957,
+        "fallback_status": "not_needed",
+        "fallback_option_id": null,
+        "answer_changed": false
+      },
+      "elephant_outcome": "correct"
+    },
+    {
+      "question_id": 218,
+      "category": "university_knowledge",
+      "option_id": 3,
+      "reference_option_id": 3,
+      "outcome": "correct",
+      "correct": true,
+      "error": null,
+      "elapsed_seconds": 7.89,
+      "time_limit_seconds": 30.0,
+      "inference_budget_seconds": 29.0,
+      "raw_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.14284551788317543, \"B\": 0.27534194230013087, \"C\": 0.3535460521935376, \"D\": 0.22826648762315616}, \"confidence\": 0.07554704484362547}",
+      "retrieval_status": null,
+      "retrieval_documents": null,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.0782041098934067,
+        "elephant_probabilities": {
+          "0": 0.14284551788317543,
+          "1": 0.27534194230013087,
+          "2": 0.3535460521935376,
+          "3": 0.22826648762315616
+        },
+        "elephant_label_mass": 0.21368374607749724,
+        "fallback_status": "used",
+        "fallback_option_id": 3,
+        "answer_changed": true,
+        "fallback_raw_response": "{\"option_id\": 3}",
+        "tools": {
+          "stage": "complete",
+          "tool": "calculator",
+          "stage_seconds": {
+            "selection": 5.557,
+            "execution": 0.0,
+            "review": 1.599
+          },
+          "request": {
+            "tool": "calculator",
+            "option_id": null,
+            "expression": "powmod(10, 10**10, 7)",
+            "operation": "modular power tower remainder",
+            "variable": "",
+            "source": "",
+            "target": "",
+            "entity": "",
+            "relation": ""
+          },
+          "result": 4
+        }
+      },
+      "elephant_outcome": "wrong",
+      "fallback_outcome": "correct"
+    }
+  ],
+  "summary": {
+    "total": 128,
+    "correct": 113,
+    "wrong": 15,
+    "unknown": 0,
+    "invalid_response": 0,
+    "timeout": 0,
+    "error": 0,
+    "assessed": 128,
+    "accuracy_on_assessed": 0.8828125,
+    "total_elapsed_seconds": 175.759,
+    "fallback": {
+      "statuses": {
+        "not_needed": 116,
+        "used": 5,
+        "timeout": 2,
+        "inconclusive": 5
+      },
+      "answers_changed": 2,
+      "corrected": 2,
+      "regressed": 0
+    }
+  },
+  "finished_at": "2026-11-23T15:27:54.656865+00:00"
+}

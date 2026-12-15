@@ -1,0 +1,4140 @@
+{
+ "run": "20261129-163141_offline_asr_postproc_65b380",
+ "args": {
+  "n": 60,
+  "seed": 1,
+  "model": "qwen3.5:9b",
+  "fix_model": "qwen3.5:9b",
+  "escalate": true,
+  "budget": 30.0,
+  "asr_url": "http://localhost:11500",
+  "variants": [
+   "original",
+   "raw",
+   "tidy",
+   "hint",
+   "fix"
+  ]
+ },
+ "question_wer": 0.18,
+ "summary": {
+  "original": {
+   "correct": 59,
+   "n": 60,
+   "per_category": {
+    "ancient_history": "10/10",
+    "entertainment": "10/10",
+    "high_school_science": "10/10",
+    "philosophy_psychology": "10/10",
+    "science_nature": "10/10",
+    "university_knowledge": "9/10"
+   },
+   "mean_s": 2.57,
+   "max_s": 28.44,
+   "vs_raw": {
+    "gained": 18,
+    "lost": 0
+   }
+  },
+  "raw": {
+   "correct": 41,
+   "n": 60,
+   "per_category": {
+    "ancient_history": "7/10",
+    "entertainment": "5/10",
+    "high_school_science": "7/10",
+    "philosophy_psychology": "10/10",
+    "science_nature": "6/10",
+    "university_knowledge": "6/10"
+   },
+   "mean_s": 2.71,
+   "max_s": 21.36
+  },
+  "tidy": {
+   "correct": 39,
+   "n": 60,
+   "per_category": {
+    "ancient_history": "7/10",
+    "entertainment": "4/10",
+    "high_school_science": "7/10",
+    "philosophy_psychology": "10/10",
+    "science_nature": "5/10",
+    "university_knowledge": "6/10"
+   },
+   "mean_s": 2.41,
+   "max_s": 21.35,
+   "vs_raw": {
+    "gained": 0,
+    "lost": 2
+   }
+  },
+  "hint": {
+   "correct": 39,
+   "n": 60,
+   "per_category": {
+    "ancient_history": "6/10",
+    "entertainment": "4/10",
+    "high_school_science": "7/10",
+    "philosophy_psychology": "10/10",
+    "science_nature": "7/10",
+    "university_knowledge": "5/10"
+   },
+   "mean_s": 3.1,
+   "max_s": 24.97,
+   "vs_raw": {
+    "gained": 1,
+    "lost": 3
+   }
+  },
+  "fix": {
+   "correct": 45,
+   "n": 60,
+   "per_category": {
+    "ancient_history": "8/10",
+    "entertainment": "6/10",
+    "high_school_science": "8/10",
+    "philosophy_psychology": "10/10",
+    "science_nature": "7/10",
+    "university_knowledge": "6/10"
+   },
+   "mean_s": 4.44,
+   "max_s": 30.35,
+   "vs_raw": {
+    "gained": 7,
+    "lost": 3
+   }
+  }
+ },
+ "rows": [
+  {
+   "qkey": "28e54244f7ae93ac",
+   "category": "ancient_history",
+   "gold": "The Greco-Roman World",
+   "wer_q": [
+    0,
+    18
+   ],
+   "original": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.9991746206446561,
+    "expert": "escalate",
+    "s": 0.68
+   },
+   "raw": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.7169861753747905,
+    "expert": "escalate",
+    "s": 0.68
+   },
+   "tidy": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.7198051134164025,
+    "expert": "escalate",
+    "s": 0.27
+   },
+   "hint": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.7980872136235937,
+    "expert": "escalate",
+    "s": 0.72
+   },
+   "fix": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.4895300402974979,
+    "expert": "escalate",
+    "s": 4.03,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 1.021,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "What term describes the geographical regions most directly influenced by Greek and Roman language, culture, government, and religion?",
+      "options": [
+       "The Kirlingian Word",
+       "The Angles of Hanward",
+       "The Greer's Roman World",
+       "The Nordic World"
+      ]
+     },
+     "after": {
+      "text": "What term describes the geographical regions most directly influenced by Greek and Roman language, culture, government, and religion?",
+      "options": [
+       "The Hellenic World",
+       "The Angles of Hanover",
+       "The Greek-Roman World",
+       "The Nordic World"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "9512e44a136cb614",
+   "category": "entertainment",
+   "gold": "She prepared meticulously and rehearsed extensively",
+   "wer_q": [
+    4,
+    17
+   ],
+   "original": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.9966873741641273,
+    "expert": "escalate",
+    "s": 0.77
+   },
+   "raw": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.44398998019983843,
+    "expert": "escalate",
+    "s": 1.48
+   },
+   "tidy": {
+    "ok": false,
+    "option": 3,
+    "conf": 0.429157014984358,
+    "expert": "escalate",
+    "s": 1.22
+   },
+   "hint": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.5498163727635719,
+    "expert": "escalate",
+    "s": 1.49
+   },
+   "fix": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.9803027457021571,
+    "expert": "escalate",
+    "s": 1.93,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 1.222,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "How does Katherine E. Burns approach to acting differ from her contemporaries, as I described in her autobiography?",
+      "options": [
+       "Sherelyet Mauron Improvisetian",
+       "Shours Maure Fokker Stone Physical Camerdi",
+       "She prepared me to slowly and rehearse extensively.",
+       "She prefer to work with unscripted dialogue"
+      ]
+     },
+     "after": {
+      "text": "How does Katherine E. Burns' approach to acting differ from her contemporaries, as I described in her autobiography?",
+      "options": [
+       "Surrealist Movement Improvisation",
+       "Shirley Maure Fokker Stone Physical Comedy",
+       "She prepared me to slowly and rehearse extensively.",
+       "She prefers to work with unscripted dialogue"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "21101068b9f33d95",
+   "category": "high_school_science",
+   "gold": "desert",
+   "wer_q": [
+    5,
+    26
+   ],
+   "original": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.6793814393618935,
+    "expert": "letter",
+    "s": 0.7
+   },
+   "raw": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.8031315135061841,
+    "expert": "letter",
+    "s": 0.77
+   },
+   "tidy": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.6509835446067641,
+    "expert": "letter",
+    "s": 0.43
+   },
+   "hint": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.8239570775155968,
+    "expert": "letter",
+    "s": 0.7
+   },
+   "fix": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.8622782461236251,
+    "expert": "letter",
+    "s": 1.69,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 1.033,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "Which of these features, for me test of the Sierra Nevada mountain range, is due to my stair rising along the western slope of the mountain range?",
+      "options": [
+       "Rainforest",
+       "Temperate Forest",
+       "dessert.",
+       "Gresslernt"
+      ]
+     },
+     "after": {
+      "text": "Which of these features, for me test of the Sierra Nevada mountain range, is due to my stair rising along the western slope of the mountain range?",
+      "options": [
+       "Rainforest",
+       "Temperate Forest",
+       "desert.",
+       "Grassland"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "572107175fffc852",
+   "category": "philosophy_psychology",
+   "gold": "Stress and significant life changes",
+   "wer_q": [
+    1,
+    16
+   ],
+   "original": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.9992540399146626,
+    "expert": "escalate",
+    "s": 0.66
+   },
+   "raw": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.9885854980807044,
+    "expert": "escalate",
+    "s": 0.63
+   },
+   "tidy": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.9887980728641915,
+    "expert": "escalate",
+    "s": 0.2
+   },
+   "hint": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.9816455397138867,
+    "expert": "escalate",
+    "s": 0.62
+   },
+   "fix": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.999416638375856,
+    "expert": "escalate",
+    "s": 1.66,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 0.98,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "What is the primary reason for the decline in sexual intimacy during the transition to printout?",
+      "options": [
+       "Improved Relationship Satisfaction",
+       "Increased time for romance",
+       "Increased physical intimacy",
+       "Stress and significant life changes"
+      ]
+     },
+     "after": {
+      "text": "What is the primary reason for the decline in sexual intimacy during the transition to parenthood?",
+      "options": [
+       "Improved Relationship Satisfaction",
+       "Increased time for romance",
+       "Increased physical intimacy",
+       "Stress and significant life changes"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "1ea2cfb0351a1629",
+   "category": "science_nature",
+   "gold": "A tunnel connecting different points in spacetime",
+   "wer_q": [
+    0,
+    8
+   ],
+   "original": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.9996305163927809,
+    "expert": "escalate",
+    "s": 0.69
+   },
+   "raw": {
+    "ok": false,
+    "option": 2,
+    "conf": 0.6176922804162677,
+    "expert": "escalate",
+    "s": 1.59
+   },
+   "tidy": {
+    "ok": false,
+    "option": 2,
+    "conf": 0.6174314019766357,
+    "expert": "escalate",
+    "s": 0.82
+   },
+   "hint": {
+    "ok": false,
+    "option": 2,
+    "conf": 0.5556226240152944,
+    "expert": "escalate",
+    "s": 1.68
+   },
+   "fix": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.9993308893463921,
+    "expert": "escalate",
+    "s": 1.55,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 1.043,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "Which of the following best describes a wormhole?",
+      "options": [
+       "A for number none that only exists in fiction",
+       "A device that can travel through a time only",
+       "A Bridge Between Parallel Universes",
+       "A tunnel connecting different points in space city"
+      ]
+     },
+     "after": {
+      "text": "Which of the following best describes a wormhole?",
+      "options": [
+       "A for number none that only exists in fiction",
+       "A device that can travel through time only",
+       "A Bridge Between Parallel Universes",
+       "A tunnel connecting different points in space-time"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "7a1bfe880f7bf7c3",
+   "category": "university_knowledge",
+   "gold": "There could well be a confounding variable responsible for the seeming relationship.",
+   "wer_q": [
+    4,
+    72
+   ],
+   "original": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.9985994724603485,
+    "expert": "math",
+    "s": 4.68
+   },
+   "raw": {
+    "ok": false,
+    "option": 3,
+    "conf": 0.9799481808011722,
+    "expert": "math",
+    "s": 2.58
+   },
+   "tidy": {
+    "ok": false,
+    "option": 3,
+    "conf": 0.9162535159770329,
+    "expert": "math",
+    "s": 21.35
+   },
+   "hint": {
+    "ok": false,
+    "option": 3,
+    "conf": 0.9944309440606978,
+    "expert": "math",
+    "s": 14.67
+   },
+   "fix": {
+    "ok": false,
+    "option": 3,
+    "conf": 0.97306278011002,
+    "expert": "math",
+    "s": 24.52,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 2.401,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "A study is made to determine whether more hours of academics to die leads to higher points scoring by basketball players In surveying 50 basketball players, it is noted that the 25 who claim to study the most hours have a higher point average than the 25 who study less Based on this study, the coach begins requiring the players to spend more time studying Which of the following is a correct statement?",
+      "options": [
+       "While this study may have its faults, it still does prove causation",
+       "Terkut will be confounding very well responsible for the seeming relationship.",
+       "To get the athletes to study more, it would be more meaningful to have their input in more practice time on the court to boost their point of riches, as the higher point of riches seem to be associated with more study time.",
+       "While this is a controlled experiment, the conclusion of the coach is not justified."
+      ]
+     },
+     "after": {
+      "text": "A study is made to determine whether more hours of academics leads to higher points scored by basketball players. In surveying 50 basketball players, it is noted that the 25 who claim to study the most hours have a higher point average than the 25 who study less. Based on this study, the coach begins requiring the players to spend more time studying. Which of the following is a correct statement?",
+      "options": [
+       "While this study may have its faults, it still does prove causation",
+       "Teaching will be confounding very well responsible for the seeming relationship.",
+       "To get the athletes to study more, it would be more meaningful to have their input in more practice time on the court to boost their point average, as the higher point average seems to be associated with more study time.",
+       "While this is a controlled experiment, the conclusion of the coach is not justified."
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "d2373ffa19b0a5af",
+   "category": "ancient_history",
+   "gold": "Relay rider system",
+   "wer_q": [
+    4,
+    18
+   ],
+   "original": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.9568330950150086,
+    "expert": "escalate",
+    "s": 0.69
+   },
+   "raw": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.5019042991843812,
+    "expert": "escalate",
+    "s": 2.3
+   },
+   "tidy": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.5148661985847371,
+    "expert": "escalate",
+    "s": 1.3
+   },
+   "hint": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.4488343507090974,
+    "expert": "escalate",
+    "s": 1.47
+   },
+   "fix": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.9586494994204289,
+    "expert": "escalate",
+    "s": 1.63,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 0.968,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "What was the primary method to set by the Neo-Syrian Empire to care communicate messages across vast distances efficiently?",
+      "options": [
+       "Messenger pigeons.",
+       "Telegram",
+       "Horseback Riders",
+       "Really Rider System"
+      ]
+     },
+     "after": {
+      "text": "What was the primary method used by the Neo-Assyrian Empire to communicate messages across vast distances efficiently?",
+      "options": [
+       "Messenger pigeons.",
+       "Telegram",
+       "Horseback Riders",
+       "Relay Rider System"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "79728e264f49fc7a",
+   "category": "entertainment",
+   "gold": "Neither parent served in the military",
+   "wer_q": [
+    6,
+    20
+   ],
+   "original": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.5723099153595167,
+    "expert": "escalate",
+    "s": 1.4
+   },
+   "raw": {
+    "ok": false,
+    "option": 2,
+    "conf": 0.736626922752647,
+    "expert": "escalate",
+    "s": 0.68
+   },
+   "tidy": {
+    "ok": false,
+    "option": 2,
+    "conf": 0.7433060611384521,
+    "expert": "escalate",
+    "s": 0.68
+   },
+   "hint": {
+    "ok": false,
+    "option": 2,
+    "conf": 0.8528458795934194,
+    "expert": "escalate",
+    "s": 0.7
+   },
+   "fix": {
+    "ok": false,
+    "option": 2,
+    "conf": 0.6556262970881905,
+    "expert": "escalate",
+    "s": 2.84,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 1.198,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "Which of the following best describes the connection between Judy Dench's parent center respect TV military involvement during WWII?",
+      "options": [
+       "Only the matter is right in the military.",
+       "But parents are in the military.",
+       "Only the father served in the military.",
+       "NITER PARENT CERVET IN THE MILTERY"
+      ]
+     },
+     "after": {
+      "text": "Which of the following best describes the connection between Judy Dench's parent, center, respect, TV, military involvement during WWII?",
+      "options": [
+       "Only the mother is right in the military.",
+       "But parents are in the military.",
+       "Only the father served in the military.",
+       "NEITHER PARENT SERVED IN THE MILITARY"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "b7e16864b7eab6d9",
+   "category": "high_school_science",
+   "gold": "fertilization",
+   "wer_q": [
+    7,
+    9
+   ],
+   "original": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.9415193249813918,
+    "expert": "letter",
+    "s": 0.68
+   },
+   "raw": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.6376743989887744,
+    "expert": "letter",
+    "s": 0.62
+   },
+   "tidy": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.6339943512343129,
+    "expert": "letter",
+    "s": 0.17
+   },
+   "hint": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.6832870598726416,
+    "expert": "letter",
+    "s": 0.63
+   },
+   "fix": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.7500678732115896,
+    "expert": "letter",
+    "s": 1.59,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 0.923,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "Mioshish SNRC Series ReforWitch Reproductive Event Turker",
+      "options": [
+       "Vegetative Bedding",
+       "Fertilization",
+       "Binary Fission",
+       "Cloning"
+      ]
+     },
+     "after": {
+      "text": "Mioshish SNRC Series: Reproductive Event in a Turf Grass",
+      "options": [
+       "Vegetative Bedding",
+       "Fertilization",
+       "Binary Fission",
+       "Cloning"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "a74fa7e401e425c9",
+   "category": "philosophy_psychology",
+   "gold": "Analyzing the frequency of letter occurrences",
+   "wer_q": [
+    13,
+    24
+   ],
+   "original": {
+    "ok": true,
+    "option": 0,
+    "conf": 0.9879606061213748,
+    "expert": "escalate",
+    "s": 0.7
+   },
+   "raw": {
+    "ok": true,
+    "option": 0,
+    "conf": 0.8446940234530844,
+    "expert": "escalate",
+    "s": 0.69
+   },
+   "tidy": {
+    "ok": true,
+    "option": 0,
+    "conf": 0.8642773727868167,
+    "expert": "escalate",
+    "s": 0.69
+   },
+   "hint": {
+    "ok": true,
+    "option": 0,
+    "conf": 0.9151168702301672,
+    "expert": "escalate",
+    "s": 0.73
+   },
+   "fix": {
+    "ok": true,
+    "option": 0,
+    "conf": 0.5842420335495342,
+    "expert": "escalate",
+    "s": 3.97,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 1.473,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "In his work, his life is the real cut up all my mh. What method did talking did develop for breaking encrypted messages?",
+      "options": [
+       "Analising the frequency of letter occurrences.",
+       "Employing astrological charts to predict patterns.",
+       "U-SYNC-K-R-E-M-P-L-E-R-K-S-A-L-G-R-E-T-H-E-M-S-B-E-S-T-O-N-M-E-T-R-M-E-T-E-X",
+       "RPL and Geometrics Shapes to Decode Symbols"
+      ]
+     },
+     "after": {
+      "text": "In his work, he is the real cut-up. What method did Turing develop for breaking encrypted messages?",
+      "options": [
+       "Analysing the frequency of letter occurrences.",
+       "Employing astrological charts to predict patterns.",
+       "U-SYNC-K-R-E-M-P-L-E-R-K-S-A-L-G-R-E-T-H-E-M-S-B-E-S-T-O-N-M-E-T-R-M-E-T-E-X",
+       "RPL and Geometric Shapes to Decode Symbols"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "6aed92e1b89c838d",
+   "category": "science_nature",
+   "gold": "It is the idea that scientific results are interpreted by both a substantive theory and a theory of instruments, which can lead to biased interpretations.",
+   "wer_q": [
+    0,
+    15
+   ],
+   "original": {
+    "ok": true,
+    "option": 0,
+    "conf": 0.5445577409617427,
+    "expert": "escalate",
+    "s": 1.53
+   },
+   "raw": {
+    "ok": false,
+    "option": 2,
+    "conf": 0.9873157710925523,
+    "expert": "escalate",
+    "s": 0.71
+   },
+   "tidy": {
+    "ok": false,
+    "option": 2,
+    "conf": 0.9856384810978174,
+    "expert": "escalate",
+    "s": 0.68
+   },
+   "hint": {
+    "ok": false,
+    "option": 2,
+    "conf": 0.983308354381031,
+    "expert": "escalate",
+    "s": 0.73
+   },
+   "fix": {
+    "ok": false,
+    "option": 2,
+    "conf": 0.99746594353769,
+    "expert": "escalate",
+    "s": 2.8,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 1.863,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "Which of the following best explains the concept of procedural bias in the replication crisis?",
+      "options": [
+       "It is the idea that scientific results are interpreted by both the substantivity and the theory of instruments, which can lead to basic interpretations.",
+       "It is the number one negative or in such a very results are not published, creating a BS in the published literature.",
+       "It refers to the tendency to publish only positively significant results leading to a bias in the published literature.",
+       "It is the process of reanaging existing data from previous studies to vererfighter reliability"
+      ]
+     },
+     "after": {
+      "text": "Which of the following best explains the concept of publication bias in the replication crisis?",
+      "options": [
+       "It is the idea that scientific results are interpreted by both the substantive and the theory of instruments, which can lead to biased interpretations.",
+       "It is the number one negative or in such a way results are not published, creating a bias in the published literature.",
+       "It refers to the tendency to publish only positively significant results leading to a bias in the published literature.",
+       "It is the process of reanalyzing existing data from previous studies to verify reliability."
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "3a35b060fe7ae632",
+   "category": "university_knowledge",
+   "gold": "False, True",
+   "wer_q": [
+    6,
+    48
+   ],
+   "original": {
+    "ok": true,
+    "option": 0,
+    "conf": 0.9998890107618947,
+    "expert": "math",
+    "s": 16.55
+   },
+   "raw": {
+    "ok": false,
+    "option": 3,
+    "conf": 0.6073743782025366,
+    "expert": "math",
+    "s": 21.22
+   },
+   "tidy": {
+    "ok": false,
+    "option": 2,
+    "conf": 0.997222143781393,
+    "expert": "math",
+    "s": 8.84
+   },
+   "hint": {
+    "ok": false,
+    "option": 2,
+    "conf": 0.9866911215918429,
+    "expert": "math",
+    "s": 22.06
+   },
+   "fix": {
+    "ok": false,
+    "option": 3,
+    "conf": 0.7128325580289171,
+    "expert": "math",
+    "s": 22.95,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 1.447,
+     "kept_as_transcribed": [
+      1
+     ],
+     "before": {
+      "text": "Statement 1 if f is a homomorphism from g to k and h is normal in g tnf, h is normal in k. Statement 2 if f is a homomorphism from g to a group and h is finite subgroup of g, tnf, h, dvd s h.",
+      "options": [
+       "Feels true.",
+       "Frills. Frills.",
+       "True, true",
+       "True, Frills"
+      ]
+     },
+     "after": {
+      "text": "Statement 1: If f is a homomorphism from G to K and H is normal in G, then f(H) is normal in K. Statement 2: If f is a homomorphism from G to a group and H is a finite subgroup of G, then |f(H)| divides |H|.",
+      "options": [
+       "False, False",
+       "Frills. Frills.",
+       "True, False",
+       "False, True"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "1979165ff843fe6a",
+   "category": "ancient_history",
+   "gold": "He ignored the letter and continued the conquest.",
+   "wer_q": [
+    8,
+    18
+   ],
+   "original": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.4589294537430243,
+    "expert": "escalate",
+    "s": 2.66
+   },
+   "raw": {
+    "ok": false,
+    "option": 2,
+    "conf": 0.4552180648805129,
+    "expert": "escalate",
+    "s": 2.52
+   },
+   "tidy": {
+    "ok": false,
+    "option": 2,
+    "conf": 0.6012340072289359,
+    "expert": "escalate",
+    "s": 1.6
+   },
+   "hint": {
+    "ok": false,
+    "option": 2,
+    "conf": 0.5331760570880105,
+    "expert": "escalate",
+    "s": 2.17
+   },
+   "fix": {
+    "ok": false,
+    "option": 2,
+    "conf": 0.6723231123416693,
+    "expert": "escalate",
+    "s": 2.65,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 1.137,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "How did Sam Rae Biennales initially respond to my newsletter ordering him to return to murder?",
+      "options": [
+       "He sent a messenger to Omar to protest the order.",
+       "He ignored the letter and continued the conquest",
+       "Here returned immediately the order.",
+       "He sought advice from his companions before deciding"
+      ]
+     },
+     "after": {
+      "text": "How did Sam Raje initially respond to my newsletter ordering him to return to murder?",
+      "options": [
+       "He sent a messenger to Omar to protest the order.",
+       "He ignored the letter and continued the conquest",
+       "Here returned immediately the order.",
+       "He sought advice from his companions before deciding"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "83e52f49d67c6a50",
+   "category": "entertainment",
+   "gold": "Rock, country, gospel, reggae, and blues",
+   "wer_q": [
+    1,
+    11
+   ],
+   "original": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.9947941864723551,
+    "expert": "escalate",
+    "s": 0.62
+   },
+   "raw": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.9820545677389381,
+    "expert": "escalate",
+    "s": 0.62
+   },
+   "tidy": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.9856131622969007,
+    "expert": "escalate",
+    "s": 7.78
+   },
+   "hint": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.9640547690523852,
+    "expert": "escalate",
+    "s": 0.69
+   },
+   "fix": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.9845892787036941,
+    "expert": "escalate",
+    "s": 1.54,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 0.916,
+     "kept_as_transcribed": [
+      1
+     ],
+     "before": {
+      "text": "What genre of music did Beyonce explore on her album lemonade?",
+      "options": [
+       "Contry",
+       "ebhub",
+       "Rock, Country, Gospel, Reggae and Blues",
+       "Pop."
+      ]
+     },
+     "after": {
+      "text": "What genre of music did Beyoncé explore on her album Lemonade?",
+      "options": [
+       "Country",
+       "ebhub",
+       "Rock, Country, Gospel, Reggae and Blues",
+       "Pop."
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "06636089fe922346",
+   "category": "high_school_science",
+   "gold": "where tectonic plates meet",
+   "wer_q": [
+    4,
+    10
+   ],
+   "original": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.9996787464313721,
+    "expert": "letter",
+    "s": 0.69
+   },
+   "raw": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.7414588519420587,
+    "expert": "letter",
+    "s": 0.68
+   },
+   "tidy": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.653718286048437,
+    "expert": "letter",
+    "s": 0.61
+   },
+   "hint": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.8168703284103175,
+    "expert": "letter",
+    "s": 0.71
+   },
+   "fix": {
+    "ok": false,
+    "option": 1,
+    "conf": 0.6162522222032356,
+    "expert": "letter",
+    "s": 1.56,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 0.933,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "We're already active, Vulcanus most likely to be found.",
+      "options": [
+       "We will intend to automate.",
+       "We're reverse form.",
+       "We're Russians are ready to post.",
+       "Urtectonic Platesmith"
+      ]
+     },
+     "after": {
+      "text": "Venus is most likely to be found.",
+      "options": [
+       "It will have an atmosphere.",
+       "It has a reverse form.",
+       "Its surface is ready to post.",
+       "Urtectonic Platesmith"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "e1a92636661ee134",
+   "category": "philosophy_psychology",
+   "gold": "It is crucial for understanding and predicting others' behaviors.",
+   "wer_q": [
+    5,
+    10
+   ],
+   "original": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.9998931572714316,
+    "expert": "escalate",
+    "s": 0.62
+   },
+   "raw": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.9825709232705894,
+    "expert": "escalate",
+    "s": 0.71
+   },
+   "tidy": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.9734184304465805,
+    "expert": "escalate",
+    "s": 0.62
+   },
+   "hint": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.9878019813879932,
+    "expert": "escalate",
+    "s": 0.67
+   },
+   "fix": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.9249979141819746,
+    "expert": "escalate",
+    "s": 2.01,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 1.296,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "How are the history of mine related to everyday social interactions?",
+      "options": [
+       "It decreases their ability to interact, such as being aware of the amplifying simple interactions.",
+       "It is only applicable in professional settings, not in everyday life",
+       "It is crucial for understanding and predicting others' behaviors.",
+       "It is a real reward to social interactions as a focus on solitary activities."
+      ]
+     },
+     "after": {
+      "text": "How are the history of mines related to everyday social interactions?",
+      "options": [
+       "It decreases their ability to interact, such as being aware of the amplifying simple interactions.",
+       "It is only applicable in professional settings, not in everyday life",
+       "It is crucial for understanding and predicting others' behaviors.",
+       "It is a real reward to social interactions as a focus on solitary activities."
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "e11231dc1be21966",
+   "category": "science_nature",
+   "gold": "Positive stage",
+   "wer_q": [
+    7,
+    24
+   ],
+   "original": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.9963570747413772,
+    "expert": "escalate",
+    "s": 0.66
+   },
+   "raw": {
+    "ok": false,
+    "option": 3,
+    "conf": 0.6824914637395254,
+    "expert": "escalate",
+    "s": 2.57
+   },
+   "tidy": {
+    "ok": false,
+    "option": 3,
+    "conf": 0.7108563256506817,
+    "expert": "escalate",
+    "s": 1.61
+   },
+   "hint": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.5631044536077424,
+    "expert": "escalate",
+    "s": 2.17
+   },
+   "fix": {
+    "ok": false,
+    "option": 3,
+    "conf": 0.5384898125103431,
+    "expert": "escalate",
+    "s": 8.79,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 7.217,
+     "kept_as_transcribed": [
+      "question"
+     ],
+     "before": {
+      "text": "Recording to content, which stage of human intellectual development is characterized by why the belief in holy art is reliant on scientific methods and empirical evidence.",
+      "options": [
+       "Emperial Stage.",
+       "Meet up here on stage.",
+       "Positive Stage",
+       "Theological Stage"
+      ]
+     },
+     "after": {
+      "text": "Recording to content, which stage of human intellectual development is characterized by why the belief in holy art is reliant on scientific methods and empirical evidence.",
+      "options": [
+       "Empirical Stage",
+       "Metaphysical Stage",
+       "Positive Stage",
+       "Theological Stage"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "62029df96005f7f9",
+   "category": "university_knowledge",
+   "gold": "It is likely that between 79% and 85% of the population use grocery coupons.",
+   "wer_q": [
+    3,
+    34
+   ],
+   "original": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.9989396400573852,
+    "expert": "math",
+    "s": 7.26
+   },
+   "raw": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.9971766309293599,
+    "expert": "math",
+    "s": 6.7
+   },
+   "tidy": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.995736280611161,
+    "expert": "math",
+    "s": 5.43
+   },
+   "hint": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.9981546700865012,
+    "expert": "math",
+    "s": 5.66
+   },
+   "fix": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.9983702314562052,
+    "expert": "math",
+    "s": 6.02,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 1.93,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "A 2008 survey of 500 households concluded that 82% of the population is gross recoupance. Which of the following best describes what is meant by the poll having a margin of error of 3%?",
+      "options": [
+       "Between 395 and 425 of the 500 households surveyed responded that you said gross recoupance",
+       "It would not be unexpected for 3% of the population to begin using coupons or stop using coupons",
+       "3% of the survey refused to participate in the poll.",
+       "It is likely that between 79% and 85% of the popularity on UC gross recoupance"
+      ]
+     },
+     "after": {
+      "text": "A 2008 survey of 500 households concluded that 82% of the population is in favor of recycling. Which of the following best describes what is meant by the poll having a margin of error of 3%?",
+      "options": [
+       "Between 395 and 425 of the 500 households surveyed responded that you said in favor of recycling",
+       "It would not be unexpected for 3% of the population to begin using coupons or stop using coupons",
+       "3% of the survey refused to participate in the poll.",
+       "It is likely that between 79% and 85% of the population is in favor of recycling"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "7bd0385f70d5342c",
+   "category": "ancient_history",
+   "gold": "Political instability and changes in rulers",
+   "wer_q": [
+    4,
+    18
+   ],
+   "original": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.8337214283715101,
+    "expert": "escalate",
+    "s": 0.73
+   },
+   "raw": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.935415043119598,
+    "expert": "escalate",
+    "s": 0.68
+   },
+   "tidy": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.9325011171912062,
+    "expert": "escalate",
+    "s": 0.58
+   },
+   "hint": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.9396954066924079,
+    "expert": "escalate",
+    "s": 0.71
+   },
+   "fix": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.9334170768162207,
+    "expert": "escalate",
+    "s": 1.32,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 1.061,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "What is the primary reason for the long delay in the creation of the Temple of Olympians?",
+      "options": [
+       "This is Grimern Sermon Carcartics.",
+       "Natural Disasters",
+       "LecoFunds",
+       "Political instability and changes in rulers"
+      ]
+     },
+     "after": {
+      "text": "What is the primary reason for the long delay in the creation of the Temple of Olympians?",
+      "options": [
+       "This is Grimern Sermon Carcartics.",
+       "Natural Disasters",
+       "LecoFunds",
+       "Political instability and changes in rulers"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "aab3a65f19e771b3",
+   "category": "entertainment",
+   "gold": "It topped the Billboard 200 for 24 consecutive weeks and featured hit singles like 'Rolling in the Deep' and 'Someone like You'.",
+   "wer_q": [
+    4,
+    18
+   ],
+   "original": {
+    "ok": true,
+    "option": 0,
+    "conf": 0.8349029750974231,
+    "expert": "escalate",
+    "s": 2.72
+   },
+   "raw": {
+    "ok": false,
+    "option": 2,
+    "conf": 0.28105888389076417,
+    "expert": "escalate",
+    "s": 1.71
+   },
+   "tidy": {
+    "ok": false,
+    "option": 1,
+    "conf": 0.3105340481580493,
+    "expert": "escalate",
+    "s": 1.5
+   },
+   "hint": {
+    "ok": false,
+    "option": 2,
+    "conf": 0.3346736388440397,
+    "expert": "escalate",
+    "s": 1.5
+   },
+   "fix": {
+    "ok": true,
+    "option": 0,
+    "conf": 0.6757965810305844,
+    "expert": "escalate",
+    "s": 3.24,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 1.586,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "What is the primary reason Adels Elbram-21 became the best-selling Elbram of the 21st century?",
+      "options": [
+       "It tapped the Billboard 204 24 consecutive weeks and featured hit singles leaky rolling in the deep end some only key",
+       "It received multiple grammar words, including Elbrom of Zeyr.",
+       "It was the first time to sell over 3 million copies in a week.",
+       "E-tours released during EA Global Music Recession."
+      ]
+     },
+     "after": {
+      "text": "What is the primary reason Adele's '21' became the best-selling album of the 21st century?",
+      "options": [
+       "It topped the Billboard 200 for 24 consecutive weeks and featured hit singles like 'Rolling in the Deep' and 'Someone Like You'.",
+       "It received multiple Grammy awards, including Album of the Year.",
+       "It was the first time to sell over 3 million copies in a week.",
+       "E-tours released during the EA Global Music Recession."
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "004a18ae3acd2d93",
+   "category": "high_school_science",
+   "gold": "15 minutes",
+   "wer_q": [
+    4,
+    26
+   ],
+   "original": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.9978169800953964,
+    "expert": "math",
+    "s": 2.9
+   },
+   "raw": {
+    "ok": false,
+    "option": 2,
+    "conf": 0.6715579715624456,
+    "expert": "letter",
+    "s": 0.72
+   },
+   "tidy": {
+    "ok": false,
+    "option": 2,
+    "conf": 0.7007051213529275,
+    "expert": "letter",
+    "s": 0.57
+   },
+   "hint": {
+    "ok": false,
+    "option": 2,
+    "conf": 0.6459305141910077,
+    "expert": "letter",
+    "s": 0.73
+   },
+   "fix": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.997228269444439,
+    "expert": "math",
+    "s": 3.89,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 1.053,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "Airplane travels at a constant speed of 800 km per hour, km-h. Aproximately how long will it take the airplane to travel 200 km?",
+      "options": [
+       "4 hours.",
+       "15 minutis",
+       "25 minutis",
+       "2 hours."
+      ]
+     },
+     "after": {
+      "text": "An airplane travels at a constant speed of 800 km per hour. Approximately how long will it take the airplane to travel 200 km?",
+      "options": [
+       "4 hours.",
+       "15 minutes",
+       "25 minutes",
+       "2 hours."
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "b1515e3fd52ac990",
+   "category": "philosophy_psychology",
+   "gold": "It implies the 'predominance of the armed forces in the administration or policy of the state'",
+   "wer_q": [
+    4,
+    15
+   ],
+   "original": {
+    "ok": true,
+    "option": 0,
+    "conf": 0.9997612663746251,
+    "expert": "escalate",
+    "s": 0.7
+   },
+   "raw": {
+    "ok": true,
+    "option": 0,
+    "conf": 0.9995102952590391,
+    "expert": "escalate",
+    "s": 0.68
+   },
+   "tidy": {
+    "ok": true,
+    "option": 0,
+    "conf": 0.9995366977185045,
+    "expert": "escalate",
+    "s": 0.72
+   },
+   "hint": {
+    "ok": true,
+    "option": 0,
+    "conf": 0.9991446972657347,
+    "expert": "escalate",
+    "s": 0.76
+   },
+   "fix": {
+    "ok": true,
+    "option": 0,
+    "conf": 0.9996497919073348,
+    "expert": "escalate",
+    "s": 1.88,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 1.373,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "How does militarism relate to the role of the military and the status administration?",
+      "options": [
+       "It implies the predominance of the armed forces in the administration or policy of the state.",
+       "It is the reduction of military influence in political decisions.",
+       "It's just that the military should play a minor role in national policy.",
+       "It promotes the idiot that the military should be solely responsible for defense."
+      ]
+     },
+     "after": {
+      "text": "How does militarism relate to the role of the military and the status administration?",
+      "options": [
+       "It implies the predominance of the armed forces in the administration or policy of the state.",
+       "It is the reduction of military influence in political decisions.",
+       "It's just that the military should play a minor role in national policy.",
+       "It promotes the idea that the military should be solely responsible for defense."
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "7fc293d91f25025a",
+   "category": "science_nature",
+   "gold": "Clinical pathology uses laboratory analysis of bodily fluids, while anatomical pathology focuses on the microscopic examination of tissues.",
+   "wer_q": [
+    1,
+    13
+   ],
+   "original": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.9922461417201316,
+    "expert": "escalate",
+    "s": 0.75
+   },
+   "raw": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.9868264449398549,
+    "expert": "escalate",
+    "s": 0.8
+   },
+   "tidy": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.986427572946242,
+    "expert": "escalate",
+    "s": 0.44
+   },
+   "hint": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.9844841556613746,
+    "expert": "escalate",
+    "s": 0.76
+   },
+   "fix": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.9872840977414656,
+    "expert": "escalate",
+    "s": 2.23,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 1.478,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "How does clinical pathology differ from anatomical pathology in terms of diagnostics methods?",
+      "options": [
+       "Clinical Pathology and Anatomy Child Pathology Bot UC Laboratory Analysis of Butterly Fluids",
+       "clinical pathology focuses on the gross examination of tissues while anatomical pathology uses laboratory analysis of bodily fluids",
+       "clinical pathology uses laboratory analysis of bodily fluids while anatomical pathology focuses on the microscopic examination of tissues",
+       "Clinical Pathology and Anatomy Child Pathology, Botusigros and Xemernation of tissues."
+      ]
+     },
+     "after": {
+      "text": "How does clinical pathology differ from anatomical pathology in terms of diagnostic methods?",
+      "options": [
+       "Clinical Pathology and Anatomical Pathology: Laboratory analysis of bodily fluids",
+       "clinical pathology focuses on the gross examination of tissues while anatomical pathology uses laboratory analysis of bodily fluids",
+       "clinical pathology uses laboratory analysis of bodily fluids while anatomical pathology focuses on the microscopic examination of tissues",
+       "Clinical Pathology and Anatomical Pathology: Gross and Microscopic examination of tissues."
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "4cc91e467412c204",
+   "category": "university_knowledge",
+   "gold": "$27,300",
+   "wer_q": [
+    5,
+    72
+   ],
+   "original": {
+    "ok": true,
+    "option": 0,
+    "conf": 0.9995772847995025,
+    "expert": "math",
+    "s": 3.23
+   },
+   "raw": {
+    "ok": true,
+    "option": 0,
+    "conf": 0.9995684483085093,
+    "expert": "math",
+    "s": 3.77
+   },
+   "tidy": {
+    "ok": true,
+    "option": 0,
+    "conf": 0.9995684483085093,
+    "expert": "math",
+    "s": 3.53
+   },
+   "hint": {
+    "ok": true,
+    "option": 0,
+    "conf": 0.9997571286378257,
+    "expert": "math",
+    "s": 3.7
+   },
+   "fix": {
+    "ok": true,
+    "option": 0,
+    "conf": 0.9997393541278512,
+    "expert": "math",
+    "s": 5.32,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 1.844,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "A large company has offices in two locations, one in New Jersey and one in UTR. The main salary of office assistants in the New Jersey office is $28,500. The main salary of office assistants in the UTR office is $22,500. The New Jersey office has 128 office assistants and the UTR office has 32 office assistants. What is the mean salary paid to the office assistants in this company?",
+      "options": [
+       "$27,300",
+       "$25,500",
+       "$22,500",
+       "$23,700"
+      ]
+     },
+     "after": {
+      "text": "A large company has offices in two locations, one in New Jersey and one in UTR. The mean salary of office assistants in the New Jersey office is $28,500. The mean salary of office assistants in the UTR office is $22,500. The New Jersey office has 128 office assistants and the UTR office has 32 office assistants. What is the mean salary paid to the office assistants in this company?",
+      "options": [
+       "$27,300",
+       "$25,500",
+       "$22,500",
+       "$23,700"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "cc4d163c6e2c2048",
+   "category": "ancient_history",
+   "gold": "The Principate was a constitutional monarchy, while the Dominate was a military dictatorship",
+   "wer_q": [
+    2,
+    18
+   ],
+   "original": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.9689813433999919,
+    "expert": "escalate",
+    "s": 0.74
+   },
+   "raw": {
+    "ok": false,
+    "option": 3,
+    "conf": 0.3265034543574734,
+    "expert": "escalate",
+    "s": 2.33
+   },
+   "tidy": {
+    "ok": false,
+    "option": 3,
+    "conf": 0.4088225144624865,
+    "expert": "escalate",
+    "s": 1.45
+   },
+   "hint": {
+    "ok": false,
+    "option": 2,
+    "conf": 0.3770770090943095,
+    "expert": "escalate",
+    "s": 1.35
+   },
+   "fix": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.8353864553665331,
+    "expert": "escalate",
+    "s": 2.16,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 1.463,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "Which of the following best describes the relationship between the Principati and the Dominati in the Roman Empire?",
+      "options": [
+       "The principality of the atheocracy, while the dominant of the secure state.",
+       "The Principati Ursache Institutionnal Monarchy, while the Dominati Ursache Militieri Dictatorship.",
+       "They were essentially the same period with different names.",
+       "The Principati Fokerstone Economic Grot, while the Dominati M.F.R. is a military-each-pansion."
+      ]
+     },
+     "after": {
+      "text": "Which of the following best describes the relationship between the Principate and the Dominate in the Roman Empire?",
+      "options": [
+       "The principality of the atheocracy, while the dominant of the secure state.",
+       "The Principate was an Institutional Monarchy, while the Dominate was a Military Dictatorship.",
+       "They were essentially the same period with different names.",
+       "The Principate focused on Economic Growth, while the Dominate was a military expansion."
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "e2a32b22835e4dda",
+   "category": "entertainment",
+   "gold": "She co-writes and co-produces her songs",
+   "wer_q": [
+    6,
+    16
+   ],
+   "original": {
+    "ok": true,
+    "option": 0,
+    "conf": 0.9978360776599486,
+    "expert": "escalate",
+    "s": 0.76
+   },
+   "raw": {
+    "ok": false,
+    "option": 3,
+    "conf": 0.6756377394233336,
+    "expert": "escalate",
+    "s": 2.61
+   },
+   "tidy": {
+    "ok": false,
+    "option": 3,
+    "conf": 0.6714017792578997,
+    "expert": "escalate",
+    "s": 0.78
+   },
+   "hint": {
+    "ok": false,
+    "option": 2,
+    "conf": 0.43877774437826883,
+    "expert": "escalate",
+    "s": 1.97
+   },
+   "fix": {
+    "ok": false,
+    "option": 3,
+    "conf": 0.4938229153205374,
+    "expert": "escalate",
+    "s": 3.61,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 1.104,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "How do you like this songwriting process typically differ from other contemporary pop artists?",
+      "options": [
+       "Security sends a produce here songs",
+       "She fuckers is on out of need of a krill son li",
+       "Cheryl Issa Leon Preritten Lyrics",
+       "Sherwade's writing here on music"
+      ]
+     },
+     "after": {
+      "text": "How does this songwriting process typically differ from other contemporary pop artists?",
+      "options": [
+       "Security sends a producer to write songs",
+       "She fuckers is on out of need of a krill son li",
+       "Cheryl writes pre-written lyrics",
+       "Shawn Mendes writes his own music"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "72a37e43b17d8c2b",
+   "category": "high_school_science",
+   "gold": "temperate",
+   "wer_q": [
+    1,
+    11
+   ],
+   "original": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.7387009331567453,
+    "expert": "letter",
+    "s": 0.65
+   },
+   "raw": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.5581274854961258,
+    "expert": "letter",
+    "s": 0.67
+   },
+   "tidy": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.533547167260637,
+    "expert": "letter",
+    "s": 0.54
+   },
+   "hint": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.4801096252794743,
+    "expert": "letter",
+    "s": 0.68
+   },
+   "fix": {
+    "ok": false,
+    "option": 2,
+    "conf": 0.5576054677212773,
+    "expert": "letter",
+    "s": 1.5,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 0.834,
+     "kept_as_transcribed": [
+      1
+     ],
+     "before": {
+      "text": "Which of the following climates his cold winters and hot summers?",
+      "options": [
+       "Tropicial",
+       "температии.",
+       "Subtrapichal",
+       "Polar."
+      ]
+     },
+     "after": {
+      "text": "Which of the following climates has cold winters and hot summers?",
+      "options": [
+       "Tropical",
+       "температии.",
+       "Subtropical",
+       "Polar"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "98727745d6abf79c",
+   "category": "philosophy_psychology",
+   "gold": "Imaginary friends emerged as an important aspect of play and imagination, reflecting the changing attitudes towards childhood.",
+   "wer_q": [
+    2,
+    18
+   ],
+   "original": {
+    "ok": true,
+    "option": 0,
+    "conf": 0.9914261403973526,
+    "expert": "escalate",
+    "s": 0.72
+   },
+   "raw": {
+    "ok": true,
+    "option": 0,
+    "conf": 0.995323044929211,
+    "expert": "escalate",
+    "s": 0.68
+   },
+   "tidy": {
+    "ok": true,
+    "option": 0,
+    "conf": 0.9964706041460878,
+    "expert": "escalate",
+    "s": 0.78
+   },
+   "hint": {
+    "ok": true,
+    "option": 0,
+    "conf": 0.9912460960145667,
+    "expert": "escalate",
+    "s": 0.72
+   },
+   "fix": {
+    "ok": true,
+    "option": 0,
+    "conf": 0.9964721762397124,
+    "expert": "escalate",
+    "s": 1.81,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 1.491,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "How does the concept of imaginary friends relate to the historical MFR season play and imagination in childhood?",
+      "options": [
+       "Imaginary friends emerge as an important aspect of play and imagination, reflecting the changing attitude towards childhood.",
+       "Imaginary friends are discouraged that you are seeing the destruction from learning.",
+       "imaginary friends where an lyrics agnizet in adultud, not in childhood.",
+       "Imaginary friends are historically seen as a sign of mental illness"
+      ]
+     },
+     "after": {
+      "text": "How does the concept of imaginary friends relate to the historical MFR season play and imagination in childhood?",
+      "options": [
+       "Imaginary friends emerge as an important aspect of play and imagination, reflecting the changing attitude towards childhood.",
+       "Imaginary friends are discouraged that you are seeing the destruction from learning.",
+       "imaginary friends where an lyrics agnizet in adultud, not in childhood.",
+       "Imaginary friends are historically seen as a sign of mental illness"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "1d0b4198b3a5141a",
+   "category": "science_nature",
+   "gold": "Because the stars within the constellations have different motions and distances from Earth",
+   "wer_q": [
+    2,
+    20
+   ],
+   "original": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.9973269299090813,
+    "expert": "escalate",
+    "s": 0.76
+   },
+   "raw": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.9955169492767337,
+    "expert": "escalate",
+    "s": 0.74
+   },
+   "tidy": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.9967208425393081,
+    "expert": "escalate",
+    "s": 0.71
+   },
+   "hint": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.9925437854591177,
+    "expert": "escalate",
+    "s": 0.71
+   },
+   "fix": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.9973576766487738,
+    "expert": "escalate",
+    "s": 2.09,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 1.367,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "What is the primary reason that familiar constellation outlines will become unrecognizably after tens of hundreds of thousands of years?",
+      "options": [
+       "due to changes in the Earth's orbit around the sun.",
+       "I think to the expansion of the universe.",
+       "As a result of the precession of the equinoxes",
+       "Because the stars within the constellations have different motions and distances from Earth"
+      ]
+     },
+     "after": {
+      "text": "What is the primary reason that familiar constellation outlines will become unrecognizable after tens of hundreds of thousands of years?",
+      "options": [
+       "due to changes in the Earth's orbit around the sun.",
+       "I think it is due to the expansion of the universe.",
+       "As a result of the precession of the equinoxes",
+       "Because the stars within the constellations have different motions and distances from Earth"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "593e6d6b6059380b",
+   "category": "university_knowledge",
+   "gold": "For any two distinct column vectors u and v of M, the set {u, v} is linearly independent.",
+   "wer_q": [
+    6,
+    36
+   ],
+   "original": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.9965014792061998,
+    "expert": "math",
+    "s": 21.06
+   },
+   "raw": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.9927449063331849,
+    "expert": "math",
+    "s": 21.21
+   },
+   "tidy": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.996902076651323,
+    "expert": "math",
+    "s": 14.04
+   },
+   "hint": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.9990228673801725,
+    "expert": "math",
+    "s": 24.97
+   },
+   "fix": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.910750951415647,
+    "expert": "math",
+    "s": 23.64,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 1.726,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "Let them be a 5x5 Real Matrix Exactly four of the following five conditions on memory equivalent to each other Which of the five conditions is equivalent to none of the other four?",
+      "options": [
+       "The Homogineers System MX equals 0 is only the trivial solution.",
+       "For any two distinct color vectors u and v of m, the set u, v is linearly independent.",
+       "The determinant of him is Nanjara.",
+       "The system of equations mx равно b his aionic solution for each real 5x1 column vector b."
+      ]
+     },
+     "after": {
+      "text": "Let A be a 5x5 Real Matrix. Exactly four of the following five conditions on A are equivalent to each other. Which of the five conditions is equivalent to none of the other four?",
+      "options": [
+       "The homogeneous system Ax = 0 has only the trivial solution.",
+       "For any two distinct column vectors u and v of A, the set {u, v} is linearly independent.",
+       "The determinant of A is non-zero.",
+       "The system of equations Ax = b has a unique solution for each real 5x1 column vector b."
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "071db627f3e430d8",
+   "category": "ancient_history",
+   "gold": "To replace Rome as the sole capital of the Roman Empire",
+   "wer_q": [
+    0,
+    14
+   ],
+   "original": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.6358010735617112,
+    "expert": "escalate",
+    "s": 0.75
+   },
+   "raw": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.6758359813703108,
+    "expert": "escalate",
+    "s": 0.79
+   },
+   "tidy": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.6673771449757924,
+    "expert": "escalate",
+    "s": 0.68
+   },
+   "hint": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.79933414364994,
+    "expert": "escalate",
+    "s": 2.67
+   },
+   "fix": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.6682468525199852,
+    "expert": "escalate",
+    "s": 1.94,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 1.255,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "What was the primary reason for Constantine's Foundation of Constantinople in 330 AD?",
+      "options": [
+       "To establish a new religious center for Christianity.",
+       "To replace Rome is a the sole capital of the Roman Empire",
+       "To serve as a base for military campaigns against Persia.",
+       "To survey the new capital for the Western Roman Empire"
+      ]
+     },
+     "after": {
+      "text": "What was the primary reason for Constantine's foundation of Constantinople in 330 AD?",
+      "options": [
+       "To establish a new religious center for Christianity.",
+       "To replace Rome as the sole capital of the Roman Empire",
+       "To serve as a base for military campaigns against Persia.",
+       "To serve as the new capital for the Western Roman Empire"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "01b3988997f84317",
+   "category": "entertainment",
+   "gold": "To enhance the psychological tension and atmosphere",
+   "wer_q": [
+    7,
+    19
+   ],
+   "original": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.9580280588860155,
+    "expert": "escalate",
+    "s": 0.7
+   },
+   "raw": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.9279097632615276,
+    "expert": "escalate",
+    "s": 0.69
+   },
+   "tidy": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.8940275207052756,
+    "expert": "escalate",
+    "s": 0.61
+   },
+   "hint": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.9626473623481427,
+    "expert": "escalate",
+    "s": 0.67
+   },
+   "fix": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.9123629752698066,
+    "expert": "escalate",
+    "s": 1.8,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 1.131,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "What is the primary reason Alfred Hitchcock offer no set black can't hit a film for many of his later films?",
+      "options": [
+       "To reduce production costs.",
+       "To enhance the psychological tension and atmosphere.",
+       "To follow the leaders of technological trends",
+       "To make it easier to edit the footage"
+      ]
+     },
+     "after": {
+      "text": "What is the primary reason Alfred Hitchcock offered no set black can't hit a film for many of his later films?",
+      "options": [
+       "To reduce production costs.",
+       "To enhance the psychological tension and atmosphere.",
+       "To follow the leaders of technological trends",
+       "To make it easier to edit the footage"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "140d5704583880b3",
+   "category": "high_school_science",
+   "gold": "sedimentary",
+   "wer_q": [
+    0,
+    18
+   ],
+   "original": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.9998035484165225,
+    "expert": "letter",
+    "s": 0.72
+   },
+   "raw": {
+    "ok": false,
+    "option": 1,
+    "conf": 0.7434404917514157,
+    "expert": "letter",
+    "s": 0.59
+   },
+   "tidy": {
+    "ok": false,
+    "option": 1,
+    "conf": 0.5329845149790544,
+    "expert": "letter",
+    "s": 0.52
+   },
+   "hint": {
+    "ok": false,
+    "option": 1,
+    "conf": 0.509538716892052,
+    "expert": "letter",
+    "s": 0.7
+   },
+   "fix": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.9998092616479877,
+    "expert": "letter",
+    "s": 1.59,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 0.923,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "In which type of rock is the fossil imprint of a fern leaf most likely to be found?",
+      "options": [
+       "Metamorphic",
+       "Ignirs.",
+       "Volcanic",
+       "Sidor Mentorri"
+      ]
+     },
+     "after": {
+      "text": "In which type of rock is the fossil imprint of a fern leaf most likely to be found?",
+      "options": [
+       "Metamorphic",
+       "Igneous",
+       "Volcanic",
+       "Sedimentary"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "a7daf410a424d028",
+   "category": "philosophy_psychology",
+   "gold": "Language creates truth through historical and social contexts.",
+   "wer_q": [
+    1,
+    12
+   ],
+   "original": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.992926754138416,
+    "expert": "escalate",
+    "s": 0.71
+   },
+   "raw": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.8741295664824527,
+    "expert": "escalate",
+    "s": 0.71
+   },
+   "tidy": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.8737663417051498,
+    "expert": "escalate",
+    "s": 0.21
+   },
+   "hint": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.8607730110995875,
+    "expert": "escalate",
+    "s": 0.69
+   },
+   "fix": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.9808352652806729,
+    "expert": "escalate",
+    "s": 1.79,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 1.111,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "What does Richard Rourty argue about the relationship between language and truth?",
+      "options": [
+       "Language is relevant to the concept of truth",
+       "Language creates truth through a historical and social context",
+       "Language and truth are independent of each other",
+       "Language is a mere reflection of objective truth is"
+      ]
+     },
+     "after": {
+      "text": "What does Richard Rorty argue about the relationship between language and truth?",
+      "options": [
+       "Language is relevant to the concept of truth",
+       "Language creates truth through a historical and social context",
+       "Language and truth are independent of each other",
+       "Language is a mere reflection of objective truth"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "9737a180577886bb",
+   "category": "science_nature",
+   "gold": "To prevent age-related diseases and potentially eliminate aging",
+   "wer_q": [
+    0,
+    16
+   ],
+   "original": {
+    "ok": true,
+    "option": 0,
+    "conf": 0.9977116383440869,
+    "expert": "escalate",
+    "s": 0.69
+   },
+   "raw": {
+    "ok": true,
+    "option": 0,
+    "conf": 0.997866114214812,
+    "expert": "escalate",
+    "s": 0.68
+   },
+   "tidy": {
+    "ok": true,
+    "option": 0,
+    "conf": 0.9974579879929514,
+    "expert": "escalate",
+    "s": 0.72
+   },
+   "hint": {
+    "ok": true,
+    "option": 0,
+    "conf": 0.9944888311312838,
+    "expert": "escalate",
+    "s": 0.69
+   },
+   "fix": {
+    "ok": true,
+    "option": 0,
+    "conf": 0.997495077719485,
+    "expert": "escalate",
+    "s": 1.58,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 1.278,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "According to the biogerontology theory, what is the primary goal of intervening in the aging process?",
+      "options": [
+       "To prevent other diseases and potentially eliminate aging.",
+       "To improve the quality of life for the elderly by 20%",
+       "To increase life if it's time to buy 10 years",
+       "To reduce the number of elderly people by 15%"
+      ]
+     },
+     "after": {
+      "text": "According to the biogerontology theory, what is the primary goal of intervening in the aging process?",
+      "options": [
+       "To prevent other diseases and potentially eliminate aging.",
+       "To improve the quality of life for the elderly by 20%",
+       "To increase life if it's time to buy 10 years",
+       "To reduce the number of elderly people by 15%"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "0257a66b225631c8",
+   "category": "university_knowledge",
+   "gold": "6",
+   "wer_q": [
+    1,
+    16
+   ],
+   "original": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.9827921470557432,
+    "expert": "math",
+    "s": 6.64
+   },
+   "raw": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.9975838045870986,
+    "expert": "math",
+    "s": 7.51
+   },
+   "tidy": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.9967790562910055,
+    "expert": "math",
+    "s": 7.15
+   },
+   "hint": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.9973182461359537,
+    "expert": "math",
+    "s": 9.06
+   },
+   "fix": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.9827921470557432,
+    "expert": "math",
+    "s": 7.46,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 0.877,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "What is the largest order of an element in the group of permutations of 5 erbjects?",
+      "options": [
+       "12.",
+       "15",
+       "5",
+       "6."
+      ]
+     },
+     "after": {
+      "text": "What is the largest order of an element in the group of permutations of 5 objects?",
+      "options": [
+       "12",
+       "15",
+       "5",
+       "6"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "71d0143b8a4e39d8",
+   "category": "ancient_history",
+   "gold": "Athens has a warmer climate, especially in the summer.",
+   "wer_q": [
+    4,
+    13
+   ],
+   "original": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.9268103130374425,
+    "expert": "escalate",
+    "s": 0.8
+   },
+   "raw": {
+    "ok": false,
+    "option": 0,
+    "conf": 0.5683909641010467,
+    "expert": "escalate",
+    "s": 2.43
+   },
+   "tidy": {
+    "ok": false,
+    "option": 0,
+    "conf": 0.5712141412211423,
+    "expert": "escalate",
+    "s": 1.58
+   },
+   "hint": {
+    "ok": false,
+    "option": 0,
+    "conf": 0.5251761399906885,
+    "expert": "escalate",
+    "s": 2.21
+   },
+   "fix": {
+    "ok": false,
+    "option": 0,
+    "conf": 0.8858206720893378,
+    "expert": "escalate",
+    "s": 2.1,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 1.348,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "How does the climate of Latin sky are impaired to other cities at similar latitudes?",
+      "options": [
+       "It is a milder climber with more rainfall than other cities at similar latitudes.",
+       "It is a warmer climate, especially in the summer.",
+       "This is a colder climber with more snaffle than other cities at similar latitudes.",
+       "This is a color climber due to its prohibited to the sea."
+      ]
+     },
+     "after": {
+      "text": "How does the climate of Latin America compare to other cities at similar latitudes?",
+      "options": [
+       "It is a milder climate with more rainfall than other cities at similar latitudes.",
+       "It is a warmer climate, especially in the summer.",
+       "This is a colder climate with more snowfall than other cities at similar latitudes.",
+       "This is a coastal climate due to its proximity to the sea."
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "c20b04b350874da5",
+   "category": "entertainment",
+   "gold": "He was competitive and often had disputes with them.",
+   "wer_q": [
+    0,
+    24
+   ],
+   "original": {
+    "ok": true,
+    "option": 0,
+    "conf": 0.918919318802277,
+    "expert": "escalate",
+    "s": 0.68
+   },
+   "raw": {
+    "ok": true,
+    "option": 0,
+    "conf": 0.3805086474052589,
+    "expert": "escalate",
+    "s": 2.23
+   },
+   "tidy": {
+    "ok": true,
+    "option": 0,
+    "conf": 0.3888621225930328,
+    "expert": "escalate",
+    "s": 1.55
+   },
+   "hint": {
+    "ok": false,
+    "option": 2,
+    "conf": 0.5244725275661434,
+    "expert": "escalate",
+    "s": 1.93
+   },
+   "fix": {
+    "ok": true,
+    "option": 0,
+    "conf": 0.3880147796527451,
+    "expert": "escalate",
+    "s": 2.5,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 1.516,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "Which of the following best describes John Lennon's attitude towards his former bandmates, Paul McCartney and George Harrison, during the Beatles' later years.",
+      "options": [
+       "Here's K.R.M.P.T.R.T.I.F.N.T.O.F.R.N.H.I.T.D.I.S.P.T.I.S.T.R.M.",
+       "He sought to reunite the band and continue to exercise.",
+       "Here's consistently friendly and supportive.",
+       "Here it's a municipality twist to the end of the breakup."
+      ]
+     },
+     "after": {
+      "text": "Which of the following best describes John Lennon's attitude towards his former bandmates, Paul McCartney and George Harrison, during the Beatles' later years.",
+      "options": [
+       "Here's K.R.M.P.T.R.T.I.F.N.T.O.F.R.N.H.I.T.D.I.S.P.T.I.S.T.R.M.",
+       "He sought to reunite the band and continue to exercise.",
+       "Here's consistently friendly and supportive.",
+       "Here it's a municipality twist to the end of the breakup."
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "6e93ae17e69d215e",
+   "category": "high_school_science",
+   "gold": "minerals.",
+   "wer_q": [
+    0,
+    7
+   ],
+   "original": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.9985353407385957,
+    "expert": "letter",
+    "s": 0.59
+   },
+   "raw": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.9982577639834349,
+    "expert": "letter",
+    "s": 0.51
+   },
+   "tidy": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.9989726854577186,
+    "expert": "letter",
+    "s": 0.39
+   },
+   "hint": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.9932195121823575,
+    "expert": "letter",
+    "s": 0.63
+   },
+   "fix": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.9989441309455951,
+    "expert": "letter",
+    "s": 1.39,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 0.768,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "A rock sample will most likely contain.",
+      "options": [
+       "Plants",
+       "Wood.",
+       "Water.",
+       "Minerals"
+      ]
+     },
+     "after": {
+      "text": "A rock sample will most likely contain.",
+      "options": [
+       "Plants",
+       "Wood",
+       "Water",
+       "Minerals"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "802915fd9c107e8a",
+   "category": "philosophy_psychology",
+   "gold": "Vice signalling is about displaying tough or rebellious views to gain social capital",
+   "wer_q": [
+    3,
+    11
+   ],
+   "original": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.9989654047233985,
+    "expert": "escalate",
+    "s": 0.8
+   },
+   "raw": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.5047692413469711,
+    "expert": "escalate",
+    "s": 2.46
+   },
+   "tidy": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.7448678534040091,
+    "expert": "escalate",
+    "s": 0.72
+   },
+   "hint": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.5793601448108638,
+    "expert": "escalate",
+    "s": 1.65
+   },
+   "fix": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.6904452245082873,
+    "expert": "escalate",
+    "s": 2.81,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 1.202,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "How does the concept of why signaling differ from virtue signaling?",
+      "options": [
+       "Why is the signaling in Valve's charitable donations?",
+       "Why's signaling is about displaying the way for Rebellar's views to gain social capital?",
+       "Why is signaling involves promoting positive social change?",
+       "Why is signaling is about showcasing environmental efforts?"
+      ]
+     },
+     "after": {
+      "text": "How does the concept of why-signaling differ from virtue signaling?",
+      "options": [
+       "Why is the signaling in Valve's charitable donations?",
+       "Why's signaling is about displaying the way for Rebellar's views to gain social capital?",
+       "Why is signaling involves promoting positive social change?",
+       "Why is signaling is about showcasing environmental efforts?"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "d12d20138b4ca29d",
+   "category": "science_nature",
+   "gold": "It generates the masses of all elementary particles except the photon and gluon.",
+   "wer_q": [
+    2,
+    16
+   ],
+   "original": {
+    "ok": true,
+    "option": 0,
+    "conf": 0.9944330946202018,
+    "expert": "escalate",
+    "s": 0.66
+   },
+   "raw": {
+    "ok": true,
+    "option": 0,
+    "conf": 0.883448167082306,
+    "expert": "escalate",
+    "s": 0.68
+   },
+   "tidy": {
+    "ok": true,
+    "option": 0,
+    "conf": 0.8549782942597306,
+    "expert": "escalate",
+    "s": 0.6
+   },
+   "hint": {
+    "ok": true,
+    "option": 0,
+    "conf": 0.8219321075392394,
+    "expert": "escalate",
+    "s": 0.7
+   },
+   "fix": {
+    "ok": true,
+    "option": 0,
+    "conf": 0.9937500821998366,
+    "expert": "escalate",
+    "s": 1.92,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 1.229,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "How does the Hexmichanis relate to the masses of elementary particles in the standard model?",
+      "options": [
+       "It generates the masses of all elementary particles except the photon and gluon",
+       "It explains the conserver turn of Pyrrti and UIC interactions.",
+       "It predicts the existence of the charm quark",
+       "It introduces the concept of Color Charging Quarks"
+      ]
+     },
+     "after": {
+      "text": "How does the Higgs mechanism relate to the masses of elementary particles in the standard model?",
+      "options": [
+       "It generates the masses of all elementary particles except the photon and gluon",
+       "It explains the conservation of parity and weak interactions.",
+       "It predicts the existence of the charm quark",
+       "It introduces the concept of Color Charging Quarks"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "07ce07cc0de6e728",
+   "category": "university_knowledge",
+   "gold": "40",
+   "wer_q": [
+    9,
+    12
+   ],
+   "original": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.9964784432437224,
+    "expert": "math",
+    "s": 4.84
+   },
+   "raw": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.9958506937952896,
+    "expert": "math",
+    "s": 4.88
+   },
+   "tidy": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.9943045611276986,
+    "expert": "math",
+    "s": 8.02
+   },
+   "hint": {
+    "ok": false,
+    "option": 0,
+    "conf": 0.3572464636091029,
+    "expert": "math",
+    "s": 21.17
+   },
+   "fix": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.9943045611276986,
+    "expert": "math",
+    "s": 8.94,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 1.214,
+     "kept_as_transcribed": [
+      "question"
+     ],
+     "before": {
+      "text": "Find dollar, 2 circumflex 20 plus 2 circumflex 20 plus 2 circumflex 20 plus 2 circumflex 21, наклонная черта влево div 2 circumflex 17$",
+      "options": [
+       "0.",
+       "20.",
+       "10.",
+       "40"
+      ]
+     },
+     "after": {
+      "text": "Find dollar, 2 circumflex 20 plus 2 circumflex 20 plus 2 circumflex 20 plus 2 circumflex 21, наклонная черта влево div 2 circumflex 17$",
+      "options": [
+       "0.",
+       "20.",
+       "10.",
+       "40"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "9deb4a9dbd560962",
+   "category": "ancient_history",
+   "gold": "As a public marketplace and social gathering place",
+   "wer_q": [
+    0,
+    9
+   ],
+   "original": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.9985479015209018,
+    "expert": "escalate",
+    "s": 0.75
+   },
+   "raw": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.9935239610534887,
+    "expert": "escalate",
+    "s": 0.68
+   },
+   "tidy": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.9936923032549325,
+    "expert": "escalate",
+    "s": 0.19
+   },
+   "hint": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.9956041538730089,
+    "expert": "escalate",
+    "s": 0.64
+   },
+   "fix": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.9936922581343837,
+    "expert": "escalate",
+    "s": 1.37,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 1.037,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "What was the primary purpose of the Roman Forum?",
+      "options": [
+       "To act as a prison for criminals",
+       "as a public marketplace and social gathering place",
+       "Formularity Retraining and Drills",
+       "To serve as a religious temple for all gods"
+      ]
+     },
+     "after": {
+      "text": "What was the primary purpose of the Roman Forum?",
+      "options": [
+       "To act as a prison for criminals",
+       "as a public marketplace and social gathering place",
+       "Formularity Retraining and Drills",
+       "To serve as a religious temple for all gods"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "2bcf3cf69469661d",
+   "category": "entertainment",
+   "gold": "It was a significant departure from his comedic roles",
+   "wer_q": [
+    6,
+    25
+   ],
+   "original": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.7675125136708578,
+    "expert": "escalate",
+    "s": 0.73
+   },
+   "raw": {
+    "ok": false,
+    "option": 3,
+    "conf": 0.31865171879061943,
+    "expert": "escalate",
+    "s": 2.61
+   },
+   "tidy": {
+    "ok": false,
+    "option": 0,
+    "conf": 0.3089007885327012,
+    "expert": "escalate",
+    "s": 1.45
+   },
+   "hint": {
+    "ok": false,
+    "option": 3,
+    "conf": 0.3654356389589417,
+    "expert": "escalate",
+    "s": 1.6
+   },
+   "fix": {
+    "ok": false,
+    "option": 3,
+    "conf": 0.571430698341287,
+    "expert": "escalate",
+    "s": 3.0,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 1.319,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "How does Tom Inks' power trail of Fred Rogers in a beautiful day in the neighborhood related to his previous role surrounding to the article?",
+      "options": [
+       "It will return to his early television work.",
+       "It's a significant departure from his comedy crawls",
+       "It was similar to his role in Bigg is a larger only character",
+       "It marked his first time playing a historical figure."
+      ]
+     },
+     "after": {
+      "text": "How does Tom Hanks' portrayal of Fred Rogers in A Beautiful Day in the Neighborhood related to his previous role surrounding to the article?",
+      "options": [
+       "It will return to his early television work.",
+       "It's a significant departure from his comedy crawls",
+       "It was similar to his role in Big is a larger only character",
+       "It marked his first time playing a historical figure."
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "c3cf66dfe349af18",
+   "category": "high_school_science",
+   "gold": "Water vapor rises from the ocean to form clouds.",
+   "wer_q": [
+    0,
+    11
+   ],
+   "original": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.9993776724532124,
+    "expert": "letter",
+    "s": 0.65
+   },
+   "raw": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.9994432505454998,
+    "expert": "letter",
+    "s": 0.7
+   },
+   "tidy": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.9994629323776064,
+    "expert": "letter",
+    "s": 0.69
+   },
+   "hint": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.9992425439864174,
+    "expert": "letter",
+    "s": 0.71
+   },
+   "fix": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.9994143933900763,
+    "expert": "letter",
+    "s": 1.97,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 1.243,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "which statement describes an interaction between the hydrosphere and the atmosphere.",
+      "options": [
+       "Floing outer curve is a true arc to form a icon.",
+       "Lava from Hernandru at Ravalkina Calls to Form A Mountain",
+       "Water vapor rises from the ocean to form clouds",
+       "Ashes rise from a volcanic eruption to block sunlight"
+      ]
+     },
+     "after": {
+      "text": "Which statement describes an interaction between the hydrosphere and the atmosphere?",
+      "options": [
+       "Floing outer curve is a true arc to form a icon.",
+       "Lava from Hernandru at Ravalkina Calls to Form A Mountain",
+       "Water vapor rises from the ocean to form clouds",
+       "Ashes rise from a volcanic eruption to block sunlight"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "89735cdf7c047e35",
+   "category": "philosophy_psychology",
+   "gold": "Aristotle",
+   "wer_q": [
+    7,
+    12
+   ],
+   "original": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.9803244187273039,
+    "expert": "escalate",
+    "s": 0.62
+   },
+   "raw": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.9668579025224835,
+    "expert": "escalate",
+    "s": 0.7
+   },
+   "tidy": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.966316151953132,
+    "expert": "escalate",
+    "s": 0.21
+   },
+   "hint": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.9657250939134545,
+    "expert": "escalate",
+    "s": 0.69
+   },
+   "fix": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.9788136936774309,
+    "expert": "escalate",
+    "s": 1.58,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 0.867,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "Avicennas philasop hichal rp rochurs heavily influenced by uai uich ancient greek philosopher.",
+      "options": [
+       "PLATO",
+       "Aristotle",
+       "Pythagoras",
+       "Socrates"
+      ]
+     },
+     "after": {
+      "text": "Avicenna's philosophy was heavily influenced by which ancient Greek philosopher?",
+      "options": [
+       "Plato",
+       "Aristotle",
+       "Pythagoras",
+       "Socrates"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "9f3721a52df6a025",
+   "category": "science_nature",
+   "gold": "To establish a universal language for chemical classification and communication of hazards.",
+   "wer_q": [
+    1,
+    21
+   ],
+   "original": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.9984948470589972,
+    "expert": "escalate",
+    "s": 0.72
+   },
+   "raw": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.9992396464027766,
+    "expert": "escalate",
+    "s": 0.77
+   },
+   "tidy": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.9992309513787576,
+    "expert": "escalate",
+    "s": 0.7
+   },
+   "hint": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.9982643175352499,
+    "expert": "escalate",
+    "s": 0.77
+   },
+   "fix": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.9990923251247912,
+    "expert": "escalate",
+    "s": 2.2,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 1.407,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "Which of the following best describes the primary goal of the globally harmonized system, GHS, of classification and labeling of chemicals?",
+      "options": [
+       "To replace the United Nations number of system of regulated hazardous material transport",
+       "To reduce the cost of compliance with multiple hazardous materials classifieds on systems.",
+       "To establish a universal language for chemical classification and communication of hazards.",
+       "To create a new set of testing criteria for chemical substances and mixtures"
+      ]
+     },
+     "after": {
+      "text": "Which of the following best describes the primary goal of the Globally Harmonized System (GHS) of classification and labeling of chemicals?",
+      "options": [
+       "To replace the United Nations number system of regulated hazardous material transport",
+       "To reduce the cost of compliance with multiple hazardous materials classified systems.",
+       "To establish a universal language for chemical classification and communication of hazards.",
+       "To create a new set of testing criteria for chemical substances and mixtures"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "4780186c0ac581ba",
+   "category": "university_knowledge",
+   "gold": "False, True",
+   "wer_q": [
+    10,
+    20
+   ],
+   "original": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.9991959359170303,
+    "expert": "math",
+    "s": 9.36
+   },
+   "raw": {
+    "ok": false,
+    "option": 3,
+    "conf": 0.9968366103978074,
+    "expert": "math",
+    "s": 21.36
+   },
+   "tidy": {
+    "ok": false,
+    "option": 3,
+    "conf": 0.9981232514365771,
+    "expert": "math",
+    "s": 10.23
+   },
+   "hint": {
+    "ok": false,
+    "option": 3,
+    "conf": 0.9966225495691708,
+    "expert": "math",
+    "s": 17.79
+   },
+   "fix": {
+    "ok": false,
+    "option": 3,
+    "conf": 0.9982478133675756,
+    "expert": "math",
+    "s": 15.1,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 1.108,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "Statement 1 of the SalverBall Group is of Premier Order Statement 2 of the Group of Premier Order is SalverBall",
+      "options": [
+       "Frills. Frills.",
+       "Feels true.",
+       "True, Frills",
+       "True, true"
+      ]
+     },
+     "after": {
+      "text": "Statement 1 of the Syllogism Group is of Premise Order. Statement 2 of the Group of Premise Order is Syllogism.",
+      "options": [
+       "Frills. Frills.",
+       "Feels true.",
+       "True, Frills",
+       "True, true"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "6ce5ba2f1f4deea1",
+   "category": "ancient_history",
+   "gold": "To host gladiatorial games and public spectacles",
+   "wer_q": [
+    1,
+    11
+   ],
+   "original": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.9996178814958203,
+    "expert": "escalate",
+    "s": 5.68
+   },
+   "raw": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.9940430974733815,
+    "expert": "escalate",
+    "s": 0.91
+   },
+   "tidy": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.9940373004983374,
+    "expert": "escalate",
+    "s": 0.22
+   },
+   "hint": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.9894361681214915,
+    "expert": "escalate",
+    "s": 0.76
+   },
+   "fix": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.9996396465541646,
+    "expert": "escalate",
+    "s": 1.84,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 1.129,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "What is the primary purpose of the Colossum in ancient Rome?",
+      "options": [
+       "To act as a prison for political dissidents",
+       "To host Gladiatorial Games and Public Spectacles",
+       "To be used as a fortress for the Roman military",
+       "To serve as a marketplace for traders"
+      ]
+     },
+     "after": {
+      "text": "What is the primary purpose of the Colosseum in ancient Rome?",
+      "options": [
+       "To act as a prison for political dissidents",
+       "To host Gladiatorial Games and Public Spectacles",
+       "To be used as a fortress for the Roman military",
+       "To serve as a marketplace for traders"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "2d7b20dada258d72",
+   "category": "entertainment",
+   "gold": "Playing music is a form of passive resistance against the oppressive prison regime, symbolizing Andy's defiance.",
+   "wer_q": [
+    5,
+    16
+   ],
+   "original": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.9384091137074106,
+    "expert": "escalate",
+    "s": 0.79
+   },
+   "raw": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.4116374311521401,
+    "expert": "escalate",
+    "s": 2.73
+   },
+   "tidy": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.7583640089679635,
+    "expert": "escalate",
+    "s": 2.21
+   },
+   "hint": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.6495233479082636,
+    "expert": "escalate",
+    "s": 2.21
+   },
+   "fix": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.6757647789407011,
+    "expert": "escalate",
+    "s": 4.31,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 1.543,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "What is the significance of the sinew R&D plays music over the pre-sun loudspeaker system?",
+      "options": [
+       "This scene is meant to highlight on this musical talent and his desire to entertain the prisoners.",
+       "This action is intended to showcase the presence of audio systems of ability to understand the technical skills.",
+       "Playing music is a form of passive resistance against the oppressive prison regime, symbolizing and this difference.",
+       "The music is a set to create a festive atmosphere, preparing the prisoners for an escape plan"
+      ]
+     },
+     "after": {
+      "text": "What is the significance of the scene where R&D plays music over the loudspeaker system?",
+      "options": [
+       "This scene is meant to highlight his musical talent and his desire to entertain the prisoners.",
+       "This action is intended to showcase the presence of audio systems of ability to understand the technical skills.",
+       "Playing music is a form of passive resistance against the oppressive prison regime, symbolizing this difference.",
+       "The music is set to create a festive atmosphere, preparing the prisoners for an escape plan."
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "7554a9d55213c2da",
+   "category": "high_school_science",
+   "gold": "white",
+   "wer_q": [
+    7,
+    22
+   ],
+   "original": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.9968673492770359,
+    "expert": "letter",
+    "s": 0.65
+   },
+   "raw": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.9520652762449271,
+    "expert": "letter",
+    "s": 0.68
+   },
+   "tidy": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.9299538782589751,
+    "expert": "letter",
+    "s": 0.41
+   },
+   "hint": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.9295245480630521,
+    "expert": "letter",
+    "s": 0.72
+   },
+   "fix": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.9900375808353166,
+    "expert": "letter",
+    "s": 1.67,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 0.942,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "Arctic areas are recovered with snow and ties for much of the air. Which color rabbits would be sophist from Foxy's tear?",
+      "options": [
+       "Black",
+       "Brown.",
+       "White.",
+       "Gray."
+      ]
+     },
+     "after": {
+      "text": "Arctic areas are covered with snow and ice for much of the year. Which colour rabbits would be safest from a fox's teeth?",
+      "options": [
+       "Black",
+       "Brown",
+       "White",
+       "Grey"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "c709fc7c2a22db5c",
+   "category": "philosophy_psychology",
+   "gold": "Altered state of consciousness",
+   "wer_q": [
+    0,
+    14
+   ],
+   "original": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.9994165031952316,
+    "expert": "escalate",
+    "s": 0.79
+   },
+   "raw": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.9994009958685728,
+    "expert": "escalate",
+    "s": 0.54
+   },
+   "tidy": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.9994120963179165,
+    "expert": "escalate",
+    "s": 0.2
+   },
+   "hint": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.998982442018127,
+    "expert": "escalate",
+    "s": 0.77
+   },
+   "fix": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.9995355629429752,
+    "expert": "escalate",
+    "s": 1.6,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 0.903,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "What term describes a mental state that significantly deviates from a normal waking state?",
+      "options": [
+       "Dish Rity Estate",
+       "Prime American Sharesness",
+       "baseline state",
+       "Altered state of consciousness"
+      ]
+     },
+     "after": {
+      "text": "What term describes a mental state that significantly deviates from a normal waking state?",
+      "options": [
+       "Disparity",
+       "Primal Awareness",
+       "baseline state",
+       "Altered state of consciousness"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "8242a658454ab490",
+   "category": "science_nature",
+   "gold": "They absorb water more easily and cook faster into a porridge.",
+   "wer_q": [
+    9,
+    16
+   ],
+   "original": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.9736362879168383,
+    "expert": "escalate",
+    "s": 0.9
+   },
+   "raw": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.44620386222953873,
+    "expert": "escalate",
+    "s": 2.45
+   },
+   "tidy": {
+    "ok": false,
+    "option": 0,
+    "conf": 0.3949990861115906,
+    "expert": "escalate",
+    "s": 1.41
+   },
+   "hint": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.4944118819681175,
+    "expert": "escalate",
+    "s": 1.73
+   },
+   "fix": {
+    "ok": false,
+    "option": 0,
+    "conf": 0.456774727981788,
+    "expert": "escalate",
+    "s": 3.41,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 1.269,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "Which of the following is a characteristic of him roll it out skyrimpert to teach roll it out",
+      "options": [
+       "This is the main ingredient in granola and muesli.",
+       "They require longer cooking time and trimming on broke iron during processing.",
+       "They absorb water more easily and cook faster in a porridge.",
+       "Take and be processed filter intake hours powder for baby food"
+      ]
+     },
+     "after": {
+      "text": "Which of the following is a characteristic of rolled oats to teach roll it out",
+      "options": [
+       "This is the main ingredient in granola and muesli.",
+       "They require longer cooking time and trimming on broke iron during processing.",
+       "They absorb water more easily and cook faster in a porridge.",
+       "Take and be processed filter intake hours powder for baby food"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "6198b894cf12bedf",
+   "category": "university_knowledge",
+   "gold": "The mean is 114, but there is not enough information given to determine the standard deviation.",
+   "wer_q": [
+    4,
+    24
+   ],
+   "original": {
+    "ok": false,
+    "option": 1,
+    "conf": 0.9982308558473971,
+    "expert": "math",
+    "s": 3.27
+   },
+   "raw": {
+    "ok": false,
+    "option": 1,
+    "conf": 0.9952550602934198,
+    "expert": "math",
+    "s": 4.06
+   },
+   "tidy": {
+    "ok": false,
+    "option": 1,
+    "conf": 0.997397347765306,
+    "expert": "math",
+    "s": 3.07
+   },
+   "hint": {
+    "ok": false,
+    "option": 1,
+    "conf": 0.9980049790671721,
+    "expert": "math",
+    "s": 5.74
+   },
+   "fix": {
+    "ok": false,
+    "option": 1,
+    "conf": 0.9986714725392913,
+    "expert": "math",
+    "s": 4.99,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 1.506,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "What are the mean and standard deviation of a binomial? They take care with probability of circuses 0.76 and is repeated 150 times.",
+      "options": [
+       "The mean is 114, but there is not enough information given to determine the standard deviation.",
+       "114.5.23",
+       "114.27.35",
+       "100.5 5.23"
+      ]
+     },
+     "after": {
+      "text": "What are the mean and standard deviation of a binomial? They take care with probability of success 0.76 and is repeated 150 times.",
+      "options": [
+       "The mean is 114, but there is not enough information given to determine the standard deviation.",
+       "114, 5.23",
+       "114, 27.35",
+       "100, 5, 5.23"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "0444fff16c3095b1",
+   "category": "ancient_history",
+   "gold": "Development of the step pyramid",
+   "wer_q": [
+    0,
+    11
+   ],
+   "original": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.9520806849421675,
+    "expert": "escalate",
+    "s": 0.7
+   },
+   "raw": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.7448247638804943,
+    "expert": "escalate",
+    "s": 0.69
+   },
+   "tidy": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.7473048418515392,
+    "expert": "escalate",
+    "s": 0.2
+   },
+   "hint": {
+    "ok": false,
+    "option": 3,
+    "conf": 0.4583925242468293,
+    "expert": "escalate",
+    "s": 2.57
+   },
+   "fix": {
+    "ok": true,
+    "option": 1,
+    "conf": 0.9418474606783376,
+    "expert": "escalate",
+    "s": 1.72,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 0.989,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "What is the fundamental principle of the old kingdom's architecture?",
+      "options": [
+       "Construction of Large Palaces",
+       "Development of the Steep Pyramid",
+       "Building of Yachtin Severod Networks",
+       "Invention of the Arch"
+      ]
+     },
+     "after": {
+      "text": "What is the fundamental principle of the Old Kingdom's architecture?",
+      "options": [
+       "Construction of large palaces",
+       "Development of the steep pyramid",
+       "Building of yachtin severod networks",
+       "Invention of the arch"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "794737d94aaaed45",
+   "category": "entertainment",
+   "gold": "Casual social friendships",
+   "wer_q": [
+    1,
+    16
+   ],
+   "original": {
+    "ok": true,
+    "option": 0,
+    "conf": 0.8166039363790019,
+    "expert": "escalate",
+    "s": 1.36
+   },
+   "raw": {
+    "ok": false,
+    "option": 2,
+    "conf": 0.8292544008966919,
+    "expert": "escalate",
+    "s": 0.67
+   },
+   "tidy": {
+    "ok": false,
+    "option": 2,
+    "conf": 0.8289838258167446,
+    "expert": "escalate",
+    "s": 0.18
+   },
+   "hint": {
+    "ok": false,
+    "option": 2,
+    "conf": 0.7785645176217451,
+    "expert": "escalate",
+    "s": 0.71
+   },
+   "fix": {
+    "ok": false,
+    "option": 2,
+    "conf": 0.8915990265982503,
+    "expert": "escalate",
+    "s": 1.78,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 1.075,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "What is the fundamental principle that brought the red pack together in the 1950s and 1960s?",
+      "options": [
+       "Casual social friendships",
+       "Shared Musical Talents",
+       "Cameron Film Rolls",
+       "Professional Business Partnerships"
+      ]
+     },
+     "after": {
+      "text": "What is the fundamental principle that brought the Red Pack together in the 1950s and 1960s?",
+      "options": [
+       "Casual social friendships",
+       "Shared musical talents",
+       "Cameron Film Rolls",
+       "Professional business partnerships"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "3596bcad20465956",
+   "category": "high_school_science",
+   "gold": "selective breeding.",
+   "wer_q": [
+    6,
+    33
+   ],
+   "original": {
+    "ok": true,
+    "option": 0,
+    "conf": 0.9683123000955254,
+    "expert": "letter",
+    "s": 0.74
+   },
+   "raw": {
+    "ok": false,
+    "option": 3,
+    "conf": 0.7958656984648037,
+    "expert": "letter",
+    "s": 0.71
+   },
+   "tidy": {
+    "ok": false,
+    "option": 3,
+    "conf": 0.7951006105079544,
+    "expert": "letter",
+    "s": 0.21
+   },
+   "hint": {
+    "ok": false,
+    "option": 3,
+    "conf": 0.7574499757624713,
+    "expert": "letter",
+    "s": 0.69
+   },
+   "fix": {
+    "ok": true,
+    "option": 0,
+    "conf": 0.4218376510385906,
+    "expert": "letter",
+    "s": 1.88,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 1.15,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "Researchers are redeveloping new types of crop plants with desirable characteristics of the disease resistance and drought tolerance. Crousing plants set at the next generation will express desirable traits is best described as.",
+      "options": [
+       "Siletz TV Breeding",
+       "Natural Celestion",
+       "Genese Kornsing",
+       "Genetics Engineering"
+      ]
+     },
+     "after": {
+      "text": "Researchers are redeveloping new types of crop plants with desirable characteristics of the disease resistance and drought tolerance. Crossing plants set at the next generation will express desirable traits is best described as.",
+      "options": [
+       "Selective TV Breeding",
+       "Natural Selection",
+       "Genetic Cornsing",
+       "Genetics Engineering"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "425b7ba16a0217e3",
+   "category": "philosophy_psychology",
+   "gold": "Widespread distribution of ownership of productive assets",
+   "wer_q": [
+    0,
+    11
+   ],
+   "original": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.9997098249016927,
+    "expert": "escalate",
+    "s": 0.68
+   },
+   "raw": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.943441855045016,
+    "expert": "escalate",
+    "s": 0.71
+   },
+   "tidy": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.943425309025197,
+    "expert": "escalate",
+    "s": 0.17
+   },
+   "hint": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.9329809263938663,
+    "expert": "escalate",
+    "s": 0.72
+   },
+   "fix": {
+    "ok": true,
+    "option": 2,
+    "conf": 0.9988210452675347,
+    "expert": "escalate",
+    "s": 1.71,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 1.11,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "Which of the following best describes the fundamental principle of distributism?",
+      "options": [
+       "Centralized State Control of Production",
+       "Kerem Pylita Bolity on of Private Property",
+       "White Spread Distribution of Ownership of Productivity Assets",
+       "Unregulated free market capitalism"
+      ]
+     },
+     "after": {
+      "text": "Which of the following best describes the fundamental principle of distributism?",
+      "options": [
+       "Centralized State Control of Production",
+       "Kerem Pylita Bolity on of Private Property",
+       "Wide Spread Distribution of Ownership of Productive Assets",
+       "Unregulated free market capitalism"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "bd1f916915c485e9",
+   "category": "science_nature",
+   "gold": "Planetary magnetic field strength",
+   "wer_q": [
+    3,
+    16
+   ],
+   "original": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.7484101648785524,
+    "expert": "escalate",
+    "s": 0.69
+   },
+   "raw": {
+    "ok": false,
+    "option": 1,
+    "conf": 0.44440350453897004,
+    "expert": "escalate",
+    "s": 2.52
+   },
+   "tidy": {
+    "ok": false,
+    "option": 1,
+    "conf": 0.5875105925131705,
+    "expert": "escalate",
+    "s": 0.24
+   },
+   "hint": {
+    "ok": false,
+    "option": 1,
+    "conf": 0.4387451740542398,
+    "expert": "escalate",
+    "s": 1.49
+   },
+   "fix": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.6581440025794392,
+    "expert": "escalate",
+    "s": 3.56,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 1.002,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "Which of the following factors is not considered in determining the hibertribal zone round the star?",
+      "options": [
+       "Stars Brightness",
+       "atmospheric green horse effect",
+       "PlanetarMS",
+       "Planetary Magnetic Field Strings"
+      ]
+     },
+     "after": {
+      "text": "Which of the following factors is not considered in determining the habitable zone around the star?",
+      "options": [
+       "Star's Brightness",
+       "atmospheric greenhouse effect",
+       "Planetary Mass",
+       "Planetary Magnetic Field Strength"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "qkey": "69ab6e38cfe04490",
+   "category": "university_knowledge",
+   "gold": "Number of relations form A = {x, y, z} to B= (1, 2), is 64.",
+   "wer_q": [
+    1,
+    7
+   ],
+   "original": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.9637477223030093,
+    "expert": "math",
+    "s": 28.44
+   },
+   "raw": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.9986218096498924,
+    "expert": "math",
+    "s": 10.38
+   },
+   "tidy": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.9983523050610255,
+    "expert": "math",
+    "s": 19.89
+   },
+   "hint": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.9994752967439489,
+    "expert": "math",
+    "s": 5.87
+   },
+   "fix": {
+    "ok": true,
+    "option": 3,
+    "conf": 0.9654249623235407,
+    "expert": "math",
+    "s": 30.35,
+    "fix": {
+     "model": "qwen3.5:9b",
+     "fix_s": 1.315,
+     "kept_as_transcribed": [],
+     "before": {
+      "text": "Which of the following statement is true?",
+      "options": [
+       "Mpterilation is reflexive.",
+       "Every equivalent relation is a party ordering relation.",
+       "Properties of a relation being symmetric and being consymmetry of negative of each other.",
+       "Number of relations form A равно X, Y, Z to B равно 1, 2, is 64."
+      ]
+     },
+     "after": {
+      "text": "Which of the following statement is true?",
+      "options": [
+       "Mpterilation is reflexive.",
+       "Every equivalent relation is a partial ordering relation.",
+       "Properties of a relation being symmetric and being transitivity are not related to each other.",
+       "Number of relations from A = {x, y, z} to B = {1, 2} is 64."
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

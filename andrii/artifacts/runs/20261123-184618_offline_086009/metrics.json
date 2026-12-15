@@ -1,0 +1,161 @@
+{
+  "config": {
+    "system": "router",
+    "use_rag": true,
+    "model": "qwen3:8b",
+    "experts": {
+      "letter": {
+        "system_prompt": "You are an expert quiz player. Answer the multiple-choice question. Reply with exactly one letter: A, B, C or D."
+      },
+      "math": {
+        "name": "math_pot",
+        "model": "qwen3:8b",
+        "think": false,
+        "system_prompt": "You are a careful mathematician answering a multiple-choice question.\n- Briefly state the method, then immediately call the run_python tool with a short program that computes the quantity asked and prints it (and, if useful, prints the value of each option for comparison).\n- Do not do long calculations in your head.\n- After seeing the output, compare with the options and finish with one line: 'Answer: <letter>'.",
+        "max_steps": 4,
+        "max_tokens": 2048,
+        "tool": "run_python"
+      },
+      "rag": {
+        "name": "rag_wiki",
+        "reader_model": "qwen3:8b",
+        "system_prompt": "You are an expert quiz player. Wikipedia excerpts are given as context. Use them when they are relevant; otherwise rely on your own knowledge. The questions were written from Wikipedia articles, so prefer the option that matches what the article says. Reply with exactly one letter: A, B, C or D.",
+        "k": 4,
+        "full_pages": 2,
+        "source": "wikipedia_api"
+      }
+    },
+    "budget_s": 28.0,
+    "questions_file": "uk.jsonl",
+    "categories": null,
+    "n_questions": 40
+  },
+  "by_category": [
+    {
+      "category": "university_knowledge",
+      "n": 40,
+      "answered": 40,
+      "abstain_rate": 0.0,
+      "gold": 15,
+      "accuracy": 0.8,
+      "elim_wrong": 3,
+      "late": 0,
+      "errors": 0,
+      "score": 45.0,
+      "score_per_q": 3.0,
+      "mean_conf": 1.0,
+      "ece": 0.2,
+      "p50_s": 2.6,
+      "p95_s": 7.28,
+      "max_s": 7.8848,
+      "min_margin_s": null
+    },
+    {
+      "category": "ALL",
+      "n": 40,
+      "answered": 40,
+      "abstain_rate": 0.0,
+      "gold": 15,
+      "accuracy": 0.8,
+      "elim_wrong": 3,
+      "late": 0,
+      "errors": 0,
+      "score": 45.0,
+      "score_per_q": 3.0,
+      "mean_conf": 1.0,
+      "ece": 0.2,
+      "p50_s": 2.6,
+      "p95_s": 7.28,
+      "max_s": 7.8848,
+      "min_margin_s": null
+    }
+  ],
+  "stages": [
+    {
+      "stage": "solve",
+      "n": 40,
+      "p50_s": 2.6,
+      "p95_s": 7.28,
+      "max_s": 7.885
+    },
+    {
+      "stage": "tool:run_python",
+      "n": 39,
+      "p50_s": 0.044,
+      "p95_s": 1.098,
+      "max_s": 1.363
+    },
+    {
+      "stage": "llm.load_s",
+      "n": 117,
+      "p50_s": 0.001,
+      "p95_s": 0.032,
+      "max_s": 0.049
+    },
+    {
+      "stage": "llm.prompt_eval_s",
+      "n": 117,
+      "p50_s": 0.045,
+      "p95_s": 0.141,
+      "max_s": 0.201
+    },
+    {
+      "stage": "llm.eval_s",
+      "n": 117,
+      "p50_s": 0.374,
+      "p95_s": 2.679,
+      "max_s": 3.889
+    },
+    {
+      "stage": "llm.wall_s",
+      "n": 117,
+      "p50_s": 0.572,
+      "p95_s": 2.884,
+      "max_s": 4.126
+    }
+  ],
+  "threshold_curve": [
+    {
+      "threshold": 0,
+      "answered": 15,
+      "score": 45.0
+    },
+    {
+      "threshold": 0.3,
+      "answered": 15,
+      "score": 45.0
+    },
+    {
+      "threshold": 0.5,
+      "answered": 15,
+      "score": 45.0
+    },
+    {
+      "threshold": 0.7,
+      "answered": 15,
+      "score": 45.0
+    },
+    {
+      "threshold": 0.9,
+      "answered": 15,
+      "score": 45.0
+    },
+    {
+      "threshold": 0.99,
+      "answered": 15,
+      "score": 45.0
+    },
+    {
+      "threshold": 0.999,
+      "answered": 15,
+      "score": 45.0
+    }
+  ],
+  "labels": {
+    "questions": 248,
+    "answer_known": 125,
+    "partially_known": 115,
+    "unknown": 8,
+    "served_more_than_once": 1
+  }
+}

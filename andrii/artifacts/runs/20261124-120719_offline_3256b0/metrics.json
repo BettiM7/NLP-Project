@@ -1,0 +1,251 @@
+{
+  "config": {
+    "system": "letter",
+    "letter_mode": "logprob",
+    "letter_prompt": "v2",
+    "use_rag": true,
+    "model": "gemma4:12b",
+    "experts": {
+      "letter": {
+        "system_prompt": "You are an expert quiz player. The questions were written from Wikipedia articles and textbooks.\n- Prefer the option stating the specific fact the source would state over vague or generic statements.\n- When a question asks how something influenced, related to or connects with something else, options claiming there was no influence or no connection are usually wrong.\n- For 'what term describes' questions, choose the most precise technical term, not a broader one.\n- If the question lacks the data needed to compute an exact answer, an option saying so may be correct.\n- Check simple facts (colours, arithmetic, units) before answering.\nReply with exactly one letter: A, B, C or D."
+      },
+      "math": {
+        "name": "math_pot",
+        "model": "gemma4:12b",
+        "think": false,
+        "system_prompt": "You are a careful mathematician answering a multiple-choice question.\n- Briefly state the method, then immediately call the run_python tool with a short program that computes the quantity asked and prints it (and, if useful, prints the value of each option for comparison).\n- Do not do long calculations in your head.\n- After seeing the output, compare with the options and finish with one line: 'Answer: <letter>'.",
+        "max_steps": 4,
+        "max_tokens": 2048,
+        "tool": "run_python"
+      },
+      "rag": {
+        "name": "rag_wiki",
+        "reader_model": "gemma4:12b",
+        "system_prompt": "You are an expert quiz player. Wikipedia excerpts are given as context. Use them when they are relevant; otherwise rely on your own knowledge. The questions were written from Wikipedia articles, so prefer the option that matches what the article says. Reply with exactly one letter: A, B, C or D.",
+        "k": 4,
+        "full_pages": 2,
+        "source": "wikipedia_api"
+      }
+    },
+    "budget_s": 28.0,
+    "questions_file": "all.jsonl",
+    "categories": null,
+    "n_questions": 360
+  },
+  "by_category": [
+    {
+      "category": "ancient_history",
+      "n": 70,
+      "answered": 70,
+      "abstain_rate": 0.0,
+      "gold": 47,
+      "accuracy": 0.915,
+      "elim_wrong": 4,
+      "late": 0,
+      "errors": 0,
+      "score": 145.0,
+      "score_per_q": 3.085,
+      "mean_conf": 0.982,
+      "ece": 0.0942,
+      "p50_s": 0.304,
+      "p95_s": 0.439,
+      "max_s": 0.6244,
+      "min_margin_s": null
+    },
+    {
+      "category": "entertainment",
+      "n": 70,
+      "answered": 70,
+      "abstain_rate": 0.0,
+      "gold": 47,
+      "accuracy": 0.915,
+      "elim_wrong": 3,
+      "late": 0,
+      "errors": 0,
+      "score": 139.0,
+      "score_per_q": 2.957,
+      "mean_conf": 0.984,
+      "ece": 0.0977,
+      "p50_s": 0.313,
+      "p95_s": 0.458,
+      "max_s": 0.5787,
+      "min_margin_s": null
+    },
+    {
+      "category": "high_school_science",
+      "n": 40,
+      "answered": 40,
+      "abstain_rate": 0.0,
+      "gold": 24,
+      "accuracy": 0.958,
+      "elim_wrong": 2,
+      "late": 0,
+      "errors": 0,
+      "score": 36.0,
+      "score_per_q": 1.5,
+      "mean_conf": 0.996,
+      "ece": 0.0382,
+      "p50_s": 0.309,
+      "p95_s": 0.432,
+      "max_s": 0.4756,
+      "min_margin_s": null
+    },
+    {
+      "category": "philosophy_psychology",
+      "n": 70,
+      "answered": 70,
+      "abstain_rate": 0.0,
+      "gold": 50,
+      "accuracy": 1.0,
+      "elim_wrong": 0,
+      "late": 0,
+      "errors": 0,
+      "score": 148.0,
+      "score_per_q": 2.96,
+      "mean_conf": 0.999,
+      "ece": 0.0005,
+      "p50_s": 0.288,
+      "p95_s": 0.389,
+      "max_s": 0.4748,
+      "min_margin_s": null
+    },
+    {
+      "category": "science_nature",
+      "n": 70,
+      "answered": 70,
+      "abstain_rate": 0.0,
+      "gold": 51,
+      "accuracy": 0.941,
+      "elim_wrong": 2,
+      "late": 0,
+      "errors": 0,
+      "score": 139.0,
+      "score_per_q": 2.725,
+      "mean_conf": 0.979,
+      "ece": 0.0383,
+      "p50_s": 0.31,
+      "p95_s": 0.622,
+      "max_s": 0.6536,
+      "min_margin_s": null
+    },
+    {
+      "category": "university_knowledge",
+      "n": 40,
+      "answered": 40,
+      "abstain_rate": 0.0,
+      "gold": 15,
+      "accuracy": 0.6,
+      "elim_wrong": 14,
+      "late": 0,
+      "errors": 0,
+      "score": 27.0,
+      "score_per_q": 1.8,
+      "mean_conf": 0.912,
+      "ece": 0.3123,
+      "p50_s": 0.346,
+      "p95_s": 0.596,
+      "max_s": 0.5996,
+      "min_margin_s": null
+    },
+    {
+      "category": "ALL",
+      "n": 360,
+      "answered": 360,
+      "abstain_rate": 0.0,
+      "gold": 234,
+      "accuracy": 0.923,
+      "elim_wrong": 25,
+      "late": 0,
+      "errors": 0,
+      "score": 634.0,
+      "score_per_q": 2.709,
+      "mean_conf": 0.983,
+      "ece": 0.065,
+      "p50_s": 0.302,
+      "p95_s": 0.467,
+      "max_s": 0.6536,
+      "min_margin_s": null
+    }
+  ],
+  "stages": [
+    {
+      "stage": "solve",
+      "n": 360,
+      "p50_s": 0.302,
+      "p95_s": 0.467,
+      "max_s": 0.653
+    },
+    {
+      "stage": "llm.load_s",
+      "n": 360,
+      "p50_s": 0.002,
+      "p95_s": 0.034,
+      "max_s": 0.052
+    },
+    {
+      "stage": "llm.prompt_eval_s",
+      "n": 360,
+      "p50_s": 0.195,
+      "p95_s": 0.266,
+      "max_s": 0.392
+    },
+    {
+      "stage": "llm.eval_s",
+      "n": 360,
+      "p50_s": 0.0,
+      "p95_s": 0.0,
+      "max_s": 0.0
+    },
+    {
+      "stage": "llm.wall_s",
+      "n": 360,
+      "p50_s": 0.302,
+      "p95_s": 0.467,
+      "max_s": 0.653
+    }
+  ],
+  "threshold_curve": [
+    {
+      "threshold": 0,
+      "answered": 234,
+      "score": 634.0
+    },
+    {
+      "threshold": 0.3,
+      "answered": 234,
+      "score": 634.0
+    },
+    {
+      "threshold": 0.5,
+      "answered": 232,
+      "score": 632.0
+    },
+    {
+      "threshold": 0.7,
+      "answered": 230,
+      "score": 634.0
+    },
+    {
+      "threshold": 0.9,
+      "answered": 224,
+      "score": 624.0
+    },
+    {
+      "threshold": 0.99,
+      "answered": 206,
+      "score": 590.0
+    },
+    {
+      "threshold": 0.999,
+      "answered": 190,
+      "score": 540.0
+    }
+  ],
+  "labels": {
+    "questions": 368,
+    "answer_known": 234,
+    "partially_known": 126,
+    "unknown": 8,
+    "served_more_than_once": 1
+  }
+}

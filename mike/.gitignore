@@ -1,0 +1,25 @@
+# Local credentials and environment
+.env
+.env.*
+.venv/
+
+# Python and notebooks
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Local artifacts
+.DS_Store
+cookies.txt
+.idea/
+*.egg-info/
+build/
+dist/
+
+# Generated local test traces
+local_test_results/
+live_results/
+local_test/wikipedia.sqlite3

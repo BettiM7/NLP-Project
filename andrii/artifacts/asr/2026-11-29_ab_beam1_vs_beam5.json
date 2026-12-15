@@ -1,0 +1,582 @@
+{
+ "run": "20261129-155915_live_7e61a6",
+ "model": "large-v3-turbo int8_float16",
+ "variants": [
+  "beam1",
+  "beam5"
+ ],
+ "summary": {
+  "beam1": {
+   "tts_question_wer": 0.293,
+   "tts_option_wer": 0.35,
+   "tts_option_words": 277,
+   "prompt_leaks": 6,
+   "option_clips": 96,
+   "asr_s_mean": 1.095,
+   "asr_s_max": 1.321
+  },
+  "beam5": {
+   "tts_question_wer": 0.236,
+   "tts_option_wer": 0.264,
+   "tts_option_words": 277,
+   "prompt_leaks": 5,
+   "option_clips": 96,
+   "asr_s_mean": 1.12,
+   "asr_s_max": 1.417
+  }
+ },
+ "items": [
+  {
+   "set": "live",
+   "id": 2142,
+   "category": "high_school_science",
+   "outcome": "correct",
+   "beam1": [
+    "Which of the following identifies the primary function of a radio station tower in a communication system?",
+    "Transmitter?",
+    "Receiver?",
+    "Decoder?",
+    "Encoder."
+   ],
+   "beam5": [
+    "Which of the following identifies the primary function of a radio station tower in a communication system?",
+    "Transmitter?",
+    "Receiver?",
+    "Decoder?",
+    "Encoder."
+   ]
+  },
+  {
+   "set": "live",
+   "id": 2143,
+   "category": "university_knowledge",
+   "outcome": "correct",
+   "beam1": [
+    "If U and V are three dimensional subspaces of R5, what are the possible dimensions of U and Shog V?",
+    "Z-4-1!",
+    "Zero.",
+    "One!",
+    "One, two, or three."
+   ],
+   "beam5": [
+    "If U and V are three dimensional subspaces of R5, what are the possible dimensions of U and Shog V?",
+    "Zero. Four. One.",
+    "Zero.",
+    "One!",
+    "One, two, or three."
+   ]
+  },
+  {
+   "set": "live",
+   "id": 2144,
+   "category": "science_nature",
+   "outcome": "correct",
+   "beam1": [
+    "According to the article, which term refers to the study of fungi?",
+    "Zoology.",
+    "Mycology.",
+    "Botany!",
+    "P-p-p-phology!"
+   ],
+   "beam5": [
+    "According to the article, which term refers to the study of fungi?",
+    "Zoology.",
+    "Mycology.",
+    "Botany!",
+    "P-p-p-phology!"
+   ]
+  },
+  {
+   "set": "live",
+   "id": 2145,
+   "category": "ancient_history",
+   "outcome": "correct",
+   "beam1": [
+    "Which of the following best describes the significance of the Battle of Gagamela in 331 BC?",
+    "It marked the final defeat of the Persian Empire.",
+    "It was where Alexander first met Darius III.",
+    "It was the site where Alexander founded the city of Alexandria.",
+    "It was the first battle where Alexander used the phalanx formation."
+   ],
+   "beam5": [
+    "Which of the following best describes the significance of the Battle of Gagamela in 331 BC?",
+    "It marked the final defeat of the Persian Empire.",
+    "It was where Alexander first met Darius III.",
+    "It was the site where Alexander founded the city of Alexandria.",
+    "It was the first battle where Alexander used the phalanx formation."
+   ]
+  },
+  {
+   "set": "live",
+   "id": 2146,
+   "category": "entertainment",
+   "outcome": "correct",
+   "beam1": [
+    "How does the concept of chaos theory, as represented by Ian Malcolm, relate to the overall theme of Jurassic Park?",
+    "It showcases the benefits of technological advancement.",
+    "it underlines the importance of scientific accuracy",
+    "Yes, it emphasizes the predictability of nature.",
+    "It highlights the unpredictable nature of genetic engineering."
+   ],
+   "beam5": [
+    "How does the concept of chaos theory, as represented by Ian Malcolm, relate to the overall theme of Jurassic Park?",
+    "It showcases the benefits of technological advancement.",
+    "It underlines the importance of scientific accuracy.",
+    "Yes, it emphasizes the predictability of nature.",
+    "It highlights the unpredictable nature of genetic engineering."
+   ]
+  },
+  {
+   "set": "live",
+   "id": 2147,
+   "category": "philosophy_psychology",
+   "outcome": "wrong",
+   "beam1": [
+    "What is the primary reason for Sun Yat-sen's opposition to federalism in China?",
+    "It would empower provincial beer croxies at the expense of genuine local autonomy.",
+    "It would create a direct democracy.",
+    "It would weaken the military power of the central government.",
+    "it would lead to excessive individual liberty."
+   ],
+   "beam5": [
+    "What is the primary reason for Sun Yat-sen's opposition to federalism in China?",
+    "It would empower provincial beer croxies at the expense of genuine local autonomy.",
+    "It would create a direct democracy.",
+    "It would weaken the military power of the central government.",
+    "it would lead to excessive individual liberty."
+   ]
+  },
+  {
+   "set": "live",
+   "id": 2148,
+   "category": "high_school_science",
+   "outcome": "correct",
+   "beam1": [
+    "What tool is used to determine the mass of an object?",
+    "Matters that?",
+    "graduated cylinder.",
+    "Thermometer!",
+    "Balance."
+   ],
+   "beam5": [
+    "What tool is used to determine the mass of an object?",
+    "Matters that?",
+    "graduated cylinder.",
+    "Thermometer!",
+    "Balance."
+   ]
+  },
+  {
+   "set": "live",
+   "id": 2149,
+   "category": "university_knowledge",
+   "outcome": "wrong",
+   "beam1": [
+    "The variable x varies directly as the square of y, and y varies directly as the cube of z. If x equals 16 when z equals 2, what is the value of x when z equals one-half?",
+    "Wait, dude, 56?",
+    "Ah, be to put day teen, exition, you by day back pits mon.",
+    "16.",
+    "1 16"
+   ],
+   "beam5": [
+    "The variable x varies directly as the square of y, and y varies directly as the cube of z. If x equals 16 when z equals 2, what is the value of x when z equals 1 half?",
+    "Wait dude, 56?",
+    "Ah, be to put day teen excision you by day back pits mon.",
+    "16.",
+    "1 16."
+   ]
+  },
+  {
+   "set": "live",
+   "id": 2150,
+   "category": "science_nature",
+   "outcome": "correct",
+   "beam1": [
+    "What is the primary reason that some alloys exhibit a low melting point despite having a higher melting point than their constituent elements?",
+    "The constituent elements have different atomic sizes, but the alloy forms a homogeneous structure with a higher melting point than any of the pure elements.",
+    "The constituent elements have similar atomic sizes, allowing them to form a single crystal structure with a lower melting point.",
+    "The constituent elements have different atomic sizes, leading to the formation of a mixture with a lower melting point than any of the pure elements.",
+    "The constituent elements have similar atomic sizes, but the alloy forms a heterogeneous structure with a lower melting point."
+   ],
+   "beam5": [
+    "What is the primary reason that some alloys exhibit a low melting point despite having a higher melting point than their constituent elements?",
+    "The constituent elements have different atomic sizes, but the alloy forms a homogeneous structure with a higher melting point than any of the pure elements.",
+    "The constituent elements have similar atomic sizes, allowing them to form a single crystal structure with a lower melting point.",
+    "The constituent elements have different atomic sizes, leading to the formation of a mixture with a lower melting point than any of the pure elements.",
+    "The constituent elements have similar atomic sizes, but the alloy forms a heterogeneous structure with a lower melting point."
+   ]
+  },
+  {
+   "set": "live",
+   "id": 2151,
+   "category": "ancient_history",
+   "outcome": "correct",
+   "beam1": [
+    "According to the article, how did the Roman military view of barbarian customs change in late antiquity?",
+    "Roman military units adopted some barbarian customs, making the military more diverse.",
+    "Barbarian customs were fully integrated and became the dominant military practices.",
+    "The military strictly maintained traditional Roman practices without any influence from barbarians.",
+    "Barbarian customs were completely rejected and considered antithetical to Roman ideals."
+   ],
+   "beam5": [
+    "According to the article, how did the Roman military view of barbarian customs change in late antiquity?",
+    "Roman military units adopted some barbarian customs, making the military more diverse.",
+    "Barbarian customs were fully integrated and became the dominant military practices.",
+    "The military strictly maintained traditional Roman practices without any influence from barbarians.",
+    "Barbarian customs were completely rejected and considered antithetical to Roman ideals."
+   ]
+  },
+  {
+   "set": "live",
+   "id": 2152,
+   "category": "entertainment",
+   "outcome": "correct",
+   "beam1": [
+    "What is the primary reason Rick Blaine is neutral in all matters at the beginning of the film?",
+    "He is trying to avoid being recognized by the authorities.",
+    "He is waiting for a business opportunity to arise.",
+    "He is disillusioned with the world after the Spanish Civil War.",
+    "He is afraid of getting involved in politics."
+   ],
+   "beam5": [
+    "What is the primary reason Rick Blaine is neutral in all matters at the beginning of the film?",
+    "He is trying to avoid being recognized by the authorities.",
+    "He is waiting for a business opportunity to arise.",
+    "He is disillusioned with the world after the Spanish Civil War.",
+    "He is afraid of getting involved in politics."
+   ]
+  },
+  {
+   "set": "live",
+   "id": 2153,
+   "category": "philosophy_psychology",
+   "outcome": "correct",
+   "beam1": [
+    "In the context of pacifism, what is the significance of the principle of collective security?",
+    "it justifies the use of military force in all circumstances",
+    "It supports unilateral military interventions.",
+    "It is a form of absolute pacifism that renounces all forms of conflict.",
+    "It emphasizes the importance of multilateral negotiations and sanctions over military action."
+   ],
+   "beam5": [
+    "In the context of pacifism, what is the significance of the principle of collective security?",
+    "It justifies the use of military force in all circumstances.",
+    "It supports unilateral military interventions.",
+    "It is a form of absolute pacifism that renounces all forms of conflict.",
+    "It emphasizes the importance of multilateral negotiations and sanctions over military action."
+   ]
+  },
+  {
+   "set": "tts",
+   "id": "1811330bc1742ecb",
+   "category": "philosophy_psychology",
+   "ref_q": "Which of the following best describes the concept of 'attachment' in attachment theory?",
+   "ref_o": [
+    "A bond between a child and a caregiver that ensures safety and security",
+    "A type of relationship where individuals are financially dependent on each other",
+    "A contractual agreement between a child and a caregiver",
+    "A friendship between two individuals of similar age"
+   ],
+   "beam1": [
+    "Which of the following best describes the concept of retouchment in retouchment theory?",
+    "A Band Between A Child and A Carriage Virted Insurance Safety and Security",
+    "A type of relationship or individuals are financially dependent on each other",
+    "A contractual agreement between a child and a caregiver",
+    "A friendship between two individuals of similar age"
+   ],
+   "beam5": [
+    "Which of the following best describes the concept of attachment in attachment theory?",
+    "a band between a child and a caregiver that ensures safety and security.",
+    "A type of relationship or individuals are financially dependent on each other.",
+    "A contractual agreement between a child and a caregiver.",
+    "A friendship between two individuals of similar age"
+   ]
+  },
+  {
+   "set": "tts",
+   "id": "4b9df401f13c4104",
+   "category": "science_nature",
+   "ref_q": "Which of the following best describes rolled oats?",
+   "ref_o": [
+    "A type of whole-grain food made from oat groats that have been dehulled and steamed before being rolled into flat flakes",
+    "A sweet dessert made from oats and honey",
+    "A processed grain that has been refined and stripped of its nutrients",
+    "A type of flour made from ground oats"
+   ],
+   "beam1": [
+    "Which of the following best describes Roll Tots?",
+    "A type of allegrian food made from odd grogts that have been de-held and steamed before being rolled into flat flakes",
+    "A sweet dessert made from Ots and Honey",
+    "A processed grain that has been refined and stripped of its nutrients.",
+    "A type of flower made from ground tots"
+   ],
+   "beam5": [
+    "Which of the following best describes Roll Tots?",
+    "A type of allegrian food made from odd grots that have been de-held and steamed before being rolled into flat flakes.",
+    "A sweet dessert made from oats and honey.",
+    "A processed grain that has been refined and stripped of its nutrients.",
+    "A type of flower made from ground tots."
+   ]
+  },
+  {
+   "set": "tts",
+   "id": "593e6d6b6059380b",
+   "category": "university_knowledge",
+   "ref_q": "Let M be a 5 x 5 real matrix. Exactly four of the following five conditions on M are equivalent to each other. Which of the five conditions is equivalent to NONE of the other four?",
+   "ref_o": [
+    "The homogeneous system Mx = 0 has only the trivial solution.",
+    "For any two distinct column vectors u and v of M, the set {u, v} is linearly independent.",
+    "The determinant of M is nonzero.",
+    "The system of equations Mx = b has a unique solution for each real 5 x 1 column vector b."
+   ],
+   "beam1": [
+    "Let them be a 5x5 Real Matrix Exactly four of the following five conditions on memory equivalent to each other Which of the five conditions is equivalent to none of the other four?",
+    "The Homogineers System MX is equal to 0.0. The Trivial Solution",
+    "For any two distinct colour vectors u and v of m, the set u, v is linearly independent.",
+    "The determinant of him is Nanjara.",
+    "The System of Equations Mx is equal to B Hissian X Relution for each real 5x1 column vector B"
+   ],
+   "beam5": [
+    "Let them be a 5x5 Real Matrix Exactly four of the following five conditions on memory equivalent to each other Which of the five conditions is equivalent to none of the other four?",
+    "The Homogineers System MX equals 0 is only the trivial solution.",
+    "For any two distinct color vectors u and v of m, the set u, v is linearly independent.",
+    "The determinant of him is Nanjara.",
+    "The system of equations mx равно b his aionic solution for each real 5x1 column vector b."
+   ]
+  },
+  {
+   "set": "tts",
+   "id": "679f0032ef56dbf2",
+   "category": "entertainment",
+   "ref_q": "Which of the following was a key factor in Armstrong's development as a musician during his time with the Hot Five and Hot Seven?",
+   "ref_o": [
+    "Learning to read music",
+    "Performing in classical recitals",
+    "Teaching at a music school",
+    "Playing in a symphony orchestra"
+   ],
+   "beam1": [
+    "Which of the following course a key factor in Armstrong's development is a musician during his time with the Hot Five and Hot Seven",
+    "Learning to read music",
+    "Performing in classical rituals",
+    "Teaching at a Music School",
+    "Playing in a symphony orchestra"
+   ],
+   "beam5": [
+    "Which of the following course a key factor in Armstrong's development is a musician during his time with the Hot Five and Hot Seven.",
+    "Learning to read music",
+    "Performing in classical rituals",
+    "Teaching at a Music School",
+    "Playing in a symphony orchestra"
+   ]
+  },
+  {
+   "set": "tts",
+   "id": "6fb1b267c85cfd35",
+   "category": "entertainment",
+   "ref_q": "What unique vocal technique did Freddie Mercury use that was studied in a 2016 research team?",
+   "ref_o": [
+    "Employment of vocal fry",
+    "Use of vibrato",
+    "Innovative use of falsetto",
+    "Incorporation of subharmonics"
+   ],
+   "beam1": [
+    "What a Nick Vacraltecnik did Freddy Mercer curiosity tours study in the 2016 research team",
+    "Employment of the Cruele Farway",
+    "Usi of Vibratto",
+    "Innovative use of frills it",
+    "Ensure Paration of Subharmonics"
+   ],
+   "beam5": [
+    "What's the name of the technique did Freddy Mercer curiosity tours study in the 2016 research team?",
+    "Employment of Vacrly Farway.",
+    "Usi of vibrato.",
+    "Innovative use of Freelceta",
+    "Ensure Paration of Subharmonics"
+   ]
+  },
+  {
+   "set": "tts",
+   "id": "7ec68e3239c90ff3",
+   "category": "university_knowledge",
+   "ref_q": "Statement 1 | The external direct product of cyclic groups is cyclic. Statement 2 | The external direct product of D_3 and D_4 is isomorphic to D_12.",
+   "ref_o": [
+    "True, False",
+    "False, False",
+    "True, True",
+    "False, True"
+   ],
+   "beam1": [
+    "Statement 1 The External Direct Productions of Cyclic Groups is Cyclic Statement 2 The External Direct Productions of D-3&D-4 SysRMorphic to D-12",
+    "True, Frills",
+    "Fruz, Fruz.",
+    "True, true.",
+    "Frills. True."
+   ],
+   "beam5": [
+    "Statement 1 The External Direct Productions of Cyclic Groups is Cyclic Statement 2 The External Direct Productions of D-3 and D-4 and Sysermorphic to D-12",
+    "True, Frills",
+    "Frills. Frills.",
+    "True, true",
+    "Feels true."
+   ]
+  },
+  {
+   "set": "tts",
+   "id": "8242a658454ab490",
+   "category": "science_nature",
+   "ref_q": "Which of the following is a characteristic of thin-rolled oats compared to thick-rolled oats?",
+   "ref_o": [
+    "They are typically used as the main ingredient in granola and muesli.",
+    "They require longer cooking time and remain unbroken during processing.",
+    "They absorb water more easily and cook faster into a porridge.",
+    "They can be processed further into a coarse powder for baby food."
+   ],
+   "beam1": [
+    "Which of the following is a characteristic of him roll it out, so he's got to teach it roll it out.",
+    "This is the main ingredient in granola and muesli.",
+    "They require low-income cooking time and trimming on broke iron during processing.",
+    "They absorb water more resilient cookfist in tea porridge",
+    "Take and be processed filter intake hours powder for baby food"
+   ],
+   "beam5": [
+    "Which of the following is a characteristic of him roll it out skyrimpert to teach roll it out",
+    "This is the main ingredient in granola and muesli.",
+    "They require longer cooking time and trimming on broke iron during processing.",
+    "They absorb water more easily and cook faster in a porridge.",
+    "Take and be processed filter intake hours powder for baby food"
+   ]
+  },
+  {
+   "set": "tts",
+   "id": "83956838bfa66cb8",
+   "category": "high_school_science",
+   "ref_q": "Sound is able to travel faster in solids than in air because the molecules in a solid are",
+   "ref_o": [
+    "moving faster than air molecules.",
+    "closer together than air molecules.",
+    "more easily moved than air molecules.",
+    "larger than air molecules."
+   ],
+   "beam1": [
+    "Sound is able to travel faster in solid stand in air because the molecules in a solid area",
+    "Moving Fist R-10 Air Molecules",
+    "Closet Targeter Tenair Molecules",
+    "More is removed than air molecules.",
+    "Larger Tenor Molecules"
+   ],
+   "beam5": [
+    "Sound is able to travel faster in solid stand in air because the molecules in a solid area",
+    "moving faster than air molecules",
+    "Closet Targeter Tenair Molecules",
+    "More is removed than air molecules.",
+    "Larger Tenor Molecules"
+   ]
+  },
+  {
+   "set": "tts",
+   "id": "888b21df2e7bdcc2",
+   "category": "ancient_history",
+   "ref_q": "What is the primary principle that regulated sexual behavior in ancient Roman society, according to the article?",
+   "ref_o": [
+    "Libertas",
+    "Virtus",
+    "Clemency",
+    "Pudor"
+   ],
+   "beam1": [
+    "What is the primary principle that regulated sexual behavior in the insurance romance or is it? Recording to the article",
+    "Libertas",
+    "Virtus",
+    "Clemency",
+    "PUDER"
+   ],
+   "beam5": [
+    "What is the primary principle that regulated sexual behavior in the insurance romans R.S.I.R.T., according to the article?",
+    "Libertas",
+    "Virtus",
+    "Clemency.",
+    "PUDER"
+   ]
+  },
+  {
+   "set": "tts",
+   "id": "a7d63f54ccc13e9b",
+   "category": "high_school_science",
+   "ref_q": "The amount of which greenhouse gas in the air will increase the most if large forests are cut down to be used for building materials without planting new trees in their place?",
+   "ref_o": [
+    "carbon dioxide",
+    "ozone",
+    "methane",
+    "water vapor"
+   ],
+   "beam1": [
+    "There more nthof which green horse gas in the air will increase the most if large forests are recorded on to be used for building materials without planting new trees interplace.",
+    "Carbondiohids",
+    "Awesome.",
+    "Meeting.",
+    "Outro Vapor"
+   ],
+   "beam5": [
+    "The amount of which greenhouse gas in the air will increase the most if large forests are recorded on to be used for building materials without planting new trees interplays.",
+    "Carbondiohides",
+    "Awesome.",
+    "Metin.",
+    "Outro Vapor"
+   ]
+  },
+  {
+   "set": "tts",
+   "id": "ec157e8fc2439937",
+   "category": "ancient_history",
+   "ref_q": "What is the primary principle of Aristotelian logic?",
+   "ref_o": [
+    "Probabilistic reasoning",
+    "Inductive reasoning",
+    "Syllogistic reasoning",
+    "Deductive reasoning"
+   ],
+   "beam1": [
+    "What is the primary principle of Aristotelian logic?",
+    "Probabilis Tits Riesning",
+    "Industry reasoning",
+    "Silogistic reasoning",
+    "Deductive reasoning"
+   ],
+   "beam5": [
+    "What is the primary principle of Aristotelian logic?",
+    "Probabilis Tits Reasoning",
+    "Inductive reasoning",
+    "Silogistik Riesning",
+    "Deductive reasoning."
+   ]
+  },
+  {
+   "set": "tts",
+   "id": "f7e22e3932991490",
+   "category": "philosophy_psychology",
+   "ref_q": "Which principle was a core focus of Shang Yang's reforms, aiming for a 'unified, powerful state, based on an industrious peasantry and disciplined army'?",
+   "ref_o": [
+    "Standardized penal law",
+    "Democratic governance",
+    "Religious reform",
+    "Cultural revival"
+   ],
+   "beam1": [
+    "Which prince are perlurs a core for kairos of shenkyang's reforms, aiming for a unified, powerful state, based on iron industrial spazen tree and disciplined army.",
+    "Standard DZ Penralau",
+    "Democratic Governors",
+    "religious reform",
+    "Cultural Reveal"
+   ],
+   "beam5": [
+    "which prints are perlurs a core focus of Shink-Yang's reforms, aiming for a unified, powerful state, based on an industrial specialty and disciplined army.",
+    "Standard DZ Penrol Lau.",
+    "Democratic Governors",
+    "Religious Reform",
+    "Cultural Reveal"
+   ]
+  }
+ ]
+}

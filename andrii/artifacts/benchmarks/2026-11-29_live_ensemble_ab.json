@@ -1,0 +1,40 @@
+{
+  "host": "vast.ai RTX A5000 #63152690 (Hungary), qwen3.5:9b decode 82 tok/s",
+  "setup": "Rehearsal, 10 q per category per arm, sequential arms, router: math -> math expert (qwen3.5:9b, program-of-thought), others -> letter solver; no RAG",
+  "arm_A_ensemble (20261129-100456_live_2f681b)": {
+    "members": "qwen3.5:9b:v2 + ministral-3:14b:v3 + gemma4:12b:v3",
+    "correct": "56/60",
+    "score": 162,
+    "by_category_correct": {
+      "ancient_history": 8,
+      "entertainment": 10,
+      "high_school_science": 10,
+      "philosophy_psychology": 9,
+      "science_nature": 9,
+      "university_knowledge": 10
+    },
+    "letter_p50_s": 0.54,
+    "ece": 0.037,
+    "unanimous": "44 correct / 1 wrong",
+    "split": "2 correct / 3 wrong"
+  },
+  "arm_B_single_qwen3.5 (20261129-100802_live_937bdc)": {
+    "correct": "51/60",
+    "score": 118,
+    "by_category_correct": {
+      "ancient_history": 6,
+      "entertainment": 9,
+      "high_school_science": 10,
+      "philosophy_psychology": 10,
+      "science_nature": 9,
+      "university_knowledge": 7
+    },
+    "letter_p50_s": 0.21,
+    "ece": 0.088
+  },
+  "fisher_p": {
+    "overall 56/60 vs 51/60": 0.239,
+    "non-math 46/50 vs 44/50": 0.741
+  },
+  "math_expert_note": "same math expert in both arms (10 vs 7 correct = different questions); p95 ~27 s, min deadline margin 2.6-3.0 s"
+}

@@ -1,0 +1,184 @@
+{
+  "text": {
+    "summary": {
+      "served": 40,
+      "submitted": 40,
+      "correct": 36,
+      "wrong": 4,
+      "abstained": 0,
+      "operational_errors": 0,
+      "correct_yield": 0.9,
+      "submission_accuracy": 0.9,
+      "abstention_rate": 0.0
+    },
+    "points": 86,
+    "by_category": {
+      "high_school_science": {
+        "served": 10,
+        "correct": 10,
+        "wrong": 0,
+        "abstained": 0,
+        "errors": 0,
+        "points": 16
+      },
+      "science_nature": {
+        "served": 10,
+        "correct": 7,
+        "wrong": 3,
+        "abstained": 0,
+        "errors": 0,
+        "points": 16
+      },
+      "philosophy_psychology": {
+        "served": 10,
+        "correct": 10,
+        "wrong": 0,
+        "abstained": 0,
+        "errors": 0,
+        "points": 24
+      },
+      "entertainment": {
+        "served": 10,
+        "correct": 9,
+        "wrong": 1,
+        "abstained": 0,
+        "errors": 0,
+        "points": 30
+      },
+      "university_knowledge": {
+        "served": 0,
+        "correct": 0,
+        "wrong": 0,
+        "abstained": 0,
+        "errors": 0,
+        "points": 0
+      },
+      "ancient_history": {
+        "served": 0,
+        "correct": 0,
+        "wrong": 0,
+        "abstained": 0,
+        "errors": 0,
+        "points": 0
+      }
+    },
+    "stop_reason": "schedule_complete",
+    "server_score_delta": 86,
+    "unattributed_points": 0,
+    "pending_question_id_at_stop": null,
+    "median_server_ms": 1991.5,
+    "max_server_ms": 6833,
+    "recordings_verified": 0,
+    "component_activations": {
+      "check_changed": 1,
+      "retrieved": 2,
+      "retrieval_changed": 0,
+      "verified_math": 0,
+      "optional_fallback": 0,
+      "redecoded": 0
+    }
+  },
+  "voice": {
+    "summary": {
+      "served": 37,
+      "submitted": 34,
+      "correct": 29,
+      "wrong": 5,
+      "abstained": 2,
+      "operational_errors": 1,
+      "correct_yield": 0.7837837837837838,
+      "submission_accuracy": 0.8529411764705882,
+      "abstention_rate": 0.05405405405405406
+    },
+    "points": 68,
+    "by_category": {
+      "high_school_science": {
+        "served": 10,
+        "correct": 7,
+        "wrong": 2,
+        "abstained": 0,
+        "errors": 1,
+        "points": 9
+      },
+      "science_nature": {
+        "served": 9,
+        "correct": 7,
+        "wrong": 2,
+        "abstained": 0,
+        "errors": 0,
+        "points": 21
+      },
+      "philosophy_psychology": {
+        "served": 9,
+        "correct": 8,
+        "wrong": 1,
+        "abstained": 0,
+        "errors": 0,
+        "points": 15
+      },
+      "entertainment": {
+        "served": 9,
+        "correct": 7,
+        "wrong": 0,
+        "abstained": 2,
+        "errors": 0,
+        "points": 23
+      },
+      "university_knowledge": {
+        "served": 0,
+        "correct": 0,
+        "wrong": 0,
+        "abstained": 0,
+        "errors": 0,
+        "points": 0
+      },
+      "ancient_history": {
+        "served": 0,
+        "correct": 0,
+        "wrong": 0,
+        "abstained": 0,
+        "errors": 0,
+        "points": 0
+      }
+    },
+    "stop_reason": "operational_error",
+    "server_score_delta": 81,
+    "unattributed_points": 13,
+    "pending_question_id_at_stop": 26242,
+    "median_server_ms": 6483.0,
+    "max_server_ms": 11528,
+    "recordings_verified": 185,
+    "component_activations": {
+      "check_changed": 2,
+      "retrieved": 3,
+      "retrieval_changed": 0,
+      "verified_math": 0,
+      "optional_fallback": 0,
+      "redecoded": 3
+    }
+  },
+  "score_before": 4148,
+  "score_after": 4315,
+  "run_status": "stopped",
+  "attributed_points": 154,
+  "text_paired_replay": {
+    "retains_known_correct": 36,
+    "same_observed_outcome": 4
+  },
+  "voice_paired_replay": {
+    "questions": 36,
+    "changed_clips": 28,
+    "replay_status": {
+      "same_normalized_text": 15,
+      "answered": 19,
+      "unreadable_alternate": 1,
+      "abstained": 1
+    },
+    "comparison": {
+      "retains_known_correct": 28,
+      "same_observed_outcome": 5,
+      "changed_ungraded": 2,
+      "unavailable": 1
+    }
+  }
+}

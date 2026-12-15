@@ -1,0 +1,214 @@
+{
+ "runs": [
+  "20261129-102138_offline_5a0471",
+  "20261129-114823_live_be7967",
+  "20261129-114559_live_29ca83",
+  "20261129-100802_live_937bdc"
+ ],
+ "n": 557,
+ "subsets": {
+  "qwen3.5:9b": {
+   "correct": 526,
+   "n": 557,
+   "disputed": 68,
+   "errors_when_agreed": 9,
+   "errors_when_disputed": 22,
+   "per_category": {
+    "ancient_history": [
+     105,
+     116
+    ],
+    "entertainment": [
+     111,
+     119
+    ],
+    "high_school_science": [
+     72,
+     75
+    ],
+    "philosophy_psychology": [
+     126,
+     127
+    ],
+    "science_nature": [
+     112,
+     120
+    ]
+   }
+  },
+  "ministral-3:14b": {
+   "correct": 518,
+   "n": 557,
+   "disputed": 98,
+   "errors_when_agreed": 14,
+   "errors_when_disputed": 25,
+   "per_category": {
+    "ancient_history": [
+     105,
+     116
+    ],
+    "entertainment": [
+     101,
+     119
+    ],
+    "high_school_science": [
+     71,
+     75
+    ],
+    "philosophy_psychology": [
+     125,
+     127
+    ],
+    "science_nature": [
+     116,
+     120
+    ]
+   }
+  },
+  "gemma4:12b": {
+   "correct": 527,
+   "n": 557,
+   "disputed": 7,
+   "errors_when_agreed": 27,
+   "errors_when_disputed": 3,
+   "per_category": {
+    "ancient_history": [
+     107,
+     116
+    ],
+    "entertainment": [
+     108,
+     119
+    ],
+    "high_school_science": [
+     71,
+     75
+    ],
+    "philosophy_psychology": [
+     126,
+     127
+    ],
+    "science_nature": [
+     115,
+     120
+    ]
+   }
+  },
+  "qwen3.5:9b+ministral-3:14b": {
+   "correct": 527,
+   "n": 557,
+   "disputed": 45,
+   "errors_when_agreed": 10,
+   "errors_when_disputed": 20,
+   "per_category": {
+    "ancient_history": [
+     105,
+     116
+    ],
+    "entertainment": [
+     110,
+     119
+    ],
+    "high_school_science": [
+     73,
+     75
+    ],
+    "philosophy_psychology": [
+     125,
+     127
+    ],
+    "science_nature": [
+     114,
+     120
+    ]
+   }
+  },
+  "qwen3.5:9b+gemma4:12b": {
+   "correct": 530,
+   "n": 557,
+   "disputed": 33,
+   "errors_when_agreed": 12,
+   "errors_when_disputed": 15,
+   "per_category": {
+    "ancient_history": [
+     107,
+     116
+    ],
+    "entertainment": [
+     110,
+     119
+    ],
+    "high_school_science": [
+     72,
+     75
+    ],
+    "philosophy_psychology": [
+     126,
+     127
+    ],
+    "science_nature": [
+     115,
+     120
+    ]
+   }
+  },
+  "ministral-3:14b+gemma4:12b": {
+   "correct": 530,
+   "n": 557,
+   "disputed": 49,
+   "errors_when_agreed": 6,
+   "errors_when_disputed": 21,
+   "per_category": {
+    "ancient_history": [
+     106,
+     116
+    ],
+    "entertainment": [
+     109,
+     119
+    ],
+    "high_school_science": [
+     72,
+     75
+    ],
+    "philosophy_psychology": [
+     127,
+     127
+    ],
+    "science_nature": [
+     116,
+     120
+    ]
+   }
+  },
+  "qwen3.5:9b+ministral-3:14b+gemma4:12b": {
+   "correct": 537,
+   "n": 557,
+   "disputed": 61,
+   "errors_when_agreed": 6,
+   "errors_when_disputed": 14,
+   "per_category": {
+    "ancient_history": [
+     108,
+     116
+    ],
+    "entertainment": [
+     112,
+     119
+    ],
+    "high_school_science": [
+     73,
+     75
+    ],
+    "philosophy_psychology": [
+     127,
+     127
+    ],
+    "science_nature": [
+     117,
+     120
+    ]
+   }
+  }
+ }
+}

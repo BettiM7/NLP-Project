@@ -1,0 +1,213 @@
+{
+  "status": "complete",
+  "by_mode": {
+    "text": {
+      "served": 60,
+      "submitted": 59,
+      "correct": 49,
+      "wrong": 10,
+      "abstained": 1,
+      "late": 0,
+      "errors": 0,
+      "points": 139,
+      "median_server_ms": 2163,
+      "max_server_ms": 6514
+    },
+    "voice": {
+      "served": 60,
+      "submitted": 58,
+      "correct": 41,
+      "wrong": 17,
+      "abstained": 2,
+      "late": 0,
+      "errors": 0,
+      "points": 106,
+      "median_server_ms": 6608.5,
+      "max_server_ms": 13213
+    }
+  },
+  "by_category": {
+    "high_school_science": {
+      "text": {
+        "served": 10,
+        "submitted": 10,
+        "correct": 10,
+        "wrong": 0,
+        "abstained": 0,
+        "late": 0,
+        "errors": 0,
+        "points": 16,
+        "median_server_ms": 1910.5,
+        "max_server_ms": 3173
+      },
+      "voice": {
+        "served": 10,
+        "submitted": 10,
+        "correct": 10,
+        "wrong": 0,
+        "abstained": 0,
+        "late": 0,
+        "errors": 0,
+        "points": 18,
+        "median_server_ms": 6252.0,
+        "max_server_ms": 7196
+      }
+    },
+    "science_nature": {
+      "text": {
+        "served": 10,
+        "submitted": 10,
+        "correct": 7,
+        "wrong": 3,
+        "abstained": 0,
+        "late": 0,
+        "errors": 0,
+        "points": 22,
+        "median_server_ms": 2300.0,
+        "max_server_ms": 6427
+      },
+      "voice": {
+        "served": 10,
+        "submitted": 10,
+        "correct": 8,
+        "wrong": 2,
+        "abstained": 0,
+        "late": 0,
+        "errors": 0,
+        "points": 20,
+        "median_server_ms": 6752.5,
+        "max_server_ms": 10395
+      }
+    },
+    "philosophy_psychology": {
+      "text": {
+        "served": 10,
+        "submitted": 10,
+        "correct": 9,
+        "wrong": 1,
+        "abstained": 0,
+        "late": 0,
+        "errors": 0,
+        "points": 32,
+        "median_server_ms": 2260.5,
+        "max_server_ms": 5894
+      },
+      "voice": {
+        "served": 10,
+        "submitted": 10,
+        "correct": 10,
+        "wrong": 0,
+        "abstained": 0,
+        "late": 0,
+        "errors": 0,
+        "points": 38,
+        "median_server_ms": 6855.5,
+        "max_server_ms": 9874
+      }
+    },
+    "entertainment": {
+      "text": {
+        "served": 10,
+        "submitted": 9,
+        "correct": 9,
+        "wrong": 0,
+        "abstained": 1,
+        "late": 0,
+        "errors": 0,
+        "points": 29,
+        "median_server_ms": 2154,
+        "max_server_ms": 5069
+      },
+      "voice": {
+        "served": 10,
+        "submitted": 10,
+        "correct": 5,
+        "wrong": 5,
+        "abstained": 0,
+        "late": 0,
+        "errors": 0,
+        "points": 12,
+        "median_server_ms": 6598.5,
+        "max_server_ms": 6987
+      }
+    },
+    "university_knowledge": {
+      "text": {
+        "served": 10,
+        "submitted": 10,
+        "correct": 7,
+        "wrong": 3,
+        "abstained": 0,
+        "late": 0,
+        "errors": 0,
+        "points": 28,
+        "median_server_ms": 2162.5,
+        "max_server_ms": 5724
+      },
+      "voice": {
+        "served": 10,
+        "submitted": 9,
+        "correct": 4,
+        "wrong": 5,
+        "abstained": 1,
+        "late": 0,
+        "errors": 0,
+        "points": 9,
+        "median_server_ms": 7200,
+        "max_server_ms": 13213
+      }
+    },
+    "ancient_history": {
+      "text": {
+        "served": 10,
+        "submitted": 10,
+        "correct": 7,
+        "wrong": 3,
+        "abstained": 0,
+        "late": 0,
+        "errors": 0,
+        "points": 12,
+        "median_server_ms": 2248.0,
+        "max_server_ms": 6514
+      },
+      "voice": {
+        "served": 10,
+        "submitted": 9,
+        "correct": 4,
+        "wrong": 5,
+        "abstained": 1,
+        "late": 0,
+        "errors": 0,
+        "points": 9,
+        "median_server_ms": 6498,
+        "max_server_ms": 7388
+      }
+    }
+  },
+  "summary": {
+    "served": 120,
+    "submitted": 117,
+    "correct": 90,
+    "wrong": 27,
+    "abstained": 3,
+    "late": 0,
+    "errors": 0,
+    "points": 245,
+    "median_server_ms": 6007,
+    "max_server_ms": 13213
+  },
+  "initial_pools": {
+    "high_school_science": 1500,
+    "university_knowledge": 0,
+    "science_nature": 245,
+    "ancient_history": 0,
+    "entertainment": 0,
+    "philosophy_psychology": 329
+  },
+  "closed_categories": [],
+  "points_before": 5271,
+  "points_after": 5516,
+  "unattributed_points": 0,
+  "pending_after": false,
+  "wav_files_verified": 300
+}
