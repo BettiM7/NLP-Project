@@ -1,0 +1,1393 @@
+{
+  "started_at": "2026-11-30T13:21:51.810580+00:00",
+  "round_id": 2,
+  "practice": true,
+  "mode": "voice",
+  "category": null,
+  "categories": [
+    "high_school_science",
+    "university_knowledge",
+    "science_nature",
+    "ancient_history",
+    "entertainment",
+    "philosophy_psychology"
+  ],
+  "questions_per_category": 10,
+  "architecture": "elephant_ensemble",
+  "architecture_sha256": "b0b085ff22661ab2c203e0abfc2b8d3f6cd3f2313a2cf0acc7fc36a9942477fc",
+  "architecture_config": {
+    "model": "elephant-4bit",
+    "think": false,
+    "backend": "vLLM /v1/systemone",
+    "chat_model": "ministral-3:14b",
+    "chat_think": false,
+    "confident_margin": 0.6,
+    "permutations": 4,
+    "no_rotation_categories": [
+      "entertainment"
+    ],
+    "votes": 3,
+    "programs": 2,
+    "program_categories": [
+      "university_knowledge"
+    ],
+    "weights": {
+      "elephant": 1.0,
+      "votes": 0.5,
+      "programs": 1.25
+    },
+    "category_weights": {
+      "entertainment": {
+        "votes": 0.0
+      },
+      "science_nature": {
+        "votes": 0.0
+      },
+      "university_knowledge": {
+        "votes": 1.0
+      }
+    },
+    "program_retries": 1,
+    "override_margin": 0.1,
+    "smoothing": 0.5,
+    "ensemble_seconds": 14.0,
+    "reserve_seconds": 0.5,
+    "vote_max_tokens": 512,
+    "program_max_tokens": 900,
+    "vote_temperature": 0.7,
+    "program_temperature": 0.5,
+    "program_seconds": 4.0
+  },
+  "confidence_threshold": null,
+  "requested_questions": 60,
+  "questions": [
+    {
+      "served": {
+        "question": {
+          "id": 2384,
+          "category": "high_school_science",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2384/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2384/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2384/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2384/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2384/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:21:51.853Z",
+        "deadline": "2026-11-30T13:22:51.853Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59992,
+        "serverTime": "2026-11-30T13:21:51.861Z"
+      },
+      "requested_category": "high_school_science",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.00020336787720706738, \"B\": 0.00016341068009910362, \"C\": 0.9995059570770704, \"D\": 0.00012726436562341274}, \"confidence\": 0.964256363031752}",
+      "option_id": 2,
+      "confidence": null,
+      "answer": {
+        "questionId": 2384,
+        "category": "high_school_science",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 8116,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 2819,
+          "category": 239
+        },
+        "serverTime": "2026-11-30T13:21:59.972Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "What is the best way to conserve natural resources in the home?",
+        "option_texts": [
+          "Water the lawn every day.",
+          "Throw glass in the trash? Heh heh.",
+          "Shorten the time spent taking a shower.",
+          "Use paper towels to clean up spills."
+        ],
+        "download_seconds": 0.292,
+        "transcription_seconds": 7.007,
+        "worker_seconds": 0.258,
+        "audio_bytes": 887260
+      },
+      "inference_seconds": 0.778,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.9993025891998633,
+        "elephant_probabilities": {
+          "0": 0.00020336787720706738,
+          "1": 0.00016341068009910362,
+          "2": 0.9995059570770704,
+          "3": 0.00012726436562341274
+        },
+        "elephant_label_mass": 0.9647329825342899,
+        "elephant_seconds": 0.778,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2385,
+          "category": "university_knowledge",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2385/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2385/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2385/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2385/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2385/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:22:00.028Z",
+        "deadline": "2026-11-30T13:23:00.028Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59995,
+        "serverTime": "2026-11-30T13:22:00.033Z"
+      },
+      "requested_category": "university_knowledge",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.14301214559159134, \"B\": 0.3430683027968941, \"C\": 0.04500077893461918, \"D\": 0.4689187726768953}, \"confidence\": 0.12263539539386376}",
+      "option_id": 0,
+      "confidence": null,
+      "answer": {
+        "questionId": 2385,
+        "category": "university_knowledge",
+        "outcome": "wrong",
+        "counted": true,
+        "correct": false,
+        "points": -1,
+        "elapsedMs": 14825,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 2818,
+          "category": 348
+        },
+        "serverTime": "2026-11-30T13:22:14.856Z"
+      },
+      "outcome": "wrong",
+      "transcript": {
+        "question_text": "How many numbers are in the list? Minus 36, minus 29, minus 22. That it's 41, 48.",
+        "option_texts": [
+          "Eleven.",
+          "Ten.",
+          "Pre w well what? And that like one length forward scissor weight um all",
+          "13."
+        ],
+        "download_seconds": 0.377,
+        "transcription_seconds": 4.613,
+        "worker_seconds": 0.212,
+        "audio_bytes": 1574620
+      },
+      "inference_seconds": 9.721,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.1258504698800012,
+        "elephant_probabilities": {
+          "0": 0.14301214559159134,
+          "1": 0.3430683027968941,
+          "2": 0.04500077893461918,
+          "3": 0.4689187726768953
+        },
+        "elephant_label_mass": 0.2615280141031263,
+        "elephant_seconds": 0.679,
+        "ensemble_status": "pooled",
+        "answer_changed": true,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 1.0,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 9.721,
+        "rotations": [
+          {
+            "shift": 1,
+            "probabilities": {
+              "1": 0.12522726437808168,
+              "2": 0.027082295222376238,
+              "3": 0.4370860481995291,
+              "0": 0.4106043922000131
+            },
+            "seconds": 0.711
+          },
+          {
+            "shift": 2,
+            "probabilities": {
+              "2": 0.035267664571050225,
+              "3": 0.30466620416894585,
+              "0": 0.3911991497587032,
+              "1": 0.2688669815013007
+            },
+            "seconds": 0.871
+          },
+          {
+            "shift": 3,
+            "probabilities": {
+              "3": 0.1217651637207974,
+              "0": 0.3750631089040628,
+              "1": 0.4524124674019561,
+              "2": 0.05075925997318377
+            },
+            "seconds": 1.012
+          }
+        ],
+        "votes": [
+          {
+            "index": 0,
+            "option_id": 0,
+            "reasoning": "The list is: -36, -29, -22, 41, 48. Counting these gives 5 numbers. None of the provided options match this count, but the most plausible option referring to a numeric value is D (Eleven), assuming a typo or misinterpretation of the question. The correct number of items is 5, which isn't listed.",
+            "seconds": 3.429
+          },
+          {
+            "index": 1,
+            "option_id": 3,
+            "reasoning": "The list contains the numbers '41' and '48'. There are two numbers explicitly mentioned, but the phrasing 'minus 36, minus 29, minus 22' likely refers to operations leading to the numbers 41 and 48. Since the question asks for numbers in the list, and only 41 and 48 are provided, the count is two. However, the question seems to imply a total count from the given elements, so interpreting the phrasing as individual numbers: '41, 48' counts as two. The options suggest a misinterpretation—likely intended to refer to the total unique entries or steps, which may imply three or four. Given the phras",
+            "seconds": 9.034
+          },
+          {
+            "index": 2,
+            "option_id": 0,
+            "reasoning": "The list contains 5 distinct numbers: -36, -29, -22, 41, 48. The phrase ‘That it’s 41, 48’ seems like a misinterpreted instruction, not part of the list. ‘Eleven’ is the count of numbers including the minus signs (as they are prefixes), but the list itself has 5 numbers. However, none of the options match 5. The correct count is 5, but the closest plausible option (assuming phrasing errors) is likely the numerical value ‘Eleven’ (B), if including commas or phrasing as separators. Since options don’t fit, error is likely.",
+            "seconds": 4.844
+          }
+        ],
+        "programs": [
+          {
+            "index": 0,
+            "attempts": [
+              {
+                "attempt": 0,
+                "code": "from sympy import symbols, Eq, solve\n\nn = symbols('n', integer=True)\nequation = Eq(41 - 36 - 29 - 22, n)\nanswer = len(solve(equation))",
+                "status": "ok",
+                "answer": 1
+              }
+            ],
+            "status": "ok",
+            "code": "from sympy import symbols, Eq, solve\n\nn = symbols('n', integer=True)\nequation = Eq(41 - 36 - 29 - 22, n)\nanswer = len(solve(equation))",
+            "answer": 1,
+            "error": null,
+            "option_id": null,
+            "match": "no_numeric_match",
+            "seconds": 3.138
+          },
+          {
+            "index": 1,
+            "attempts": [
+              {
+                "attempt": 0,
+                "code": "from sympy import symbols, Eq, solve\n\nn = symbols('n', integer=True, positive=True)\nequation = Eq((n - 36) + (n - 29) + (n - 22), 41 + 48)\nanswer = solve(equation)[0]",
+                "status": "error",
+                "error": "IndexError: list index out of range"
+              },
+              {
+                "attempt": 1,
+                "code": "from sympy import symbols, Eq, solve\n\nn = symbols('n', integer=True, positive=True)\nequation = Eq(3*(n - 36) - 29 - 22, 41 + 48)\nanswer = solve(equation)[0]",
+                "status": "error",
+                "error": "IndexError: list index out of range"
+              }
+            ],
+            "status": "error",
+            "code": "from sympy import symbols, Eq, solve\n\nn = symbols('n', integer=True, positive=True)\nequation = Eq(3*(n - 36) - 29 - 22, 41 + 48)\nanswer = solve(equation)[0]",
+            "answer": null,
+            "error": "IndexError: list index out of range",
+            "option_id": null,
+            "match": "none",
+            "seconds": 8.014
+          }
+        ],
+        "component_failures": [],
+        "averaged_probabilities": {
+          "0": 0.3299696991135926,
+          "1": 0.29739375401955814,
+          "2": 0.03952749967530735,
+          "3": 0.33310904719154194
+        },
+        "averaged_option_id": 3,
+        "pooled_probabilities": {
+          "0": 0.5525100342960609,
+          "1": 0.09959280120215848,
+          "2": 0.013237179207611654,
+          "3": 0.33465998529416885
+        },
+        "pooled_margin": 0.2178500490018921,
+        "override_guarded": false,
+        "ensemble_option_id": 0
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2386,
+          "category": "science_nature",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2386/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2386/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2386/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2386/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2386/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:22:14.906Z",
+        "deadline": "2026-11-30T13:23:14.906Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59996,
+        "serverTime": "2026-11-30T13:22:14.910Z"
+      },
+      "requested_category": "science_nature",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.004437340760960335, \"B\": 0.9581988544335587, \"C\": 0.018681902402740518, \"D\": 0.018681902402740518}, \"confidence\": 0.7057111180965795}",
+      "option_id": 1,
+      "confidence": null,
+      "answer": {
+        "questionId": 2386,
+        "category": "science_nature",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 5,
+        "elapsedMs": 4149,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 2823,
+          "category": 542
+        },
+        "serverTime": "2026-11-30T13:22:19.059Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "What is the primary reason paraffin wax was a significant advancement in candle-making technology in the early 19th century?",
+        "option_texts": [
+          "It could be easily dyed to create colorful candles.",
+          "It was cheaper to produce and burned more cleanly.",
+          "It was more readily available in Europe.",
+          "It produced a brighter flame than beeswax candles."
+        ],
+        "download_seconds": 0.401,
+        "transcription_seconds": 3.024,
+        "worker_seconds": 0.154,
+        "audio_bytes": 1167580
+      },
+      "inference_seconds": 0.683,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.9395169520308182,
+        "elephant_probabilities": {
+          "0": 0.004437340760960335,
+          "1": 0.9581988544335587,
+          "2": 0.018681902402740518,
+          "3": 0.018681902402740518
+        },
+        "elephant_label_mass": 0.7364975598032437,
+        "elephant_seconds": 0.683,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2387,
+          "category": "ancient_history",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2387/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2387/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2387/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2387/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2387/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:22:19.110Z",
+        "deadline": "2026-11-30T13:23:19.110Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59997,
+        "serverTime": "2026-11-30T13:22:19.113Z"
+      },
+      "requested_category": "ancient_history",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.04221622172559351, \"B\": 0.847935581308678, \"C\": 0.10127145130216332, \"D\": 0.008576745663565253}, \"confidence\": 0.4306535014304373}",
+      "option_id": 1,
+      "confidence": null,
+      "answer": {
+        "questionId": 2387,
+        "category": "ancient_history",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 5,
+        "elapsedMs": 3733,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 2828,
+          "category": 552
+        },
+        "serverTime": "2026-11-30T13:22:22.846Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "How does the construction of the city of Alexandria differ from that of previous Hellenistic cities in the East?",
+        "option_texts": [
+          "Alexandria was built as a purely Greek city with no Persian influence.",
+          "Alexandria was built in a more Hellenistic style, incorporating elements from both Greek and Persian architecture.",
+          "Alexandria was built on a pre-existing Persian city, preserving its layout.",
+          "Alexandria was built in a purely Persian style, with no Greek influence."
+        ],
+        "download_seconds": 0.399,
+        "transcription_seconds": 2.616,
+        "worker_seconds": 0.142,
+        "audio_bytes": 1390300
+      },
+      "inference_seconds": 0.684,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.7466641300065147,
+        "elephant_probabilities": {
+          "0": 0.04221622172559351,
+          "1": 0.847935581308678,
+          "2": 0.10127145130216332,
+          "3": 0.008576745663565253
+        },
+        "elephant_label_mass": 0.5078846918604121,
+        "elephant_seconds": 0.684,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2388,
+          "category": "entertainment",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2388/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2388/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2388/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2388/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2388/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:22:22.899Z",
+        "deadline": "2026-11-30T13:23:22.899Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59996,
+        "serverTime": "2026-11-30T13:22:22.903Z"
+      },
+      "requested_category": "entertainment",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.6772757721382007, \"B\": 0.052225899682446404, \"C\": 0.2198792505066983, \"D\": 0.0506190776726546}, \"confidence\": 0.23114176304130066}",
+      "option_id": 0,
+      "confidence": null,
+      "answer": {
+        "questionId": 2388,
+        "category": "entertainment",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 5,
+        "elapsedMs": 2734,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 2833,
+          "category": 538
+        },
+        "serverTime": "2026-11-30T13:22:25.636Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "How does Kanye West's Jesus Walks from the college dropout album relate to his later religious beliefs and public statements?",
+        "option_texts": [
+          "It marked a shift towards his Christian beliefs.",
+          "It was a rejection of his previous artistic direction.",
+          "It was the first time he publicly expressed his faith.",
+          "It was a response to criticism of his secular music."
+        ],
+        "download_seconds": 0.365,
+        "transcription_seconds": 1.622,
+        "worker_seconds": 0.139,
+        "audio_bytes": 990940
+      },
+      "inference_seconds": 0.714,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.45739652163150235,
+        "elephant_probabilities": {
+          "0": 0.6772757721382007,
+          "1": 0.052225899682446404,
+          "2": 0.2198792505066983,
+          "3": 0.0506190776726546
+        },
+        "elephant_label_mass": 0.3412816057358321,
+        "elephant_seconds": 0.713,
+        "ensemble_status": "pooled",
+        "answer_changed": false,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 0.0,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 0.714,
+        "rotations": [],
+        "votes": [],
+        "programs": [],
+        "component_failures": [],
+        "averaged_probabilities": {
+          "0": 0.6772757721382007,
+          "1": 0.052225899682446404,
+          "2": 0.2198792505066983,
+          "3": 0.0506190776726546
+        },
+        "averaged_option_id": 0,
+        "pooled_probabilities": {
+          "0": 0.6772757721382008,
+          "1": 0.05222589968244641,
+          "2": 0.2198792505066983,
+          "3": 0.05061907767265461
+        },
+        "pooled_margin": 0.45739652163150246,
+        "override_guarded": false,
+        "ensemble_option_id": 0
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2389,
+          "category": "philosophy_psychology",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2389/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2389/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2389/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2389/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2389/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:22:25.687Z",
+        "deadline": "2026-11-30T13:23:25.687Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59997,
+        "serverTime": "2026-11-30T13:22:25.690Z"
+      },
+      "requested_category": "philosophy_psychology",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.004031123355216058, \"B\": 0.986383407078018, \"C\": 0.008533888209960136, \"D\": 0.0010515813568057935}, \"confidence\": 0.8966498887363159}",
+      "option_id": 1,
+      "confidence": null,
+      "answer": {
+        "questionId": 2389,
+        "category": "philosophy_psychology",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 5,
+        "elapsedMs": 2910,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 2838,
+          "category": 619
+        },
+        "serverTime": "2026-11-30T13:22:28.600Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "How does the academic use of the term white supremacy differ from its common usage?",
+        "option_texts": [
+          "It is used to denote any form of racial discrimination.",
+          "It is used to describe a system of racial advantages for white people, regardless of individual racism.",
+          "It refers exclusively to hate groups and racist organizations.",
+          "It is used to describe only the legal systems of apartheid and segregation."
+        ],
+        "download_seconds": 0.431,
+        "transcription_seconds": 1.774,
+        "worker_seconds": 0.136,
+        "audio_bytes": 1294300
+      },
+      "inference_seconds": 0.667,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.9778495188680578,
+        "elephant_probabilities": {
+          "0": 0.004031123355216058,
+          "1": 0.986383407078018,
+          "2": 0.008533888209960136,
+          "3": 0.0010515813568057935
+        },
+        "elephant_label_mass": 0.9090277495568165,
+        "elephant_seconds": 0.667,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2390,
+          "category": "high_school_science",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2390/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2390/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2390/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2390/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2390/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:22:28.652Z",
+        "deadline": "2026-11-30T13:23:28.652Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59995,
+        "serverTime": "2026-11-30T13:22:28.657Z"
+      },
+      "requested_category": "high_school_science",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.06640352170128315, \"B\": 0.7139051374124025, \"C\": 0.16956733299464943, \"D\": 0.050124007891664976}, \"confidence\": 0.28070972767413926}",
+      "option_id": 1,
+      "confidence": null,
+      "answer": {
+        "questionId": 2390,
+        "category": "high_school_science",
+        "outcome": "wrong",
+        "counted": true,
+        "correct": false,
+        "points": -1,
+        "elapsedMs": 5672,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 2837,
+          "category": 238
+        },
+        "serverTime": "2026-11-30T13:22:34.328Z"
+      },
+      "outcome": "wrong",
+      "transcript": {
+        "question_text": "Which of these mixtures would be easiest to separate?",
+        "option_texts": [
+          "Hot chocolate.",
+          "Powdered lemonade.",
+          "Brute Sally.",
+          "Instant pudding."
+        ],
+        "download_seconds": 0.288,
+        "transcription_seconds": 1.14,
+        "worker_seconds": 0.169,
+        "audio_bytes": 349660
+      },
+      "inference_seconds": 4.202,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.544337804417753,
+        "elephant_probabilities": {
+          "0": 0.06640352170128315,
+          "1": 0.7139051374124025,
+          "2": 0.16956733299464943,
+          "3": 0.050124007891664976
+        },
+        "elephant_label_mass": 0.39320312036356914,
+        "elephant_seconds": 0.66,
+        "ensemble_status": "pooled",
+        "answer_changed": false,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 0.5,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 4.202,
+        "rotations": [
+          {
+            "shift": 1,
+            "probabilities": {
+              "1": 0.16112075104862983,
+              "2": 0.43797160976316407,
+              "3": 0.1513589382254009,
+              "0": 0.24954870096280513
+            },
+            "seconds": 0.867
+          },
+          {
+            "shift": 2,
+            "probabilities": {
+              "2": 0.04252266470275173,
+              "3": 0.045265140954501265,
+              "0": 0.05812159147553283,
+              "1": 0.8540906028672143
+            },
+            "seconds": 0.839
+          },
+          {
+            "shift": 3,
+            "probabilities": {
+              "3": 0.03164905688630227,
+              "0": 0.05057506095757252,
+              "1": 0.7667866402920265,
+              "2": 0.1509892418640987
+            },
+            "seconds": 0.697
+          }
+        ],
+        "votes": [
+          {
+            "index": 0,
+            "option_id": 1,
+            "reasoning": "Powdered lemonade and instant pudding are solid-liquid mixtures where the powder can be easily filtered or settled. Hot chocolate is a true solution where separation is nearly impossible without evaporation. Brute Sally (likely referring to a spirit like Prosecco or champagne) is a liquid-liquid or liquid-gas mixture with no solid phase to filter—making it the hardest to separate. The instant pudding powder, however, typically settles or dissolves completely, leaving no easy mechanical separation method. Powdered lemonade is a suspension where solids can be physically separated by pouring or f",
+            "seconds": 3.538
+          },
+          {
+            "index": 1,
+            "option_id": 3,
+            "reasoning": "Instant pudding typically requires dissolving powder into liquid, while hot chocolate and powdered lemonade also involve powder in liquid. Brute Sally is not a standard mixture but if interpreted as a solid-liquid mix, it still depends on solubility. Powdered lemonade is often pre-mixed with sugar/salt and requires stirring, but hot chocolate has cocoa powder that may settle. Instant pudding powder is the most soluble and evenly disperses, making it the easiest to separate (e.g., by dissolving completely).",
+            "seconds": 3.34
+          },
+          {
+            "index": 2,
+            "option_id": 3,
+            "reasoning": "Instant pudding (A) is a mixture of powder and liquid that settles over time. Gravity can easily separate the solid powder at the bottom from the liquid on top by decanting or filtering. Other options (B, C, D) are homogeneous mixtures (solutions) that don’t settle and can’t be separated by physical means like settling or decanting.",
+            "seconds": 2.623
+          }
+        ],
+        "programs": [],
+        "component_failures": [],
+        "averaged_probabilities": {
+          "0": 0.1061622187742984,
+          "1": 0.6239757829050683,
+          "2": 0.200262712331166,
+          "3": 0.06959928598946735
+        },
+        "averaged_option_id": 1,
+        "pooled_probabilities": {
+          "0": 0.06881088452680849,
+          "1": 0.7005118976683578,
+          "2": 0.1298037525246363,
+          "3": 0.10087346528019747
+        },
+        "pooled_margin": 0.5707081451437215,
+        "override_guarded": false,
+        "ensemble_option_id": 1
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2391,
+          "category": "university_knowledge",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2391/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2391/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2391/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2391/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2391/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:22:34.379Z",
+        "deadline": "2026-11-30T13:23:34.379Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59996,
+        "serverTime": "2026-11-30T13:22:34.383Z"
+      },
+      "requested_category": "university_knowledge",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.0007029449479065957, \"B\": 0.005034294008363932, \"C\": 0.004442748869081357, \"D\": 0.9898200121746482}, \"confidence\": 0.8495435484376438}",
+      "option_id": 3,
+      "confidence": null,
+      "answer": {
+        "questionId": 2391,
+        "category": "university_knowledge",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 3649,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 2840,
+          "category": 351
+        },
+        "serverTime": "2026-11-30T13:22:38.031Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "A 2008 survey of 500 households concluded that 82% of the population uses grocery coupons. Which of the following best describes what is meant by the poll having a margin of error of three percent?",
+        "option_texts": [
+          "3% of those surveyed refused to participate in the poll.",
+          "It would not be unexpected for 3% of the population to begin using coupons or stop using coupons.",
+          "Between 395 and 425 of the 500 households surveyed responded that they used grocery coupons.",
+          "It is likely that between 79% and 85% of the population use grocery coupons."
+        ],
+        "download_seconds": 0.488,
+        "transcription_seconds": 2.459,
+        "worker_seconds": 0.191,
+        "audio_bytes": 1973980
+      },
+      "inference_seconds": 0.663,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.9847857181662842,
+        "elephant_probabilities": {
+          "0": 0.0007029449479065957,
+          "1": 0.005034294008363932,
+          "2": 0.004442748869081357,
+          "3": 0.9898200121746482
+        },
+        "elephant_label_mass": 0.858280836908101,
+        "elephant_seconds": 0.663,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2392,
+          "category": "science_nature",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2392/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2392/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2392/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2392/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2392/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:22:38.082Z",
+        "deadline": "2026-11-30T13:23:38.082Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59997,
+        "serverTime": "2026-11-30T13:22:38.085Z"
+      },
+      "requested_category": "science_nature",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.08237164364856266, \"B\": 0.04842380277136382, \"C\": 0.7815203953442221, \"D\": 0.08768415823585145}, \"confidence\": 0.2845941304427772}",
+      "option_id": 2,
+      "confidence": null,
+      "answer": {
+        "questionId": 2392,
+        "category": "science_nature",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 5,
+        "elapsedMs": 2553,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 2845,
+          "category": 547
+        },
+        "serverTime": "2026-11-30T13:22:40.639Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "Which mechanism of heating in the interstellar medium is most significant in giant molecular clouds at high densities, according to the passage?",
+        "option_texts": [
+          "Dating by Cosmic Rays!",
+          "Heating by starlight.",
+          "Gas heating via grain gas collisions.",
+          "Grain heating by thermal exchange."
+        ],
+        "download_seconds": 0.377,
+        "transcription_seconds": 1.491,
+        "worker_seconds": 0.146,
+        "audio_bytes": 852700
+      },
+      "inference_seconds": 0.651,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.6938362371083707,
+        "elephant_probabilities": {
+          "0": 0.08237164364856266,
+          "1": 0.04842380277136382,
+          "2": 0.7815203953442221,
+          "3": 0.08768415823585145
+        },
+        "elephant_label_mass": 0.3641544509115814,
+        "elephant_seconds": 0.651,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2393,
+          "category": "ancient_history",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2393/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2393/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2393/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2393/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2393/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:22:40.690Z",
+        "deadline": "2026-11-30T13:23:40.690Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59997,
+        "serverTime": "2026-11-30T13:22:40.693Z"
+      },
+      "requested_category": "ancient_history",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.008685329862479987, \"B\": 0.00815911232765767, \"C\": 0.010154179353292197, \"D\": 0.9730013784565702}, \"confidence\": 0.7655707893067945}",
+      "option_id": 3,
+      "confidence": null,
+      "answer": {
+        "questionId": 2393,
+        "category": "ancient_history",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 2641,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 2846,
+          "category": 553
+        },
+        "serverTime": "2026-11-30T13:22:43.335Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "What was the primary reason for Alexander's invasion of Persia?",
+        "option_texts": [
+          "To spread the Greek language?",
+          "To secure a trade route to India.",
+          "To find a new homeland for Greek settlers.",
+          "To conquer and subdue the Persian Empire."
+        ],
+        "download_seconds": 0.388,
+        "transcription_seconds": 1.545,
+        "worker_seconds": 0.135,
+        "audio_bytes": 1225180
+      },
+      "inference_seconds": 0.672,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.962847199103278,
+        "elephant_probabilities": {
+          "0": 0.008685329862479987,
+          "1": 0.00815911232765767,
+          "2": 0.010154179353292197,
+          "3": 0.9730013784565702
+        },
+        "elephant_label_mass": 0.7868136739139939,
+        "elephant_seconds": 0.672,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2394,
+          "category": "entertainment",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2394/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2394/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2394/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2394/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2394/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:22:43.386Z",
+        "deadline": "2026-11-30T13:23:43.386Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59994,
+        "serverTime": "2026-11-30T13:22:43.392Z"
+      },
+      "requested_category": "entertainment",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.018429316593292912, \"B\": 0.017312740746464505, \"C\": 0.019014325899843785, \"D\": 0.9452436167603988}, \"confidence\": 0.5677915378715078}",
+      "option_id": 3,
+      "confidence": null,
+      "answer": {
+        "questionId": 2394,
+        "category": "entertainment",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 2507,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 2849,
+          "category": 541
+        },
+        "serverTime": "2026-11-30T13:22:45.897Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "What is the fundamental principle of Jaws that Spielberg aimed to achieve through the film's narrative structure?",
+        "option_texts": [
+          "Too focused on the mechanical Sark and its technical aspects.",
+          "to create a psychological thriller centered on the main characters.",
+          "To showcase the beauty and biodiversity of the ocean.",
+          "To establish a sense of dread and suspense without showing the shark."
+        ],
+        "download_seconds": 0.395,
+        "transcription_seconds": 1.419,
+        "worker_seconds": 0.14,
+        "audio_bytes": 1136860
+      },
+      "inference_seconds": 0.652,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.926229290860555,
+        "elephant_probabilities": {
+          "0": 0.018429316593292912,
+          "1": 0.017312740746464505,
+          "2": 0.019014325899843785,
+          "3": 0.9452436167603988
+        },
+        "elephant_label_mass": 0.600682752894413,
+        "elephant_seconds": 0.652,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2395,
+          "category": "philosophy_psychology",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2395/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2395/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2395/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2395/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2395/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:22:45.947Z",
+        "deadline": "2026-11-30T13:23:45.947Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59995,
+        "serverTime": "2026-11-30T13:22:45.952Z"
+      },
+      "requested_category": "philosophy_psychology",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.02441552088697649, \"B\": 0.1642630378008373, \"C\": 0.027666409723898194, \"D\": 0.783655031588288}, \"confidence\": 0.35227599801249565}",
+      "option_id": 3,
+      "confidence": null,
+      "answer": {
+        "questionId": 2395,
+        "category": "philosophy_psychology",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 5,
+        "elapsedMs": 2559,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 2854,
+          "category": 624
+        },
+        "serverTime": "2026-11-30T13:22:48.510Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "Which philosophical discipline does Barack Spinoza's ethics primarily explore, arguing for human freedom in a world without theological, cosmological, or political moorings?",
+        "option_texts": [
+          "Epistemology.",
+          "Metaphysics.",
+          "Political philosophy.",
+          "Ethics."
+        ],
+        "download_seconds": 0.36,
+        "transcription_seconds": 1.505,
+        "worker_seconds": 0.165,
+        "audio_bytes": 825820
+      },
+      "inference_seconds": 0.65,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.6193919937874507,
+        "elephant_probabilities": {
+          "0": 0.02441552088697649,
+          "1": 0.1642630378008373,
+          "2": 0.027666409723898194,
+          "3": 0.783655031588288
+        },
+        "elephant_label_mass": 0.44952942788935263,
+        "elephant_seconds": 0.65,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2396,
+          "category": "high_school_science",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2396/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2396/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2396/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2396/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2396/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:22:48.562Z",
+        "deadline": "2026-11-30T13:23:48.562Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59992,
+        "serverTime": "2026-11-30T13:22:48.570Z"
+      },
+      "requested_category": "high_school_science",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.003634700966240597, \"B\": 0.008719194348872908, \"C\": 0.010851212690692839, \"D\": 0.9767948919941936}, \"confidence\": 0.7696803854260276}",
+      "option_id": 3,
+      "confidence": null,
+      "answer": {
+        "questionId": 2396,
+        "category": "high_school_science",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 2596,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 2855,
+          "category": 239
+        },
+        "serverTime": "2026-11-30T13:22:51.162Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "A student plans to measure the thermal expansion of a strip of metal as it is heated from 0 degrees Cephe2 to 50 degrees Cepheys. Which piece of equipment should he use to measure the expansion?",
+        "option_texts": [
+          "A balance.",
+          "A PROTRACTOR.",
+          "Ha ha ha ha ha! A compass.",
+          "A ruler!"
+        ],
+        "download_seconds": 0.373,
+        "transcription_seconds": 1.522,
+        "worker_seconds": 0.173,
+        "audio_bytes": 910300
+      },
+      "inference_seconds": 0.658,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.9659436793035007,
+        "elephant_probabilities": {
+          "0": 0.003634700966240597,
+          "1": 0.008719194348872908,
+          "2": 0.010851212690692839,
+          "3": 0.9767948919941936
+        },
+        "elephant_label_mass": 0.7879652030680386,
+        "elephant_seconds": 0.658,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2397,
+          "category": "university_knowledge",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2397/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2397/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2397/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2397/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2397/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:22:51.215Z",
+        "deadline": "2026-11-30T13:23:51.215Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59998,
+        "serverTime": "2026-11-30T13:22:51.217Z"
+      },
+      "requested_category": "university_knowledge",
+      "model_response": null,
+      "option_id": null,
+      "confidence": null,
+      "answer": null,
+      "outcome": "inference_or_validation_failed",
+      "error_type": "RuntimeError"
+    }
+  ],
+  "stop_reason": "question_unanswered; allow it to expire before restarting",
+  "summary": {
+    "questions_received": 14,
+    "answer_responses_received": 13,
+    "correct": 11,
+    "wrong": 2,
+    "late": 0,
+    "skipped": 0,
+    "assessed": 13,
+    "accuracy_on_assessed": 0.8461538461538461,
+    "uncertain_submissions": 0,
+    "points": 39
+  },
+  "finished_at": "2026-11-30T13:22:56.219435+00:00"
+}

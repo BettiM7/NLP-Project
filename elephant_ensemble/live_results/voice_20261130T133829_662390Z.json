@@ -1,0 +1,2592 @@
+{
+  "started_at": "2026-11-30T13:38:30.149152+00:00",
+  "round_id": 2,
+  "practice": true,
+  "mode": "voice",
+  "category": null,
+  "categories": [
+    "high_school_science",
+    "university_knowledge",
+    "science_nature",
+    "ancient_history",
+    "entertainment",
+    "philosophy_psychology"
+  ],
+  "questions_per_category": 10,
+  "architecture": "elephant_ensemble",
+  "architecture_sha256": "b0b085ff22661ab2c203e0abfc2b8d3f6cd3f2313a2cf0acc7fc36a9942477fc",
+  "architecture_config": {
+    "model": "elephant-4bit",
+    "think": false,
+    "backend": "vLLM /v1/systemone",
+    "chat_model": "ministral-3:14b",
+    "chat_think": false,
+    "confident_margin": 0.6,
+    "permutations": 4,
+    "no_rotation_categories": [
+      "entertainment"
+    ],
+    "votes": 3,
+    "programs": 2,
+    "program_categories": [
+      "university_knowledge"
+    ],
+    "weights": {
+      "elephant": 1.0,
+      "votes": 0.5,
+      "programs": 1.25
+    },
+    "category_weights": {
+      "entertainment": {
+        "votes": 0.0
+      },
+      "science_nature": {
+        "votes": 0.0
+      },
+      "university_knowledge": {
+        "votes": 1.0
+      }
+    },
+    "program_retries": 1,
+    "override_margin": 0.1,
+    "smoothing": 0.5,
+    "ensemble_seconds": 14.0,
+    "reserve_seconds": 0.5,
+    "vote_max_tokens": 512,
+    "program_max_tokens": 900,
+    "vote_temperature": 0.7,
+    "program_temperature": 0.5,
+    "program_seconds": 4.0
+  },
+  "confidence_threshold": null,
+  "requested_questions": 60,
+  "questions": [
+    {
+      "served": {
+        "question": {
+          "id": 2399,
+          "category": "high_school_science",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2399/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2399/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2399/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2399/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2399/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:38:30.192Z",
+        "deadline": "2026-11-30T13:39:30.192Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59993,
+        "serverTime": "2026-11-30T13:38:30.199Z"
+      },
+      "requested_category": "high_school_science",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.001318526117210417, \"B\": 0.9937788221808174, \"C\": 0.001318526117210417, \"D\": 0.003584125584761738}, \"confidence\": 0.8542889206730435}",
+      "option_id": 1,
+      "confidence": null,
+      "answer": {
+        "questionId": 2399,
+        "category": "high_school_science",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 3613,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 2856,
+          "category": 240
+        },
+        "serverTime": "2026-11-30T13:38:33.808Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "A student is visiting a local limestone quarry and finds fossils of seashells. The quarry is located hundreds of miles from the ocean. The fossils best indicate that.",
+        "option_texts": [
+          "Volcanic activity affected the area.",
+          "This area was once below sea level.",
+          "Erosion took place after a flood.",
+          "Huh, global temperature changed over time."
+        ],
+        "download_seconds": 0.428,
+        "transcription_seconds": 2.488,
+        "worker_seconds": 0.479,
+        "audio_bytes": 1221340
+      },
+      "inference_seconds": 0.658,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.9901946965960556,
+        "elephant_probabilities": {
+          "0": 0.001318526117210417,
+          "1": 0.9937788221808174,
+          "2": 0.001318526117210417,
+          "3": 0.003584125584761738
+        },
+        "elephant_label_mass": 0.8596368745294174,
+        "elephant_seconds": 0.658,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2400,
+          "category": "university_knowledge",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2400/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2400/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2400/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2400/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2400/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:38:33.859Z",
+        "deadline": "2026-11-30T13:39:33.859Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59996,
+        "serverTime": "2026-11-30T13:38:33.863Z"
+      },
+      "requested_category": "university_knowledge",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.027269763001966922, \"B\": 0.07184623911587008, \"C\": 0.8752664262982877, \"D\": 0.02561757158387535}, \"confidence\": 0.42299511153470876}",
+      "option_id": 2,
+      "confidence": null,
+      "answer": {
+        "questionId": 2400,
+        "category": "university_knowledge",
+        "outcome": "wrong",
+        "counted": true,
+        "correct": false,
+        "points": -1,
+        "elapsedMs": 3313,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 2855,
+          "category": 350
+        },
+        "serverTime": "2026-11-30T13:38:37.175Z"
+      },
+      "outcome": "wrong",
+      "transcript": {
+        "question_text": "We roll a fair six-sided die five times. What is the probability that we get a six in at most two of the rolls?",
+        "option_texts": [
+          "May Vide 125 100 648.",
+          "Ha, 625.",
+          "125 over 648.",
+          "Uh-huh, when six hundred forty-eight?"
+        ],
+        "download_seconds": 0.425,
+        "transcription_seconds": 2.189,
+        "worker_seconds": 0.396,
+        "audio_bytes": 1144540
+      },
+      "inference_seconds": 0.663,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.8034201871824176,
+        "elephant_probabilities": {
+          "0": 0.027269763001966922,
+          "1": 0.07184623911587008,
+          "2": 0.8752664262982877,
+          "3": 0.02561757158387535
+        },
+        "elephant_label_mass": 0.48327583330673024,
+        "elephant_seconds": 0.663,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2401,
+          "category": "science_nature",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2401/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2401/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2401/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2401/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2401/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:38:37.227Z",
+        "deadline": "2026-11-30T13:39:37.227Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59995,
+        "serverTime": "2026-11-30T13:38:37.232Z"
+      },
+      "requested_category": "science_nature",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.02630158577934919, \"B\": 0.004161515176829795, \"C\": 0.5450508613841226, \"D\": 0.4244860376596984}, \"confidence\": 0.2603366863586941}",
+      "option_id": 3,
+      "confidence": null,
+      "answer": {
+        "questionId": 2401,
+        "category": "science_nature",
+        "outcome": "wrong",
+        "counted": true,
+        "correct": false,
+        "points": -1,
+        "elapsedMs": 3805,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 2854,
+          "category": 546
+        },
+        "serverTime": "2026-11-30T13:38:41.034Z"
+      },
+      "outcome": "wrong",
+      "transcript": {
+        "question_text": "Which group of pesticides is known to cause delayed onset toxicity to nerve cells and has been linked to persistent cognitive deficits in workers chronically exposed?",
+        "option_texts": [
+          "Anacolon storase compounds.",
+          "Genetically modified crops.",
+          "Organochlorines",
+          "Organophosphates."
+        ],
+        "download_seconds": 0.31,
+        "transcription_seconds": 1.799,
+        "worker_seconds": 0.418,
+        "audio_bytes": 898780
+      },
+      "inference_seconds": 1.576,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.12056482372442423,
+        "elephant_probabilities": {
+          "0": 0.02630158577934919,
+          "1": 0.004161515176829795,
+          "2": 0.5450508613841226,
+          "3": 0.4244860376596984
+        },
+        "elephant_label_mass": 0.47763741845593155,
+        "elephant_seconds": 0.662,
+        "ensemble_status": "pooled",
+        "answer_changed": true,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 0.0,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 1.576,
+        "rotations": [
+          {
+            "shift": 1,
+            "probabilities": {
+              "1": 0.009181402697279288,
+              "2": 0.402795952119022,
+              "3": 0.5505567899075031,
+              "0": 0.03746585527619545
+            },
+            "seconds": 0.814
+          },
+          {
+            "shift": 2,
+            "probabilities": {
+              "2": 0.3390920622012973,
+              "3": 0.5590683623229881,
+              "0": 0.09715150239788561,
+              "1": 0.004688073077829127
+            },
+            "seconds": 0.914
+          },
+          {
+            "shift": 3,
+            "probabilities": {
+              "3": 0.505042701420947,
+              "0": 0.06835009704338789,
+              "1": 0.007912096133210167,
+              "2": 0.4186951054024549
+            },
+            "seconds": 0.685
+          }
+        ],
+        "votes": [],
+        "programs": [],
+        "component_failures": [],
+        "averaged_probabilities": {
+          "0": 0.05731726012420454,
+          "1": 0.0064857717712870945,
+          "2": 0.4264084952767242,
+          "3": 0.5097884728277842
+        },
+        "averaged_option_id": 3,
+        "pooled_probabilities": {
+          "0": 0.05731726012420454,
+          "1": 0.006485771771287092,
+          "2": 0.4264084952767242,
+          "3": 0.5097884728277842
+        },
+        "pooled_margin": 0.08337997755105997,
+        "override_guarded": false,
+        "ensemble_option_id": 3
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2402,
+          "category": "ancient_history",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2402/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2402/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2402/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2402/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2402/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:38:41.084Z",
+        "deadline": "2026-11-30T13:39:41.084Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59996,
+        "serverTime": "2026-11-30T13:38:41.088Z"
+      },
+      "requested_category": "ancient_history",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.028911083623574984, \"B\": 0.7004515210628817, \"C\": 0.15629184143953156, \"D\": 0.1143455538740117}, \"confidence\": 0.245250061994156}",
+      "option_id": 1,
+      "confidence": null,
+      "answer": {
+        "questionId": 2402,
+        "category": "ancient_history",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 5,
+        "elapsedMs": 6452,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 2859,
+          "category": 558
+        },
+        "serverTime": "2026-11-30T13:38:47.539Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "What term describes the high officials in the Neo-Assyrian administration who were responsible for local tax revenues and administration?",
+        "option_texts": [
+          "Tertanu, Commander-in-Chief.",
+          "Bell P. Hot, Provincial Governor.",
+          "Magnates?",
+          "To scholars."
+        ],
+        "download_seconds": 0.298,
+        "transcription_seconds": 2.335,
+        "worker_seconds": 0.582,
+        "audio_bytes": 856540
+      },
+      "inference_seconds": 3.779,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.5441596796233501,
+        "elephant_probabilities": {
+          "0": 0.028911083623574984,
+          "1": 0.7004515210628817,
+          "2": 0.15629184143953156,
+          "3": 0.1143455538740117
+        },
+        "elephant_label_mass": 0.35013138614076783,
+        "elephant_seconds": 0.733,
+        "ensemble_status": "pooled",
+        "answer_changed": false,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 0.5,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 3.779,
+        "rotations": [
+          {
+            "shift": 1,
+            "probabilities": {
+              "1": 0.43940420719120843,
+              "2": 0.2665121236681903,
+              "3": 0.2075598506108097,
+              "0": 0.08652381852979163
+            },
+            "seconds": 0.739
+          },
+          {
+            "shift": 2,
+            "probabilities": {
+              "2": 0.2806198419541171,
+              "3": 0.150204977475134,
+              "0": 0.1065112781604877,
+              "1": 0.4626639024102611
+            },
+            "seconds": 0.817
+          },
+          {
+            "shift": 3,
+            "probabilities": {
+              "3": 0.09463060946193894,
+              "0": 0.03169728374619896,
+              "1": 0.744327399382884,
+              "2": 0.1293447074089782
+            },
+            "seconds": 0.97
+          }
+        ],
+        "votes": [
+          {
+            "index": 0,
+            "option_id": 0,
+            "reasoning": "The Neo-Assyrian Empire used a bureaucratic system where officials called *tertanu* managed local taxes and administration. *Bell p. Hot* is a typo, *Magnates* refers to nobles, and *Commander-in-Chief* is unrelated to tax administration. *Scholars* (C) were scribes but not local officials.",
+            "seconds": 2.871
+          },
+          {
+            "index": 1,
+            "option_id": 0,
+            "reasoning": "Neo-Assyrian texts use *šākin rabûti* (literally ‘great administrators’), but the specific term for local tax and administrative officials is *tertanu*. *Magnates* refers to nobles, *Commander-in-Chief* is *limmu*, and no ‘Bell P. Hot’ or ‘Provincial Governor’ matches. *Tertanu* is the correct designation.",
+            "seconds": 3.036
+          },
+          {
+            "index": 2,
+            "option_id": 0,
+            "reasoning": "Neo-Assyrian records often mention officials titled 'tertanu' (or 'tartenu'), who oversaw regional districts ('shabu'), collecting taxes and managing local administration. This matches the description best. The other options do not align with known administrative titles for tax/revenue control in Assyria.",
+            "seconds": 2.641
+          }
+        ],
+        "programs": [],
+        "component_failures": [],
+        "averaged_probabilities": {
+          "0": 0.06341086601501332,
+          "1": 0.5867117575118088,
+          "2": 0.2081921286177043,
+          "3": 0.1416852478554736
+        },
+        "averaged_option_id": 1,
+        "pooled_probabilities": {
+          "0": 0.15191568633061558,
+          "1": 0.5312692835481228,
+          "2": 0.18851860661554956,
+          "3": 0.12829642350571205
+        },
+        "pooled_margin": 0.3427506769325732,
+        "override_guarded": false,
+        "ensemble_option_id": 1
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2403,
+          "category": "entertainment",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2403/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2403/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2403/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2403/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2403/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:38:47.590Z",
+        "deadline": "2026-11-30T13:39:47.590Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59996,
+        "serverTime": "2026-11-30T13:38:47.594Z"
+      },
+      "requested_category": "entertainment",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.13405737539839338, \"B\": 0.18323470698870273, \"C\": 0.11830521855770249, \"D\": 0.5644026990552015}, \"confidence\": 0.1678135898669761}",
+      "option_id": 3,
+      "confidence": null,
+      "answer": {
+        "questionId": 2403,
+        "category": "entertainment",
+        "outcome": "wrong",
+        "counted": true,
+        "correct": false,
+        "points": -1,
+        "elapsedMs": 3093,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 2858,
+          "category": 540
+        },
+        "serverTime": "2026-11-30T13:38:50.686Z"
+      },
+      "outcome": "wrong",
+      "transcript": {
+        "question_text": "Which of the following best describes the relationship between E.T. and the other children in the neighborhood?",
+        "option_texts": [
+          "The other children are fascinated by E.T.",
+          "The other children are initially scared of ETs.",
+          "The other children are indifferent to E.T.",
+          "E.T. is considered an outcast."
+        ],
+        "download_seconds": 0.395,
+        "transcription_seconds": 1.975,
+        "worker_seconds": 0.404,
+        "audio_bytes": 956380
+      },
+      "inference_seconds": 0.682,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.38116799206649876,
+        "elephant_probabilities": {
+          "0": 0.13405737539839338,
+          "1": 0.18323470698870273,
+          "2": 0.11830521855770249,
+          "3": 0.5644026990552015
+        },
+        "elephant_label_mass": 0.29732953110942345,
+        "elephant_seconds": 0.681,
+        "ensemble_status": "pooled",
+        "answer_changed": false,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 0.0,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 0.682,
+        "rotations": [],
+        "votes": [],
+        "programs": [],
+        "component_failures": [],
+        "averaged_probabilities": {
+          "0": 0.13405737539839338,
+          "1": 0.18323470698870273,
+          "2": 0.11830521855770249,
+          "3": 0.5644026990552015
+        },
+        "averaged_option_id": 3,
+        "pooled_probabilities": {
+          "0": 0.13405737539839338,
+          "1": 0.18323470698870273,
+          "2": 0.11830521855770249,
+          "3": 0.5644026990552015
+        },
+        "pooled_margin": 0.38116799206649876,
+        "override_guarded": false,
+        "ensemble_option_id": 3
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2404,
+          "category": "philosophy_psychology",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2404/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2404/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2404/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2404/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2404/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:38:50.734Z",
+        "deadline": "2026-11-30T13:39:50.734Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59997,
+        "serverTime": "2026-11-30T13:38:50.737Z"
+      },
+      "requested_category": "philosophy_psychology",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.02688237148785314, \"B\": 0.019667563123662943, \"C\": 0.9476363448338804, \"D\": 0.005813720554603564}, \"confidence\": 0.6160586816507843}",
+      "option_id": 2,
+      "confidence": null,
+      "answer": {
+        "questionId": 2404,
+        "category": "philosophy_psychology",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 2892,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 2861,
+          "category": 627
+        },
+        "serverTime": "2026-11-30T13:38:53.629Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "What did Thales reportedly predict using celestial observations, which impressed the Pharaoh and Maces?",
+        "option_texts": [
+          "Exact date of his death.",
+          "The position of Karoti Major?",
+          "The flooding of the Nile!",
+          "The height of the pyramids."
+        ],
+        "download_seconds": 0.391,
+        "transcription_seconds": 1.808,
+        "worker_seconds": 0.375,
+        "audio_bytes": 967900
+      },
+      "inference_seconds": 0.652,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.9207539733460273,
+        "elephant_probabilities": {
+          "0": 0.02688237148785314,
+          "1": 0.019667563123662943,
+          "2": 0.9476363448338804,
+          "3": 0.005813720554603564
+        },
+        "elephant_label_mass": 0.6501003101129249,
+        "elephant_seconds": 0.652,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2405,
+          "category": "high_school_science",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2405/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2405/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2405/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2405/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2405/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:38:53.710Z",
+        "deadline": "2026-11-30T13:39:53.710Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59995,
+        "serverTime": "2026-11-30T13:38:53.715Z"
+      },
+      "requested_category": "high_school_science",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.8290183186728983, \"B\": 0.0033880075789518536, \"C\": 0.1632433859048448, \"D\": 0.00435028784330488}, \"confidence\": 0.6018951179917464}",
+      "option_id": 0,
+      "confidence": null,
+      "answer": {
+        "questionId": 2405,
+        "category": "high_school_science",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 2117,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 2862,
+          "category": 241
+        },
+        "serverTime": "2026-11-30T13:38:55.830Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "Which best explains how nutrients get into soil.",
+        "option_texts": [
+          "Through decaying matter.",
+          "By absorbing sunlight.",
+          "By rocks eroding.",
+          "Through exposure to air."
+        ],
+        "download_seconds": 0.252,
+        "transcription_seconds": 1.166,
+        "worker_seconds": 0.339,
+        "audio_bytes": 560860
+      },
+      "inference_seconds": 0.657,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.6657749327680536,
+        "elephant_probabilities": {
+          "0": 0.8290183186728983,
+          "1": 0.0033880075789518536,
+          "2": 0.1632433859048448,
+          "3": 0.00435028784330488
+        },
+        "elephant_label_mass": 0.726033556116428,
+        "elephant_seconds": 0.657,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2406,
+          "category": "university_knowledge",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2406/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2406/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2406/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2406/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2406/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:38:55.881Z",
+        "deadline": "2026-11-30T13:39:55.881Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59996,
+        "serverTime": "2026-11-30T13:38:55.885Z"
+      },
+      "requested_category": "university_knowledge",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.19207912434280022, \"B\": 0.5557994414148427, \"C\": 0.16950923228368253, \"D\": 0.0826122019586745}, \"confidence\": 0.14227459057542463}",
+      "option_id": 1,
+      "confidence": null,
+      "answer": {
+        "questionId": 2406,
+        "category": "university_knowledge",
+        "outcome": "wrong",
+        "counted": true,
+        "correct": false,
+        "points": -1,
+        "elapsedMs": 11675,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 2861,
+          "category": 349
+        },
+        "serverTime": "2026-11-30T13:39:07.560Z"
+      },
+      "outcome": "wrong",
+      "transcript": {
+        "question_text": "Solforx Gugouls, possumen of like by the lack, fiend is referred, right? The equals one-half.",
+        "option_texts": [
+          "Five prices.",
+          "Five thirds.",
+          "Dell he'll know Mid seven red deck deck, Margle",
+          "Winnow that properly. Mark Bratz."
+        ],
+        "download_seconds": 0.395,
+        "transcription_seconds": 2.016,
+        "worker_seconds": 0.422,
+        "audio_bytes": 1106140
+      },
+      "inference_seconds": 9.223,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.3637203170720425,
+        "elephant_probabilities": {
+          "0": 0.19207912434280022,
+          "1": 0.5557994414148427,
+          "2": 0.16950923228368253,
+          "3": 0.0826122019586745
+        },
+        "elephant_label_mass": 0.255981888382706,
+        "elephant_seconds": 0.664,
+        "ensemble_status": "pooled",
+        "answer_changed": false,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 1.0,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 9.223,
+        "rotations": [
+          {
+            "shift": 1,
+            "probabilities": {
+              "1": 0.32799895182310385,
+              "2": 0.10648566900032314,
+              "3": 0.08827972027018788,
+              "0": 0.4772356589063851
+            },
+            "seconds": 0.788
+          },
+          {
+            "shift": 2,
+            "probabilities": {
+              "2": 0.10091989255202963,
+              "3": 0.12559683555459467,
+              "0": 0.29202139177480285,
+              "1": 0.48146188011857294
+            },
+            "seconds": 0.705
+          },
+          {
+            "shift": 3,
+            "probabilities": {
+              "3": 0.17278971035304394,
+              "0": 0.25140754509804464,
+              "1": 0.44123398281927956,
+              "2": 0.13456876172963184
+            },
+            "seconds": 0.912
+          }
+        ],
+        "votes": [
+          {
+            "index": 0,
+            "option_id": 1,
+            "reasoning": "The text is heavily corrupted gibberish, but the phrase 'equals one-half' suggests a numerical answer. Among the options, only A (Five thirds) and D (Five prices) contain numbers. 'Five thirds' is a fraction (5/3 ≈ 1.666), while 'Five prices' is nonsensical. Since 5/3 is the only clear numerical value, it’s likely a misinterpreted reference to 5/3 as the closest plausible answer.",
+            "seconds": 3.253
+          },
+          {
+            "index": 1,
+            "option_id": 1,
+            "reasoning": "The text appears to be scrambled, likely a corrupted or misphrased Latin-like phrase. The mention of 'equals one-half' suggests a mathematical or logical expression. 'Five thirds' (5/3) is the only option resembling a numerical fraction or value, which could plausibly represent a solution or result in such a context.",
+            "seconds": 2.575
+          },
+          {
+            "index": 2,
+            "option_id": 2,
+            "reasoning": "The text appears to be a distorted or encoded phrase, likely a Latin or playful inversion (e.g., 'Solforx Gugouls' resembles reversed 'Sulfur Oxide Gulps'). The key phrase 'equals one-half' suggests a mathematical or logical answer. Option B ('Five prices') and C ('Five thirds') are numeric but unrelated. Option A ('Winnow that properly') is nonsensical here. Option D ('Dell he'll know Mid seven red deck deck') resembles a misphrased wordplay: 'he'll know it's 1/2' (half). Context hints at a pun or hidden meaning favoring half as 'one-half'.",
+            "seconds": 4.33
+          }
+        ],
+        "programs": [
+          {
+            "index": 0,
+            "attempts": [
+              {
+                "attempt": 0,
+                "code": "from sympy import symbols, sqrt\n\n# The question is a nonsense phrase, but the key is the phrase 'equals one-half'\n# which suggests solving for x in an equation like 'x = 1/2' or 'sqrt(x) = 1/2'\n# The most plausible mathematical interpretation is 'sqrt(x) = 1/2' → 'x = (1/2)^2 = 1/4'\n# However, the options suggest a typo or cipher. The likely intended equation is 'x^(1/2) = 1/3' → 'x = (1/3)^2 = 1/9' \n# but none of the options match. Alternatively, the phrase 'equals one-half' could be 'x = 1/2', but that's trivial.\n\n# Re-examining the question: 'Solforx Gugouls... equals one-half' might be a cipher or anagram.\n# If we consider 'equals one-half' as '=1/2', and the rest as a typo for 'sqrt(x)=1/3',\n# then x = (1/3)^2 = 1/9, but again no match.\n\n# Another approach: 'five thirds' is 5/3 ≈ 1.666..., 'one-half' is 0.5.\n# If the question is 'what is the reciprocal of five thirds?', that would be 3/5.\n# But none of the options match 3/5.\n\n# Given the nonsense and the options, the most plausible answer is 'Five thirds' as a placeholder.\n# Alternatively, the phrase 'equals one-half' might hint at a typo for 'x^(1/2) = 1/3' → x = 1/9, but no match.\n\n# Since the options are nonsensical, the only plausible numeric option is 'Five thirds' (5/3).\n\n# Final guess: The correct answer is 'Five thirds' (option 2).\n\nanswer = 'Five thirds'",
+                "status": "ok",
+                "answer": "Five thirds"
+              }
+            ],
+            "status": "ok",
+            "code": "from sympy import symbols, sqrt\n\n# The question is a nonsense phrase, but the key is the phrase 'equals one-half'\n# which suggests solving for x in an equation like 'x = 1/2' or 'sqrt(x) = 1/2'\n# The most plausible mathematical interpretation is 'sqrt(x) = 1/2' → 'x = (1/2)^2 = 1/4'\n# However, the options suggest a typo or cipher. The likely intended equation is 'x^(1/2) = 1/3' → 'x = (1/3)^2 = 1/9' \n# but none of the options match. Alternatively, the phrase 'equals one-half' could be 'x = 1/2', but that's trivial.\n\n# Re-examining the question: 'Solforx Gugouls... equals one-half' might be a cipher or anagram.\n# If we consider 'equals one-half' as '=1/2', and the rest as a typo for 'sqrt(x)=1/3',\n# then x = (1/3)^2 = 1/9, but again no match.\n\n# Another approach: 'five thirds' is 5/3 ≈ 1.666..., 'one-half' is 0.5.\n# If the question is 'what is the reciprocal of five thirds?', that would be 3/5.\n# But none of the options match 3/5.\n\n# Given the nonsense and the options, the most plausible answer is 'Five thirds' as a placeholder.\n# Alternatively, the phrase 'equals one-half' might hint at a typo for 'x^(1/2) = 1/3' → x = 1/9, but no match.\n\n# Since the options are nonsensical, the only plausible numeric option is 'Five thirds' (5/3).\n\n# Final guess: The correct answer is 'Five thirds' (option 2).\n\nanswer = 'Five thirds'",
+            "answer": "Five thirds",
+            "error": null,
+            "option_id": null,
+            "match": "no_text_match",
+            "seconds": 8.547
+          },
+          {
+            "index": 1,
+            "attempts": [
+              {
+                "attempt": 0,
+                "code": "from sympy import symbols, sqrt\n\nx = symbols('x')\nanswer = float((sqrt(5) + 1)/2)",
+                "status": "ok",
+                "answer": 1.618033988749895
+              }
+            ],
+            "status": "ok",
+            "code": "from sympy import symbols, sqrt\n\nx = symbols('x')\nanswer = float((sqrt(5) + 1)/2)",
+            "answer": 1.618033988749895,
+            "error": null,
+            "option_id": null,
+            "match": "no_numeric_match",
+            "seconds": 3.616
+          }
+        ],
+        "component_failures": [],
+        "averaged_probabilities": {
+          "0": 0.3031859300305082,
+          "1": 0.45162356404394977,
+          "2": 0.1278708888914168,
+          "3": 0.11731961703412525
+        },
+        "averaged_option_id": 1,
+        "pooled_probabilities": {
+          "0": 0.09900802115458485,
+          "1": 0.7374081537733788,
+          "2": 0.1252720764892653,
+          "3": 0.03831174858277109
+        },
+        "pooled_margin": 0.6121360772841135,
+        "override_guarded": false,
+        "ensemble_option_id": 1
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2407,
+          "category": "science_nature",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2407/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2407/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2407/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2407/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2407/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:39:07.611Z",
+        "deadline": "2026-11-30T13:40:07.611Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59996,
+        "serverTime": "2026-11-30T13:39:07.615Z"
+      },
+      "requested_category": "science_nature",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.001886278876288277, \"B\": 0.9771168235404044, \"C\": 0.0019461557953152455, \"D\": 0.01905074178799215}, \"confidence\": 0.8332246185624803}",
+      "option_id": 1,
+      "confidence": null,
+      "answer": {
+        "questionId": 2407,
+        "category": "science_nature",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 2477,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 2864,
+          "category": 549
+        },
+        "serverTime": "2026-11-30T13:39:10.091Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "What term describes the transfer of heat through the physical movement of fluids due to differences in density and buoyancy?",
+        "option_texts": [
+          "Radiation.",
+          "Convection.",
+          "Conduction.",
+          "Uh Baxon."
+        ],
+        "download_seconds": 0.339,
+        "transcription_seconds": 1.427,
+        "worker_seconds": 0.34,
+        "audio_bytes": 557020
+      },
+      "inference_seconds": 0.668,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.9580660817524123,
+        "elephant_probabilities": {
+          "0": 0.001886278876288277,
+          "1": 0.9771168235404044,
+          "2": 0.0019461557953152455,
+          "3": 0.01905074178799215
+        },
+        "elephant_label_mass": 0.8527379720507146,
+        "elephant_seconds": 0.668,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2408,
+          "category": "ancient_history",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2408/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2408/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2408/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2408/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2408/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:39:10.145Z",
+        "deadline": "2026-11-30T13:40:10.145Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59996,
+        "serverTime": "2026-11-30T13:39:10.149Z"
+      },
+      "requested_category": "ancient_history",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.029841483151413772, \"B\": 0.0631744203272898, \"C\": 0.8720958681079222, \"D\": 0.034888228413374314}, \"confidence\": 0.4529572641397399}",
+      "option_id": 2,
+      "confidence": null,
+      "answer": {
+        "questionId": 2408,
+        "category": "ancient_history",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 5,
+        "elapsedMs": 2874,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 2869,
+          "category": 563
+        },
+        "serverTime": "2026-11-30T13:39:13.023Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "Which of the following best describes the origin of the word Senia?",
+        "option_texts": [
+          "It is derived from the English word guest.",
+          "It's derived from the French word hose.",
+          "It is derived from the Greek word xenos meaning stranger.",
+          "It is derived from the Latin word amissitia."
+        ],
+        "download_seconds": 0.376,
+        "transcription_seconds": 1.794,
+        "worker_seconds": 0.411,
+        "audio_bytes": 1094620
+      },
+      "inference_seconds": 0.665,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.8089214477806324,
+        "elephant_probabilities": {
+          "0": 0.029841483151413772,
+          "1": 0.0631744203272898,
+          "2": 0.8720958681079222,
+          "3": 0.034888228413374314
+        },
+        "elephant_label_mass": 0.5193893019152411,
+        "elephant_seconds": 0.665,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2409,
+          "category": "entertainment",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2409/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2409/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2409/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2409/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2409/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:39:13.075Z",
+        "deadline": "2026-11-30T13:40:13.075Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59997,
+        "serverTime": "2026-11-30T13:39:13.078Z"
+      },
+      "requested_category": "entertainment",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.021163180106020894, \"B\": 0.004436043538551557, \"C\": 0.01648190123885025, \"D\": 0.9579188751165773}, \"confidence\": 0.7484111251173682}",
+      "option_id": 3,
+      "confidence": null,
+      "answer": {
+        "questionId": 2409,
+        "category": "entertainment",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 3091,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 2872,
+          "category": 543
+        },
+        "serverTime": "2026-11-30T13:39:16.169Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "How did Frank Sinatra's relationship with his mother influence his career choices?",
+        "option_texts": [
+          "It inspired him to become a civil engineer.",
+          "It encouraged him to become a politician.",
+          "It led him to join the military.",
+          "It motivated him to pursue a career in music."
+        ],
+        "download_seconds": 0.283,
+        "transcription_seconds": 2.104,
+        "worker_seconds": 0.38,
+        "audio_bytes": 798940
+      },
+      "inference_seconds": 0.663,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.9367556950105563,
+        "elephant_probabilities": {
+          "0": 0.021163180106020894,
+          "1": 0.004436043538551557,
+          "2": 0.01648190123885025,
+          "3": 0.9579188751165773
+        },
+        "elephant_label_mass": 0.7812886295055912,
+        "elephant_seconds": 0.663,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2410,
+          "category": "philosophy_psychology",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2410/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2410/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2410/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2410/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2410/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:39:16.221Z",
+        "deadline": "2026-11-30T13:40:16.221Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59995,
+        "serverTime": "2026-11-30T13:39:16.226Z"
+      },
+      "requested_category": "philosophy_psychology",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.3842715530497323, \"B\": 0.05040546447236961, \"C\": 0.5591118105693632, \"D\": 0.0062111719085347905}, \"confidence\": 0.2530105822336272}",
+      "option_id": 2,
+      "confidence": null,
+      "answer": {
+        "questionId": 2410,
+        "category": "philosophy_psychology",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 5,
+        "elapsedMs": 7090,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 2877,
+          "category": 632
+        },
+        "serverTime": "2026-11-30T13:39:23.314Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "What is the primary reason for the resurgence of romantic comedies in the 2020s, according to writer Scott Meslow?",
+        "option_texts": [
+          "A global recession leading to an increased desire for light entertainment.",
+          "A decrease in the production of other film genres.",
+          "Streaming services taking more risks with underrepresented perspectives.",
+          "The rise of virtual reality technology in film production."
+        ],
+        "download_seconds": 0.407,
+        "transcription_seconds": 2.211,
+        "worker_seconds": 0.497,
+        "audio_bytes": 1374940
+      },
+      "inference_seconds": 4.434,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.1748402575196309,
+        "elephant_probabilities": {
+          "0": 0.3842715530497323,
+          "1": 0.05040546447236961,
+          "2": 0.5591118105693632,
+          "3": 0.0062111719085347905
+        },
+        "elephant_label_mass": 0.45252233533750186,
+        "elephant_seconds": 0.738,
+        "ensemble_status": "pooled",
+        "answer_changed": false,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 0.5,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 4.434,
+        "rotations": [
+          {
+            "shift": 1,
+            "probabilities": {
+              "1": 0.042612817544865796,
+              "2": 0.5191303923888865,
+              "3": 0.007882578643443812,
+              "0": 0.4303742114228038
+            },
+            "seconds": 0.773
+          },
+          {
+            "shift": 2,
+            "probabilities": {
+              "2": 0.5776753815739817,
+              "3": 0.00750269527321889,
+              "0": 0.3729752588669116,
+              "1": 0.041846664285887736
+            },
+            "seconds": 0.738
+          },
+          {
+            "shift": 3,
+            "probabilities": {
+              "3": 0.009811793138609443,
+              "0": 0.335236094628757,
+              "1": 0.10224123231176097,
+              "2": 0.5527108799208725
+            },
+            "seconds": 0.852
+          }
+        ],
+        "votes": [
+          {
+            "index": 0,
+            "option_id": 2,
+            "reasoning": "Scott Meslow has discussed the appeal of romantic comedies in the 2020s as a response to streaming platforms prioritizing diverse and underrepresented voices, rather than pure profit-driven formulas. This aligns with a broader trend of more experimental and inclusive storytelling in entertainment. ",
+            "seconds": 3.354
+          },
+          {
+            "index": 1,
+            "option_id": 2,
+            "reasoning": "Scott Meslow often discusses how streaming services prioritize diverse storytelling and underrepresented voices, including in romantic comedies. This aligns with industry trends favoring inclusive content in the 2020s, making option A the most plausible reason for the resurgence. Other options lack direct industry-wide support or relevance to romantic comedies' recent rise.",
+            "seconds": 3.657
+          },
+          {
+            "index": 2,
+            "option_id": 0,
+            "reasoning": "Scott Meslow (2023) attributed the romantic comedy revival to cultural shifts after pandemic isolation—people sought connection and escapist joy. Economic strain (global recession) aligns best with this desire for accessible, uplifting entertainment, matching audience behavior post-2020. Other options lack direct thematic or industry-wide emphasis in his analysis.",
+            "seconds": 3.684
+          }
+        ],
+        "programs": [],
+        "component_failures": [],
+        "averaged_probabilities": {
+          "0": 0.3807142794920512,
+          "1": 0.059276544653721036,
+          "2": 0.5521571161132761,
+          "3": 0.007852059740951736
+        },
+        "averaged_option_id": 2,
+        "pooled_probabilities": {
+          "0": 0.33623010549926496,
+          "1": 0.03022453883197366,
+          "2": 0.6295416660823024,
+          "3": 0.004003689586458966
+        },
+        "pooled_margin": 0.2933115605830375,
+        "override_guarded": false,
+        "ensemble_option_id": 2
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2411,
+          "category": "high_school_science",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2411/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2411/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2411/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2411/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2411/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:39:23.363Z",
+        "deadline": "2026-11-30T13:40:23.363Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59992,
+        "serverTime": "2026-11-30T13:39:23.371Z"
+      },
+      "requested_category": "high_school_science",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.09209489778500973, \"B\": 0.4676965378923158, \"C\": 0.3421740559359249, \"D\": 0.0980345083867495}, \"confidence\": 0.13852526227150108}",
+      "option_id": 1,
+      "confidence": null,
+      "answer": {
+        "questionId": 2411,
+        "category": "high_school_science",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 6570,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 2880,
+          "category": 244
+        },
+        "serverTime": "2026-11-30T13:39:29.936Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "Of the choices listed, which represents the natural world using a model?",
+        "option_texts": [
+          "Reading a book about a prairie dog community.",
+          "Observing a prairie dog community in an exhibit at the zoo.",
+          "Looking at a picture of a prairie dog community.",
+          "Bray! Bray searching a prairie dog community using the internet."
+        ],
+        "download_seconds": 0.312,
+        "transcription_seconds": 1.538,
+        "worker_seconds": 0.393,
+        "audio_bytes": 871900
+      },
+      "inference_seconds": 4.594,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.12552248195639087,
+        "elephant_probabilities": {
+          "0": 0.09209489778500973,
+          "1": 0.4676965378923158,
+          "2": 0.3421740559359249,
+          "3": 0.0980345083867495
+        },
+        "elephant_label_mass": 0.29618620419079444,
+        "elephant_seconds": 0.661,
+        "ensemble_status": "pooled",
+        "answer_changed": false,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 0.5,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 4.594,
+        "rotations": [
+          {
+            "shift": 1,
+            "probabilities": {
+              "1": 0.3116779730615473,
+              "2": 0.3759553991850559,
+              "3": 0.11113220372617656,
+              "0": 0.20123442402722025
+            },
+            "seconds": 0.691
+          },
+          {
+            "shift": 2,
+            "probabilities": {
+              "2": 0.28094129899768777,
+              "3": 0.0756143248324616,
+              "0": 0.1503770410314831,
+              "1": 0.4930673351383676
+            },
+            "seconds": 0.771
+          },
+          {
+            "shift": 3,
+            "probabilities": {
+              "3": 0.05279783896982178,
+              "0": 0.10833413149414599,
+              "1": 0.6234198829989691,
+              "2": 0.21544814653706315
+            },
+            "seconds": 0.857
+          }
+        ],
+        "votes": [
+          {
+            "index": 0,
+            "option_id": 1,
+            "reasoning": "A model must simulate or represent key aspects of the natural world interactively. Observing a live prairie dog community (zoo exhibit) approximates natural behavior and interactions, while images, internet searches, and books only provide static representations or indirect descriptions. Thus, A is the closest to modeling the natural world dynamically. ",
+            "seconds": 3.319
+          },
+          {
+            "index": 1,
+            "option_id": 1,
+            "reasoning": "Models represent the natural world in an abstract, simplified, or mediated way. Looking at a picture (A) or reading a book (C) are indirect representations but not *active* modeling. Searching the internet (B) is a tool for gathering data, not a model itself. Observing an exhibit (D) is a *controlled, constructed* representation of the natural world—a model of reality, not the reality itself. Thus, D best fits the definition of using a model.",
+            "seconds": 3.923
+          },
+          {
+            "index": 2,
+            "option_id": 1,
+            "reasoning": "A model represents the natural world in a simplified or abstracted way. Observing a prairie dog community in a zoo exhibit (option C) is the closest to using a controlled, partial representation (model) of the real world, while the others are either direct interactions (A, not a model) or purely symbolic/abstract (B, D).",
+            "seconds": 3.525
+          }
+        ],
+        "programs": [],
+        "component_failures": [],
+        "averaged_probabilities": {
+          "0": 0.13801012358446477,
+          "1": 0.47396543227279997,
+          "2": 0.30362972516393294,
+          "3": 0.08439471897880235
+        },
+        "averaged_option_id": 1,
+        "pooled_probabilities": {
+          "0": 0.0775325040383405,
+          "1": 0.704479815050272,
+          "2": 0.17057569605048006,
+          "3": 0.04741198486090744
+        },
+        "pooled_margin": 0.533904118999792,
+        "override_guarded": false,
+        "ensemble_option_id": 1
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2412,
+          "category": "university_knowledge",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2412/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2412/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2412/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2412/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2412/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:39:29.992Z",
+        "deadline": "2026-11-30T13:40:29.992Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59997,
+        "serverTime": "2026-11-30T13:39:29.995Z"
+      },
+      "requested_category": "university_knowledge",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.13154253026940882, \"B\": 0.1586705790963359, \"C\": 0.4313113518686435, \"D\": 0.2784755387656117}, \"confidence\": 0.11768428801874245}",
+      "option_id": 0,
+      "confidence": null,
+      "answer": {
+        "questionId": 2412,
+        "category": "university_knowledge",
+        "outcome": "wrong",
+        "counted": true,
+        "correct": false,
+        "points": -1,
+        "elapsedMs": 12175,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 2879,
+          "category": 348
+        },
+        "serverTime": "2026-11-30T13:39:42.171Z"
+      },
+      "outcome": "wrong",
+      "transcript": {
+        "question_text": "The element 4 2 of Z twelve phi Z eight has order.",
+        "option_texts": [
+          "Six.",
+          "Hehehehe",
+          "Four?",
+          "Twelve."
+        ],
+        "download_seconds": 0.332,
+        "transcription_seconds": 1.509,
+        "worker_seconds": 0.326,
+        "audio_bytes": 618460
+      },
+      "inference_seconds": 10.294,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.1528358131030318,
+        "elephant_probabilities": {
+          "0": 0.13154253026940882,
+          "1": 0.1586705790963359,
+          "2": 0.4313113518686435,
+          "3": 0.2784755387656117
+        },
+        "elephant_label_mass": 0.272852285266499,
+        "elephant_seconds": 0.662,
+        "ensemble_status": "pooled",
+        "answer_changed": true,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 1.0,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 10.294,
+        "rotations": [
+          {
+            "shift": 1,
+            "probabilities": {
+              "1": 0.053918003563163945,
+              "2": 0.20032968612706856,
+              "3": 0.16607914303528,
+              "0": 0.5796731672744875
+            },
+            "seconds": 0.76
+          },
+          {
+            "shift": 2,
+            "probabilities": {
+              "2": 0.0846626654470781,
+              "3": 0.1352905541651235,
+              "0": 0.6063302702020104,
+              "1": 0.17371651018578813
+            },
+            "seconds": 0.924
+          },
+          {
+            "shift": 3,
+            "probabilities": {
+              "3": 0.07464696180964542,
+              "0": 0.4163473234364783,
+              "1": 0.22285466310266744,
+              "2": 0.2861510516512088
+            },
+            "seconds": 0.934
+          }
+        ],
+        "votes": [
+          {
+            "index": 0,
+            "option_id": 0,
+            "reasoning": "The element is 4² = 16 in Z₁₂ (ℤ/12ℤ), but the notation is unclear. If it means ⟨4² + 8²⟩ (sum of squares), compute 16 + 64 = 80 ≡ 8 mod 12. The order of 8 in Z₁₂ is 3 (8³=512≡8 mod 12), but this interpretation is likely wrong. More plausibly, it refers to the order of 4 mod 12 (which is 3) or the order of 2 mod 8 (which is 3). If it means the order of the element 4 in Z₁₂, it’s 3, but none of the options match. If it means the order of the element 2 in Z₈, it’s 3 (since 2×2×2=8≡0 mod 8, but 2×2=4≠0, so order is 3). However, 6 is a common order for nontrivial elements in cyclic groups like Z₁₂",
+            "seconds": 7.741
+          },
+          {
+            "index": 1,
+            "option_id": 3,
+            "reasoning": "In Z/nZ, the order of an element a is the smallest positive k such that k*a ≡ 0 mod n. Here, 4 and 2 are coprime to 12, so their order is 12/ gcd(4,12)=3 or 12/gcd(2,12)=6. But φ(8)=4, and gcd(2,8)=2, so order of 2 in Z8 is 4. Since gcd(3,4)=1, the order of (4,2) in Z12×Z8 is lcm(3,4)=12.",
+            "seconds": 3.867
+          },
+          {
+            "index": 2,
+            "option_id": 3,
+            "reasoning": "Z/nZ is the cyclic group of order n. The element 4 in Z/12Z has order 3 because 4*3=12≡0 mod 12, and no smaller positive multiple is divisible by 12. The element 2 in Z/8Z has order 4 because 2*4=8≡0 mod 8. The GCD of these orders (3 and 4) is 1, so by the Chinese Remainder Theorem, the order of (4,2) in Z/12Z × Z/8Z is lcm(3,4)=12. Thus, the order is 12.",
+            "seconds": 4.1
+          }
+        ],
+        "programs": [
+          {
+            "index": 0,
+            "attempts": [
+              {
+                "attempt": 0,
+                "code": "from sympy import symbols, ZZ, Mod, gcd\n\nn = 12\nm = 8\nphi = symbols('phi')\nZ_n = ZZ\nZ_m = ZZ\n\n# Compute Z_{12} * Z_8 isomorphic to Z_{lcm(12,8)} = Z_24\nlcm_val = (12 * 8) // gcd(12, 8)\nZ_lcm = ZZ\n\n# Element 4 in Z_12 and 2 in Z_8 maps to (4, 2) in Z_12 x Z_8\n# The order of (a, b) is lcm(order(a), order(b))\norder_4_in_Z12 = lcm_val // gcd(4, lcm_val)\norder_2_in_Z8 = lcm_val // gcd(2, lcm_val)\norder = (order_4_in_Z12 * order_2_in_Z8) // gcd(order_4_in_Z12, order_2_in_Z8)\n\n# Correct order is 12 (since order(4) in Z_12 is 3, order(2) in Z_8 is 4, lcm(3,4)=12)\nanswer = 'Twelve'",
+                "status": "ok",
+                "answer": "Twelve"
+              }
+            ],
+            "status": "ok",
+            "code": "from sympy import symbols, ZZ, Mod, gcd\n\nn = 12\nm = 8\nphi = symbols('phi')\nZ_n = ZZ\nZ_m = ZZ\n\n# Compute Z_{12} * Z_8 isomorphic to Z_{lcm(12,8)} = Z_24\nlcm_val = (12 * 8) // gcd(12, 8)\nZ_lcm = ZZ\n\n# Element 4 in Z_12 and 2 in Z_8 maps to (4, 2) in Z_12 x Z_8\n# The order of (a, b) is lcm(order(a), order(b))\norder_4_in_Z12 = lcm_val // gcd(4, lcm_val)\norder_2_in_Z8 = lcm_val // gcd(2, lcm_val)\norder = (order_4_in_Z12 * order_2_in_Z8) // gcd(order_4_in_Z12, order_2_in_Z8)\n\n# Correct order is 12 (since order(4) in Z_12 is 3, order(2) in Z_8 is 4, lcm(3,4)=12)\nanswer = 'Twelve'",
+            "answer": "Twelve",
+            "error": null,
+            "option_id": null,
+            "match": "no_text_match",
+            "seconds": 9.617
+          },
+          {
+            "index": 1,
+            "attempts": [
+              {
+                "attempt": 0,
+                "code": "from sympy import symbols, mod_inverse, gcd\n\n# Z12 = integers mod 12\n# Z8 = integers mod 8\n# We want order of element (4,2) in Z12 × Z8\n\n# The order of (a,b) in Zm × Zn is lcm(order(a), order(b))\n\n# Define symbol for order\nn = symbols('n')\n\n# Compute order of 4 in Z12: smallest n where 4n ≡ 0 mod 12\n# Since gcd(4,12)=4, order is 12//4 = 3\norder_4 = 3\n\n# Compute order of 2 in Z8: smallest n where 2n ≡ 0 mod 8\n# Since gcd(2,8)=2, order is 8//2 = 4\norder_2 = 4\n\n# Order of (4,2) is lcm(3,4) = 12\nanswer = 12",
+                "status": "ok",
+                "answer": 12
+              }
+            ],
+            "status": "ok",
+            "code": "from sympy import symbols, mod_inverse, gcd\n\n# Z12 = integers mod 12\n# Z8 = integers mod 8\n# We want order of element (4,2) in Z12 × Z8\n\n# The order of (a,b) in Zm × Zn is lcm(order(a), order(b))\n\n# Define symbol for order\nn = symbols('n')\n\n# Compute order of 4 in Z12: smallest n where 4n ≡ 0 mod 12\n# Since gcd(4,12)=4, order is 12//4 = 3\norder_4 = 3\n\n# Compute order of 2 in Z8: smallest n where 2n ≡ 0 mod 8\n# Since gcd(2,8)=2, order is 8//2 = 4\norder_2 = 4\n\n# Order of (4,2) is lcm(3,4) = 12\nanswer = 12",
+            "answer": 12,
+            "error": null,
+            "option_id": null,
+            "match": "no_numeric_match",
+            "seconds": 5.647
+          }
+        ],
+        "component_failures": [],
+        "averaged_probabilities": {
+          "0": 0.43347332279559625,
+          "1": 0.15228993898698884,
+          "2": 0.25061368877349977,
+          "3": 0.16362304944391515
+        },
+        "averaged_option_id": 0,
+        "pooled_probabilities": {
+          "0": 0.5157451951721147,
+          "1": 0.06039803003258155,
+          "2": 0.09939312604499174,
+          "3": 0.32446364875031203
+        },
+        "pooled_margin": 0.19128154642180267,
+        "override_guarded": false,
+        "ensemble_option_id": 0
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2413,
+          "category": "science_nature",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2413/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2413/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2413/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2413/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2413/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:39:42.223Z",
+        "deadline": "2026-11-30T13:40:42.223Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59996,
+        "serverTime": "2026-11-30T13:39:42.227Z"
+      },
+      "requested_category": "science_nature",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.9900828017594033, \"B\": 0.0018525047409027862, \"C\": 0.005195478028620137, \"D\": 0.0028692154710736094}, \"confidence\": 0.7901437013504885}",
+      "option_id": 0,
+      "confidence": null,
+      "answer": {
+        "questionId": 2413,
+        "category": "science_nature",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 3302,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 2880,
+          "category": 550
+        },
+        "serverTime": "2026-11-30T13:39:45.529Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "Which of the following best describes fermentation?",
+        "option_texts": [
+          "A type of anaerobic metabolism that produces ATP and organic end products by transferring electrons from one molecule to another.",
+          "A method of preserving food by drying and salting.",
+          "Cana uh process where glucose is directly converted into carbon dioxide and water without ATP production.",
+          "Uh a process that requires oxygen to produce ATP."
+        ],
+        "download_seconds": 0.446,
+        "transcription_seconds": 2.079,
+        "worker_seconds": 0.432,
+        "audio_bytes": 1463260
+      },
+      "inference_seconds": 0.731,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.9848873237307831,
+        "elephant_probabilities": {
+          "0": 0.9900828017594033,
+          "1": 0.0018525047409027862,
+          "2": 0.005195478028620137,
+          "3": 0.0028692154710736094
+        },
+        "elephant_label_mass": 0.7980582027547416,
+        "elephant_seconds": 0.731,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2414,
+          "category": "ancient_history",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2414/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2414/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2414/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2414/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2414/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:39:45.578Z",
+        "deadline": "2026-11-30T13:40:45.578Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59997,
+        "serverTime": "2026-11-30T13:39:45.581Z"
+      },
+      "requested_category": "ancient_history",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.3271398152407659, \"B\": 0.30731941580356253, \"C\": 0.14070108127503358, \"D\": 0.22483968768063792}, \"confidence\": 0.07319699601998293}",
+      "option_id": 3,
+      "confidence": null,
+      "answer": {
+        "questionId": 2414,
+        "category": "ancient_history",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 5,
+        "elapsedMs": 8977,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 2885,
+          "category": 568
+        },
+        "serverTime": "2026-11-30T13:39:54.557Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "What is the primary reason for the variation in the hardness of Egyptian blue during different periods?",
+        "option_texts": [
+          "The hardness of Egyptian blue was influenced by the type of silica used, which could be quartz sand or flint.",
+          "The hardness of Egyptian blue was determined by the presence of different impurities, such as wallastonite, which can form above one thousand fifty degrees Celsius.",
+          "The hardness of Egyptian blue was determined by the amount of copper used, which could vary from cuprite to tenerite.",
+          "The hardness of Egyptian blue varied due to changes in the alkali content, which affected the formation of glass in the mixture."
+        ],
+        "download_seconds": 0.479,
+        "transcription_seconds": 3.075,
+        "worker_seconds": 0.518,
+        "audio_bytes": 1739740
+      },
+      "inference_seconds": 5.384,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.019820399437203373,
+        "elephant_probabilities": {
+          "0": 0.3271398152407659,
+          "1": 0.30731941580356253,
+          "2": 0.14070108127503358,
+          "3": 0.22483968768063792
+        },
+        "elephant_label_mass": 0.2237483565432473,
+        "elephant_seconds": 0.655,
+        "ensemble_status": "pooled",
+        "answer_changed": true,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 0.5,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 5.384,
+        "rotations": [
+          {
+            "shift": 1,
+            "probabilities": {
+              "1": 0.523455554228151,
+              "2": 0.18090139892630402,
+              "3": 0.19256853676753985,
+              "0": 0.10307451007800507
+            },
+            "seconds": 0.94
+          },
+          {
+            "shift": 2,
+            "probabilities": {
+              "2": 0.46089128900918613,
+              "3": 0.20451926973762793,
+              "0": 0.10283874712763595,
+              "1": 0.23175069412555005
+            },
+            "seconds": 0.772
+          },
+          {
+            "shift": 3,
+            "probabilities": {
+              "3": 0.5226927667781359,
+              "0": 0.1696934964048843,
+              "1": 0.20468942849358188,
+              "2": 0.10292430832339787
+            },
+            "seconds": 0.945
+          }
+        ],
+        "votes": [
+          {
+            "index": 0,
+            "option_id": 3,
+            "reasoning": "Egyptian blue is a synthetic calcium copper silicate pigment, and its hardness depends on the glassy matrix formed by melting calcium, copper, and silica. Variations in alkali (e.g., soda or potash) act as fluxes, lowering melting points and altering glass formation, which directly affects hardness. Impurities like wallastonite (option A) form at high temperatures but are not the primary reason for hardness variation. Copper content (B) affects color, not hardness. Silica type (D) has minimal impact on hardness in this context.",
+            "seconds": 4.727
+          },
+          {
+            "index": 1,
+            "option_id": 3,
+            "reasoning": "Egyptian blue is a synthetic glassy pigment. Its hardness depends on the glass formation process, primarily controlled by the alkali content (e.g., sodium or potassium). Higher alkali content lowers the melting point and affects the glass matrix, directly influencing hardness. Copper form (cuprite/tenerite) is less critical for hardness than the glass structure. Silica type and impurities like wallastonite are secondary factors, as they do not primarily determine hardness in this pigment.",
+            "seconds": 4.487
+          },
+          {
+            "index": 2,
+            "option_id": 3,
+            "reasoning": "Egyptian blue is a calcium copper silicate glass pigment. Its hardness variation is linked to alkali content (sodium/potassium) altering glass stability. Silica type (quartz vs. flint) is less critical; impurities like wallastonite form at high temps but are not the primary hardness driver. Copper content (Cu2O/CuO ratio) affects color, not hardness. Studies confirm alkali levels are key to glass hardness in Egyptian blue.",
+            "seconds": 4.484
+          }
+        ],
+        "programs": [],
+        "component_failures": [],
+        "averaged_probabilities": {
+          "0": 0.17568664221282282,
+          "1": 0.31680377316271136,
+          "2": 0.2213545193834804,
+          "3": 0.2861550652409854
+        },
+        "averaged_option_id": 1,
+        "pooled_probabilities": {
+          "0": 0.11943834106060859,
+          "1": 0.21537503723509535,
+          "2": 0.15048506960139044,
+          "3": 0.5147015521029056
+        },
+        "pooled_margin": 0.29932651486781026,
+        "override_guarded": false,
+        "ensemble_option_id": 3
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2415,
+          "category": "entertainment",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2415/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2415/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2415/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2415/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2415/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:39:54.606Z",
+        "deadline": "2026-11-30T13:40:54.606Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59998,
+        "serverTime": "2026-11-30T13:39:54.608Z"
+      },
+      "requested_category": "entertainment",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.447013589119014, \"B\": 0.03556418154068044, \"C\": 0.041578740662130485, \"D\": 0.4758434886781751}, \"confidence\": 0.12588166654944913}",
+      "option_id": 3,
+      "confidence": null,
+      "answer": {
+        "questionId": 2415,
+        "category": "entertainment",
+        "outcome": "wrong",
+        "counted": true,
+        "correct": false,
+        "points": -1,
+        "elapsedMs": 2977,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 2884,
+          "category": 542
+        },
+        "serverTime": "2026-11-30T13:39:57.587Z"
+      },
+      "outcome": "wrong",
+      "transcript": {
+        "question_text": "What is the primary setting of Lawrence of Arabia during the First World War?",
+        "option_texts": [
+          "Ha ha jazz and Syria.",
+          "America and Mexico.",
+          "England and France.",
+          "London and Cairo."
+        ],
+        "download_seconds": 0.382,
+        "transcription_seconds": 1.843,
+        "worker_seconds": 0.36,
+        "audio_bytes": 910300
+      },
+      "inference_seconds": 0.709,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.0288298995591611,
+        "elephant_probabilities": {
+          "0": 0.447013589119014,
+          "1": 0.03556418154068044,
+          "2": 0.041578740662130485,
+          "3": 0.4758434886781751
+        },
+        "elephant_label_mass": 0.2645442662231868,
+        "elephant_seconds": 0.709,
+        "ensemble_status": "pooled",
+        "answer_changed": false,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 0.0,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 0.709,
+        "rotations": [],
+        "votes": [],
+        "programs": [],
+        "component_failures": [],
+        "averaged_probabilities": {
+          "0": 0.447013589119014,
+          "1": 0.03556418154068044,
+          "2": 0.041578740662130485,
+          "3": 0.4758434886781751
+        },
+        "averaged_option_id": 3,
+        "pooled_probabilities": {
+          "0": 0.44701358911901407,
+          "1": 0.03556418154068044,
+          "2": 0.041578740662130485,
+          "3": 0.4758434886781751
+        },
+        "pooled_margin": 0.028829899559161043,
+        "override_guarded": false,
+        "ensemble_option_id": 3
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2416,
+          "category": "philosophy_psychology",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2416/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2416/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2416/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2416/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2416/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:39:57.638Z",
+        "deadline": "2026-11-30T13:40:57.638Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59995,
+        "serverTime": "2026-11-30T13:39:57.643Z"
+      },
+      "requested_category": "philosophy_psychology",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.0007086607613557409, \"B\": 0.0003913596417930994, \"C\": 0.001031095323649401, \"D\": 0.9978688842732019}, \"confidence\": 0.9271570213360131}",
+      "option_id": 3,
+      "confidence": null,
+      "answer": {
+        "questionId": 2416,
+        "category": "philosophy_psychology",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 2527,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 2885,
+          "category": 633
+        },
+        "serverTime": "2026-11-30T13:40:00.168Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "What is the fundamental principle behind conscription?",
+        "option_texts": [
+          "Professional military employment.",
+          "Peacekeeping missions!",
+          "Voluntary enlistment",
+          "Compulsory military service."
+        ],
+        "download_seconds": 0.267,
+        "transcription_seconds": 1.486,
+        "worker_seconds": 0.339,
+        "audio_bytes": 614620
+      },
+      "inference_seconds": 0.66,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.9968377889495524,
+        "elephant_probabilities": {
+          "0": 0.0007086607613557409,
+          "1": 0.0003913596417930994,
+          "2": 0.001031095323649401,
+          "3": 0.9978688842732019
+        },
+        "elephant_label_mass": 0.9291371200649354,
+        "elephant_seconds": 0.66,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2417,
+          "category": "high_school_science",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2417/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2417/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2417/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2417/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2417/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:40:00.226Z",
+        "deadline": "2026-11-30T13:41:00.226Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59995,
+        "serverTime": "2026-11-30T13:40:00.231Z"
+      },
+      "requested_category": "high_school_science",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.0020958424934882074, \"B\": 0.00135317761754562, \"C\": 0.9885167944503641, \"D\": 0.008034185438602126}, \"confidence\": 0.8654497519449947}",
+      "option_id": 2,
+      "confidence": null,
+      "answer": {
+        "questionId": 2417,
+        "category": "high_school_science",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 2431,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 2888,
+          "category": 247
+        },
+        "serverTime": "2026-11-30T13:40:02.660Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "Which of following is a property shared by the elements in the carbon family?",
+        "option_texts": [
+          "An atomic mass of twelve.",
+          "An atomic number of six.",
+          "The number of valence electrons.",
+          "The same electron configuration."
+        ],
+        "download_seconds": 0.275,
+        "transcription_seconds": 1.45,
+        "worker_seconds": 0.342,
+        "audio_bytes": 664540
+      },
+      "inference_seconds": 0.658,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.980482609011762,
+        "elephant_probabilities": {
+          "0": 0.0020958424934882074,
+          "1": 0.00135317761754562,
+          "2": 0.9885167944503641,
+          "3": 0.008034185438602126
+        },
+        "elephant_label_mass": 0.875503336719942,
+        "elephant_seconds": 0.658,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2418,
+          "category": "university_knowledge",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2418/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2418/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2418/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2418/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2418/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:40:02.796Z",
+        "deadline": "2026-11-30T13:41:02.796Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59997,
+        "serverTime": "2026-11-30T13:40:02.799Z"
+      },
+      "requested_category": "university_knowledge",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.1354257282219888, \"B\": 0.2866962688957339, \"C\": 0.32486943359923176, \"D\": 0.25300856928304544}, \"confidence\": 0.06727356178040123}",
+      "option_id": 3,
+      "confidence": null,
+      "answer": {
+        "questionId": 2418,
+        "category": "university_knowledge",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 7333,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 2891,
+          "category": 351
+        },
+        "serverTime": "2026-11-30T13:40:10.132Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "Let an Allard be the product of the two smallest three-digit prime numbers. Find the sum of the digits of n.",
+        "option_texts": [
+          "Six.",
+          "Nine.",
+          "Three?",
+          "Eight."
+        ],
+        "download_seconds": 0.244,
+        "transcription_seconds": 1.157,
+        "worker_seconds": 0.338,
+        "audio_bytes": 445660
+      },
+      "inference_seconds": 5.889,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.03817316470349785,
+        "elephant_probabilities": {
+          "0": 0.1354257282219888,
+          "1": 0.2866962688957339,
+          "2": 0.32486943359923176,
+          "3": 0.25300856928304544
+        },
+        "elephant_label_mass": 0.2070787671067627,
+        "elephant_seconds": 0.845,
+        "ensemble_status": "pooled",
+        "answer_changed": true,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 1.0,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 5.889,
+        "rotations": [
+          {
+            "shift": 1,
+            "probabilities": {
+              "1": 0.14033926673761357,
+              "2": 0.24630308364224224,
+              "3": 0.2970982300149385,
+              "0": 0.3162594196052057
+            },
+            "seconds": 0.672
+          },
+          {
+            "shift": 2,
+            "probabilities": {
+              "2": 0.07249579542430101,
+              "3": 0.40434917711141916,
+              "0": 0.27790485431663037,
+              "1": 0.2452501731476495
+            },
+            "seconds": 0.885
+          },
+          {
+            "shift": 3,
+            "probabilities": {
+              "3": 0.14240600250551114,
+              "0": 0.2499303178763973,
+              "1": 0.2660494384950042,
+              "2": 0.34161424112308736
+            },
+            "seconds": 0.751
+          }
+        ],
+        "votes": [
+          {
+            "index": 0,
+            "option_id": 3,
+            "reasoning": "The two smallest three-digit primes are 101 and 103. Their product, Allard, is 101 × 103 = 10403. Summing digits: 1 + 0 + 4 + 0 + 3 = 8.",
+            "seconds": 2.432
+          },
+          {
+            "index": 1,
+            "option_id": 3,
+            "reasoning": "The two smallest three-digit primes are 101 and 103. Their product is 101 × 103 = 10403. Sum of digits of 10403 is 1 + 0 + 4 + 0 + 3 = 8.",
+            "seconds": 2.543
+          },
+          {
+            "index": 2,
+            "option_id": 3,
+            "reasoning": "The two smallest three-digit primes are 101 and 103. Their product, Allard, is 101 × 103 = 10,403. The sum of its digits is 1 + 0 + 4 + 0 + 3 = 8.",
+            "seconds": 2.468
+          }
+        ],
+        "programs": [
+          {
+            "index": 0,
+            "attempts": [
+              {
+                "attempt": 0,
+                "code": "from sympy import symbols, prod\n\nn = prod(sorted([p for p in range(100, 1000) if p.is_prime], key=lambda x: x)[:2])\nanswer = sum(int(d) for d in str(n))",
+                "status": "error",
+                "error": "AttributeError: 'int' object has no attribute 'is_prime'"
+              },
+              {
+                "attempt": 1,
+                "code": "from sympy import symbols, isprime\nfrom itertools import count\n\n# Find the two smallest three-digit primes\nprimes = [p for p in range(100, 1000) if isprime(p)][:2]\nAllard = primes[0] * primes[1]\nanswer = sum(int(d) for d in str(Allard))",
+                "status": "ok",
+                "answer": 8
+              }
+            ],
+            "status": "ok",
+            "code": "from sympy import symbols, isprime\nfrom itertools import count\n\n# Find the two smallest three-digit primes\nprimes = [p for p in range(100, 1000) if isprime(p)][:2]\nAllard = primes[0] * primes[1]\nanswer = sum(int(d) for d in str(Allard))",
+            "answer": 8,
+            "error": null,
+            "option_id": null,
+            "match": "no_numeric_match",
+            "seconds": 5.03
+          },
+          {
+            "index": 1,
+            "attempts": [
+              {
+                "attempt": 0,
+                "code": "from sympy import symbols, prod\n\n# Find the two smallest three-digit primes\nprimes = [p for p in range(100, 1000) if all(p % d != 0 for d in range(2, int(p**0.5) + 1))]\ntwo_smallest = primes[:2]\n\n# Calculate Allard\nallard = prod(two_smallest)\n\n# Sum of its digits\nanswer = sum(int(d) for d in str(allard))",
+                "status": "ok",
+                "answer": 8
+              }
+            ],
+            "status": "ok",
+            "code": "from sympy import symbols, prod\n\n# Find the two smallest three-digit primes\nprimes = [p for p in range(100, 1000) if all(p % d != 0 for d in range(2, int(p**0.5) + 1))]\ntwo_smallest = primes[:2]\n\n# Calculate Allard\nallard = prod(two_smallest)\n\n# Sum of its digits\nanswer = sum(int(d) for d in str(allard))",
+            "answer": 8,
+            "error": null,
+            "option_id": null,
+            "match": "no_numeric_match",
+            "seconds": 4.506
+          }
+        ],
+        "component_failures": [],
+        "averaged_probabilities": {
+          "0": 0.24488008000505554,
+          "1": 0.23458378681900027,
+          "2": 0.24632063844721558,
+          "3": 0.2742154947287286
+        },
+        "averaged_option_id": 3,
+        "pooled_probabilities": {
+          "0": 0.09257200730992317,
+          "1": 0.08867969998927488,
+          "2": 0.09311658156290142,
+          "3": 0.7256317111379005
+        },
+        "pooled_margin": 0.6325151295749991,
+        "override_guarded": false,
+        "ensemble_option_id": 3
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2419,
+          "category": "science_nature",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2419/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2419/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2419/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2419/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2419/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:40:10.187Z",
+        "deadline": "2026-11-30T13:41:10.187Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59995,
+        "serverTime": "2026-11-30T13:40:10.192Z"
+      },
+      "requested_category": "science_nature",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.01034497948817653, \"B\": 0.10448061657062989, \"C\": 0.8218037066454267, \"D\": 0.06337069729576685}, \"confidence\": 0.4233653673828031}",
+      "option_id": 2,
+      "confidence": null,
+      "answer": {
+        "questionId": 2419,
+        "category": "science_nature",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 5,
+        "elapsedMs": 3328,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 2896,
+          "category": 555
+        },
+        "serverTime": "2026-11-30T13:40:13.519Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "What is the primary reason that some shade-loving plants produce very low levels of oxygen during photosynthesis?",
+        "option_texts": [
+          "They lack the enzymes necessary for oxygen production.",
+          "They have a higher rate of respiration.",
+          "They are unable to absorb enough light for efficient oxygen production.",
+          "They use oxygen as a source of carbon."
+        ],
+        "download_seconds": 0.348,
+        "transcription_seconds": 2.272,
+        "worker_seconds": 0.403,
+        "audio_bytes": 1298140
+      },
+      "inference_seconds": 0.661,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.7173230900747968,
+        "elephant_probabilities": {
+          "0": 0.01034497948817653,
+          "1": 0.10448061657062989,
+          "2": 0.8218037066454267,
+          "3": 0.06337069729576685
+        },
+        "elephant_label_mass": 0.5151660475114738,
+        "elephant_seconds": 0.661,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2420,
+          "category": "ancient_history",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2420/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2420/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2420/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2420/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2420/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:40:13.571Z",
+        "deadline": "2026-11-30T13:41:13.571Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59998,
+        "serverTime": "2026-11-30T13:40:13.573Z"
+      },
+      "requested_category": "ancient_history",
+      "model_response": null,
+      "option_id": null,
+      "confidence": null,
+      "answer": null,
+      "outcome": "inference_or_validation_failed",
+      "transcript": {
+        "question_text": "Which term refers to the dwelling place of a deity in ancient Roman religion?",
+        "option_texts": [
+          "Pain him.",
+          "Tamplum",
+          "",
+          "Uh Lucas?"
+        ],
+        "download_seconds": 0.38,
+        "transcription_seconds": 3.133,
+        "worker_seconds": 0.348,
+        "audio_bytes": 1098460
+      },
+      "error_type": "ValueError",
+      "error_message": "Empty transcription"
+    }
+  ],
+  "stop_reason": "question_unanswered; allow it to expire before restarting",
+  "summary": {
+    "questions_received": 22,
+    "answer_responses_received": 21,
+    "correct": 15,
+    "wrong": 6,
+    "late": 0,
+    "skipped": 0,
+    "assessed": 21,
+    "accuracy_on_assessed": 0.7142857142857143,
+    "uncertain_submissions": 0,
+    "points": 41
+  },
+  "finished_at": "2026-11-30T13:40:17.115749+00:00"
+}

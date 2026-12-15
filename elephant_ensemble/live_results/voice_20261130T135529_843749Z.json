@@ -1,0 +1,4088 @@
+{
+  "started_at": "2026-11-30T13:55:30.306512+00:00",
+  "round_id": 2,
+  "practice": true,
+  "mode": "voice",
+  "category": null,
+  "categories": [
+    "high_school_science",
+    "university_knowledge",
+    "science_nature",
+    "ancient_history",
+    "entertainment",
+    "philosophy_psychology"
+  ],
+  "questions_per_category": 5,
+  "architecture": "elephant_ensemble",
+  "architecture_sha256": "b0b085ff22661ab2c203e0abfc2b8d3f6cd3f2313a2cf0acc7fc36a9942477fc",
+  "architecture_config": {
+    "model": "elephant-4bit",
+    "think": false,
+    "backend": "vLLM /v1/systemone",
+    "chat_model": "ministral-3:14b",
+    "chat_think": false,
+    "confident_margin": 0.6,
+    "permutations": 4,
+    "no_rotation_categories": [
+      "entertainment"
+    ],
+    "votes": 3,
+    "programs": 2,
+    "program_categories": [
+      "university_knowledge"
+    ],
+    "weights": {
+      "elephant": 1.0,
+      "votes": 0.5,
+      "programs": 1.25
+    },
+    "category_weights": {
+      "entertainment": {
+        "votes": 0.0
+      },
+      "science_nature": {
+        "votes": 0.0
+      },
+      "university_knowledge": {
+        "votes": 1.0
+      }
+    },
+    "program_retries": 1,
+    "override_margin": 0.1,
+    "smoothing": 0.5,
+    "ensemble_seconds": 14.0,
+    "reserve_seconds": 0.5,
+    "vote_max_tokens": 512,
+    "program_max_tokens": 900,
+    "vote_temperature": 0.7,
+    "program_temperature": 0.5,
+    "program_seconds": 4.0
+  },
+  "confidence_threshold": null,
+  "transcript_repair": {
+    "strip_fillers": true,
+    "llm_model": "ministral-3:14b",
+    "seconds": 8.0,
+    "max_tokens": 512
+  },
+  "requested_questions": 30,
+  "questions": [
+    {
+      "served": {
+        "question": {
+          "id": 2481,
+          "category": "high_school_science",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2481/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2481/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2481/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2481/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2481/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:55:30.348Z",
+        "deadline": "2026-11-30T13:56:30.348Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59992,
+        "serverTime": "2026-11-30T13:55:30.356Z"
+      },
+      "requested_category": "high_school_science",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.21232524271489261, \"B\": 0.4222591659252615, \"C\": 0.12481957103042682, \"D\": 0.240596020329419}, \"confidence\": 0.09209925630956062}",
+      "option_id": 1,
+      "confidence": null,
+      "answer": {
+        "questionId": 2481,
+        "category": "high_school_science",
+        "outcome": "wrong",
+        "counted": true,
+        "correct": false,
+        "points": -1,
+        "elapsedMs": 7814,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 2993,
+          "category": 264
+        },
+        "serverTime": "2026-11-30T13:55:38.165Z"
+      },
+      "outcome": "wrong",
+      "transcript": {
+        "question_text": "Which of the following correctly orders part of a fish's respiratory system from the least complex to most complex?",
+        "option_texts": [
+          "Cells, a huge, gills,",
+          "Cells, gills, tissues.",
+          "Tissues, Gills, Cells,",
+          "Gilles tissues is cells."
+        ],
+        "download_seconds": 0.299,
+        "transcription_seconds": 1.68,
+        "worker_seconds": 0.374,
+        "audio_bytes": 837340,
+        "repair": {
+          "cleaned_question": "Which of the following correctly orders part of a fish's respiratory system from the least complex to most complex?",
+          "cleaned_options": [
+            "Cells, a huge, gills",
+            "Cells, gills, tissues.",
+            "Tissues, Gills, Cells",
+            "Gilles tissues is cells."
+          ],
+          "repair_status": "repaired",
+          "accepted_edits": 1,
+          "rejected_edits": 1,
+          "model_question": "Which of the following correctly orders part of a fish's respiratory system from the least complex to most complex?",
+          "model_options": [
+            "Cells, **a**, huge, gills",
+            "Cells, gills, tissues.",
+            "Tissues, gills, cells",
+            "gill tissues are cells."
+          ],
+          "repair_seconds": 1.764,
+          "question_text": "Which of the following correctly orders part of a fish's respiratory system from the least complex to most complex?",
+          "option_texts": [
+            "Cells, a huge, gills",
+            "Cells, gills, tissues.",
+            "Tissues, Gills, Cells",
+            "gill tissues is cells."
+          ]
+        }
+      },
+      "inference_seconds": 4.031,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.1816631455958425,
+        "elephant_probabilities": {
+          "0": 0.21232524271489261,
+          "1": 0.4222591659252615,
+          "2": 0.12481957103042682,
+          "3": 0.240596020329419
+        },
+        "elephant_label_mass": 0.2181107332691077,
+        "elephant_seconds": 0.694,
+        "ensemble_status": "pooled",
+        "answer_changed": false,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 0.5,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 4.031,
+        "rotations": [
+          {
+            "shift": 1,
+            "probabilities": {
+              "1": 0.11759201005237455,
+              "2": 0.47984881782439576,
+              "3": 0.2734096148637783,
+              "0": 0.12914955725945143
+            },
+            "seconds": 0.721
+          },
+          {
+            "shift": 2,
+            "probabilities": {
+              "2": 0.09211520513385955,
+              "3": 0.12990326049229126,
+              "0": 0.11827826465528081,
+              "1": 0.6597032697185684
+            },
+            "seconds": 0.904
+          },
+          {
+            "shift": 3,
+            "probabilities": {
+              "3": 0.049515079977160786,
+              "0": 0.1151260101810917,
+              "1": 0.7991329034619137,
+              "2": 0.03622600637983376
+            },
+            "seconds": 0.818
+          }
+        ],
+        "votes": [
+          {
+            "index": 0,
+            "option_id": 1,
+            "reasoning": "A fish’s respiratory system hierarchy starts with basic units (cells), then groups of similar cells form tissues (e.g., gill filaments), and finally functional structures (gills). Tissues are made of cells, and gills are composed of multiple tissues. Option A follows this order: cells → tissues → gills. Other options are either reversed, jumbled, or nonsensical.",
+            "seconds": 3.332
+          },
+          {
+            "index": 1,
+            "option_id": 1,
+            "reasoning": "Cells are the basic unit of any biological system, gills are organs specialized for gas exchange, and gill tissues are the structural material making up gills. Least complex to most complex should be cells → gill tissues → gills.",
+            "seconds": 2.923
+          },
+          {
+            "index": 2,
+            "option_id": 1,
+            "reasoning": "The biological hierarchy in a fish's respiratory system follows: cells (basic units) → tissues (groups of cells) → organs (groups of tissues). Gill filaments are the organ-level structure (gills), so the correct order is cells, then tissues, then gills.",
+            "seconds": 3.007
+          }
+        ],
+        "programs": [],
+        "component_failures": [],
+        "averaged_probabilities": {
+          "0": 0.14371976870267913,
+          "1": 0.4996718372895295,
+          "2": 0.18325240009212898,
+          "3": 0.17335599391566234
+        },
+        "averaged_option_id": 1,
+        "pooled_probabilities": {
+          "0": 0.07886569859897825,
+          "1": 0.7254467465604197,
+          "2": 0.10055908580748922,
+          "3": 0.0951284690331127
+        },
+        "pooled_margin": 0.6248876607529306,
+        "override_guarded": false,
+        "ensemble_option_id": 1
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2482,
+          "category": "university_knowledge",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2482/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2482/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2482/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2482/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2482/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:55:38.215Z",
+        "deadline": "2026-11-30T13:56:38.215Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59996,
+        "serverTime": "2026-11-30T13:55:38.219Z"
+      },
+      "requested_category": "university_knowledge",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.014651402558840124, \"B\": 0.5852481524301071, \"C\": 0.045129497022020106, \"D\": 0.35497094798903267}, \"confidence\": 0.24076553138729412}",
+      "option_id": 1,
+      "confidence": null,
+      "answer": {
+        "questionId": 2482,
+        "category": "university_knowledge",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 14923,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 2996,
+          "category": 370
+        },
+        "serverTime": "2026-11-30T13:55:53.141Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "A department store at a large mall claims that over sixty percent of the mall's visitors shop at that store. Let the purposes bear, it but t equals the proportion of the mall's visitors who shop at the store. Which of the following pairs of hypotheses should be used to support this claim?",
+        "option_texts": [
+          "I equals 0.6. Meh gotchas, but the sixteen. Yeah. But did see the grabby left.",
+          "Point six zero and putts greater than zero point six zero.",
+          "H Ravlu P equals 0.60 and hey, p, 0.60.",
+          "Cash mob P greater than 0.6 outputs. 0.60"
+        ],
+        "download_seconds": 0.703,
+        "transcription_seconds": 4.081,
+        "worker_seconds": 0.559,
+        "audio_bytes": 3352540,
+        "repair": {
+          "cleaned_question": "A department store at a large mall claims that over sixty percent of the mall's visitors shop at that store. Let the purposes bear, it but t equals the proportion of the mall's visitors who shop at the store. Which of the following pairs of hypotheses should be used to support this claim?",
+          "cleaned_options": [
+            "I equals 0.6. Meh gotchas, but the sixteen. Yeah. But did see the grabby left.",
+            "Point six zero and putts greater than zero point six zero.",
+            "H Ravlu P equals 0.60 and hey, p, 0.60.",
+            "Cash mob P greater than 0.6 outputs. 0.60"
+          ],
+          "repair_status": "repaired",
+          "accepted_edits": 2,
+          "rejected_edits": 1,
+          "model_question": "A department store at a large mall claims that over sixty percent of the mall's visitors shop at that store. Let the **proportion** bear, it but **t equals** the proportion of the mall's visitors who shop at the store. Which of the following pairs of hypotheses should be used to support this claim?",
+          "model_options": [
+            "I equals 0.6. **Me gotchas**, but the sixteen. Yeah. But did see the **grabby left**.",
+            "Point six zero and **puts** greater than zero point six zero.",
+            "**H Ravlu** P equals 0.60 and **hey**, p, 0.60.",
+            "**Cash mob** P greater than 0.6 **outputs**. 0.60"
+          ],
+          "repair_seconds": 3.224,
+          "question_text": "A department store at a large mall claims that over sixty percent of the mall's visitors shop at that store. Let the purposes bear, it but t equals the proportion of the mall's visitors who shop at the store. Which of the following pairs of hypotheses should be used to support this claim?",
+          "option_texts": [
+            "I equals 0.6. Me gotchas, but the sixteen. Yeah. But did see the grabby left.",
+            "Point six zero and puts greater than zero point six zero.",
+            "H Ravlu P equals 0.60 and hey, p, 0.60.",
+            "Cash mob P greater than 0.6 outputs. 0.60"
+          ]
+        }
+      },
+      "inference_seconds": 6.877,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.2302772044410744,
+        "elephant_probabilities": {
+          "0": 0.014651402558840124,
+          "1": 0.5852481524301071,
+          "2": 0.045129497022020106,
+          "3": 0.35497094798903267
+        },
+        "elephant_label_mass": 0.4113905022810771,
+        "elephant_seconds": 0.834,
+        "ensemble_status": "pooled",
+        "answer_changed": false,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 1.0,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 6.877,
+        "rotations": [
+          {
+            "shift": 1,
+            "probabilities": {
+              "1": 0.5718559814559798,
+              "2": 0.05841875933813939,
+              "3": 0.3468481443455876,
+              "0": 0.02287711486029318
+            },
+            "seconds": 0.695
+          },
+          {
+            "shift": 2,
+            "probabilities": {
+              "2": 0.046962412497219434,
+              "3": 0.10583143025394032,
+              "0": 0.014777378735357847,
+              "1": 0.8324287785134823
+            },
+            "seconds": 0.751
+          },
+          {
+            "shift": 3,
+            "probabilities": {
+              "3": 0.06443292695114873,
+              "0": 0.01191889302754857,
+              "1": 0.835578810803593,
+              "2": 0.08806936921770975
+            },
+            "seconds": 0.842
+          }
+        ],
+        "votes": [
+          {
+            "index": 0,
+            "option_id": 3,
+            "reasoning": "The store claims that over 60% of visitors shop there, so we test if the proportion p is greater than 0.60. This is a one-tailed hypothesis test with the alternative hypothesis p > 0.60 (the claim) against the null hypothesis p ≤ 0.60. Only option C correctly reflects this by testing p > 0.60.",
+            "seconds": 3.111
+          },
+          {
+            "index": 1,
+            "option_id": 3,
+            "reasoning": "The store claims the proportion (p) of mall visitors who shop there is over 60% (>0.60). To test this claim, we use a one-sided hypothesis test where the null (H₀) assumes p ≤ 0.60 and the alternative (H₁) assumes p > 0.60. Option B correctly sets H₀: p = 0.60 and H₁: p > 0.60.",
+            "seconds": 3.369
+          },
+          {
+            "index": 2,
+            "option_id": 1,
+            "reasoning": "The claim is that *more than* 60% of visitors shop there, so the proportion p must be >0.60. A single-value hypothesis (e.g. p=0.60) doesn’t support a claim of *greater than*. The correct null/alternative pair tests if p exceeds 0.60.",
+            "seconds": 2.669
+          }
+        ],
+        "programs": [
+          {
+            "index": 0,
+            "attempts": [
+              {
+                "attempt": 0,
+                "code": "from sympy import symbols, GreaterThan\n\n# Define the symbol for the proportion of visitors\np = symbols('p')\n\n# The claim is that more than 60% of visitors shop at the store\n# The hypotheses should be:\n# - Null hypothesis (H₀): p = 0.60 (no effect, baseline)\n# - Alternative hypothesis (H₁): p > 0.60 (supports the claim)\n\n# Construct the alternative hypothesis as a SymPy expression\nalternative_hypothesis = GreaterThan(p, 0.60)\n\n# The correct pair is: H₀: p = 0.60 and H₁: p > 0.60\n# This corresponds to option D (assuming options are in order)\nanswer = \"H₀: p = 0.60 and H₁: p > 0.60\"",
+                "status": "ok",
+                "answer": "H₀: p = 0.60 and H₁: p > 0.60"
+              }
+            ],
+            "status": "ok",
+            "code": "from sympy import symbols, GreaterThan\n\n# Define the symbol for the proportion of visitors\np = symbols('p')\n\n# The claim is that more than 60% of visitors shop at the store\n# The hypotheses should be:\n# - Null hypothesis (H₀): p = 0.60 (no effect, baseline)\n# - Alternative hypothesis (H₁): p > 0.60 (supports the claim)\n\n# Construct the alternative hypothesis as a SymPy expression\nalternative_hypothesis = GreaterThan(p, 0.60)\n\n# The correct pair is: H₀: p = 0.60 and H₁: p > 0.60\n# This corresponds to option D (assuming options are in order)\nanswer = \"H₀: p = 0.60 and H₁: p > 0.60\"",
+            "answer": "H₀: p = 0.60 and H₁: p > 0.60",
+            "error": null,
+            "option_id": null,
+            "match": "no_text_match",
+            "seconds": 6.029
+          },
+          {
+            "index": 1,
+            "attempts": [
+              {
+                "attempt": 0,
+                "code": "from sympy import symbols\n\n# Define the symbol\np = symbols('p')\n\n# The claim is that more than 60% of mall's visitors shop at the store\n# To test this claim, we need:\n# - Null hypothesis (H0): p = 0.60 (the proportion is exactly 60%)\n# - Alternative hypothesis (H1): p > 0.60 (the proportion is greater than 60%)\n\n# The correct pair of hypotheses is H0: p = 0.60 and H1: p > 0.60\nanswer = \"Cash mob P greater than 0.6 outputs. 0.60\"",
+                "status": "ok",
+                "answer": "Cash mob P greater than 0.6 outputs. 0.60"
+              }
+            ],
+            "status": "ok",
+            "code": "from sympy import symbols\n\n# Define the symbol\np = symbols('p')\n\n# The claim is that more than 60% of mall's visitors shop at the store\n# To test this claim, we need:\n# - Null hypothesis (H0): p = 0.60 (the proportion is exactly 60%)\n# - Alternative hypothesis (H1): p > 0.60 (the proportion is greater than 60%)\n\n# The correct pair of hypotheses is H0: p = 0.60 and H1: p > 0.60\nanswer = \"Cash mob P greater than 0.6 outputs. 0.60\"",
+            "answer": "Cash mob P greater than 0.6 outputs. 0.60",
+            "error": null,
+            "option_id": 3,
+            "match": "text",
+            "seconds": 4.282
+          }
+        ],
+        "component_failures": [],
+        "averaged_probabilities": {
+          "0": 0.016056197295509934,
+          "1": 0.7062779308007906,
+          "2": 0.05964500951877218,
+          "3": 0.21802086238492735
+        },
+        "averaged_option_id": 1,
+        "pooled_probabilities": {
+          "0": 0.004888268018058577,
+          "1": 0.6450735047880052,
+          "2": 0.018158769919260253,
+          "3": 0.3318794572746759
+        },
+        "pooled_margin": 0.3131940475133293,
+        "override_guarded": false,
+        "ensemble_option_id": 1
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2483,
+          "category": "science_nature",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2483/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2483/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2483/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2483/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2483/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:55:53.193Z",
+        "deadline": "2026-11-30T13:56:53.193Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59996,
+        "serverTime": "2026-11-30T13:55:53.197Z"
+      },
+      "requested_category": "science_nature",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.0368083345209789, \"B\": 0.9492993742078156, \"C\": 0.011225905097386345, \"D\": 0.002666386173819083}, \"confidence\": 0.7328304346273562}",
+      "option_id": 1,
+      "confidence": null,
+      "answer": {
+        "questionId": 2483,
+        "category": "science_nature",
+        "outcome": "wrong",
+        "counted": true,
+        "correct": false,
+        "points": -1,
+        "elapsedMs": 6644,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 2995,
+          "category": 566
+        },
+        "serverTime": "2026-11-30T13:55:59.840Z"
+      },
+      "outcome": "wrong",
+      "transcript": {
+        "question_text": "How does the Teller-Ulam design differ from a boosted fission weapon?",
+        "option_texts": [
+          "Haha ha, a boosted fission weapon uses a single stage, while the Teller Ulam design uses multiple stages.",
+          "A boosted fission weapon uses a fission bomb to directly ignite a fusion reaction, while the Teller U-Lamb design uses radiation to compress fusion fuel.",
+          "A boosted fission weapon uses radiation to compress fusion fuel, while the Teller U Lamb design uses a fission bomb.",
+          "A boosted fission weapon uses a separate fission and fusion component, while the Teller U Lamb design uses a single stage."
+        ],
+        "download_seconds": 0.482,
+        "transcription_seconds": 2.249,
+        "worker_seconds": 0.508,
+        "audio_bytes": 1778140,
+        "repair": {
+          "cleaned_question": "How does the Teller-Ulam design differ from a boosted fission weapon?",
+          "cleaned_options": [
+            "Ha, a boosted fission weapon uses a single stage, while the Teller Ulam design uses multiple stages.",
+            "A boosted fission weapon uses a fission bomb to directly ignite a fusion reaction, while the Teller U-Lamb design uses radiation to compress fusion fuel.",
+            "A boosted fission weapon uses radiation to compress fusion fuel, while the Teller U Lamb design uses a fission bomb.",
+            "A boosted fission weapon uses a separate fission and fusion component, while the Teller U Lamb design uses a single stage."
+          ],
+          "repair_status": "repaired",
+          "accepted_edits": 4,
+          "rejected_edits": 0,
+          "model_question": "How does the Teller-Ulam design differ from a boosted fission weapon?",
+          "model_options": [
+            "Ha, a boosted fission weapon uses a single stage, while the Teller-Ulam design uses multiple stages.",
+            "A boosted fission weapon uses a fission bomb to directly ignite a fusion reaction, while the Teller-Ulam design uses radiation to compress fusion fuel.",
+            "A boosted fission weapon uses radiation to compress fusion fuel, while the Teller-Ulam design uses a fission bomb.",
+            "A boosted fission weapon uses a separate fission and fusion component, while the Teller-Ulam design uses a single stage."
+          ],
+          "repair_seconds": 3.167,
+          "question_text": "How does the Teller-Ulam design differ from a boosted fission weapon?",
+          "option_texts": [
+            "Ha, a boosted fission weapon uses a single stage, while the Teller-Ulam design uses multiple stages.",
+            "A boosted fission weapon uses a fission bomb to directly ignite a fusion reaction, while the Teller-Ulam design uses radiation to compress fusion fuel.",
+            "A boosted fission weapon uses radiation to compress fusion fuel, while the Teller-Ulam design uses a fission bomb.",
+            "A boosted fission weapon uses a separate fission and fusion component, while the Teller-Ulam design uses a single stage."
+          ]
+        }
+      },
+      "inference_seconds": 0.704,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.9124910396868368,
+        "elephant_probabilities": {
+          "0": 0.0368083345209789,
+          "1": 0.9492993742078156,
+          "2": 0.011225905097386345,
+          "3": 0.002666386173819083
+        },
+        "elephant_label_mass": 0.7719697858632832,
+        "elephant_seconds": 0.704,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2484,
+          "category": "ancient_history",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2484/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2484/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2484/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2484/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2484/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:55:59.892Z",
+        "deadline": "2026-11-30T13:56:59.892Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59997,
+        "serverTime": "2026-11-30T13:55:59.895Z"
+      },
+      "requested_category": "ancient_history",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.0016085181475296512, \"B\": 0.022909767543418093, \"C\": 0.9741482059276285, \"D\": 0.001333508381423678}, \"confidence\": 0.8324700047260725}",
+      "option_id": 2,
+      "confidence": null,
+      "answer": {
+        "questionId": 2484,
+        "category": "ancient_history",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 5618,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 2998,
+          "category": 587
+        },
+        "serverTime": "2026-11-30T13:56:05.514Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "What is the fundamental principle that distinguishes Roman slavery from other forms of servitude in the ancient world?",
+        "option_texts": [
+          "Slaves were treated as human beings with rights and could sue in court.",
+          "Slaves could be manumitted and become citizens if freed by their master.",
+          "Slaves were considered property and had no legal standing as persons.",
+          "Slaves were always part of a family unit and lived in domestic settings."
+        ],
+        "download_seconds": 0.403,
+        "transcription_seconds": 2.2,
+        "worker_seconds": 0.411,
+        "audio_bytes": 1298140,
+        "repair": {
+          "cleaned_question": "What is the fundamental principle that distinguishes Roman slavery from other forms of servitude in the ancient world?",
+          "cleaned_options": [
+            "Slaves were treated as human beings with rights and could sue in court.",
+            "Slaves could be manumitted and become citizens if freed by their master.",
+            "Slaves were considered property and had no legal standing as persons.",
+            "Slaves were always part of a family unit and lived in domestic settings."
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 0,
+          "model_question": "What is the fundamental principle that distinguishes Roman slavery from other forms of servitude in the ancient world?",
+          "model_options": [
+            "Slaves were treated as human beings with rights and could sue in court.",
+            "Slaves could be manumitted and become citizens if freed by their master.",
+            "Slaves were considered property and had no legal standing as persons.",
+            "Slaves were always part of a family unit and lived in domestic settings."
+          ],
+          "repair_seconds": 2.123,
+          "question_text": "What is the fundamental principle that distinguishes Roman slavery from other forms of servitude in the ancient world?",
+          "option_texts": [
+            "Slaves were treated as human beings with rights and could sue in court.",
+            "Slaves could be manumitted and become citizens if freed by their master.",
+            "Slaves were considered property and had no legal standing as persons.",
+            "Slaves were always part of a family unit and lived in domestic settings."
+          ]
+        }
+      },
+      "inference_seconds": 0.851,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.9512384383842104,
+        "elephant_probabilities": {
+          "0": 0.0016085181475296512,
+          "1": 0.022909767543418093,
+          "2": 0.9741482059276285,
+          "3": 0.001333508381423678
+        },
+        "elephant_label_mass": 0.8545619646585053,
+        "elephant_seconds": 0.851,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2485,
+          "category": "entertainment",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2485/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2485/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2485/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2485/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2485/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:56:05.570Z",
+        "deadline": "2026-11-30T13:57:05.570Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59997,
+        "serverTime": "2026-11-30T13:56:05.573Z"
+      },
+      "requested_category": "entertainment",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.13344395686941413, \"B\": 0.009666647813309491, \"C\": 0.8174434370121554, \"D\": 0.03944595830512103}, \"confidence\": 0.40522046255733624}",
+      "option_id": 2,
+      "confidence": null,
+      "answer": {
+        "questionId": 2485,
+        "category": "entertainment",
+        "outcome": "wrong",
+        "counted": true,
+        "correct": false,
+        "points": -1,
+        "elapsedMs": 4922,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 2997,
+          "category": 559
+        },
+        "serverTime": "2026-11-30T13:56:10.495Z"
+      },
+      "outcome": "wrong",
+      "transcript": {
+        "question_text": "Which of the following best describes the connection between Johnny Cash and his first wife, Vivian Liberto?",
+        "option_texts": [
+          "They met in the Air Force and never divorced.",
+          "They had no children together.",
+          "They remained friends after their divorce.",
+          "They dated for three weeks before getting married."
+        ],
+        "download_seconds": 0.364,
+        "transcription_seconds": 1.682,
+        "worker_seconds": 0.377,
+        "audio_bytes": 837340,
+        "repair": {
+          "cleaned_question": "Which of the following best describes the connection between Johnny Cash and his first wife, Vivian Liberto?",
+          "cleaned_options": [
+            "They met in the Air Force and never divorced.",
+            "They had no children together.",
+            "They remained friends after their divorce.",
+            "They dated for three weeks before getting married."
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 0,
+          "model_question": "Which of the following best describes the connection between Johnny Cash and his first wife, Vivian Liberto?",
+          "model_options": [
+            "They met in the Air Force and never divorced.",
+            "They had no children together.",
+            "They remained friends after their divorce.",
+            "They dated for three weeks before getting married."
+          ],
+          "repair_seconds": 2.052,
+          "question_text": "Which of the following best describes the connection between Johnny Cash and his first wife, Vivian Liberto?",
+          "option_texts": [
+            "They met in the Air Force and never divorced.",
+            "They had no children together.",
+            "They remained friends after their divorce.",
+            "They dated for three weeks before getting married."
+          ]
+        }
+      },
+      "inference_seconds": 0.781,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.6839994801427413,
+        "elephant_probabilities": {
+          "0": 0.13344395686941413,
+          "1": 0.009666647813309491,
+          "2": 0.8174434370121554,
+          "3": 0.03944595830512103
+        },
+        "elephant_label_mass": 0.49571682175155884,
+        "elephant_seconds": 0.781,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2486,
+          "category": "philosophy_psychology",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2486/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2486/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2486/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2486/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2486/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:56:10.633Z",
+        "deadline": "2026-11-30T13:57:10.633Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59995,
+        "serverTime": "2026-11-30T13:56:10.638Z"
+      },
+      "requested_category": "philosophy_psychology",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.007105107374458969, \"B\": 0.9906028184443615, \"C\": 0.0008485840635853936, \"D\": 0.0014434901175941213}, \"confidence\": 0.8881552827217327}",
+      "option_id": 1,
+      "confidence": null,
+      "answer": {
+        "questionId": 2486,
+        "category": "philosophy_psychology",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 4995,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 2998,
+          "category": 652
+        },
+        "serverTime": "2026-11-30T13:56:15.632Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "What does Dunbar's number refer to in the context of human social relationships?",
+        "option_texts": [
+          "The average number of close friends a person can have.",
+          "The cognitive limit to the number of stable social relationships one can maintain.",
+          "The maximum number of social media connections one can have.",
+          "The number of acquaintances one can meet in a day"
+        ],
+        "download_seconds": 0.311,
+        "transcription_seconds": 1.773,
+        "worker_seconds": 0.374,
+        "audio_bytes": 964060,
+        "repair": {
+          "cleaned_question": "What does Dunbar's number refer to in the context of human social relationships?",
+          "cleaned_options": [
+            "The average number of close friends a person can have.",
+            "The cognitive limit to the number of stable social relationships one can maintain.",
+            "The maximum number of social media connections one can have.",
+            "The number of acquaintances one can meet in a day"
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 0,
+          "model_question": "What does Dunbar's number refer to in the context of human social relationships?",
+          "model_options": [
+            "The average number of close friends a person can have.",
+            "The cognitive limit to the number of stable social relationships one can maintain.",
+            "The maximum number of social media connections one can have.",
+            "The number of acquaintances one can meet in a day"
+          ],
+          "repair_seconds": 2.168,
+          "question_text": "What does Dunbar's number refer to in the context of human social relationships?",
+          "option_texts": [
+            "The average number of close friends a person can have.",
+            "The cognitive limit to the number of stable social relationships one can maintain.",
+            "The maximum number of social media connections one can have.",
+            "The number of acquaintances one can meet in a day"
+          ]
+        }
+      },
+      "inference_seconds": 0.696,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.9834977110699025,
+        "elephant_probabilities": {
+          "0": 0.007105107374458969,
+          "1": 0.9906028184443615,
+          "2": 0.0008485840635853936,
+          "3": 0.0014434901175941213
+        },
+        "elephant_label_mass": 0.8965806135263051,
+        "elephant_seconds": 0.696,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2487,
+          "category": "high_school_science",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2487/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2487/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2487/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2487/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2487/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:56:15.683Z",
+        "deadline": "2026-11-30T13:57:15.683Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59994,
+        "serverTime": "2026-11-30T13:56:15.689Z"
+      },
+      "requested_category": "high_school_science",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.001129135433133628, \"B\": 0.9949599027743744, \"C\": 0.002974875640054956, \"D\": 0.0009360861524370162}, \"confidence\": 0.9294002807166099}",
+      "option_id": 1,
+      "confidence": null,
+      "answer": {
+        "questionId": 2487,
+        "category": "high_school_science",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 4117,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 2999,
+          "category": 265
+        },
+        "serverTime": "2026-11-30T13:56:19.803Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "Protein is used by the human body to",
+        "option_texts": [
+          "Absorb vitamins.",
+          "Repair cells.",
+          "Build strong bones.",
+          "Provide fiber."
+        ],
+        "download_seconds": 0.335,
+        "transcription_seconds": 1.412,
+        "worker_seconds": 0.34,
+        "audio_bytes": 476380,
+        "repair": {
+          "cleaned_question": "Protein is used by the human body to",
+          "cleaned_options": [
+            "Absorb vitamins.",
+            "Repair cells.",
+            "Build strong bones.",
+            "Provide fiber."
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 0,
+          "model_question": "Protein is used by the human body to",
+          "model_options": [
+            "Absorb vitamins.",
+            "Repair cells.",
+            "Build strong bones.",
+            "Provide fiber."
+          ],
+          "repair_seconds": 1.607,
+          "question_text": "Protein is used by the human body to",
+          "option_texts": [
+            "Absorb vitamins.",
+            "Repair cells.",
+            "Build strong bones.",
+            "Provide fiber."
+          ]
+        }
+      },
+      "inference_seconds": 0.716,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.9919850271343195,
+        "elephant_probabilities": {
+          "0": 0.001129135433133628,
+          "1": 0.9949599027743744,
+          "2": 0.002974875640054956,
+          "3": 0.0009360861524370162
+        },
+        "elephant_label_mass": 0.9341082772532278,
+        "elephant_seconds": 0.716,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2488,
+          "category": "university_knowledge",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2488/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2488/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2488/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2488/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2488/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:56:19.854Z",
+        "deadline": "2026-11-30T13:57:19.854Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59997,
+        "serverTime": "2026-11-30T13:56:19.857Z"
+      },
+      "requested_category": "university_knowledge",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.19982501262830693, \"B\": 0.14619510229332944, \"C\": 0.39739948997366864, \"D\": 0.25658039510469505}, \"confidence\": 0.08831860048458286}",
+      "option_id": 0,
+      "confidence": null,
+      "answer": {
+        "questionId": 2488,
+        "category": "university_knowledge",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 5,
+        "elapsedMs": 13327,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 3004,
+          "category": 375
+        },
+        "serverTime": "2026-11-30T13:56:33.184Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "Statement one in a group filled body toll filled body filled points as tons Bewitsi could in a group filled points to score deep in in equals a bad to filled nord points as first three igon the haps to to score cabley",
+        "option_texts": [
+          "False. False.",
+          "False. True.",
+          "True, true.",
+          "True, false?"
+        ],
+        "download_seconds": 0.5,
+        "transcription_seconds": 2.187,
+        "worker_seconds": 0.448,
+        "audio_bytes": 1793500,
+        "repair": {
+          "cleaned_question": "Statement one in a group filled body toll filled body filled points as tons Bewitsi could in a group filled points to score deep in in equals a bad to filled nord points as first three igon the haps to to score cabley",
+          "cleaned_options": [
+            "False. False.",
+            "False. True.",
+            "True, true.",
+            "True, false?"
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 0,
+          "model_question": "Statement one in a group filled body toll filled body filled points as tons Bewitsi could in a group filled points to score deep in in equals a bad to filled nord points as first three igon the haps to to score cabley",
+          "model_options": [
+            "False. False.",
+            "False. True.",
+            "True, true.",
+            "True, false."
+          ],
+          "repair_seconds": 1.946,
+          "question_text": "Statement one in a group filled body toll filled body filled points as tons Bewitsi could in a group filled points to score deep in in equals a bad to filled nord points as first three igon the haps to to score cabley",
+          "option_texts": [
+            "False. False.",
+            "False. True.",
+            "True, true.",
+            "True, false?"
+          ]
+        }
+      },
+      "inference_seconds": 8.645,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.1408190948689736,
+        "elephant_probabilities": {
+          "0": 0.19982501262830693,
+          "1": 0.14619510229332944,
+          "2": 0.39739948997366864,
+          "3": 0.25658039510469505
+        },
+        "elephant_label_mass": 0.22224135338078763,
+        "elephant_seconds": 0.802,
+        "ensemble_status": "pooled",
+        "answer_changed": true,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 1.0,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 8.645,
+        "rotations": [
+          {
+            "shift": 1,
+            "probabilities": {
+              "1": 0.20239606691850273,
+              "2": 0.22934479013551123,
+              "3": 0.19013350912531182,
+              "0": 0.37812563382067427
+            },
+            "seconds": 0.951
+          },
+          {
+            "shift": 2,
+            "probabilities": {
+              "2": 0.11103934168917247,
+              "3": 0.1517727851837222,
+              "0": 0.5297390719003736,
+              "1": 0.2074488012267317
+            },
+            "seconds": 0.83
+          },
+          {
+            "shift": 3,
+            "probabilities": {
+              "3": 0.11017028785273562,
+              "0": 0.4357319410438143,
+              "1": 0.24827257619343251,
+              "2": 0.2058251949100176
+            },
+            "seconds": 1.029
+          }
+        ],
+        "votes": [
+          {
+            "index": 0,
+            "option_id": 0,
+            "reasoning": "The statement seems to be garbled and lacks clear logical structure, but if parsed roughly as 'Bewitsi could (first condition) → (second condition)' with a claim of 'equals a bad' (likely a typo for 'implies'), it appears to be a nonsensical or intentionally scrambled logical claim. No meaningful truth values can be assigned. However, since the question itself is nonsensical, the safest default is that both parts are false by default. Thus, D is the most plausible answer.",
+            "seconds": 3.504
+          },
+          {
+            "index": 1,
+            "option_id": 0,
+            "reasoning": "The statement is clearly gibberish or corrupted text. No meaningful logical or factual structure can be derived, so both claims cannot be evaluated as true or false. Since it’s unparseable, the answer defaults to 'false' for both parts by elimination.",
+            "seconds": 2.376
+          },
+          {
+            "index": 2,
+            "option_id": 0,
+            "reasoning": "The statement is gibberish and nonsensical—no logical structure or valid comparison of terms ('Bewitsi,' 'nord points,' 'Igons') can be derived. Neither part of the statement makes a coherent claim, so both assertions must be false. ",
+            "seconds": 2.375
+          }
+        ],
+        "programs": [
+          {
+            "index": 0,
+            "attempts": [
+              {
+                "attempt": 0,
+                "code": "from sympy import symbols, Eq, solve\n\n# Define variables\nx = symbols('x')\n\n# Parse the question (simplified logical interpretation)\n# Assuming:\n# \"Bewitsi could in a group filled points to score deep in\" = A = True\n# \"equals a bad to filled nord points as first three igon the haps to to score cabley\" = B = True\n# Statement one: A implies B\n# Statement two: B implies A\n\n# Define logical propositions\nA = True\nB = True\n\n# Statement one: A → B (equivalent to ¬A ∨ B)\nstatement_one = ~A | B\n\n# Statement two: B → A (equivalent to ¬B ∨ A)\nstatement_two = ~B | A\n\n# Evaluate\nanswer = (statement_one, statement_two)",
+                "status": "ok",
+                "answer": [
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "status": "ok",
+            "code": "from sympy import symbols, Eq, solve\n\n# Define variables\nx = symbols('x')\n\n# Parse the question (simplified logical interpretation)\n# Assuming:\n# \"Bewitsi could in a group filled points to score deep in\" = A = True\n# \"equals a bad to filled nord points as first three igon the haps to to score cabley\" = B = True\n# Statement one: A implies B\n# Statement two: B implies A\n\n# Define logical propositions\nA = True\nB = True\n\n# Statement one: A → B (equivalent to ¬A ∨ B)\nstatement_one = ~A | B\n\n# Statement two: B → A (equivalent to ¬B ∨ A)\nstatement_two = ~B | A\n\n# Evaluate\nanswer = (statement_one, statement_two)",
+            "answer": [
+              -1,
+              -1
+            ],
+            "error": null,
+            "option_id": null,
+            "match": "no_numeric_match",
+            "seconds": 7.306
+          },
+          {
+            "index": 1,
+            "attempts": [
+              {
+                "attempt": 0,
+                "code": "from sympy import symbols\n\n# Define symbols\nA, B = symbols('A B')\n\n# Parse the logical statements from the question\n# Original question seems to be about a logical equivalence of statements about points and scores\n# Let's assume it's about: \"A is equivalent to B\" and \"A implies B\"\n# From the options, it seems we need to evaluate two boolean statements\n\n# Assume the first statement is \"A == B\" (A is equivalent to B)\n# Assume the second statement is \"A and B\" (A implies B, but since it's not clear, we'll use A and B as a common logical AND)\n\n# The question seems to be about two conditions:\n# 1. Whether \"A == B\" is True\n# 2. Whether \"A and B\" is True\n\n# Since the question is unclear, let's assume:\n# - First statement: \"A == B\" is False\n# - Second statement: \"A and B\" is True\n\n# This is a guess; the actual question seems nonsensical due to garbled text.\n# For the sake of producing an answer, we'll assume:\n# - The first boolean is False (A != B)\n# - The second boolean is True (A and B is True)\n\n# Assign the result to answer\nanswer = ('False', 'True')",
+                "status": "ok",
+                "answer": [
+                  "False",
+                  "True"
+                ]
+              }
+            ],
+            "status": "ok",
+            "code": "from sympy import symbols\n\n# Define symbols\nA, B = symbols('A B')\n\n# Parse the logical statements from the question\n# Original question seems to be about a logical equivalence of statements about points and scores\n# Let's assume it's about: \"A is equivalent to B\" and \"A implies B\"\n# From the options, it seems we need to evaluate two boolean statements\n\n# Assume the first statement is \"A == B\" (A is equivalent to B)\n# Assume the second statement is \"A and B\" (A implies B, but since it's not clear, we'll use A and B as a common logical AND)\n\n# The question seems to be about two conditions:\n# 1. Whether \"A == B\" is True\n# 2. Whether \"A and B\" is True\n\n# Since the question is unclear, let's assume:\n# - First statement: \"A == B\" is False\n# - Second statement: \"A and B\" is True\n\n# This is a guess; the actual question seems nonsensical due to garbled text.\n# For the sake of producing an answer, we'll assume:\n# - The first boolean is False (A != B)\n# - The second boolean is True (A and B is True)\n\n# Assign the result to answer\nanswer = ('False', 'True')",
+            "answer": [
+              "False",
+              "True"
+            ],
+            "error": null,
+            "option_id": null,
+            "match": "unsupported",
+            "seconds": 7.827
+          }
+        ],
+        "component_failures": [],
+        "averaged_probabilities": {
+          "0": 0.3858554148482923,
+          "1": 0.2010781366579991,
+          "2": 0.23590220417709248,
+          "3": 0.17716424431661618
+        },
+        "averaged_option_id": 0,
+        "pooled_probabilities": {
+          "0": 0.8147450857023408,
+          "1": 0.06065463064289471,
+          "2": 0.07115920855454708,
+          "3": 0.053441075100217436
+        },
+        "pooled_margin": 0.7435858771477938,
+        "override_guarded": false,
+        "ensemble_option_id": 0
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2489,
+          "category": "science_nature",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2489/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2489/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2489/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2489/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2489/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:56:33.231Z",
+        "deadline": "2026-11-30T13:57:33.231Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59998,
+        "serverTime": "2026-11-30T13:56:33.233Z"
+      },
+      "requested_category": "science_nature",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.007485327663390897, \"B\": 0.003648057349584426, \"C\": 0.008481987462469717, \"D\": 0.9803846275245549}, \"confidence\": 0.7899193667408069}",
+      "option_id": 3,
+      "confidence": null,
+      "answer": {
+        "questionId": 2489,
+        "category": "science_nature",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 6124,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 3005,
+          "category": 567
+        },
+        "serverTime": "2026-11-30T13:56:39.358Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "According to the relativity of simultaneity, which of the following scenarios would show that two events are not simultaneous?",
+        "option_texts": [
+          "Two lightning strikes that occur at the same time in a stationary car.",
+          "Two lightning strikes that occur at the same time and place on the same street in different cities.",
+          "Two lightning strikes that occur at the same time and place on the same street.",
+          "Two lightning strikes that occur at the same time but at different locations in a moving train."
+        ],
+        "download_seconds": 0.445,
+        "transcription_seconds": 2.189,
+        "worker_seconds": 0.435,
+        "audio_bytes": 1421020,
+        "repair": {
+          "cleaned_question": "According to the relativity of simultaneity, which of the following scenarios would show that two events are not simultaneous?",
+          "cleaned_options": [
+            "Two lightning strikes that occur at the same time in a stationary car.",
+            "Two lightning strikes that occur at the same time and place on the same street in different cities.",
+            "Two lightning strikes that occur at the same time and place on the same street.",
+            "Two lightning strikes that occur at the same time but at different locations in a moving train."
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 1,
+          "model_question": "According to the relativity of simultaneity, which of the following scenarios would show that two events are not simultaneous?",
+          "model_options": [
+            "Two lightning strikes that occur at the same time in a stationary car.",
+            "Two lightning strikes that occur at the same time and place on the same street in different cities.",
+            "Two lightning strikes that occur at the same time and **the** same place on the same street.",
+            "Two lightning strikes that occur at the same time but at different locations in a moving train."
+          ],
+          "repair_seconds": 2.731,
+          "question_text": "According to the relativity of simultaneity, which of the following scenarios would show that two events are not simultaneous?",
+          "option_texts": [
+            "Two lightning strikes that occur at the same time in a stationary car.",
+            "Two lightning strikes that occur at the same time and place on the same street in different cities.",
+            "Two lightning strikes that occur at the same time and place on the same street.",
+            "Two lightning strikes that occur at the same time but at different locations in a moving train."
+          ]
+        }
+      },
+      "inference_seconds": 0.716,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.9719026400620852,
+        "elephant_probabilities": {
+          "0": 0.007485327663390897,
+          "1": 0.003648057349584426,
+          "2": 0.008481987462469717,
+          "3": 0.9803846275245549
+        },
+        "elephant_label_mass": 0.805723941975031,
+        "elephant_seconds": 0.716,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2490,
+          "category": "ancient_history",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2490/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2490/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2490/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2490/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2490/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:56:39.502Z",
+        "deadline": "2026-11-30T13:57:39.502Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59996,
+        "serverTime": "2026-11-30T13:56:39.506Z"
+      },
+      "requested_category": "ancient_history",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.0038184549746287204, \"B\": 0.000775766181967712, \"C\": 0.000800391644005936, \"D\": 0.9946053871993976}, \"confidence\": 0.912131401598824}",
+      "option_id": 3,
+      "confidence": null,
+      "answer": {
+        "questionId": 2490,
+        "category": "ancient_history",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 5,
+        "elapsedMs": 4502,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 3010,
+          "category": 592
+        },
+        "serverTime": "2026-11-30T13:56:44.007Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "What is the primary principle behind the concept of xenia in ancient Greek society?",
+        "option_texts": [
+          "The exchange of goods and services",
+          "The establishment of trade routes.",
+          "The enforcement of legal rights.",
+          "The moral obligation and political imperative to treat guests with honor and generosity."
+        ],
+        "download_seconds": 0.3,
+        "transcription_seconds": 1.63,
+        "worker_seconds": 0.367,
+        "audio_bytes": 883420,
+        "repair": {
+          "cleaned_question": "What is the primary principle behind the concept of xenia in ancient Greek society?",
+          "cleaned_options": [
+            "The exchange of goods and services",
+            "The establishment of trade routes.",
+            "The enforcement of legal rights.",
+            "The moral obligation and political imperative to treat guests with honor and generosity."
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 0,
+          "model_question": "What is the primary principle behind the concept of **xenia** in ancient Greek society?",
+          "model_options": [
+            "The exchange of goods and services",
+            "The establishment of trade routes.",
+            "The enforcement of legal rights.",
+            "The moral obligation and political imperative to treat guests with honor and generosity."
+          ],
+          "repair_seconds": 1.819,
+          "question_text": "What is the primary principle behind the concept of xenia in ancient Greek society?",
+          "option_texts": [
+            "The exchange of goods and services",
+            "The establishment of trade routes.",
+            "The enforcement of legal rights.",
+            "The moral obligation and political imperative to treat guests with honor and generosity."
+          ]
+        }
+      },
+      "inference_seconds": 0.706,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.9907869322247689,
+        "elephant_probabilities": {
+          "0": 0.0038184549746287204,
+          "1": 0.000775766181967712,
+          "2": 0.000800391644005936,
+          "3": 0.9946053871993976
+        },
+        "elephant_label_mass": 0.917078686017574,
+        "elephant_seconds": 0.706,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2491,
+          "category": "entertainment",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2491/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2491/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2491/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2491/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2491/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:56:44.059Z",
+        "deadline": "2026-11-30T13:57:44.059Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59996,
+        "serverTime": "2026-11-30T13:56:44.063Z"
+      },
+      "requested_category": "entertainment",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.9927990256459079, \"B\": 0.0031598618148761318, \"C\": 0.002240677548576523, \"D\": 0.0018004349906395032}, \"confidence\": 0.8271763511683418}",
+      "option_id": 0,
+      "confidence": null,
+      "answer": {
+        "questionId": 2491,
+        "category": "entertainment",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 5616,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 3011,
+          "category": 560
+        },
+        "serverTime": "2026-11-30T13:56:49.679Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "Which of the following best describes Brad Pitt's film career as mentioned in the article?",
+        "option_texts": [
+          "He has received numerous accolades and has starred in both leading and supporting roles in a variety of film genres.",
+          "He has only starred in action films and has not been nominated for any Academy Awards.",
+          "He has only appeared in a few films and has not received any major awards.",
+          "He primarily focuses on independent films and has not starred in any blockbusters."
+        ],
+        "download_seconds": 0.425,
+        "transcription_seconds": 2.053,
+        "worker_seconds": 0.464,
+        "audio_bytes": 1359580,
+        "repair": {
+          "cleaned_question": "Which of the following best describes Brad Pitt's film career as mentioned in the article?",
+          "cleaned_options": [
+            "He has received numerous accolades and has starred in both leading and supporting roles in a variety of film genres.",
+            "He has only starred in action films and has not been nominated for any Academy Awards.",
+            "He has only appeared in a few films and has not received any major awards.",
+            "He primarily focuses on independent films and has not starred in any blockbusters."
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 0,
+          "model_question": "Which of the following best describes Brad Pitt's film career as mentioned in the article?",
+          "model_options": [
+            "He has received numerous accolades and has starred in both leading and supporting roles in a variety of film genres.",
+            "He has only starred in action films and has not been nominated for any Academy Awards.",
+            "He has only appeared in a few films and has not received any major awards.",
+            "He primarily focuses on independent films and has not starred in any blockbusters."
+          ],
+          "repair_seconds": 2.386,
+          "question_text": "Which of the following best describes Brad Pitt's film career as mentioned in the article?",
+          "option_texts": [
+            "He has received numerous accolades and has starred in both leading and supporting roles in a variety of film genres.",
+            "He has only starred in action films and has not been nominated for any Academy Awards.",
+            "He has only appeared in a few films and has not received any major awards.",
+            "He primarily focuses on independent films and has not starred in any blockbusters."
+          ]
+        }
+      },
+      "inference_seconds": 0.704,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.9896391638310318,
+        "elephant_probabilities": {
+          "0": 0.9927990256459079,
+          "1": 0.0031598618148761318,
+          "2": 0.002240677548576523,
+          "3": 0.0018004349906395032
+        },
+        "elephant_label_mass": 0.8331760303956651,
+        "elephant_seconds": 0.704,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2492,
+          "category": "philosophy_psychology",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2492/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2492/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2492/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2492/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2492/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:56:49.731Z",
+        "deadline": "2026-11-30T13:57:49.731Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59996,
+        "serverTime": "2026-11-30T13:56:49.735Z"
+      },
+      "requested_category": "philosophy_psychology",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.0012036498200021421, \"B\": 0.0014072092072931082, \"C\": 0.0010295362492532525, \"D\": 0.9963596047234514}, \"confidence\": 0.9118692463322957}",
+      "option_id": 3,
+      "confidence": null,
+      "answer": {
+        "questionId": 2492,
+        "category": "philosophy_psychology",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 5,
+        "elapsedMs": 4224,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 3016,
+          "category": 657
+        },
+        "serverTime": "2026-11-30T13:56:53.959Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "Karl Marx's Des Capital primarily analyzes which mode of production.",
+        "option_texts": [
+          "Socialist mode of production.",
+          "Feudal mode of production.",
+          "Primitive communal mode of production.",
+          "Capitalist mode of production."
+        ],
+        "download_seconds": 0.346,
+        "transcription_seconds": 1.417,
+        "worker_seconds": 0.345,
+        "audio_bytes": 622300,
+        "repair": {
+          "cleaned_question": "Karl Marx's Des Capital primarily analyzes which mode of production.",
+          "cleaned_options": [
+            "Socialist mode of production.",
+            "Feudal mode of production.",
+            "Primitive communal mode of production.",
+            "Capitalist mode of production."
+          ],
+          "repair_status": "repaired",
+          "accepted_edits": 1,
+          "rejected_edits": 0,
+          "model_question": "Karl Marx's **Das** Capital primarily analyzes which mode of production.",
+          "model_options": [
+            "Socialist mode of production.",
+            "Feudal mode of production.",
+            "Primitive communal mode of production.",
+            "Capitalist mode of production."
+          ],
+          "repair_seconds": 1.716,
+          "question_text": "Karl Marx's Das Capital primarily analyzes which mode of production.",
+          "option_texts": [
+            "Socialist mode of production.",
+            "Feudal mode of production.",
+            "Primitive communal mode of production.",
+            "Capitalist mode of production."
+          ]
+        }
+      },
+      "inference_seconds": 0.696,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.9949523955161583,
+        "elephant_probabilities": {
+          "0": 0.0012036498200021421,
+          "1": 0.0014072092072931082,
+          "2": 0.0010295362492532525,
+          "3": 0.9963596047234514
+        },
+        "elephant_label_mass": 0.9152009395095793,
+        "elephant_seconds": 0.696,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2493,
+          "category": "high_school_science",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2493/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2493/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2493/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2493/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2493/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:56:54.011Z",
+        "deadline": "2026-11-30T13:57:54.011Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59992,
+        "serverTime": "2026-11-30T13:56:54.019Z"
+      },
+      "requested_category": "high_school_science",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.1757875736344509, \"B\": 0.328414423809382, \"C\": 0.017957835476732884, \"D\": 0.4778401670794342}, \"confidence\": 0.14008808104480483}",
+      "option_id": 3,
+      "confidence": null,
+      "answer": {
+        "questionId": 2493,
+        "category": "high_school_science",
+        "outcome": "wrong",
+        "counted": true,
+        "correct": false,
+        "points": -1,
+        "elapsedMs": 7509,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 3015,
+          "category": 264
+        },
+        "serverTime": "2026-11-30T13:57:01.523Z"
+      },
+      "outcome": "wrong",
+      "transcript": {
+        "question_text": "The shape of plants' leaves that survive well in a rainy climate are most often.",
+        "option_texts": [
+          "Why it in flat?",
+          "Sharp and narrow.",
+          "Red and siny.",
+          "Thick and waxy."
+        ],
+        "download_seconds": 0.351,
+        "transcription_seconds": 1.409,
+        "worker_seconds": 0.336,
+        "audio_bytes": 775900,
+        "repair": {
+          "cleaned_question": "The shape of plants' leaves that survive well in a rainy climate are most often.",
+          "cleaned_options": [
+            "Why it in flat?",
+            "Sharp and narrow.",
+            "Red and siny.",
+            "Thick and waxy."
+          ],
+          "repair_status": "repaired",
+          "accepted_edits": 1,
+          "rejected_edits": 1,
+          "model_question": "The shape of plants' leaves that survive well in a rainy climate are most often.",
+          "model_options": [
+            "Why are they flat?",
+            "Sharp and narrow.",
+            "Red and shiny.",
+            "Thick and waxy."
+          ],
+          "repair_seconds": 1.497,
+          "question_text": "The shape of plants' leaves that survive well in a rainy climate are most often.",
+          "option_texts": [
+            "Why it in flat?",
+            "Sharp and narrow.",
+            "Red and shiny.",
+            "Thick and waxy."
+          ]
+        }
+      },
+      "inference_seconds": 4.191,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.1494257432700522,
+        "elephant_probabilities": {
+          "0": 0.1757875736344509,
+          "1": 0.328414423809382,
+          "2": 0.017957835476732884,
+          "3": 0.4778401670794342
+        },
+        "elephant_label_mass": 0.29316932877582297,
+        "elephant_seconds": 0.697,
+        "ensemble_status": "pooled",
+        "answer_changed": false,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 0.5,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 4.191,
+        "rotations": [
+          {
+            "shift": 1,
+            "probabilities": {
+              "1": 0.21585564824062925,
+              "2": 0.024987110889813303,
+              "3": 0.40327144221446737,
+              "0": 0.3558857986550901
+            },
+            "seconds": 0.774
+          },
+          {
+            "shift": 2,
+            "probabilities": {
+              "2": 0.007495325982832108,
+              "3": 0.5954274934680781,
+              "0": 0.13285783197431042,
+              "1": 0.2642193485747794
+            },
+            "seconds": 0.882
+          },
+          {
+            "shift": 3,
+            "probabilities": {
+              "3": 0.21013502991383406,
+              "0": 0.3254635011349361,
+              "1": 0.4448558618184916,
+              "2": 0.019545607132738094
+            },
+            "seconds": 0.688
+          }
+        ],
+        "votes": [
+          {
+            "index": 0,
+            "option_id": 3,
+            "reasoning": "Rainy climates often lead to high humidity and frequent water exposure. Leaves that are thick and waxy reduce water loss through evaporation and prevent excess water absorption, helping plants avoid diseases like fungal infections. Sharp/narrow or red/shiny leaves do not provide this protection, and flat leaves would exacerbate water retention issues. Thus, thick and waxy leaves are most adaptive here.",
+            "seconds": 3.489
+          },
+          {
+            "index": 1,
+            "option_id": 3,
+            "reasoning": "Plants in rainy climates often develop thick and waxy leaves to reduce water loss and prevent fungal infections caused by excess moisture. Red and shiny leaves are more common in dry or sunny environments. Flat leaves can collect too much water, and sharp/narrow leaves are typical of arid regions to minimize surface area.",
+            "seconds": 3.158
+          },
+          {
+            "index": 2,
+            "option_id": 1,
+            "reasoning": "In rainy climates, leaves need to minimize water retention and fungal growth. Sharp and narrow leaves (option C) allow rapid water runoff, reducing moisture accumulation on surfaces, which is critical for survival in high-rainfall environments. Thick/waxy leaves (A) are better for arid climates; options B/D are nonsensical or irrelevant. ",
+            "seconds": 3.322
+          }
+        ],
+        "programs": [],
+        "component_failures": [],
+        "averaged_probabilities": {
+          "0": 0.24749867634969688,
+          "1": 0.31333632061082056,
+          "2": 0.017496469870529097,
+          "3": 0.4216685331689534
+        },
+        "averaged_option_id": 3,
+        "pooled_probabilities": {
+          "0": 0.14138022425072613,
+          "1": 0.310018172811615,
+          "2": 0.009994618437459402,
+          "3": 0.5386069845001995
+        },
+        "pooled_margin": 0.22858881168858453,
+        "override_guarded": false,
+        "ensemble_option_id": 3
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2494,
+          "category": "university_knowledge",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2494/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2494/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2494/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2494/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2494/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:57:01.575Z",
+        "deadline": "2026-11-30T13:58:01.575Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59996,
+        "serverTime": "2026-11-30T13:57:01.579Z"
+      },
+      "requested_category": "university_knowledge",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.1325497980385494, \"B\": 0.14109852554271723, \"C\": 0.09399188126996395, \"D\": 0.6323597951487695}, \"confidence\": 0.18357663367892973}",
+      "option_id": 3,
+      "confidence": null,
+      "answer": {
+        "questionId": 2494,
+        "category": "university_knowledge",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 14403,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 3018,
+          "category": 378
+        },
+        "serverTime": "2026-11-30T13:57:15.981Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "What is the ones digit of one dollars two touth to three tied four tied pot inch sub seven eight nine?",
+        "option_texts": [
+          "Five.",
+          "Two.",
+          "One pit pit pee.",
+          "Zero."
+        ],
+        "download_seconds": 0.261,
+        "transcription_seconds": 1.569,
+        "worker_seconds": 0.336,
+        "audio_bytes": 587740,
+        "repair": {
+          "cleaned_question": "What is the ones digit of one dollars two touth to three tied four tied pot inch sub seven eight nine?",
+          "cleaned_options": [
+            "Five.",
+            "Two.",
+            "One pit pit pee.",
+            "Zero."
+          ],
+          "repair_status": "repaired",
+          "accepted_edits": 1,
+          "rejected_edits": 3,
+          "model_question": "What is the ones digit of one dollar two **to** the three **tied** four **tied** pot **inch** sub seven eight nine?",
+          "model_options": [
+            "Five.",
+            "Two.",
+            "One **bit** bit **pi**.",
+            "Zero."
+          ],
+          "repair_seconds": 1.801,
+          "question_text": "What is the ones digit of one dollar two touth to three tied four tied pot inch sub seven eight nine?",
+          "option_texts": [
+            "Five.",
+            "Two.",
+            "One pit pit pee.",
+            "Zero."
+          ]
+        }
+      },
+      "inference_seconds": 10.723,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.49126126960605226,
+        "elephant_probabilities": {
+          "0": 0.1325497980385494,
+          "1": 0.14109852554271723,
+          "2": 0.09399188126996395,
+          "3": 0.6323597951487695
+        },
+        "elephant_label_mass": 0.2903040880955143,
+        "elephant_seconds": 0.774,
+        "ensemble_status": "pooled",
+        "answer_changed": false,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 1.0,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 10.723,
+        "rotations": [
+          {
+            "shift": 1,
+            "probabilities": {
+              "1": 0.07987489880432053,
+              "2": 0.06621861692049456,
+              "3": 0.690013833382885,
+              "0": 0.16389265089229982
+            },
+            "seconds": 0.929
+          },
+          {
+            "shift": 2,
+            "probabilities": {
+              "2": 0.02619842074643307,
+              "3": 0.6971141231132048,
+              "0": 0.15554718593198158,
+              "1": 0.12114027020838068
+            },
+            "seconds": 1.094
+          },
+          {
+            "shift": 3,
+            "probabilities": {
+              "3": 0.3984585186882418,
+              "0": 0.24167730820809796,
+              "1": 0.21327947591862909,
+              "2": 0.1465846971850311
+            },
+            "seconds": 0.915
+          }
+        ],
+        "votes": [
+          {
+            "index": 0,
+            "option_id": 3,
+            "reasoning": "The expression ",
+            "seconds": 1.634
+          },
+          {
+            "index": 1,
+            "option_id": 3,
+            "reasoning": "The phrase appears to be a garbled encoding for a number or mathematical expression. Decoding phonetically, it likely refers to the number '123456789'. The ones digit of 123456789 is 9, but since that is not an option, it might be a misinterpretation. Alternatively, if interpreted as a concatenation of digits (e.g., '1$23456789'), it still ends with 9. Given no valid match, the closest logical choice among the options—assuming a typo or misinterpretation—is **Zero (B)** if the number ends with '0', which it does not in the obvious reading. However, the problem seems nonsensical, so the best 'p",
+            "seconds": 4.514
+          },
+          {
+            "index": 2,
+            "option_id": 2,
+            "reasoning": "The input appears to be a garbled or nonsensical string ('one dollar two touth to three tied four tied pot inch sub seven eight nine'). As it lacks clear mathematical structure, we cannot determine a ones digit. The correct answer should be none of the above, but since the closest plausible option is a digit, we default to assuming a typographical error and prioritize the most common 'last digit of a number' question format. However, the phrase is too ambiguous to deduce a ones digit from. No valid calculation possible—answer is not among A, B, or C due to unclear input. Option D is nonsensica",
+            "seconds": 3.864
+          }
+        ],
+        "programs": [
+          {
+            "index": 0,
+            "attempts": [
+              {
+                "attempt": 0,
+                "code": "from sympy import symbols, Mod\n\n# Define the numbers involved (assuming \"touth\"=2, \"tied\"=3, \"pit\"=4, \"pee\"=2, \"pot\"=5, \"inch\"=3)\n# The expression is \"one dollar two touth to three tied four tied pot inch sub seven eight nine\"\n# Parsed as: 1 + 2 + 2 + 3 + 4 + 5 + 3 - 7 - 8 - 9\n\nx = symbols('x')\nresult = Mod(1 + 2 + 2 + 3 + 4 + 5 + 3 - 7 - 8 - 9, 10)\nanswer = int(result)\n\n# JSON output (since answer is numeric, return as is)\nanswer",
+                "status": "ok",
+                "answer": 6
+              }
+            ],
+            "status": "ok",
+            "code": "from sympy import symbols, Mod\n\n# Define the numbers involved (assuming \"touth\"=2, \"tied\"=3, \"pit\"=4, \"pee\"=2, \"pot\"=5, \"inch\"=3)\n# The expression is \"one dollar two touth to three tied four tied pot inch sub seven eight nine\"\n# Parsed as: 1 + 2 + 2 + 3 + 4 + 5 + 3 - 7 - 8 - 9\n\nx = symbols('x')\nresult = Mod(1 + 2 + 2 + 3 + 4 + 5 + 3 - 7 - 8 - 9, 10)\nanswer = int(result)\n\n# JSON output (since answer is numeric, return as is)\nanswer",
+            "answer": 6,
+            "error": null,
+            "option_id": null,
+            "match": "no_numeric_match",
+            "seconds": 4.743
+          },
+          {
+            "index": 1,
+            "attempts": [
+              {
+                "attempt": 0,
+                "code": "from sympy import symbols, Add, Mul, pow_mod\n\n# Define variables\nx = symbols('x')\ndollar = 1\ntouth = 2\ntied = 3\npot = 4\ninch = 5\n\n# Build expression: 1 dollar + 2 touth + 3 tied + 4 tied + pot + inch - 7 + 8 + 9\n# Simplified: 1*dollar + 2*touth + 3*tied + 4*tied + pot + inch - 7 + 8 + 9\n# Since tied=3 and pot=4, inch=5: 1*1 + 2*2 + 3*3 + 4*3 + 4 + 5 -7 +8 +9\n# Numbers: 1 + 4 + 9 + 12 + 4 + 5 -7 +8 +9 = 45\n\nanswer = pow_mod(45, 1, 10)  # Ones digit of 45 is 5",
+                "status": "error",
+                "error": "ImportError: cannot import name 'pow_mod' from 'sympy' (/Users/mike/Documents/USI/3rd_semester/NLP/Project/NLP_code/.venv/lib/python3.12/site-packages/sympy/__init__.py)"
+              },
+              {
+                "attempt": 1,
+                "code": "from sympy import symbols, Add, Mul\n\n# Define variables and their values\nx = symbols('x')\ndollar = 1\ntouth = 2\ntied = 3\npot = 4\ninch = 5\n\n# Build the expression: 1*dollar + 2*touth + 3*tied + 4*tied + pot + inch - 7 + 8 + 9\nexpr = Add(\n    Mul(dollar, 1),\n    Mul(touth, 2),\n    Mul(tied, 3),\n    Mul(tied, 4),\n    pot,\n    inch,\n    -7,\n    8,\n    9\n)\n\n# Substitute values and compute the result\nresult = expr.subs({dollar: 1, touth: 2, tied: 3, pot: 4, inch: 5})\n\n# Get the ones digit\nanswer = int(str(result)[-1])",
+                "status": "ok",
+                "answer": 5
+              }
+            ],
+            "status": "ok",
+            "code": "from sympy import symbols, Add, Mul\n\n# Define variables and their values\nx = symbols('x')\ndollar = 1\ntouth = 2\ntied = 3\npot = 4\ninch = 5\n\n# Build the expression: 1*dollar + 2*touth + 3*tied + 4*tied + pot + inch - 7 + 8 + 9\nexpr = Add(\n    Mul(dollar, 1),\n    Mul(touth, 2),\n    Mul(tied, 3),\n    Mul(tied, 4),\n    pot,\n    inch,\n    -7,\n    8,\n    9\n)\n\n# Substitute values and compute the result\nresult = expr.subs({dollar: 1, touth: 2, tied: 3, pot: 4, inch: 5})\n\n# Get the ones digit\nanswer = int(str(result)[-1])",
+            "answer": 5,
+            "error": null,
+            "option_id": null,
+            "match": "no_numeric_match",
+            "seconds": 9.933
+          }
+        ],
+        "component_failures": [],
+        "averaged_probabilities": {
+          "0": 0.1734167357677322,
+          "1": 0.1388482926185119,
+          "2": 0.08324840403048067,
+          "3": 0.6044865675832752
+        },
+        "averaged_option_id": 3,
+        "pooled_probabilities": {
+          "0": 0.04838038489522564,
+          "1": 0.03873636422222671,
+          "2": 0.06967476024290367,
+          "3": 0.8432084906396441
+        },
+        "pooled_margin": 0.7735337303967404,
+        "override_guarded": false,
+        "ensemble_option_id": 3
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2495,
+          "category": "science_nature",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2495/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2495/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2495/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2495/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2495/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:57:16.030Z",
+        "deadline": "2026-11-30T13:58:16.030Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59994,
+        "serverTime": "2026-11-30T13:57:16.036Z"
+      },
+      "requested_category": "science_nature",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.015705217081668308, \"B\": 0.004499620029628566, \"C\": 0.008147759287080239, \"D\": 0.9716474036016229}, \"confidence\": 0.7608807132370806}",
+      "option_id": 3,
+      "confidence": null,
+      "answer": {
+        "questionId": 2495,
+        "category": "science_nature",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 4977,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 3021,
+          "category": 570
+        },
+        "serverTime": "2026-11-30T13:57:21.009Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "Which of the following best describes the role of the Hamiltonian in quantum mechanics as described in the article?",
+        "option_texts": [
+          "It is the generator of energy translations.",
+          "It is the generator of momentum translations.",
+          "It is the generator of spatial translations.",
+          "It is the generator of time translations."
+        ],
+        "download_seconds": 0.383,
+        "transcription_seconds": 1.634,
+        "worker_seconds": 0.394,
+        "audio_bytes": 910300,
+        "repair": {
+          "cleaned_question": "Which of the following best describes the role of the Hamiltonian in quantum mechanics as described in the article?",
+          "cleaned_options": [
+            "It is the generator of energy translations.",
+            "It is the generator of momentum translations.",
+            "It is the generator of spatial translations.",
+            "It is the generator of time translations."
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 0,
+          "model_question": "Which of the following best describes the role of the **Hamiltonian** in quantum mechanics as described in the article?",
+          "model_options": [
+            "It is the generator of **energy** translations.",
+            "It is the generator of momentum translations.",
+            "It is the generator of spatial translations.",
+            "It is the generator of **time** translations."
+          ],
+          "repair_seconds": 2.169,
+          "question_text": "Which of the following best describes the role of the Hamiltonian in quantum mechanics as described in the article?",
+          "option_texts": [
+            "It is the generator of energy translations.",
+            "It is the generator of momentum translations.",
+            "It is the generator of spatial translations.",
+            "It is the generator of time translations."
+          ]
+        }
+      },
+      "inference_seconds": 0.739,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.9559421865199547,
+        "elephant_probabilities": {
+          "0": 0.015705217081668308,
+          "1": 0.004499620029628566,
+          "2": 0.008147759287080239,
+          "3": 0.9716474036016229
+        },
+        "elephant_label_mass": 0.7830831538443991,
+        "elephant_seconds": 0.739,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2496,
+          "category": "ancient_history",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2496/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2496/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2496/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2496/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2496/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:57:21.061Z",
+        "deadline": "2026-11-30T13:58:21.061Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59997,
+        "serverTime": "2026-11-30T13:57:21.064Z"
+      },
+      "requested_category": "ancient_history",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.004689793908066188, \"B\": 0.0021471441109459795, \"C\": 0.011607351398691604, \"D\": 0.9815557105822962}, \"confidence\": 0.8219538625316124}",
+      "option_id": 3,
+      "confidence": null,
+      "answer": {
+        "questionId": 2496,
+        "category": "ancient_history",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 4732,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 3022,
+          "category": 593
+        },
+        "serverTime": "2026-11-30T13:57:25.797Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "What term describes the geographical regions most directly influenced by Greek and Roman language, culture, government, and religion?",
+        "option_texts": [
+          "The Anglo-Saxon World",
+          "The Nordic world",
+          "The Carolinsian World.",
+          "The Greco-Roman world."
+        ],
+        "download_seconds": 0.358,
+        "transcription_seconds": 1.537,
+        "worker_seconds": 0.367,
+        "audio_bytes": 722140,
+        "repair": {
+          "cleaned_question": "What term describes the geographical regions most directly influenced by Greek and Roman language, culture, government, and religion?",
+          "cleaned_options": [
+            "The Anglo-Saxon World",
+            "The Nordic world",
+            "The Carolinsian World.",
+            "The Greco-Roman world."
+          ],
+          "repair_status": "repaired",
+          "accepted_edits": 1,
+          "rejected_edits": 0,
+          "model_question": "What term describes the geographical regions most directly influenced by Greek and Roman language, culture, government, and religion?",
+          "model_options": [
+            "The Anglo-Saxon World",
+            "The Nordic world",
+            "The Carolingian World",
+            "The Greco-Roman world"
+          ],
+          "repair_seconds": 1.835,
+          "question_text": "What term describes the geographical regions most directly influenced by Greek and Roman language, culture, government, and religion?",
+          "option_texts": [
+            "The Anglo-Saxon World",
+            "The Nordic world",
+            "The Carolingian World.",
+            "The Greco-Roman world."
+          ]
+        }
+      },
+      "inference_seconds": 0.952,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.9699483591836046,
+        "elephant_probabilities": {
+          "0": 0.004689793908066188,
+          "1": 0.0021471441109459795,
+          "2": 0.011607351398691604,
+          "3": 0.9815557105822962
+        },
+        "elephant_label_mass": 0.8373990937753274,
+        "elephant_seconds": 0.952,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2497,
+          "category": "entertainment",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2497/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2497/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2497/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2497/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2497/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:57:25.863Z",
+        "deadline": "2026-11-30T13:58:25.863Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59996,
+        "serverTime": "2026-11-30T13:57:25.867Z"
+      },
+      "requested_category": "entertainment",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.03281987097931735, \"B\": 0.873304431728264, \"C\": 0.017567211024198358, \"D\": 0.07630848626822034}, \"confidence\": 0.4686166259482076}",
+      "option_id": 1,
+      "confidence": null,
+      "answer": {
+        "questionId": 2497,
+        "category": "entertainment",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 5750,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 3023,
+          "category": 561
+        },
+        "serverTime": "2026-11-30T13:57:31.617Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "Which of the following best describes the connection between the term rave and the psychedelic era of the 1960s?",
+        "option_texts": [
+          "It was a term for parties held by the Northern Soul Movement.",
+          "It was used to describe garage rock and psychedelic bands.",
+          "It referred to the music style of Acid House in the 1980s.",
+          "It was used exclusively to describe drug parties in San Francisco."
+        ],
+        "download_seconds": 0.392,
+        "transcription_seconds": 2.341,
+        "worker_seconds": 0.427,
+        "audio_bytes": 1252060,
+        "repair": {
+          "cleaned_question": "Which of the following best describes the connection between the term rave and the psychedelic era of the 1960s?",
+          "cleaned_options": [
+            "It was a term for parties held by the Northern Soul Movement.",
+            "It was used to describe garage rock and psychedelic bands.",
+            "It referred to the music style of Acid House in the 1980s.",
+            "It was used exclusively to describe drug parties in San Francisco."
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 0,
+          "model_question": "Which of the following best describes the connection between the term **rave** and the psychedelic era of the 1960s?",
+          "model_options": [
+            "It was a term for parties held by the Northern Soul Movement.",
+            "It was used to describe garage rock and psychedelic bands.",
+            "It referred to the music style of Acid House in the 1980s.",
+            "It was used exclusively to describe drug parties in San Francisco."
+          ],
+          "repair_seconds": 2.268,
+          "question_text": "Which of the following best describes the connection between the term rave and the psychedelic era of the 1960s?",
+          "option_texts": [
+            "It was a term for parties held by the Northern Soul Movement.",
+            "It was used to describe garage rock and psychedelic bands.",
+            "It referred to the music style of Acid House in the 1980s.",
+            "It was used exclusively to describe drug parties in San Francisco."
+          ]
+        }
+      },
+      "inference_seconds": 0.697,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.7969959454600437,
+        "elephant_probabilities": {
+          "0": 0.03281987097931735,
+          "1": 0.873304431728264,
+          "2": 0.017567211024198358,
+          "3": 0.07630848626822034
+        },
+        "elephant_label_mass": 0.5366016808374809,
+        "elephant_seconds": 0.697,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2498,
+          "category": "philosophy_psychology",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2498/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2498/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2498/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2498/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2498/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:57:31.667Z",
+        "deadline": "2026-11-30T13:58:31.667Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59995,
+        "serverTime": "2026-11-30T13:57:31.672Z"
+      },
+      "requested_category": "philosophy_psychology",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.005319371875495741, \"B\": 0.9825049743487814, \"C\": 0.00904855637005905, \"D\": 0.003127097405663884}, \"confidence\": 0.8546271318556278}",
+      "option_id": 1,
+      "confidence": null,
+      "answer": {
+        "questionId": 2498,
+        "category": "philosophy_psychology",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 6620,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 3026,
+          "category": 660
+        },
+        "serverTime": "2026-11-30T13:57:38.291Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "How does moral panic differ from mass hysteria? According to the provided information.",
+        "option_texts": [
+          "Moral panic and mass hysteria are the same. The terms are interchangeable.",
+          "Moral panic is a sociological phenomenon, while mass hysteria is closer to a psychological illness.",
+          "Moral panic is a psychological illness, while mass hysteria is a sociological phenomenon.",
+          "Moral panic involves economic threats, while massist area involves political threats."
+        ],
+        "download_seconds": 0.478,
+        "transcription_seconds": 2.699,
+        "worker_seconds": 0.456,
+        "audio_bytes": 1589980,
+        "repair": {
+          "cleaned_question": "How does moral panic differ from mass hysteria? According to the provided information.",
+          "cleaned_options": [
+            "Moral panic and mass hysteria are the same. The terms are interchangeable.",
+            "Moral panic is a sociological phenomenon, while mass hysteria is closer to a psychological illness.",
+            "Moral panic is a psychological illness, while mass hysteria is a sociological phenomenon.",
+            "Moral panic involves economic threats, while massist area involves political threats."
+          ],
+          "repair_status": "repaired",
+          "accepted_edits": 1,
+          "rejected_edits": 0,
+          "model_question": "How does moral panic differ from mass hysteria? According to the provided information.",
+          "model_options": [
+            "Moral panic and mass hysteria are the same. The terms are interchangeable.",
+            "Moral panic is a sociological phenomenon, while mass hysteria is closer to a psychological illness.",
+            "Moral panic is a psychological illness, while mass hysteria is a sociological phenomenon.",
+            "Moral panic involves economic threats, while mass hysteria involves political threats."
+          ],
+          "repair_seconds": 2.565,
+          "question_text": "How does moral panic differ from mass hysteria? According to the provided information.",
+          "option_texts": [
+            "Moral panic and mass hysteria are the same. The terms are interchangeable.",
+            "Moral panic is a sociological phenomenon, while mass hysteria is closer to a psychological illness.",
+            "Moral panic is a psychological illness, while mass hysteria is a sociological phenomenon.",
+            "Moral panic involves economic threats, while mass hysteria involves political threats."
+          ]
+        }
+      },
+      "inference_seconds": 0.825,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.9734564179787223,
+        "elephant_probabilities": {
+          "0": 0.005319371875495741,
+          "1": 0.9825049743487814,
+          "2": 0.00904855637005905,
+          "3": 0.003127097405663884
+        },
+        "elephant_label_mass": 0.8698450940893069,
+        "elephant_seconds": 0.825,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2499,
+          "category": "high_school_science",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2499/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2499/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2499/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2499/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2499/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:57:38.344Z",
+        "deadline": "2026-11-30T13:58:38.344Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59992,
+        "serverTime": "2026-11-30T13:57:38.352Z"
+      },
+      "requested_category": "high_school_science",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.0009971227066600788, \"B\": 0.9956230659444104, \"C\": 0.001061431596100832, \"D\": 0.002318379752828752}, \"confidence\": 0.9025611304255635}",
+      "option_id": 1,
+      "confidence": null,
+      "answer": {
+        "questionId": 2499,
+        "category": "high_school_science",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 4653,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 3027,
+          "category": 265
+        },
+        "serverTime": "2026-11-30T13:57:43.001Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "Calcium is a mineral that helps make your bones and teeth strong. Which of these foods is the best source of calcium?",
+        "option_texts": [
+          "Candy.",
+          "Cheese.",
+          "Rice.",
+          "Heh, heh, heh, heh, me."
+        ],
+        "download_seconds": 0.338,
+        "transcription_seconds": 1.841,
+        "worker_seconds": 0.349,
+        "audio_bytes": 772060,
+        "repair": {
+          "cleaned_question": "Calcium is a mineral that helps make your bones and teeth strong. Which of these foods is the best source of calcium?",
+          "cleaned_options": [
+            "Candy.",
+            "Cheese.",
+            "Rice.",
+            "Me."
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 0,
+          "model_question": "Calcium is a mineral that helps make your bones and teeth strong. Which of these foods is the best source of calcium?",
+          "model_options": [
+            "Candy.",
+            "Cheese.",
+            "Rice.",
+            "Me."
+          ],
+          "repair_seconds": 1.711,
+          "question_text": "Calcium is a mineral that helps make your bones and teeth strong. Which of these foods is the best source of calcium?",
+          "option_texts": [
+            "Candy.",
+            "Cheese.",
+            "Rice.",
+            "Me."
+          ]
+        }
+      },
+      "inference_seconds": 0.711,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.9933046861915816,
+        "elephant_probabilities": {
+          "0": 0.0009971227066600788,
+          "1": 0.9956230659444104,
+          "2": 0.001061431596100832,
+          "3": 0.002318379752828752
+        },
+        "elephant_label_mass": 0.906528947849785,
+        "elephant_seconds": 0.711,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2500,
+          "category": "university_knowledge",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2500/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2500/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2500/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2500/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2500/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:57:43.055Z",
+        "deadline": "2026-11-30T13:58:43.055Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59997,
+        "serverTime": "2026-11-30T13:57:43.058Z"
+      },
+      "requested_category": "university_knowledge",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.9570096494270245, \"B\": 0.019862096877105925, \"C\": 0.012823933580471479, \"D\": 0.010304320115398015}, \"confidence\": 0.6321862710398561}",
+      "option_id": 0,
+      "confidence": null,
+      "answer": {
+        "questionId": 2500,
+        "category": "university_knowledge",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 7286,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 3030,
+          "category": 381
+        },
+        "serverTime": "2026-11-30T13:57:50.345Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "The Department of Health plans to test the lead level in a specific park. Because a high lead level is harmful to children. The park will be closed if the lead level exceeds the allowed limit. The department randomly selects several locations in the park, gets soil samples from those locations, and tests the samples for their lead levels. Which of the following decisions would result from the type I error?",
+        "option_texts": [
+          "Closing the park when the lead levels are within the allowed limit.",
+          "keeping the park open when the lead levels are in excess of the allowed limit.",
+          "Closing the park when the lead levels are in excess of the allowed limit.",
+          "Hahaha, keeping the park open when the lead levels are within the allowed limit."
+        ],
+        "download_seconds": 0.503,
+        "transcription_seconds": 3.06,
+        "worker_seconds": 0.522,
+        "audio_bytes": 1870300,
+        "repair": {
+          "cleaned_question": "The Department of Health plans to test the lead level in a specific park. Because a high lead level is harmful to children. The park will be closed if the lead level exceeds the allowed limit. The department randomly selects several locations in the park, gets soil samples from those locations, and tests the samples for their lead levels. Which of the following decisions would result from the type I error?",
+          "cleaned_options": [
+            "Closing the park when the lead levels are within the allowed limit.",
+            "keeping the park open when the lead levels are in excess of the allowed limit.",
+            "Closing the park when the lead levels are in excess of the allowed limit.",
+            "Keeping the park open when the lead levels are within the allowed limit."
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 0,
+          "model_question": "The Department of Health plans to test the lead level in a specific park. Because a high lead level is harmful to children. The park will be closed if the lead level exceeds the allowed limit. The department randomly selects several locations in the park, gets soil samples from those locations, and tests the samples for their lead levels. Which of the following decisions would result from the type I error?",
+          "model_options": [
+            "Closing the park when the lead levels are within the allowed limit.",
+            "keeping the park open when the lead levels are in excess of the allowed limit.",
+            "Closing the park when the lead levels are in excess of the allowed limit.",
+            "Keeping the park open when the lead levels are within the allowed limit."
+          ],
+          "repair_seconds": 2.887,
+          "question_text": "The Department of Health plans to test the lead level in a specific park. Because a high lead level is harmful to children. The park will be closed if the lead level exceeds the allowed limit. The department randomly selects several locations in the park, gets soil samples from those locations, and tests the samples for their lead levels. Which of the following decisions would result from the type I error?",
+          "option_texts": [
+            "Closing the park when the lead levels are within the allowed limit.",
+            "keeping the park open when the lead levels are in excess of the allowed limit.",
+            "Closing the park when the lead levels are in excess of the allowed limit.",
+            "Keeping the park open when the lead levels are within the allowed limit."
+          ]
+        }
+      },
+      "inference_seconds": 0.779,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.9371475525499185,
+        "elephant_probabilities": {
+          "0": 0.9570096494270245,
+          "1": 0.019862096877105925,
+          "2": 0.012823933580471479,
+          "3": 0.010304320115398015
+        },
+        "elephant_label_mass": 0.660585054098833,
+        "elephant_seconds": 0.778,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2501,
+          "category": "science_nature",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2501/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2501/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2501/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2501/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2501/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:57:50.398Z",
+        "deadline": "2026-11-30T13:58:50.398Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59995,
+        "serverTime": "2026-11-30T13:57:50.403Z"
+      },
+      "requested_category": "science_nature",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.0027902214514321467, \"B\": 0.001359845330839408, \"C\": 0.9933875714293144, \"D\": 0.0024623617884139636}, \"confidence\": 0.8982811072508521}",
+      "option_id": 2,
+      "confidence": null,
+      "answer": {
+        "questionId": 2501,
+        "category": "science_nature",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 7284,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 3031,
+          "category": 571
+        },
+        "serverTime": "2026-11-30T13:57:57.686Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "What is the connection between the philosophy of mathematics and the concept of rigor in mathematical proofs?",
+        "option_texts": [
+          "Philosophy of mathematics deals with the beauty of mathematics, while rigor in proofs is about the practical applications of mathematics.",
+          "Philosophy of mathematics is about the aesthetics of mathematics, while rigor in proofs is about the physical interpretation of mathematical concepts.",
+          "Philosophy of mathematics is concerned with the nature of mathematical objects, while rigor in proofs is a technical aspect of mathematical practice.",
+          "Philosophy of mathematics focuses on the history of mathematics, while rigor in proofs is about the logical structure of mathematical arguments."
+        ],
+        "download_seconds": 0.553,
+        "transcription_seconds": 3.025,
+        "worker_seconds": 0.561,
+        "audio_bytes": 2361820,
+        "repair": {
+          "cleaned_question": "What is the connection between the philosophy of mathematics and the concept of rigor in mathematical proofs?",
+          "cleaned_options": [
+            "Philosophy of mathematics deals with the beauty of mathematics, while rigor in proofs is about the practical applications of mathematics.",
+            "Philosophy of mathematics is about the aesthetics of mathematics, while rigor in proofs is about the physical interpretation of mathematical concepts.",
+            "Philosophy of mathematics is concerned with the nature of mathematical objects, while rigor in proofs is a technical aspect of mathematical practice.",
+            "Philosophy of mathematics focuses on the history of mathematics, while rigor in proofs is about the logical structure of mathematical arguments."
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 0,
+          "model_question": "What is the connection between the philosophy of mathematics and the concept of rigor in mathematical proofs?",
+          "model_options": [
+            "Philosophy of mathematics deals with the beauty of mathematics, while rigor in proofs is about the practical applications of mathematics.",
+            "Philosophy of mathematics is about the aesthetics of mathematics, while rigor in proofs is about the physical interpretation of mathematical concepts.",
+            "Philosophy of mathematics is concerned with the nature of mathematical objects, while rigor in proofs is a technical aspect of mathematical practice.",
+            "Philosophy of mathematics focuses on the history of mathematics, while rigor in proofs is about the logical structure of mathematical arguments."
+          ],
+          "repair_seconds": 2.905,
+          "question_text": "What is the connection between the philosophy of mathematics and the concept of rigor in mathematical proofs?",
+          "option_texts": [
+            "Philosophy of mathematics deals with the beauty of mathematics, while rigor in proofs is about the practical applications of mathematics.",
+            "Philosophy of mathematics is about the aesthetics of mathematics, while rigor in proofs is about the physical interpretation of mathematical concepts.",
+            "Philosophy of mathematics is concerned with the nature of mathematical objects, while rigor in proofs is a technical aspect of mathematical practice.",
+            "Philosophy of mathematics focuses on the history of mathematics, while rigor in proofs is about the logical structure of mathematical arguments."
+          ]
+        }
+      },
+      "inference_seconds": 0.75,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.9905973499778823,
+        "elephant_probabilities": {
+          "0": 0.0027902214514321467,
+          "1": 0.001359845330839408,
+          "2": 0.9933875714293144,
+          "3": 0.0024623617884139636
+        },
+        "elephant_label_mass": 0.9042604649848593,
+        "elephant_seconds": 0.75,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2502,
+          "category": "ancient_history",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2502/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2502/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2502/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2502/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2502/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:57:57.738Z",
+        "deadline": "2026-11-30T13:58:57.738Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59996,
+        "serverTime": "2026-11-30T13:57:57.742Z"
+      },
+      "requested_category": "ancient_history",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.12548692083228752, \"B\": 0.341108816607686, \"C\": 0.4963103996147576, \"D\": 0.037093862945269014}, \"confidence\": 0.12060312165837789}",
+      "option_id": 2,
+      "confidence": null,
+      "answer": {
+        "questionId": 2502,
+        "category": "ancient_history",
+        "outcome": "wrong",
+        "counted": true,
+        "correct": false,
+        "points": -1,
+        "elapsedMs": 8797,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 3030,
+          "category": 592
+        },
+        "serverTime": "2026-11-30T13:58:06.540Z"
+      },
+      "outcome": "wrong",
+      "transcript": {
+        "question_text": "What term describes the specialized vocabulary of ancient Roman religion, which provides insights into the religion, traditions, and beliefs of the ancient Romans?",
+        "option_texts": [
+          "Mythological cosmology.",
+          "Vocabulary of religious practices.",
+          "Lexicon of Divination.",
+          "Sacred geometry."
+        ],
+        "download_seconds": 0.388,
+        "transcription_seconds": 1.887,
+        "worker_seconds": 0.392,
+        "audio_bytes": 944860,
+        "repair": {
+          "cleaned_question": "What term describes the specialized vocabulary of ancient Roman religion, which provides insights into the religion, traditions, and beliefs of the ancient Romans?",
+          "cleaned_options": [
+            "Mythological cosmology.",
+            "Vocabulary of religious practices.",
+            "Lexicon of Divination.",
+            "Sacred geometry."
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 0,
+          "model_question": "What term describes the specialized vocabulary of ancient Roman religion, which provides insights into the religion, traditions, and beliefs of the ancient Romans?",
+          "model_options": [
+            "Mythological cosmology.",
+            "Vocabulary of religious practices.",
+            "Lexicon of divination.",
+            "Sacred geometry."
+          ],
+          "repair_seconds": 1.886,
+          "question_text": "What term describes the specialized vocabulary of ancient Roman religion, which provides insights into the religion, traditions, and beliefs of the ancient Romans?",
+          "option_texts": [
+            "Mythological cosmology.",
+            "Vocabulary of religious practices.",
+            "Lexicon of Divination.",
+            "Sacred geometry."
+          ]
+        }
+      },
+      "inference_seconds": 4.575,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.1552015830070716,
+        "elephant_probabilities": {
+          "0": 0.12548692083228752,
+          "1": 0.341108816607686,
+          "2": 0.4963103996147576,
+          "3": 0.037093862945269014
+        },
+        "elephant_label_mass": 0.24299938456254705,
+        "elephant_seconds": 0.696,
+        "ensemble_status": "pooled",
+        "answer_changed": false,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 0.5,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 4.575,
+        "rotations": [
+          {
+            "shift": 1,
+            "probabilities": {
+              "1": 0.26973658077514745,
+              "2": 0.6078607681607403,
+              "3": 0.05833461273340349,
+              "0": 0.06406803833070875
+            },
+            "seconds": 0.92
+          },
+          {
+            "shift": 2,
+            "probabilities": {
+              "2": 0.2651673755711017,
+              "3": 0.06104499605740958,
+              "0": 0.14643933286243874,
+              "1": 0.52734829550905
+            },
+            "seconds": 0.729
+          },
+          {
+            "shift": 3,
+            "probabilities": {
+              "3": 0.07608341795436702,
+              "0": 0.09769301915005012,
+              "1": 0.4517279439036744,
+              "2": 0.37449561899190853
+            },
+            "seconds": 0.809
+          }
+        ],
+        "votes": [
+          {
+            "index": 0,
+            "option_id": 2,
+            "reasoning": "The term that specifically refers to the specialized vocabulary of ancient Roman religion is 'Lexicon of Divination'. While other terms touch on related aspects (e.g., practices, cosmology), 'divination' is the primary focus of the technical, esoteric language used in Roman religious texts like those of haruspicy, augury, and ritual interpretation, offering direct insight into their religious system. Options A, C, and D are too broad or unrelated to the technical lexicon itself.",
+            "seconds": 3.874
+          },
+          {
+            "index": 1,
+            "option_id": 2,
+            "reasoning": "Ancient Roman religion had its own specific terms and rituals. The term for its specialized vocabulary is 'lexicon' (a dictionary of terms). 'Divination' was a key practice in Roman religion, making 'Lexicon of Divination' the most precise term. Other options refer to unrelated fields (geometry, cosmology) or are too broad ('vocabulary of religious practices').",
+            "seconds": 3.516
+          },
+          {
+            "index": 2,
+            "option_id": 1,
+            "reasoning": "Ancient Roman religion had a specialized vocabulary (like 'sacra', 'rituals', or terms for deities/rituals). While cosmology (B) and divination (D) are aspects, they are not comprehensive terms for the full vocabulary. Sacred geometry (A) is unrelated. The best fit is the *vocabulary* specifically tied to religious practices, covering deities, rites, and traditions.",
+            "seconds": 3.664
+          }
+        ],
+        "programs": [],
+        "component_failures": [],
+        "averaged_probabilities": {
+          "0": 0.10842182779387127,
+          "1": 0.3974804091988895,
+          "2": 0.435958540584627,
+          "3": 0.058139222422612276
+        },
+        "averaged_option_id": 2,
+        "pooled_probabilities": {
+          "0": 0.05925174916694724,
+          "1": 0.37623639706046663,
+          "2": 0.5327391868305085,
+          "3": 0.03177266694207769
+        },
+        "pooled_margin": 0.15650278977004184,
+        "override_guarded": false,
+        "ensemble_option_id": 2
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2503,
+          "category": "entertainment",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2503/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2503/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2503/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2503/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2503/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:58:06.593Z",
+        "deadline": "2026-11-30T13:59:06.593Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59996,
+        "serverTime": "2026-11-30T13:58:06.597Z"
+      },
+      "requested_category": "entertainment",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.033272618692842114, \"B\": 0.11613285033087468, \"C\": 0.29655562233972127, \"D\": 0.5540389086365619}, \"confidence\": 0.1755302542646076}",
+      "option_id": 3,
+      "confidence": null,
+      "answer": {
+        "questionId": 2503,
+        "category": "entertainment",
+        "outcome": "wrong",
+        "counted": true,
+        "correct": false,
+        "points": -1,
+        "elapsedMs": 4719,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 3029,
+          "category": 560
+        },
+        "serverTime": "2026-11-30T13:58:11.316Z"
+      },
+      "outcome": "wrong",
+      "transcript": {
+        "question_text": "What term describes Rick Blaine's nightclub and gambling den in Casablanca?",
+        "option_texts": [
+          "Hehehehehehe MGM Grand.",
+          "Renaissance Theater.",
+          "Rick's Cafe and their recan.",
+          "Cafe Central"
+        ],
+        "download_seconds": 0.279,
+        "transcription_seconds": 1.862,
+        "worker_seconds": 0.355,
+        "audio_bytes": 706780,
+        "repair": {
+          "cleaned_question": "What term describes Rick Blaine's nightclub and gambling den in Casablanca?",
+          "cleaned_options": [
+            "MGM Grand.",
+            "Renaissance Theater.",
+            "Rick's Cafe and their recan.",
+            "Cafe Central"
+          ],
+          "repair_status": "repaired",
+          "accepted_edits": 1,
+          "rejected_edits": 1,
+          "model_question": "What term describes Rick Blaine's nightclub and gambling den in Casablanca?",
+          "model_options": [
+            "MGM Grand.",
+            "Renaissance Theater.",
+            "Rick's Café Americain.",
+            "Café Central"
+          ],
+          "repair_seconds": 1.81,
+          "question_text": "What term describes Rick Blaine's nightclub and gambling den in Casablanca?",
+          "option_texts": [
+            "MGM Grand.",
+            "Renaissance Theater.",
+            "Rick's Cafe and their recan.",
+            "Café Central"
+          ]
+        }
+      },
+      "inference_seconds": 0.721,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.25748328629684064,
+        "elephant_probabilities": {
+          "0": 0.033272618692842114,
+          "1": 0.11613285033087468,
+          "2": 0.29655562233972127,
+          "3": 0.5540389086365619
+        },
+        "elephant_label_mass": 0.316819363276437,
+        "elephant_seconds": 0.721,
+        "ensemble_status": "pooled",
+        "answer_changed": false,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 0.0,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 0.721,
+        "rotations": [],
+        "votes": [],
+        "programs": [],
+        "component_failures": [],
+        "averaged_probabilities": {
+          "0": 0.033272618692842114,
+          "1": 0.11613285033087468,
+          "2": 0.29655562233972127,
+          "3": 0.5540389086365619
+        },
+        "averaged_option_id": 3,
+        "pooled_probabilities": {
+          "0": 0.033272618692842114,
+          "1": 0.11613285033087471,
+          "2": 0.29655562233972127,
+          "3": 0.5540389086365619
+        },
+        "pooled_margin": 0.25748328629684064,
+        "override_guarded": false,
+        "ensemble_option_id": 3
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2504,
+          "category": "philosophy_psychology",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2504/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2504/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2504/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2504/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2504/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:58:11.368Z",
+        "deadline": "2026-11-30T13:59:11.368Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59996,
+        "serverTime": "2026-11-30T13:58:11.372Z"
+      },
+      "requested_category": "philosophy_psychology",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.007384367473024397, \"B\": 0.006316184213172337, \"C\": 0.7771361035718224, \"D\": 0.20916334474198084}, \"confidence\": 0.348634991898401}",
+      "option_id": 2,
+      "confidence": null,
+      "answer": {
+        "questionId": 2504,
+        "category": "philosophy_psychology",
+        "outcome": "wrong",
+        "counted": true,
+        "correct": false,
+        "points": -1,
+        "elapsedMs": 8758,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 3028,
+          "category": 659
+        },
+        "serverTime": "2026-11-30T13:58:20.129Z"
+      },
+      "outcome": "wrong",
+      "transcript": {
+        "question_text": "What term describes the specific form of denial that absolves or glorifies the Nazi Party or Adolf Hitler often seen in neo-Nazi circles?",
+        "option_texts": [
+          "Holocaust remembrance.",
+          "Cultural assimilation.",
+          "Historical Romanticism.",
+          "Historical Revisionism"
+        ],
+        "download_seconds": 0.382,
+        "transcription_seconds": 1.683,
+        "worker_seconds": 0.371,
+        "audio_bytes": 848860,
+        "repair": {
+          "cleaned_question": "What term describes the specific form of denial that absolves or glorifies the Nazi Party or Adolf Hitler often seen in neo-Nazi circles?",
+          "cleaned_options": [
+            "Holocaust remembrance.",
+            "Cultural assimilation.",
+            "Historical Romanticism.",
+            "Historical Revisionism"
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 0,
+          "model_question": "What term describes the specific form of denial that absolves or glorifies the Nazi Party or Adolf Hitler often seen in neo-Nazi circles?",
+          "model_options": [
+            "Holocaust remembrance.",
+            "Cultural assimilation.",
+            "Historical Romanticism.",
+            "Historical revisionism."
+          ],
+          "repair_seconds": 1.773,
+          "question_text": "What term describes the specific form of denial that absolves or glorifies the Nazi Party or Adolf Hitler often seen in neo-Nazi circles?",
+          "option_texts": [
+            "Holocaust remembrance.",
+            "Cultural assimilation.",
+            "Historical Romanticism.",
+            "Historical Revisionism"
+          ]
+        }
+      },
+      "inference_seconds": 4.8,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.5679727588298416,
+        "elephant_probabilities": {
+          "0": 0.007384367473024397,
+          "1": 0.006316184213172337,
+          "2": 0.7771361035718224,
+          "3": 0.20916334474198084
+        },
+        "elephant_label_mass": 0.44861510139089866,
+        "elephant_seconds": 0.819,
+        "ensemble_status": "pooled",
+        "answer_changed": false,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 0.5,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 4.8,
+        "rotations": [
+          {
+            "shift": 1,
+            "probabilities": {
+              "1": 0.014696276232719518,
+              "2": 0.6249014177989145,
+              "3": 0.3560580950118242,
+              "0": 0.004344210956541764
+            },
+            "seconds": 0.831
+          },
+          {
+            "shift": 2,
+            "probabilities": {
+              "2": 0.5552925679739645,
+              "3": 0.4324622867718549,
+              "0": 0.004804221473961024,
+              "1": 0.007440923780219568
+            },
+            "seconds": 0.813
+          },
+          {
+            "shift": 3,
+            "probabilities": {
+              "3": 0.05294362148001103,
+              "0": 0.003835222162137048,
+              "1": 0.004773011098529716,
+              "2": 0.9384481452593221
+            },
+            "seconds": 0.988
+          }
+        ],
+        "votes": [
+          {
+            "index": 0,
+            "option_id": 3,
+            "reasoning": "The question asks for a term that describes the denial or glorification of the Nazi Party or Adolf Hitler. Cultural assimilation and Holocaust remembrance are unrelated. Historical Romanticism focuses on idealizing the past but isn’t specific to Nazis. Historical Revisionism involves altering historical facts, often to absolve or glorify Nazi actions, matching the context.",
+            "seconds": 3.435
+          },
+          {
+            "index": 1,
+            "option_id": 3,
+            "reasoning": "The term refers to deliberate reinterpretation or distortion of historical facts to justify or exonerate Nazi ideology, a hallmark of neo-Nazi rhetoric. 'Historical Revisionism' (B) fits this definition precisely, as it involves reworking history to absolve or glorify figures like Hitler or the Nazi Party.",
+            "seconds": 3.363
+          },
+          {
+            "index": 2,
+            "option_id": 3,
+            "reasoning": "Holocaust denial or glorification of Nazis is a distinct ideological stance. Option A ('Historical Revisionism') targets selective distortion of facts, often for political ends—common in far-right circles. Options B and C are unrelated; B focuses on commemoration, C on identity blending. Option D ('Historical Romanticism') generalizes nostalgia for past eras, not specific Nazi glorification. Only A directly matches the practice of rewriting history to absolve Nazi crimes, a hallmark of neo-Nazi rhetoric.",
+            "seconds": 3.966
+          }
+        ],
+        "programs": [],
+        "component_failures": [],
+        "averaged_probabilities": {
+          "0": 0.0050920055164160585,
+          "1": 0.008306598831160287,
+          "2": 0.7239445586510059,
+          "3": 0.2626568370014178
+        },
+        "averaged_option_id": 2,
+        "pooled_probabilities": {
+          "0": 0.0035552048269562636,
+          "1": 0.005799612778290105,
+          "2": 0.5054533387811981,
+          "3": 0.4851918436135555
+        },
+        "pooled_margin": 0.02026149516764264,
+        "override_guarded": false,
+        "ensemble_option_id": 2
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2505,
+          "category": "high_school_science",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2505/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2505/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2505/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2505/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2505/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:58:20.186Z",
+        "deadline": "2026-11-30T13:59:20.186Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59996,
+        "serverTime": "2026-11-30T13:58:20.190Z"
+      },
+      "requested_category": "high_school_science",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.9843494253267653, \"B\": 0.004282260398449369, \"C\": 0.00532935917256069, \"D\": 0.006038955102224648}, \"confidence\": 0.802782622029203}",
+      "option_id": 0,
+      "confidence": null,
+      "answer": {
+        "questionId": 2505,
+        "category": "high_school_science",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 4552,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 3029,
+          "category": 266
+        },
+        "serverTime": "2026-11-30T13:58:24.742Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "Tay Sachs disease is a recessive genetic disorder. If only one gene is present, an individual is a carrier. What is the probability of two healthy Tay Sachs carriers having a child that has the disease?",
+        "option_texts": [
+          "25%.",
+          "Fifty percent.",
+          "75%.",
+          "Zero percent."
+        ],
+        "download_seconds": 0.311,
+        "transcription_seconds": 1.551,
+        "worker_seconds": 0.369,
+        "audio_bytes": 983260,
+        "repair": {
+          "cleaned_question": "Tay Sachs disease is a recessive genetic disorder. If only one gene is present, an individual is a carrier. What is the probability of two healthy Tay Sachs carriers having a child that has the disease?",
+          "cleaned_options": [
+            "25%.",
+            "Fifty percent.",
+            "75%.",
+            "Zero percent."
+          ],
+          "repair_status": "repaired",
+          "accepted_edits": 1,
+          "rejected_edits": 0,
+          "model_question": "Tay-Sachs disease is a recessive genetic disorder. If only one gene is present, an individual is a carrier. What is the probability of two healthy Tay Sachs carriers having a child that has the disease?",
+          "model_options": [
+            "25%.",
+            "Fifty percent.",
+            "75%.",
+            "Zero percent."
+          ],
+          "repair_seconds": 1.921,
+          "question_text": "Tay-Sachs disease is a recessive genetic disorder. If only one gene is present, an individual is a carrier. What is the probability of two healthy Tay Sachs carriers having a child that has the disease?",
+          "option_texts": [
+            "25%.",
+            "Fifty percent.",
+            "75%.",
+            "Zero percent."
+          ]
+        }
+      },
+      "inference_seconds": 0.712,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.9783104702245407,
+        "elephant_probabilities": {
+          "0": 0.9843494253267653,
+          "1": 0.004282260398449369,
+          "2": 0.00532935917256069,
+          "3": 0.006038955102224648
+        },
+        "elephant_label_mass": 0.8155463917324997,
+        "elephant_seconds": 0.712,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2506,
+          "category": "university_knowledge",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2506/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2506/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2506/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2506/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2506/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:58:24.887Z",
+        "deadline": "2026-11-30T13:59:24.887Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59996,
+        "serverTime": "2026-11-30T13:58:24.891Z"
+      },
+      "requested_category": "university_knowledge",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.08104582239335016, \"B\": 0.028897777911289016, \"C\": 0.8185337124658081, \"D\": 0.07152268722955277}, \"confidence\": 0.28159619280458403}",
+      "option_id": 2,
+      "confidence": null,
+      "answer": {
+        "questionId": 2506,
+        "category": "university_knowledge",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 5,
+        "elapsedMs": 5622,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 3034,
+          "category": 386
+        },
+        "serverTime": "2026-11-30T13:58:30.513Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "The shortest distance from the curve, zax y, equals eight to the origin, is...",
+        "option_texts": [
+          "Sixteen.",
+          "Top square root of forty Dides. That that's going now in. At that that then going you and okay, that topby the brook itself, I I at night, yeah, my that that dig digenuited very agdispectus look they did real em out and",
+          "Four.",
+          "Hey."
+        ],
+        "download_seconds": 0.456,
+        "transcription_seconds": 2.44,
+        "worker_seconds": 0.413,
+        "audio_bytes": 1613020,
+        "repair": {
+          "cleaned_question": "The shortest distance from the curve, zax y, equals eight to the origin, is.",
+          "cleaned_options": [
+            "Sixteen.",
+            "Top square root of forty Dides. That that's going now in. At that that then going you and okay, that topby the brook itself, I I at night, yeah, my that that dig digenuited very agdispectus look they did real em out and",
+            "Four.",
+            "Hey."
+          ],
+          "repair_status": "repaired",
+          "accepted_edits": 1,
+          "rejected_edits": 4,
+          "model_question": "The shortest distance from the curve, z squared y squared equals eight to the origin, is.",
+          "model_options": [
+            "Sixteen.",
+            "Two square root of forty divided by the square root of two.",
+            "Four.",
+            "Hey."
+          ],
+          "repair_seconds": 1.961,
+          "question_text": "The shortest distance from the curve, zax y, equals eight to the origin, is.",
+          "option_texts": [
+            "Sixteen.",
+            "Two square root of forty Dides. That that's going now in. At that that then going you and okay, that topby the brook itself, I I at night, yeah, my that that dig digenuited very agdispectus look they did real em out and",
+            "Four.",
+            "Hey."
+          ]
+        }
+      },
+      "inference_seconds": 0.709,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.737487890072458,
+        "elephant_probabilities": {
+          "0": 0.08104582239335016,
+          "1": 0.028897777911289016,
+          "2": 0.8185337124658081,
+          "3": 0.07152268722955277
+        },
+        "elephant_label_mass": 0.3440251617203206,
+        "elephant_seconds": 0.709,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2507,
+          "category": "science_nature",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2507/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2507/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2507/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2507/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2507/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:58:30.655Z",
+        "deadline": "2026-11-30T13:59:30.655Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59995,
+        "serverTime": "2026-11-30T13:58:30.660Z"
+      },
+      "requested_category": "science_nature",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.002635396896480685, \"B\": 0.024234658923943338, \"C\": 0.005079860474181495, \"D\": 0.9680500837053944}, \"confidence\": 0.7462440070484629}",
+      "option_id": 3,
+      "confidence": null,
+      "answer": {
+        "questionId": 2507,
+        "category": "science_nature",
+        "outcome": "wrong",
+        "counted": true,
+        "correct": false,
+        "points": -1,
+        "elapsedMs": 4911,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 3033,
+          "category": 570
+        },
+        "serverTime": "2026-11-30T13:58:35.569Z"
+      },
+      "outcome": "wrong",
+      "transcript": {
+        "question_text": "What was the fundamental principle that Dmitri Mendeleev used to arrange the elements in his periodic table?",
+        "option_texts": [
+          "Organizing elements by their electronegativity in descending order.",
+          "grouping elements by their chemical properties in atomic numbers.",
+          "Classifying elements based on their valence electron configurations.",
+          "Arranging elements by their atomic mass in ascending order."
+        ],
+        "download_seconds": 0.33,
+        "transcription_seconds": 1.703,
+        "worker_seconds": 0.397,
+        "audio_bytes": 1067740,
+        "repair": {
+          "cleaned_question": "What was the fundamental principle that Dmitri Mendeleev used to arrange the elements in his periodic table?",
+          "cleaned_options": [
+            "Organizing elements by their electronegativity in descending order.",
+            "grouping elements by their chemical properties in atomic numbers.",
+            "Classifying elements based on their valence electron configurations.",
+            "Arranging elements by their atomic mass in ascending order."
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 1,
+          "model_question": "What was the fundamental principle that Dmitri Mendeleev used to arrange the elements in his periodic table?",
+          "model_options": [
+            "Organizing elements by their electronegativity in descending order.",
+            "grouping elements by their chemical properties **and** atomic numbers.",
+            "Classifying elements based on their valence electron configurations.",
+            "Arranging elements by their atomic mass in ascending order."
+          ],
+          "repair_seconds": 2.127,
+          "question_text": "What was the fundamental principle that Dmitri Mendeleev used to arrange the elements in his periodic table?",
+          "option_texts": [
+            "Organizing elements by their electronegativity in descending order.",
+            "grouping elements by their chemical properties in atomic numbers.",
+            "Classifying elements based on their valence electron configurations.",
+            "Arranging elements by their atomic mass in ascending order."
+          ]
+        }
+      },
+      "inference_seconds": 0.694,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.943815424781451,
+        "elephant_probabilities": {
+          "0": 0.002635396896480685,
+          "1": 0.024234658923943338,
+          "2": 0.005079860474181495,
+          "3": 0.9680500837053944
+        },
+        "elephant_label_mass": 0.7708733459244931,
+        "elephant_seconds": 0.694,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2508,
+          "category": "ancient_history",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2508/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2508/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2508/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2508/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2508/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:58:35.621Z",
+        "deadline": "2026-11-30T13:59:35.621Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59998,
+        "serverTime": "2026-11-30T13:58:35.623Z"
+      },
+      "requested_category": "ancient_history",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.2660422730991387, \"B\": 0.024745786140760225, \"C\": 0.029849115788687455, \"D\": 0.6793628249714136}, \"confidence\": 0.2219898772648393}",
+      "option_id": 3,
+      "confidence": null,
+      "answer": {
+        "questionId": 2508,
+        "category": "ancient_history",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 9329,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 3034,
+          "category": 593
+        },
+        "serverTime": "2026-11-30T13:58:44.954Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "What was the primary reason for the development of the Greek alphabet?",
+        "option_texts": [
+          "To replace the Phoenician alphabet.",
+          "To standardize religious texts.",
+          "To document the Iliad in Odyssey.",
+          "to facilitate trade with other Mediterranean cultures."
+        ],
+        "download_seconds": 0.359,
+        "transcription_seconds": 1.74,
+        "worker_seconds": 0.381,
+        "audio_bytes": 741340,
+        "repair": {
+          "cleaned_question": "What was the primary reason for the development of the Greek alphabet?",
+          "cleaned_options": [
+            "To replace the Phoenician alphabet.",
+            "To standardize religious texts.",
+            "To document the Iliad in Odyssey.",
+            "to facilitate trade with other Mediterranean cultures."
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 1,
+          "model_question": "What was the primary reason for the development of the Greek alphabet?",
+          "model_options": [
+            "To replace the Phoenician alphabet.",
+            "To standardize religious texts.",
+            "To document the Iliad **and** Odyssey.",
+            "to facilitate trade with other Mediterranean cultures."
+          ],
+          "repair_seconds": 1.851,
+          "question_text": "What was the primary reason for the development of the Greek alphabet?",
+          "option_texts": [
+            "To replace the Phoenician alphabet.",
+            "To standardize religious texts.",
+            "To document the Iliad in Odyssey.",
+            "to facilitate trade with other Mediterranean cultures."
+          ]
+        }
+      },
+      "inference_seconds": 5.321,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.41332055187227495,
+        "elephant_probabilities": {
+          "0": 0.2660422730991387,
+          "1": 0.024745786140760225,
+          "2": 0.029849115788687455,
+          "3": 0.6793628249714136
+        },
+        "elephant_label_mass": 0.3267618849679922,
+        "elephant_seconds": 0.696,
+        "ensemble_status": "pooled",
+        "answer_changed": false,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 0.5,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 5.321,
+        "rotations": [
+          {
+            "shift": 1,
+            "probabilities": {
+              "1": 0.02991536553289242,
+              "2": 0.02258130261220418,
+              "3": 0.6808705812131367,
+              "0": 0.2666327506417668
+            },
+            "seconds": 0.655
+          },
+          {
+            "shift": 2,
+            "probabilities": {
+              "2": 0.022494542635876132,
+              "3": 0.45181507440420454,
+              "0": 0.48095464315883607,
+              "1": 0.04473573980108327
+            },
+            "seconds": 0.81
+          },
+          {
+            "shift": 3,
+            "probabilities": {
+              "3": 0.1648813541118346,
+              "0": 0.6521183279527749,
+              "1": 0.10983466056573787,
+              "2": 0.07316565736965261
+            },
+            "seconds": 0.814
+          }
+        ],
+        "votes": [
+          {
+            "index": 0,
+            "option_id": 3,
+            "reasoning": "The Greek alphabet evolved from the Phoenician script (~800 BCE) but adapted it by adding vowels (A, E, I, O, U). While it did help trade and was later used for works like the Iliad, its primary purpose was to improve communication and literacy within Greek city-states, not to replace Phoenician—only to adapt it for Greek linguistic needs. Options A and B are secondary; D is incorrect because it wasn’t a direct replacement but an adaptation. C is plausible but not the primary driver—adaptation for local use was central.",
+            "seconds": 4.616
+          },
+          {
+            "index": 1,
+            "option_id": 3,
+            "reasoning": "The Greek alphabet emerged around the 8th century BCE, derived from the Phoenician script but adapted with vowels. Its primary purpose was practical communication, including trade and administration, rather than replacing Phoenician or standardizing texts. The *Iliad* and *Odyssey* were oral traditions before written documentation, and religious texts were not yet standardized. Thus, the best fit is trade and cultural exchange.",
+            "seconds": 3.949
+          },
+          {
+            "index": 2,
+            "option_id": 0,
+            "reasoning": "The Greek alphabet was adapted from the Phoenician alphabet (which lacked vowels), adding vowel symbols. Its primary purpose was not trade (A), religious texts (C), or Homer’s works (D), but to create a more phonetic writing system for Greek language needs. The most accurate core reason is its adaptation from Phoenician, not a direct replacement (B is misleading). The direct goal was improved linguistic representation, but the closest provided option is B’s intent: replacing prior systems for Greek use. ",
+            "seconds": 4.353
+          }
+        ],
+        "programs": [],
+        "component_failures": [],
+        "averaged_probabilities": {
+          "0": 0.4164369987131291,
+          "1": 0.052307888010118445,
+          "2": 0.037022654601605094,
+          "3": 0.49423245867514737
+        },
+        "averaged_option_id": 3,
+        "pooled_probabilities": {
+          "0": 0.3765037422161368,
+          "1": 0.027304017098786743,
+          "2": 0.019325329940470152,
+          "3": 0.5768669107446064
+        },
+        "pooled_margin": 0.20036316852846958,
+        "override_guarded": false,
+        "ensemble_option_id": 3
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2509,
+          "category": "entertainment",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2509/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2509/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2509/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2509/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2509/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:58:45.009Z",
+        "deadline": "2026-11-30T13:59:45.009Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59995,
+        "serverTime": "2026-11-30T13:58:45.014Z"
+      },
+      "requested_category": "entertainment",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.006040794858587469, \"B\": 0.0020234128235456423, \"C\": 0.007286589488974939, \"D\": 0.984649202828892}, \"confidence\": 0.8167094342559064}",
+      "option_id": 3,
+      "confidence": null,
+      "answer": {
+        "questionId": 2509,
+        "category": "entertainment",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 5,
+        "elapsedMs": 4695,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 3039,
+          "category": 565
+        },
+        "serverTime": "2026-11-30T13:58:49.708Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "What was the fundamental principle behind Hendrix's innovative use of guitar effects during his performances?",
+        "option_texts": [
+          "playing with a steel guitar.",
+          "Using only natural, unamplified acoustic tones.",
+          "incorporating classical guitar techniques.",
+          "Creating a distorted, over-driven sound."
+        ],
+        "download_seconds": 0.387,
+        "transcription_seconds": 1.647,
+        "worker_seconds": 0.483,
+        "audio_bytes": 833500,
+        "repair": {
+          "cleaned_question": "What was the fundamental principle behind Hendrix's innovative use of guitar effects during his performances?",
+          "cleaned_options": [
+            "playing with a steel guitar.",
+            "Using only natural, unamplified acoustic tones.",
+            "incorporating classical guitar techniques.",
+            "Creating a distorted, over-driven sound."
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 0,
+          "model_question": "What was the fundamental principle behind Hendrix's innovative use of guitar effects during his performances?",
+          "model_options": [
+            "playing with a steel guitar.",
+            "Using only natural, unamplified acoustic tones.",
+            "incorporating classical guitar techniques.",
+            "Creating a distorted, overdriven sound."
+          ],
+          "repair_seconds": 1.906,
+          "question_text": "What was the fundamental principle behind Hendrix's innovative use of guitar effects during his performances?",
+          "option_texts": [
+            "playing with a steel guitar.",
+            "Using only natural, unamplified acoustic tones.",
+            "incorporating classical guitar techniques.",
+            "Creating a distorted, over-driven sound."
+          ]
+        }
+      },
+      "inference_seconds": 0.696,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.977362613339917,
+        "elephant_probabilities": {
+          "0": 0.006040794858587469,
+          "1": 0.0020234128235456423,
+          "2": 0.007286589488974939,
+          "3": 0.984649202828892
+        },
+        "elephant_label_mass": 0.8294420306333509,
+        "elephant_seconds": 0.696,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2510,
+          "category": "philosophy_psychology",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/2510/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/2510/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/2510/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/2510/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/2510/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T13:58:49.763Z",
+        "deadline": "2026-11-30T13:59:49.763Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59995,
+        "serverTime": "2026-11-30T13:58:49.768Z"
+      },
+      "requested_category": "philosophy_psychology",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.9781479291036158, \"B\": 0.004974928678650371, \"C\": 0.013952532521608588, \"D\": 0.002924609696125181}, \"confidence\": 0.7145886293487071}",
+      "option_id": 0,
+      "confidence": null,
+      "answer": {
+        "questionId": 2510,
+        "category": "philosophy_psychology",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 4854,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 3040,
+          "category": 660
+        },
+        "serverTime": "2026-11-30T13:58:54.621Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "Which of the following best describes the purpose of a taboo in a society?",
+        "option_texts": [
+          "To promote social harmony and cohesion.",
+          "to encourage the consumption of scarce resources.",
+          "to limit the influence of external cultural influences.",
+          "to increase the cultural diversity within a community."
+        ],
+        "download_seconds": 0.363,
+        "transcription_seconds": 1.826,
+        "worker_seconds": 0.416,
+        "audio_bytes": 864220,
+        "repair": {
+          "cleaned_question": "Which of the following best describes the purpose of a taboo in a society?",
+          "cleaned_options": [
+            "To promote social harmony and cohesion.",
+            "to encourage the consumption of scarce resources.",
+            "to limit the influence of external cultural influences.",
+            "to increase the cultural diversity within a community."
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 0,
+          "model_question": "Which of the following best describes the purpose of a taboo in a society?",
+          "model_options": [
+            "To promote social harmony and cohesion.",
+            "to encourage the consumption of scarce resources.",
+            "to limit the influence of external cultural influences.",
+            "to increase the cultural diversity within a community."
+          ],
+          "repair_seconds": 1.904,
+          "question_text": "Which of the following best describes the purpose of a taboo in a society?",
+          "option_texts": [
+            "To promote social harmony and cohesion.",
+            "to encourage the consumption of scarce resources.",
+            "to limit the influence of external cultural influences.",
+            "to increase the cultural diversity within a community."
+          ]
+        }
+      },
+      "inference_seconds": 0.701,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.9641953965820073,
+        "elephant_probabilities": {
+          "0": 0.9781479291036158,
+          "1": 0.004974928678650371,
+          "2": 0.013952532521608588,
+          "3": 0.002924609696125181
+        },
+        "elephant_label_mass": 0.7305527191613677,
+        "elephant_seconds": 0.701,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    }
+  ],
+  "stop_reason": "completed",
+  "summary": {
+    "questions_received": 30,
+    "answer_responses_received": 30,
+    "correct": 22,
+    "wrong": 8,
+    "late": 0,
+    "skipped": 0,
+    "assessed": 30,
+    "accuracy_on_assessed": 0.7333333333333333,
+    "uncertain_submissions": 0,
+    "points": 46
+  },
+  "finished_at": "2026-11-30T13:58:54.641150+00:00"
+}

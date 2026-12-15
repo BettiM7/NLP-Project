@@ -1,0 +1,756 @@
+{
+  "started_at": "2026-12-13T15:39:32.688500+00:00",
+  "round_id": 2,
+  "practice": true,
+  "mode": "voice",
+  "category": null,
+  "categories": [
+    "ancient_history",
+    "entertainment",
+    "philosophy_psychology"
+  ],
+  "questions_per_category": 2,
+  "architecture": "elephant_ensemble",
+  "architecture_sha256": "b0b085ff22661ab2c203e0abfc2b8d3f6cd3f2313a2cf0acc7fc36a9942477fc",
+  "architecture_config": {
+    "model": "elephant-4bit",
+    "think": false,
+    "backend": "vLLM /v1/systemone",
+    "chat_model": "ministral-3:14b",
+    "chat_think": false,
+    "confident_margin": 0.6,
+    "permutations": 4,
+    "no_rotation_categories": [
+      "entertainment"
+    ],
+    "votes": 3,
+    "programs": 2,
+    "program_categories": [
+      "university_knowledge"
+    ],
+    "weights": {
+      "elephant": 1.0,
+      "votes": 0.5,
+      "programs": 1.25
+    },
+    "category_weights": {
+      "entertainment": {
+        "votes": 0.0
+      },
+      "science_nature": {
+        "votes": 0.0
+      },
+      "university_knowledge": {
+        "votes": 1.0
+      }
+    },
+    "program_retries": 1,
+    "override_margin": 0.1,
+    "smoothing": 0.5,
+    "ensemble_seconds": 14.0,
+    "reserve_seconds": 0.5,
+    "vote_max_tokens": 512,
+    "program_max_tokens": 900,
+    "vote_temperature": 0.7,
+    "program_temperature": 0.5,
+    "program_seconds": 4.0
+  },
+  "confidence_threshold": null,
+  "transcript_repair": {
+    "strip_fillers": true,
+    "llm_model": "ministral-3:14b",
+    "seconds": 8.0,
+    "max_tokens": 512
+  },
+  "requested_questions": 6,
+  "questions": [
+    {
+      "served": {
+        "question": {
+          "id": 27240,
+          "category": "ancient_history",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/27240/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/27240/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/27240/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/27240/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/27240/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-13T15:39:32.734Z",
+        "deadline": "2026-12-13T15:40:32.734Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59995,
+        "serverTime": "2026-12-13T15:39:32.739Z"
+      },
+      "requested_category": "ancient_history",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.007659543631346107, \"B\": 0.006974093839783083, \"C\": 0.01302932262292771, \"D\": 0.9723370399059432}, \"confidence\": 0.7695084594114119}",
+      "option_id": 3,
+      "confidence": null,
+      "answer": {
+        "questionId": 27240,
+        "category": "ancient_history",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 5,
+        "elapsedMs": 6040,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 5115,
+          "category": 720
+        },
+        "serverTime": "2026-12-13T15:39:38.779Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "How does the concept of the labarum used by Constantine relate to his religious policies?",
+        "option_texts": [
+          "It symbolized the victory of paganism over Christianity.",
+          "It was a personal emblem with no religious significance.",
+          "It was a symbol of Roman military might.",
+          "It represented a fusion of Christian and Roman symbols."
+        ],
+        "download_seconds": 0.339,
+        "transcription_seconds": 3.165,
+        "worker_seconds": 0.622,
+        "audio_bytes": 1079260,
+        "repair": {
+          "cleaned_question": "How does the concept of the labarum used by Constantine relate to his religious policies?",
+          "cleaned_options": [
+            "It symbolized the victory of paganism over Christianity.",
+            "It was a personal emblem with no religious significance.",
+            "It was a symbol of Roman military might.",
+            "It represented a fusion of Christian and Roman symbols."
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 0,
+          "model_question": "How does the concept of the labarum used by Constantine relate to his religious policies?",
+          "model_options": [
+            "It symbolized the victory of paganism over Christianity.",
+            "It was a personal emblem with no religious significance.",
+            "It was a symbol of Roman military might.",
+            "It represented a fusion of Christian and Roman symbols."
+          ],
+          "repair_seconds": 1.808,
+          "question_text": "How does the concept of the labarum used by Constantine relate to his religious policies?",
+          "option_texts": [
+            "It symbolized the victory of paganism over Christianity.",
+            "It was a personal emblem with no religious significance.",
+            "It was a symbol of Roman military might.",
+            "It represented a fusion of Christian and Roman symbols."
+          ]
+        }
+      },
+      "inference_seconds": 0.689,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.9593077172830156,
+        "elephant_probabilities": {
+          "0": 0.007659543631346107,
+          "1": 0.006974093839783083,
+          "2": 0.01302932262292771,
+          "3": 0.9723370399059432
+        },
+        "elephant_label_mass": 0.7914009523753702,
+        "elephant_seconds": 0.689,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 27245,
+          "category": "entertainment",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/27245/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/27245/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/27245/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/27245/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/27245/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-13T15:39:38.827Z",
+        "deadline": "2026-12-13T15:40:38.827Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59994,
+        "serverTime": "2026-12-13T15:39:38.833Z"
+      },
+      "requested_category": "entertainment",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.01675004471599667, \"B\": 0.04145675882003533, \"C\": 0.36950015737362196, \"D\": 0.572293039090346}, \"confidence\": 0.23599161653920736}",
+      "option_id": 3,
+      "confidence": null,
+      "answer": {
+        "questionId": 27245,
+        "category": "entertainment",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 6218,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 5118,
+          "category": 1080
+        },
+        "serverTime": "2026-12-13T15:39:45.050Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "What is the primary reason for David Bowie's decision to change his stage name from David Jones to David Bowie?",
+        "option_texts": [
+          "to conform to a new music trend.",
+          "to gain popularity in the music industry.",
+          "To distance himself from his family.",
+          "To avoid confusion with Davy Jones of the Monkeys."
+        ],
+        "download_seconds": 0.409,
+        "transcription_seconds": 3.268,
+        "worker_seconds": 0.815,
+        "audio_bytes": 1102300,
+        "repair": {
+          "cleaned_question": "What is the primary reason for David Bowie's decision to change his stage name from David Jones to David Bowie?",
+          "cleaned_options": [
+            "to conform to a new music trend.",
+            "to gain popularity in the music industry.",
+            "To distance himself from his family.",
+            "To avoid confusion with Davy Jones of the Monkeys."
+          ],
+          "repair_status": "repaired",
+          "accepted_edits": 1,
+          "rejected_edits": 0,
+          "model_question": "What is the primary reason for David Bowie's decision to change his stage name from David Jones to David Bowie?",
+          "model_options": [
+            "to conform to a new music trend.",
+            "to gain popularity in the music industry.",
+            "To distance himself from his family.",
+            "To avoid confusion with Davy Jones of the Monkees."
+          ],
+          "repair_seconds": 1.83,
+          "question_text": "What is the primary reason for David Bowie's decision to change his stage name from David Jones to David Bowie?",
+          "option_texts": [
+            "to conform to a new music trend.",
+            "to gain popularity in the music industry.",
+            "To distance himself from his family.",
+            "To avoid confusion with Davy Jones of the Monkees."
+          ]
+        }
+      },
+      "inference_seconds": 0.67,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.20279288171672405,
+        "elephant_probabilities": {
+          "0": 0.01675004471599667,
+          "1": 0.04145675882003533,
+          "2": 0.36950015737362196,
+          "3": 0.572293039090346
+        },
+        "elephant_label_mass": 0.41236150087429624,
+        "elephant_seconds": 0.669,
+        "ensemble_status": "pooled",
+        "answer_changed": false,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 0.0,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 0.67,
+        "rotations": [],
+        "votes": [],
+        "programs": [],
+        "component_failures": [],
+        "averaged_probabilities": {
+          "0": 0.01675004471599667,
+          "1": 0.04145675882003533,
+          "2": 0.36950015737362196,
+          "3": 0.572293039090346
+        },
+        "averaged_option_id": 3,
+        "pooled_probabilities": {
+          "0": 0.016750044715996663,
+          "1": 0.04145675882003533,
+          "2": 0.36950015737362196,
+          "3": 0.572293039090346
+        },
+        "pooled_margin": 0.20279288171672405,
+        "override_guarded": false,
+        "ensemble_option_id": 3
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 27246,
+          "category": "philosophy_psychology",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/27246/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/27246/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/27246/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/27246/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/27246/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-13T15:39:45.099Z",
+        "deadline": "2026-12-13T15:40:45.099Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59994,
+        "serverTime": "2026-12-13T15:39:45.105Z"
+      },
+      "requested_category": "philosophy_psychology",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.8813509813249041, \"B\": 0.05997667982516272, \"C\": 0.016142504383841853, \"D\": 0.042529834466091265}, \"confidence\": 0.37349353680179126}",
+      "option_id": 0,
+      "confidence": null,
+      "answer": {
+        "questionId": 27246,
+        "category": "philosophy_psychology",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 5,
+        "elapsedMs": 5076,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 5123,
+          "category": 1207
+        },
+        "serverTime": "2026-12-13T15:39:50.179Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "Which of the following literary prizes did Simone de Beauvoir receive for her work?",
+        "option_texts": [
+          "The Prix Goncourt.",
+          "The Nobel Prize in Literature.",
+          "The Man Booker Prize.",
+          "The Pulitzer Prize!"
+        ],
+        "download_seconds": 0.354,
+        "transcription_seconds": 2.421,
+        "worker_seconds": 0.542,
+        "audio_bytes": 741340,
+        "repair": {
+          "cleaned_question": "Which of the following literary prizes did Simone de Beauvoir receive for her work?",
+          "cleaned_options": [
+            "The Prix Goncourt.",
+            "The Nobel Prize in Literature.",
+            "The Man Booker Prize.",
+            "The Pulitzer Prize!"
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 0,
+          "model_question": "Which of the following literary prizes did Simone de Beauvoir receive for her work?",
+          "model_options": [
+            "The Prix Goncourt.",
+            "The Nobel Prize in Literature.",
+            "The Man Booker Prize.",
+            "The Pulitzer Prize."
+          ],
+          "repair_seconds": 1.596,
+          "question_text": "Which of the following literary prizes did Simone de Beauvoir receive for her work?",
+          "option_texts": [
+            "The Prix Goncourt.",
+            "The Nobel Prize in Literature.",
+            "The Man Booker Prize.",
+            "The Pulitzer Prize!"
+          ]
+        }
+      },
+      "inference_seconds": 0.667,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.8213743014997413,
+        "elephant_probabilities": {
+          "0": 0.8813509813249041,
+          "1": 0.05997667982516272,
+          "2": 0.016142504383841853,
+          "3": 0.042529834466091265
+        },
+        "elephant_label_mass": 0.4237738933929948,
+        "elephant_seconds": 0.667,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 27247,
+          "category": "ancient_history",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/27247/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/27247/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/27247/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/27247/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/27247/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-13T15:39:50.230Z",
+        "deadline": "2026-12-13T15:40:50.230Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59996,
+        "serverTime": "2026-12-13T15:39:50.234Z"
+      },
+      "requested_category": "ancient_history",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.0187919146610532, \"B\": 0.12253867642940748, \"C\": 0.8505871071264548, \"D\": 0.008082301783084394}, \"confidence\": 0.4644161145926926}",
+      "option_id": 2,
+      "confidence": null,
+      "answer": {
+        "questionId": 27247,
+        "category": "ancient_history",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 5263,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 5126,
+          "category": 723
+        },
+        "serverTime": "2026-12-13T15:39:55.497Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "How does the term Lacedaemon relate to Spartia according to ancient Greek usage?",
+        "option_texts": [
+          "It was a term for the Spartan army.",
+          "It referred exclusively to the region around Sparta.",
+          "It was a synonym for the city of Sparta.",
+          "It was used only for the Mycenaean Citadel."
+        ],
+        "download_seconds": 0.351,
+        "transcription_seconds": 2.413,
+        "worker_seconds": 0.61,
+        "audio_bytes": 749020,
+        "repair": {
+          "cleaned_question": "How does the term Lacedaemon relate to Spartia according to ancient Greek usage?",
+          "cleaned_options": [
+            "It was a term for the Spartan army.",
+            "It referred exclusively to the region around Sparta.",
+            "It was a synonym for the city of Sparta.",
+            "It was used only for the Mycenaean Citadel."
+          ],
+          "repair_status": "repaired",
+          "accepted_edits": 1,
+          "rejected_edits": 0,
+          "model_question": "How does the term Lacedaemon relate to Sparta according to ancient Greek usage?",
+          "model_options": [
+            "It was a term for the Spartan army.",
+            "It referred exclusively to the region around Sparta.",
+            "It was a synonym for the city of Sparta.",
+            "It was used only for the Mycenaean Citadel."
+          ],
+          "repair_seconds": 1.779,
+          "question_text": "How does the term Lacedaemon relate to Sparta according to ancient Greek usage?",
+          "option_texts": [
+            "It was a term for the Spartan army.",
+            "It referred exclusively to the region around Sparta.",
+            "It was a synonym for the city of Sparta.",
+            "It was used only for the Mycenaean Citadel."
+          ]
+        }
+      },
+      "inference_seconds": 0.682,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.7280484306970473,
+        "elephant_probabilities": {
+          "0": 0.0187919146610532,
+          "1": 0.12253867642940748,
+          "2": 0.8505871071264548,
+          "3": 0.008082301783084394
+        },
+        "elephant_label_mass": 0.5459947731416166,
+        "elephant_seconds": 0.682,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 27252,
+          "category": "entertainment",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/27252/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/27252/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/27252/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/27252/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/27252/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-13T15:39:55.544Z",
+        "deadline": "2026-12-13T15:40:55.544Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59995,
+        "serverTime": "2026-12-13T15:39:55.549Z"
+      },
+      "requested_category": "entertainment",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.0037750512721850416, \"B\": 0.9237247553623043, \"C\": 0.009639931132298765, \"D\": 0.06286026223321191}, \"confidence\": 0.6515707170851102}",
+      "option_id": 1,
+      "confidence": null,
+      "answer": {
+        "questionId": 27252,
+        "category": "entertainment",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 5,
+        "elapsedMs": 6056,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 5131,
+          "category": 1085
+        },
+        "serverTime": "2026-12-13T15:40:01.604Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "What is the fundamental principle that Spielberg and his team use to create suspense in Jaws, which differs from traditional monster films?",
+        "option_texts": [
+          "Depicting the shark as a friendly creature.",
+          "Building suspense without revealing the shark's appearance.",
+          "Using a large monster to terrorize the characters.",
+          "Selling the Sark's point of view to create fear."
+        ],
+        "download_seconds": 0.376,
+        "transcription_seconds": 3.001,
+        "worker_seconds": 0.778,
+        "audio_bytes": 1006300,
+        "repair": {
+          "cleaned_question": "What is the fundamental principle that Spielberg and his team use to create suspense in Jaws, which differs from traditional monster films?",
+          "cleaned_options": [
+            "Depicting the shark as a friendly creature.",
+            "Building suspense without revealing the shark's appearance.",
+            "Using a large monster to terrorize the characters.",
+            "Selling the Sark's point of view to create fear."
+          ],
+          "repair_status": "repaired",
+          "accepted_edits": 1,
+          "rejected_edits": 0,
+          "model_question": "What is the fundamental principle that Spielberg and his team use to create suspense in Jaws, which differs from traditional monster films?",
+          "model_options": [
+            "Depicting the shark as a friendly creature.",
+            "Building suspense without revealing the shark's appearance.",
+            "Using a large monster to terrorize the characters.",
+            "Selling the shark's point of view to create fear."
+          ],
+          "repair_seconds": 1.952,
+          "question_text": "What is the fundamental principle that Spielberg and his team use to create suspense in Jaws, which differs from traditional monster films?",
+          "option_texts": [
+            "Depicting the shark as a friendly creature.",
+            "Building suspense without revealing the shark's appearance.",
+            "Using a large monster to terrorize the characters.",
+            "Selling the shark's point of view to create fear."
+          ]
+        }
+      },
+      "inference_seconds": 0.687,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.8608644931290923,
+        "elephant_probabilities": {
+          "0": 0.0037750512721850416,
+          "1": 0.9237247553623043,
+          "2": 0.009639931132298765,
+          "3": 0.06286026223321191
+        },
+        "elephant_label_mass": 0.7053732329924951,
+        "elephant_seconds": 0.687,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 27258,
+          "category": "philosophy_psychology",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/27258/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/27258/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/27258/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/27258/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/27258/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-13T15:40:01.655Z",
+        "deadline": "2026-12-13T15:41:01.655Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59995,
+        "serverTime": "2026-12-13T15:40:01.660Z"
+      },
+      "requested_category": "philosophy_psychology",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.001061514592571369, \"B\": 0.0016441059634168039, \"C\": 0.9957008573032675, \"D\": 0.0015935221407443146}, \"confidence\": 0.857983451974619}",
+      "option_id": 2,
+      "confidence": null,
+      "answer": {
+        "questionId": 27258,
+        "category": "philosophy_psychology",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 5996,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 5134,
+          "category": 1210
+        },
+        "serverTime": "2026-12-13T15:40:07.656Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "What is the primary reason why moral panics can lead to new laws or social policies?",
+        "option_texts": [
+          "The lack of public interest in the issue",
+          "Accurate and unbiased media reporting.",
+          "Exaggerated claims about the threat's severity and extent.",
+          "The decline in public moral standards."
+        ],
+        "download_seconds": 0.375,
+        "transcription_seconds": 2.961,
+        "worker_seconds": 0.63,
+        "audio_bytes": 944860,
+        "repair": {
+          "cleaned_question": "What is the primary reason why moral panics can lead to new laws or social policies?",
+          "cleaned_options": [
+            "The lack of public interest in the issue",
+            "Accurate and unbiased media reporting.",
+            "Exaggerated claims about the threat's severity and extent.",
+            "The decline in public moral standards."
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 0,
+          "model_question": "What is the primary reason why moral panics can lead to new laws or social policies?",
+          "model_options": [
+            "The lack of public interest in the issue",
+            "Accurate and unbiased media reporting.",
+            "Exaggerated claims about the threat's severity and extent.",
+            "The decline in public moral standards."
+          ],
+          "repair_seconds": 1.935,
+          "question_text": "What is the primary reason why moral panics can lead to new laws or social policies?",
+          "option_texts": [
+            "The lack of public interest in the issue",
+            "Accurate and unbiased media reporting.",
+            "Exaggerated claims about the threat's severity and extent.",
+            "The decline in public moral standards."
+          ]
+        }
+      },
+      "inference_seconds": 0.681,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.9940567513398507,
+        "elephant_probabilities": {
+          "0": 0.001061514592571369,
+          "1": 0.0016441059634168039,
+          "2": 0.9957008573032675,
+          "3": 0.0015935221407443146
+        },
+        "elephant_label_mass": 0.8616879715242598,
+        "elephant_seconds": 0.681,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    }
+  ],
+  "stop_reason": "completed",
+  "summary": {
+    "questions_received": 6,
+    "answer_responses_received": 6,
+    "correct": 6,
+    "wrong": 0,
+    "late": 0,
+    "skipped": 0,
+    "assessed": 6,
+    "accuracy_on_assessed": 1.0,
+    "uncertain_submissions": 0,
+    "points": 24
+  },
+  "finished_at": "2026-12-13T15:40:07.667003+00:00"
+}

@@ -1,0 +1,533 @@
+{
+  "started_at": "2026-11-19T15:03:22.467730+00:00",
+  "round_id": 2,
+  "practice": true,
+  "category": "high_school_science",
+  "model": "ministral-3:14b",
+  "think": false,
+  "requested_questions": 10,
+  "questions": [
+    {
+      "served": {
+        "question": {
+          "id": 219,
+          "category": "high_school_science",
+          "mode": "text",
+          "text": "Which of the following is a reason loggerhead turtles bury their eggs in holes that they dig on the beach?",
+          "options": [
+            {
+              "id": 0,
+              "text": "to protect the eggs from sand"
+            },
+            {
+              "id": 1,
+              "text": "to provide the eggs with nutrients"
+            },
+            {
+              "id": 2,
+              "text": "to keep the eggs covered with water"
+            },
+            {
+              "id": 3,
+              "text": "to hide the eggs from predators"
+            }
+          ]
+        },
+        "servedAt": "2026-11-19T15:03:22.517Z",
+        "deadline": "2026-11-19T15:03:52.517Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29971,
+        "serverTime": "2026-11-19T15:03:22.546Z"
+      },
+      "model_response": "{\n  \"option_id\": 0\n}",
+      "option_id": 0,
+      "answer": {
+        "questionId": 219,
+        "category": "high_school_science",
+        "outcome": "wrong",
+        "counted": true,
+        "correct": false,
+        "points": -1,
+        "elapsedMs": 7297,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": -31,
+          "category": -7
+        },
+        "serverTime": "2026-11-19T15:03:29.818Z"
+      },
+      "outcome": "wrong",
+      "inference_seconds": 7.253
+    },
+    {
+      "served": {
+        "question": {
+          "id": 220,
+          "category": "high_school_science",
+          "mode": "text",
+          "text": "Which type of rock is formed from limestone that has been compacted, heated, and recrystallized?",
+          "options": [
+            {
+              "id": 0,
+              "text": "sandstone"
+            },
+            {
+              "id": 1,
+              "text": "shale"
+            },
+            {
+              "id": 2,
+              "text": "siltstone"
+            },
+            {
+              "id": 3,
+              "text": "marble"
+            }
+          ]
+        },
+        "servedAt": "2026-11-19T15:03:29.841Z",
+        "deadline": "2026-11-19T15:03:59.841Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29992,
+        "serverTime": "2026-11-19T15:03:29.849Z"
+      },
+      "model_response": "{\n  \"option_id\": 3\n}",
+      "option_id": 3,
+      "answer": {
+        "questionId": 220,
+        "category": "high_school_science",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 829,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": -30,
+          "category": -6
+        },
+        "serverTime": "2026-11-19T15:03:30.674Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.744
+    },
+    {
+      "served": {
+        "question": {
+          "id": 221,
+          "category": "high_school_science",
+          "mode": "text",
+          "text": "Two species of garter snake in the genus Thamnophis originated from a single ancestor. These two species live in the same geographic area, however, one lives in arid land and the other lives in water.Which of the following best identifies the cause of speciation between these two garter snakes?",
+          "options": [
+            {
+              "id": 0,
+              "text": "mechanical isolation"
+            },
+            {
+              "id": 1,
+              "text": "behavioral isolation"
+            },
+            {
+              "id": 2,
+              "text": "habitat isolation"
+            },
+            {
+              "id": 3,
+              "text": "allopatric isolation"
+            }
+          ]
+        },
+        "servedAt": "2026-11-19T15:03:30.949Z",
+        "deadline": "2026-11-19T15:04:00.949Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29991,
+        "serverTime": "2026-11-19T15:03:30.958Z"
+      },
+      "model_response": "{\n  \"option_id\": 2\n}",
+      "option_id": 2,
+      "answer": {
+        "questionId": 221,
+        "category": "high_school_science",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 876,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": -29,
+          "category": -5
+        },
+        "serverTime": "2026-11-19T15:03:31.828Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.852
+    },
+    {
+      "served": {
+        "question": {
+          "id": 222,
+          "category": "high_school_science",
+          "mode": "text",
+          "text": "All living things need energy to survive. What is the primary source of energy for all living things?",
+          "options": [
+            {
+              "id": 0,
+              "text": "the sun"
+            },
+            {
+              "id": 1,
+              "text": "water"
+            },
+            {
+              "id": 2,
+              "text": "the wind"
+            },
+            {
+              "id": 3,
+              "text": "plants"
+            }
+          ]
+        },
+        "servedAt": "2026-11-19T15:03:32.056Z",
+        "deadline": "2026-11-19T15:04:02.056Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29992,
+        "serverTime": "2026-11-19T15:03:32.064Z"
+      },
+      "model_response": "{\n  \"option_id\": 0\n}",
+      "option_id": 0,
+      "answer": {
+        "questionId": 222,
+        "category": "high_school_science",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 805,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": -28,
+          "category": -4
+        },
+        "serverTime": "2026-11-19T15:03:32.865Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.782
+    },
+    {
+      "served": {
+        "question": {
+          "id": 223,
+          "category": "high_school_science",
+          "mode": "text",
+          "text": "The Moon and Earth have a similar",
+          "options": [
+            {
+              "id": 0,
+              "text": "size."
+            },
+            {
+              "id": 1,
+              "text": "surface atmosphere."
+            },
+            {
+              "id": 2,
+              "text": "gravity."
+            },
+            {
+              "id": 3,
+              "text": "rocky terrain."
+            }
+          ]
+        },
+        "servedAt": "2026-11-19T15:03:33.160Z",
+        "deadline": "2026-11-19T15:04:03.160Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29990,
+        "serverTime": "2026-11-19T15:03:33.170Z"
+      },
+      "model_response": "{\n  \"option_id\": 3\n}",
+      "option_id": 3,
+      "answer": {
+        "questionId": 223,
+        "category": "high_school_science",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 789,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": -25,
+          "category": -1
+        },
+        "serverTime": "2026-11-19T15:03:33.952Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.763
+    },
+    {
+      "served": {
+        "question": {
+          "id": 224,
+          "category": "high_school_science",
+          "mode": "text",
+          "text": "Which is the most likely response of a human to an increase in temperature?",
+          "options": [
+            {
+              "id": 0,
+              "text": "a reduction in the desire for liquids"
+            },
+            {
+              "id": 1,
+              "text": "increasing the amount of perspiration"
+            },
+            {
+              "id": 2,
+              "text": "a contraction in blood vessels in the skin"
+            },
+            {
+              "id": 3,
+              "text": "increasing waste elimination from the bladder"
+            }
+          ]
+        },
+        "servedAt": "2026-11-19T15:03:34.344Z",
+        "deadline": "2026-11-19T15:04:04.344Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29993,
+        "serverTime": "2026-11-19T15:03:34.351Z"
+      },
+      "model_response": "{\n  \"option_id\": 1\n}",
+      "option_id": 1,
+      "answer": {
+        "questionId": 224,
+        "category": "high_school_science",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 823,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": -24,
+          "category": 0
+        },
+        "serverTime": "2026-11-19T15:03:35.170Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.8
+    },
+    {
+      "served": {
+        "question": {
+          "id": 225,
+          "category": "high_school_science",
+          "mode": "text",
+          "text": "A doctor treats a patient showing symptoms of fatigue and fever. An examination for which condition will most likely uncover the source of the illness?",
+          "options": [
+            {
+              "id": 0,
+              "text": "abnormal cellular reproduction"
+            },
+            {
+              "id": 1,
+              "text": "fractured bone"
+            },
+            {
+              "id": 2,
+              "text": "nutritional imbalance"
+            },
+            {
+              "id": 3,
+              "text": "foreign bacteria"
+            }
+          ]
+        },
+        "servedAt": "2026-11-19T15:03:35.394Z",
+        "deadline": "2026-11-19T15:04:05.394Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29992,
+        "serverTime": "2026-11-19T15:03:35.402Z"
+      },
+      "model_response": "{\n  \"option_id\": 3\n}",
+      "option_id": 3,
+      "answer": {
+        "questionId": 225,
+        "category": "high_school_science",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 813,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": -21,
+          "category": 3
+        },
+        "serverTime": "2026-11-19T15:03:36.211Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.788
+    },
+    {
+      "served": {
+        "question": {
+          "id": 226,
+          "category": "high_school_science",
+          "mode": "text",
+          "text": "A student pours water into a cup and places the cup in a freezer. After many hours, the water will change from",
+          "options": [
+            {
+              "id": 0,
+              "text": "liquid to gas"
+            },
+            {
+              "id": 1,
+              "text": "liquid to solid"
+            },
+            {
+              "id": 2,
+              "text": "solid to gas"
+            },
+            {
+              "id": 3,
+              "text": "solid to liquid"
+            }
+          ]
+        },
+        "servedAt": "2026-11-19T15:03:36.468Z",
+        "deadline": "2026-11-19T15:04:06.468Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29991,
+        "serverTime": "2026-11-19T15:03:36.477Z"
+      },
+      "model_response": "{\n  \"option_id\": 1\n}",
+      "option_id": 1,
+      "answer": {
+        "questionId": 226,
+        "category": "high_school_science",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 793,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": -20,
+          "category": 4
+        },
+        "serverTime": "2026-11-19T15:03:37.264Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.769
+    },
+    {
+      "served": {
+        "question": {
+          "id": 227,
+          "category": "high_school_science",
+          "mode": "text",
+          "text": "The phases of the Moon are daily changes in the appearance of the Moon. One reason Moon phases occur is because the Moon reflects sunlight. Which is another reason that the phases of the Moon occur?",
+          "options": [
+            {
+              "id": 0,
+              "text": "Earth orbits the Sun."
+            },
+            {
+              "id": 1,
+              "text": "Earth is tilted on the axis."
+            },
+            {
+              "id": 2,
+              "text": "The Moon orbits Earth."
+            },
+            {
+              "id": 3,
+              "text": "The Moon rises and sets."
+            }
+          ]
+        },
+        "servedAt": "2026-11-19T15:03:37.575Z",
+        "deadline": "2026-11-19T15:04:07.575Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29991,
+        "serverTime": "2026-11-19T15:03:37.584Z"
+      },
+      "model_response": "{\n  \"option_id\": 2\n}",
+      "option_id": 2,
+      "answer": {
+        "questionId": 227,
+        "category": "high_school_science",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 959,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": -19,
+          "category": 5
+        },
+        "serverTime": "2026-11-19T15:03:38.537Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.892
+    },
+    {
+      "served": {
+        "question": {
+          "id": 228,
+          "category": "high_school_science",
+          "mode": "text",
+          "text": "The primary functions of the digestive system are to break down food, absorb nutrients and excrete wastes. Once food is absorbed, what system is responsible for carrying the nutrients to the body cells?",
+          "options": [
+            {
+              "id": 0,
+              "text": "nervous system"
+            },
+            {
+              "id": 1,
+              "text": "circulatory system"
+            },
+            {
+              "id": 2,
+              "text": "skeletal system"
+            },
+            {
+              "id": 3,
+              "text": "respiratory system"
+            }
+          ]
+        },
+        "servedAt": "2026-11-19T15:03:38.677Z",
+        "deadline": "2026-11-19T15:04:08.677Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29992,
+        "serverTime": "2026-11-19T15:03:38.685Z"
+      },
+      "model_response": "{\n  \"option_id\": 1\n}",
+      "option_id": 1,
+      "answer": {
+        "questionId": 228,
+        "category": "high_school_science",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 790,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": -18,
+          "category": 6
+        },
+        "serverTime": "2026-11-19T15:03:39.472Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.765
+    }
+  ],
+  "stop_reason": "completed",
+  "finished_at": "2026-11-19T15:03:39.445866+00:00"
+}

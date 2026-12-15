@@ -1,0 +1,559 @@
+{
+  "started_at": "2026-11-19T15:12:22.933778+00:00",
+  "round_id": 2,
+  "practice": true,
+  "category": "high_school_science",
+  "architecture": "single_call_confidence",
+  "architecture_config": {
+    "model": "ministral-3:14b",
+    "think": false
+  },
+  "confidence_threshold": 0.8,
+  "requested_questions": 10,
+  "questions": [
+    {
+      "served": {
+        "question": {
+          "id": 229,
+          "category": "high_school_science",
+          "mode": "text",
+          "text": "About how long does it take Earth to make a complete revolution around the Sun?",
+          "options": [
+            {
+              "id": 0,
+              "text": "1 hour"
+            },
+            {
+              "id": 1,
+              "text": "1 day"
+            },
+            {
+              "id": 2,
+              "text": "1 year"
+            },
+            {
+              "id": 3,
+              "text": "1 week"
+            }
+          ]
+        },
+        "servedAt": "2026-11-19T15:12:22.980Z",
+        "deadline": "2026-11-19T15:12:52.980Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29984,
+        "serverTime": "2026-11-19T15:12:22.996Z"
+      },
+      "model_response": "{\n  \"option_id\": 2,\n  \"confidence\": 1.0\n}",
+      "option_id": 2,
+      "confidence": 1.0,
+      "answer": {
+        "questionId": 229,
+        "category": "high_school_science",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 4780,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": -17,
+          "category": 7
+        },
+        "serverTime": "2026-11-19T15:12:27.764Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 4.753
+    },
+    {
+      "served": {
+        "question": {
+          "id": 230,
+          "category": "high_school_science",
+          "mode": "text",
+          "text": "Living things are classified as producers or consumers according to",
+          "options": [
+            {
+              "id": 0,
+              "text": "how they obtain food"
+            },
+            {
+              "id": 1,
+              "text": "their speed of movement"
+            },
+            {
+              "id": 2,
+              "text": "the size of their communities"
+            },
+            {
+              "id": 3,
+              "text": "how they reproduce"
+            }
+          ]
+        },
+        "servedAt": "2026-11-19T15:12:27.784Z",
+        "deadline": "2026-11-19T15:12:57.784Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29992,
+        "serverTime": "2026-11-19T15:12:27.792Z"
+      },
+      "model_response": "{\n  \"option_id\": 0,\n  \"confidence\": 1.0\n}",
+      "option_id": 0,
+      "confidence": 1.0,
+      "answer": {
+        "questionId": 230,
+        "category": "high_school_science",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 1156,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": -16,
+          "category": 8
+        },
+        "serverTime": "2026-11-19T15:12:28.944Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 1.13
+    },
+    {
+      "served": {
+        "question": {
+          "id": 231,
+          "category": "high_school_science",
+          "mode": "text",
+          "text": "In biology class, a student places a tissue specimen on a glass microscope slide. The student drops the slide, and the slide shatters. What procedure should the student follow first?",
+          "options": [
+            {
+              "id": 0,
+              "text": "inform the teacher of the accident"
+            },
+            {
+              "id": 1,
+              "text": "pick up the larger pieces of the slide"
+            },
+            {
+              "id": 2,
+              "text": "attempt to collect the specimen from the slide pieces"
+            },
+            {
+              "id": 3,
+              "text": "use a broom to sweep up all glass on the floor"
+            }
+          ]
+        },
+        "servedAt": "2026-11-19T15:12:28.960Z",
+        "deadline": "2026-11-19T15:12:58.960Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29994,
+        "serverTime": "2026-11-19T15:12:28.966Z"
+      },
+      "model_response": "{\n  \"option_id\": 0,\n  \"confidence\": 0.99\n}",
+      "option_id": 0,
+      "confidence": 0.99,
+      "answer": {
+        "questionId": 231,
+        "category": "high_school_science",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 1284,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": -13,
+          "category": 11
+        },
+        "serverTime": "2026-11-19T15:12:30.247Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 1.265
+    },
+    {
+      "served": {
+        "question": {
+          "id": 232,
+          "category": "high_school_science",
+          "mode": "text",
+          "text": "Going north from the equator, hot, moist climates are replaced by hot, dry climates. The boundary between these two climate types is determined by which factor?",
+          "options": [
+            {
+              "id": 0,
+              "text": "circulation patterns of regional air masses"
+            },
+            {
+              "id": 1,
+              "text": "types of local plant cover"
+            },
+            {
+              "id": 2,
+              "text": "altitude above sea level"
+            },
+            {
+              "id": 3,
+              "text": "distance to the nearest mountain range"
+            }
+          ]
+        },
+        "servedAt": "2026-11-19T15:12:30.265Z",
+        "deadline": "2026-11-19T15:13:00.265Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29989,
+        "serverTime": "2026-11-19T15:12:30.276Z"
+      },
+      "model_response": "{\n  \"option_id\": 0,\n  \"confidence\": 0.95\n}",
+      "option_id": 0,
+      "confidence": 0.95,
+      "answer": {
+        "questionId": 232,
+        "category": "high_school_science",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 1285,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": -10,
+          "category": 14
+        },
+        "serverTime": "2026-11-19T15:12:31.554Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 1.26
+    },
+    {
+      "served": {
+        "question": {
+          "id": 233,
+          "category": "high_school_science",
+          "mode": "text",
+          "text": "Students went on a class field trip to Natural Bridge Caverns. They noticed rock formations in the cave called stalactites. Which of these processes caused the stalactites to form?",
+          "options": [
+            {
+              "id": 0,
+              "text": "deposition"
+            },
+            {
+              "id": 1,
+              "text": "heat"
+            },
+            {
+              "id": 2,
+              "text": "pressure"
+            },
+            {
+              "id": 3,
+              "text": "freezing"
+            }
+          ]
+        },
+        "servedAt": "2026-11-19T15:12:31.575Z",
+        "deadline": "2026-11-19T15:13:01.575Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29992,
+        "serverTime": "2026-11-19T15:12:31.583Z"
+      },
+      "model_response": "{\n  \"option_id\": 0,\n  \"confidence\": 0.99\n}",
+      "option_id": 0,
+      "confidence": 0.99,
+      "answer": {
+        "questionId": 233,
+        "category": "high_school_science",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 1224,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": -9,
+          "category": 15
+        },
+        "serverTime": "2026-11-19T15:12:32.802Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 1.149
+    },
+    {
+      "served": {
+        "question": {
+          "id": 234,
+          "category": "high_school_science",
+          "mode": "text",
+          "text": "In which structure is the Sun located?",
+          "options": [
+            {
+              "id": 0,
+              "text": "Andromeda Galaxy"
+            },
+            {
+              "id": 1,
+              "text": "Cat's Eye Nebula"
+            },
+            {
+              "id": 2,
+              "text": "Horseshoe Nebula"
+            },
+            {
+              "id": 3,
+              "text": "Milky Way Galaxy"
+            }
+          ]
+        },
+        "servedAt": "2026-11-19T15:12:32.820Z",
+        "deadline": "2026-11-19T15:13:02.820Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29992,
+        "serverTime": "2026-11-19T15:12:32.828Z"
+      },
+      "model_response": "{\n  \"option_id\": 3,\n  \"confidence\": 1.0\n}",
+      "option_id": 3,
+      "confidence": 1.0,
+      "answer": {
+        "questionId": 234,
+        "category": "high_school_science",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 1142,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": -8,
+          "category": 16
+        },
+        "serverTime": "2026-11-19T15:12:33.965Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 1.121
+    },
+    {
+      "served": {
+        "question": {
+          "id": 235,
+          "category": "high_school_science",
+          "mode": "text",
+          "text": "An engineer measured the time it takes sound to travel through samples of different materials. All of the samples were identical in shape and size. The measurements were made using ultrasonic waves with a frequency of 5 megahertz. Which question was the engineer most likely trying to answer?",
+          "options": [
+            {
+              "id": 0,
+              "text": "In which material does sound travel fastest?"
+            },
+            {
+              "id": 1,
+              "text": "Does the shape of the medium affect the speed of sound?"
+            },
+            {
+              "id": 2,
+              "text": "In which material does sound travel farthest?"
+            },
+            {
+              "id": 3,
+              "text": "Does frequency affect the distance sound travels?"
+            }
+          ]
+        },
+        "servedAt": "2026-11-19T15:12:33.993Z",
+        "deadline": "2026-11-19T15:13:03.993Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29995,
+        "serverTime": "2026-11-19T15:12:33.998Z"
+      },
+      "model_response": "{\n  \"option_id\": 0,\n  \"confidence\": 0.95\n}",
+      "option_id": 0,
+      "confidence": 0.95,
+      "answer": {
+        "questionId": 235,
+        "category": "high_school_science",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 1434,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": -5,
+          "category": 19
+        },
+        "serverTime": "2026-11-19T15:12:35.430Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 1.399
+    },
+    {
+      "served": {
+        "question": {
+          "id": 236,
+          "category": "high_school_science",
+          "mode": "text",
+          "text": "Endothermic reactions are reactions that require more energy to start than they give off in the products. Which statement describes an endothermic reaction?",
+          "options": [
+            {
+              "id": 0,
+              "text": "It gives off water and is wet to the touch."
+            },
+            {
+              "id": 1,
+              "text": "It absorbs heat energy and is cold to the touch."
+            },
+            {
+              "id": 2,
+              "text": "It gives off light energy and produces visible light."
+            },
+            {
+              "id": 3,
+              "text": "It gives off heat energy and is hot to the touch."
+            }
+          ]
+        },
+        "servedAt": "2026-11-19T15:12:35.452Z",
+        "deadline": "2026-11-19T15:13:05.452Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29992,
+        "serverTime": "2026-11-19T15:12:35.460Z"
+      },
+      "model_response": "{\n  \"option_id\": 1,\n  \"confidence\": 1.0\n}",
+      "option_id": 1,
+      "confidence": 1.0,
+      "answer": {
+        "questionId": 236,
+        "category": "high_school_science",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 1270,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": -4,
+          "category": 20
+        },
+        "serverTime": "2026-11-19T15:12:36.726Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 1.249
+    },
+    {
+      "served": {
+        "question": {
+          "id": 237,
+          "category": "high_school_science",
+          "mode": "text",
+          "text": "Which event takes the most time to produce measurable changes?",
+          "options": [
+            {
+              "id": 0,
+              "text": "flooding"
+            },
+            {
+              "id": 1,
+              "text": "earthquake"
+            },
+            {
+              "id": 2,
+              "text": "soil erosion"
+            },
+            {
+              "id": 3,
+              "text": "volcanic eruption"
+            }
+          ]
+        },
+        "servedAt": "2026-11-19T15:12:36.745Z",
+        "deadline": "2026-11-19T15:13:06.745Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29993,
+        "serverTime": "2026-11-19T15:12:36.752Z"
+      },
+      "model_response": "{\n  \"option_id\": 2,\n  \"confidence\": 0.95\n}",
+      "option_id": 2,
+      "confidence": 0.95,
+      "answer": {
+        "questionId": 237,
+        "category": "high_school_science",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 1109,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": -1,
+          "category": 23
+        },
+        "serverTime": "2026-11-19T15:12:37.858Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 1.089
+    },
+    {
+      "served": {
+        "question": {
+          "id": 238,
+          "category": "high_school_science",
+          "mode": "text",
+          "text": "Which tool should be used to compare the growth of an algal colony growing in a petri dish?",
+          "options": [
+            {
+              "id": 0,
+              "text": "a balance scale"
+            },
+            {
+              "id": 1,
+              "text": "a scale"
+            },
+            {
+              "id": 2,
+              "text": "a ruler"
+            },
+            {
+              "id": 3,
+              "text": "a hand lens"
+            }
+          ]
+        },
+        "servedAt": "2026-11-19T15:12:37.888Z",
+        "deadline": "2026-11-19T15:13:07.888Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29992,
+        "serverTime": "2026-11-19T15:12:37.896Z"
+      },
+      "model_response": "{\n  \"option_id\": 2,\n  \"confidence\": 0.95\n}",
+      "option_id": 2,
+      "confidence": 0.95,
+      "answer": {
+        "questionId": 238,
+        "category": "high_school_science",
+        "outcome": "wrong",
+        "counted": true,
+        "correct": false,
+        "points": -1,
+        "elapsedMs": 1206,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": -2,
+          "category": 22
+        },
+        "serverTime": "2026-11-19T15:12:39.097Z"
+      },
+      "outcome": "wrong",
+      "inference_seconds": 1.167
+    }
+  ],
+  "stop_reason": "completed",
+  "summary": {
+    "questions_received": 10,
+    "answer_responses_received": 10,
+    "correct": 9,
+    "wrong": 1,
+    "late": 0,
+    "skipped": 0,
+    "assessed": 10,
+    "accuracy_on_assessed": 0.9,
+    "uncertain_submissions": 0,
+    "points": 16
+  },
+  "finished_at": "2026-11-19T15:12:39.070028+00:00"
+}

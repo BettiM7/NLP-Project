@@ -1,0 +1,5272 @@
+{
+  "started_at": "2026-11-30T12:34:43.835766+00:00",
+  "round_id": 2,
+  "practice": true,
+  "category": null,
+  "categories": [
+    "high_school_science",
+    "university_knowledge",
+    "science_nature",
+    "ancient_history",
+    "entertainment",
+    "philosophy_psychology"
+  ],
+  "questions_per_category": 10,
+  "architecture": "elephant_ensemble",
+  "architecture_sha256": "c8e8fe937e737bdd1d338ce7ce05cf852b87dd266415a95d392ea89201226d2f",
+  "architecture_config": {
+    "model": "elephant-4bit",
+    "think": false,
+    "backend": "vLLM /v1/systemone",
+    "chat_model": "ministral-3:14b",
+    "chat_think": false,
+    "confident_margin": 0.6,
+    "permutations": 4,
+    "no_rotation_categories": [
+      "entertainment"
+    ],
+    "votes": 3,
+    "programs": 2,
+    "program_categories": [
+      "university_knowledge"
+    ],
+    "weights": {
+      "elephant": 1.0,
+      "votes": 0.5,
+      "programs": 1.25
+    },
+    "category_weights": {
+      "entertainment": {
+        "votes": 0.0
+      },
+      "science_nature": {
+        "votes": 0.0
+      }
+    },
+    "program_retries": 1,
+    "override_margin": 0.1,
+    "smoothing": 0.5,
+    "ensemble_seconds": 14.0,
+    "reserve_seconds": 0.5,
+    "vote_max_tokens": 512,
+    "program_max_tokens": 900,
+    "vote_temperature": 0.7,
+    "program_temperature": 0.5,
+    "program_seconds": 4.0
+  },
+  "confidence_threshold": null,
+  "requested_questions": 60,
+  "questions": [
+    {
+      "served": {
+        "question": {
+          "id": 2324,
+          "category": "high_school_science",
+          "mode": "text",
+          "text": "Which cell part is correctly paired with its function?",
+          "options": [
+            {
+              "id": 0,
+              "text": "nucleus-controls cell activities"
+            },
+            {
+              "id": 1,
+              "text": "chloroplast-outside boundary of plant cells"
+            },
+            {
+              "id": 2,
+              "text": "cell membrane-where photosynthesis takes place"
+            },
+            {
+              "id": 3,
+              "text": "cell wall-controls what goes in and out of cells"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:34:43.880Z",
+        "deadline": "2026-11-30T12:35:13.880Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29993,
+        "serverTime": "2026-11-30T12:34:43.887Z"
+      },
+      "requested_category": "high_school_science",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.9787685848043213, \"B\": 0.003115206134463257, \"C\": 0.0072430712687496885, \"D\": 0.010873137792465756}, \"confidence\": 0.7499277076182407}",
+      "option_id": 0,
+      "confidence": null,
+      "answer": {
+        "questionId": 2324,
+        "category": "high_school_science",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 681,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2681,
+          "category": 225
+        },
+        "serverTime": "2026-11-30T12:34:44.566Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.647,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.9678954470118555,
+        "elephant_probabilities": {
+          "0": 0.9787685848043213,
+          "1": 0.003115206134463257,
+          "2": 0.0072430712687496885,
+          "3": 0.010873137792465756
+        },
+        "elephant_label_mass": 0.7661951142089105,
+        "elephant_seconds": 0.647,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2325,
+          "category": "university_knowledge",
+          "mode": "text",
+          "text": "A study looked at medical records of about 23,000 patients, mostly in Asia. They found that patients who drank at least three cups of green tea per day had a much lower incidence of depression. In an American newspaper article about this study, which of the following statements should not be made?",
+          "options": [
+            {
+              "id": 0,
+              "text": "It is possible that people who drink green tea also tend to have healthier lifestyles than those who don't."
+            },
+            {
+              "id": 1,
+              "text": "It is possible that people who drink green tea also tend to have a more positive outlook on life than those who don't."
+            },
+            {
+              "id": 2,
+              "text": "People who want to avoid depression should consider drinking green tea on a daily basis."
+            },
+            {
+              "id": 3,
+              "text": "Because this is observational data, the association between drinking green tea and a lower incidence of depression is not an indication of a causal relationship."
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:34:44.988Z",
+        "deadline": "2026-11-30T12:35:14.988Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29996,
+        "serverTime": "2026-11-30T12:34:44.992Z"
+      },
+      "requested_category": "university_knowledge",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.001030095291208362, \"B\": 0.0009379124358539973, \"C\": 0.9969006539215024, \"D\": 0.0011313383514352066}, \"confidence\": 0.829979436313817}",
+      "option_id": 2,
+      "confidence": null,
+      "answer": {
+        "questionId": 2325,
+        "category": "university_knowledge",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 713,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2684,
+          "category": 324
+        },
+        "serverTime": "2026-11-30T12:34:45.703Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.68,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.9957693155700672,
+        "elephant_probabilities": {
+          "0": 0.001030095291208362,
+          "1": 0.0009379124358539973,
+          "2": 0.9969006539215024,
+          "3": 0.0011313383514352066
+        },
+        "elephant_label_mass": 0.8325598273498284,
+        "elephant_seconds": 0.68,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2326,
+          "category": "science_nature",
+          "mode": "text",
+          "text": "Which of the following is NOT a key difference between animal and plant physiology?",
+          "options": [
+            {
+              "id": 0,
+              "text": "Plant physiology involves the study of photosynthesis, while animal physiology does not."
+            },
+            {
+              "id": 1,
+              "text": "Animal physiology involves the study of the circulatory system, while plant physiology does not."
+            },
+            {
+              "id": 2,
+              "text": "Animal physiology involves the study of the nervous system, while plant physiology does not."
+            },
+            {
+              "id": 3,
+              "text": "Plant physiology involves the study of stomata function and transpiration, while animal physiology does not."
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:34:46.094Z",
+        "deadline": "2026-11-30T12:35:16.094Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29994,
+        "serverTime": "2026-11-30T12:34:46.100Z"
+      },
+      "requested_category": "science_nature",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.027246686588279473, \"B\": 0.8745261169699818, \"C\": 0.06536141888246305, \"D\": 0.03286577755927563}, \"confidence\": 0.25568175690742434}",
+      "option_id": 1,
+      "confidence": null,
+      "answer": {
+        "questionId": 2326,
+        "category": "science_nature",
+        "outcome": "wrong",
+        "counted": true,
+        "correct": false,
+        "points": -1,
+        "elapsedMs": 760,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2683,
+          "category": 522
+        },
+        "serverTime": "2026-11-30T12:34:46.858Z"
+      },
+      "outcome": "wrong",
+      "inference_seconds": 0.642,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.8091646980875188,
+        "elephant_probabilities": {
+          "0": 0.027246686588279473,
+          "1": 0.8745261169699818,
+          "2": 0.06536141888246305,
+          "3": 0.03286577755927563
+        },
+        "elephant_label_mass": 0.292366061968851,
+        "elephant_seconds": 0.642,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2327,
+          "category": "ancient_history",
+          "mode": "text",
+          "text": "Which of the following best describes the fundamental principle of Greco-Roman mystery religions?",
+          "options": [
+            {
+              "id": 0,
+              "text": "Secretive initiation rites and restricted participation to initiates."
+            },
+            {
+              "id": 1,
+              "text": "State-sponsored worship and mandatory participation for the populace."
+            },
+            {
+              "id": 2,
+              "text": "Philosophical debates and rational discussions open to the public."
+            },
+            {
+              "id": 3,
+              "text": "Public rituals and open participation for all citizens."
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:34:47.199Z",
+        "deadline": "2026-11-30T12:35:17.199Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29996,
+        "serverTime": "2026-11-30T12:34:47.203Z"
+      },
+      "requested_category": "ancient_history",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.9916819436020935, \"B\": 0.0031563062463421257, \"C\": 0.0021025532394243155, \"D\": 0.003059196912140067}, \"confidence\": 0.7657831881149524}",
+      "option_id": 0,
+      "confidence": null,
+      "answer": {
+        "questionId": 2327,
+        "category": "ancient_history",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 5,
+        "elapsedMs": 757,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2688,
+          "category": 518
+        },
+        "serverTime": "2026-11-30T12:34:47.960Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.728,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.9885256373557514,
+        "elephant_probabilities": {
+          "0": 0.9916819436020935,
+          "1": 0.0031563062463421257,
+          "2": 0.0021025532394243155,
+          "3": 0.003059196912140067
+        },
+        "elephant_label_mass": 0.7722064448742432,
+        "elephant_seconds": 0.728,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2328,
+          "category": "entertainment",
+          "mode": "text",
+          "text": "What was the primary reason for the long production delay of 'Gone with the Wind'?",
+          "options": [
+            {
+              "id": 0,
+              "text": "Selznick's difficulty in securing Vivien Leigh for the lead role"
+            },
+            {
+              "id": 1,
+              "text": "Problems with the script requiring extensive revisions"
+            },
+            {
+              "id": 2,
+              "text": "Disagreements between the director and producers over the film's direction"
+            },
+            {
+              "id": 3,
+              "text": "Selznick's insistence on securing Clark Gable for the role of Rhett Butler"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:34:48.303Z",
+        "deadline": "2026-11-30T12:35:18.303Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29995,
+        "serverTime": "2026-11-30T12:34:48.308Z"
+      },
+      "requested_category": "entertainment",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.08187351228954982, \"B\": 0.5015360671102144, \"C\": 0.049658795421971054, \"D\": 0.36693162517826466}, \"confidence\": 0.1434770344074204}",
+      "option_id": 1,
+      "confidence": null,
+      "answer": {
+        "questionId": 2328,
+        "category": "entertainment",
+        "outcome": "wrong",
+        "counted": true,
+        "correct": false,
+        "points": -1,
+        "elapsedMs": 678,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2687,
+          "category": 514
+        },
+        "serverTime": "2026-11-30T12:34:48.984Z"
+      },
+      "outcome": "wrong",
+      "inference_seconds": 0.645,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.1346044419319497,
+        "elephant_probabilities": {
+          "0": 0.08187351228954982,
+          "1": 0.5015360671102144,
+          "2": 0.049658795421971054,
+          "3": 0.36693162517826466
+        },
+        "elephant_label_mass": 0.2860752073806305,
+        "elephant_seconds": 0.645,
+        "ensemble_status": "pooled",
+        "answer_changed": false,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 0.0,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 0.645,
+        "rotations": [],
+        "votes": [],
+        "programs": [],
+        "component_failures": [],
+        "averaged_probabilities": {
+          "0": 0.08187351228954984,
+          "1": 0.5015360671102145,
+          "2": 0.04965879542197106,
+          "3": 0.3669316251782647
+        },
+        "averaged_option_id": 1,
+        "pooled_probabilities": {
+          "0": 0.08187351228954984,
+          "1": 0.5015360671102144,
+          "2": 0.049658795421971054,
+          "3": 0.36693162517826466
+        },
+        "pooled_margin": 0.1346044419319497,
+        "override_guarded": false,
+        "ensemble_option_id": 1
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2329,
+          "category": "philosophy_psychology",
+          "mode": "text",
+          "text": "How does Nietzsche's concept of 'perspectivism' relate to his critique of objective truth?",
+          "options": [
+            {
+              "id": 0,
+              "text": "It argues that truth is entirely subjective and varies from person to person."
+            },
+            {
+              "id": 1,
+              "text": "It proposes that objective truth can be discovered through scientific methods."
+            },
+            {
+              "id": 2,
+              "text": "It suggests that knowledge is contingent and relative to various perspectives."
+            },
+            {
+              "id": 3,
+              "text": "It claims that moral values are universally applicable to all cultures."
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:34:49.476Z",
+        "deadline": "2026-11-30T12:35:19.476Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29996,
+        "serverTime": "2026-11-30T12:34:49.480Z"
+      },
+      "requested_category": "philosophy_psychology",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.006688452946855734, \"B\": 0.0003893146469725945, \"C\": 0.992654660623231, \"D\": 0.0002675717829405564}, \"confidence\": 0.9178478471122443}",
+      "option_id": 2,
+      "confidence": null,
+      "answer": {
+        "questionId": 2329,
+        "category": "philosophy_psychology",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 701,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2690,
+          "category": 587
+        },
+        "serverTime": "2026-11-30T12:34:50.181Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.67,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.9859662076763753,
+        "elephant_probabilities": {
+          "0": 0.006688452946855734,
+          "1": 0.0003893146469725945,
+          "2": 0.992654660623231,
+          "3": 0.0002675717829405564
+        },
+        "elephant_label_mass": 0.9246396390623706,
+        "elephant_seconds": 0.67,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2330,
+          "category": "high_school_science",
+          "mode": "text",
+          "text": "An example of an instinct is",
+          "options": [
+            {
+              "id": 0,
+              "text": "salmon returning to their birthplace to lay their eggs."
+            },
+            {
+              "id": 1,
+              "text": "dogs doing tricks when told."
+            },
+            {
+              "id": 2,
+              "text": "laughing at something funny."
+            },
+            {
+              "id": 3,
+              "text": "doing your homework at the same time each day."
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:34:50.525Z",
+        "deadline": "2026-11-30T12:35:20.525Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29992,
+        "serverTime": "2026-11-30T12:34:50.533Z"
+      },
+      "requested_category": "high_school_science",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.9923782072159862, \"B\": 0.0007740291897874253, \"C\": 0.006281471741716897, \"D\": 0.0005662918525093867}, \"confidence\": 0.9145125693687187}",
+      "option_id": 0,
+      "confidence": null,
+      "answer": {
+        "questionId": 2330,
+        "category": "high_school_science",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 693,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2691,
+          "category": 226
+        },
+        "serverTime": "2026-11-30T12:34:51.222Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.646,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.9860967354742693,
+        "elephant_probabilities": {
+          "0": 0.9923782072159862,
+          "1": 0.0007740291897874253,
+          "2": 0.006281471741716897,
+          "3": 0.0005662918525093867
+        },
+        "elephant_label_mass": 0.921536328306008,
+        "elephant_seconds": 0.646,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2331,
+          "category": "university_knowledge",
+          "mode": "text",
+          "text": "Simplify $\\frac{k-3}{2} + 3k+1+\\frac{3k+1}{2}$.",
+          "options": [
+            {
+              "id": 0,
+              "text": "3k"
+            },
+            {
+              "id": 1,
+              "text": "1"
+            },
+            {
+              "id": 2,
+              "text": "3k+1"
+            },
+            {
+              "id": 3,
+              "text": "5k"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:34:51.615Z",
+        "deadline": "2026-11-30T12:35:21.615Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29997,
+        "serverTime": "2026-11-30T12:34:51.618Z"
+      },
+      "requested_category": "university_knowledge",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.15900647256576805, \"B\": 0.6694422542466238, \"C\": 0.10928344385282324, \"D\": 0.06226782933478484}, \"confidence\": 0.1745029957699394}",
+      "option_id": 1,
+      "confidence": null,
+      "answer": {
+        "questionId": 2331,
+        "category": "university_knowledge",
+        "outcome": "wrong",
+        "counted": true,
+        "correct": false,
+        "points": -1,
+        "elapsedMs": 4045,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2690,
+          "category": 323
+        },
+        "serverTime": "2026-11-30T12:34:55.663Z"
+      },
+      "outcome": "wrong",
+      "inference_seconds": 4.015,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.5104357816808558,
+        "elephant_probabilities": {
+          "0": 0.15900647256576805,
+          "1": 0.6694422542466238,
+          "2": 0.10928344385282324,
+          "3": 0.06226782933478484
+        },
+        "elephant_label_mass": 0.2606692282463129,
+        "elephant_seconds": 0.627,
+        "ensemble_status": "pooled",
+        "answer_changed": false,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 0.5,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 4.015,
+        "rotations": [
+          {
+            "shift": 1,
+            "probabilities": {
+              "1": 0.4946671973672093,
+              "2": 0.24873428742261675,
+              "3": 0.11037517096872036,
+              "0": 0.1462233442414535
+            },
+            "seconds": 0.684
+          },
+          {
+            "shift": 2,
+            "probabilities": {
+              "2": 0.3720220832034282,
+              "3": 0.0856443465321137,
+              "0": 0.06464775986213453,
+              "1": 0.47768581040232355
+            },
+            "seconds": 0.9
+          },
+          {
+            "shift": 3,
+            "probabilities": {
+              "3": 0.09459017539537762,
+              "0": 0.09459017539537762,
+              "1": 0.5616077297929024,
+              "2": 0.24921191941634235
+            },
+            "seconds": 0.928
+          }
+        ],
+        "votes": [
+          {
+            "index": 0,
+            "option_id": 3,
+            "reasoning": "Combine terms: (k-3)/2 + (3k+1)/2 = (k-3+3k+1)/2 = (4k-2)/2 = 2k-1. Add the remaining 3k+1: 2k-1 + 3k+1 = 5k. This matches option C.",
+            "seconds": 2.791
+          },
+          {
+            "index": 1,
+            "option_id": 3,
+            "reasoning": "Combine the terms: (k−3)/2 + (3k+1)/2 = (k−3+3k+1)/2 = (4k−2)/2 = 2k−1. Then add 3k+1: 2k−1+3k+1 = 5k. ",
+            "seconds": 2.683
+          },
+          {
+            "index": 2,
+            "option_id": 3,
+            "reasoning": "The expression combines two fractions with denominator 2 and a term 3k+1. The numerators (k−3 + 3k +1) simplify to 4k−2, giving (4k−2)/2 + 3k+1 = 2k−1 + 3k+1. This equals 5k, matching option A.",
+            "seconds": 2.81
+          }
+        ],
+        "programs": [
+          {
+            "index": 0,
+            "attempts": [
+              {
+                "attempt": 0,
+                "code": "from sympy import symbols\nk = symbols('k')\nexpr = (k - 3)/2 + 3*k + 1 + (3*k + 1)/2\nsimplified = expr.simplify()\nanswer = simplified",
+                "status": "ok",
+                "answer": "5*k"
+              }
+            ],
+            "status": "ok",
+            "code": "from sympy import symbols\nk = symbols('k')\nexpr = (k - 3)/2 + 3*k + 1 + (3*k + 1)/2\nsimplified = expr.simplify()\nanswer = simplified",
+            "answer": "5*k",
+            "error": null,
+            "option_id": null,
+            "match": "no_text_match",
+            "seconds": 2.68
+          },
+          {
+            "index": 1,
+            "attempts": [
+              {
+                "attempt": 0,
+                "code": "from sympy import symbols, simplify\nk = symbols('k')\nexpr = simplify((k-3)/2 + 3*k + 1 + (3*k + 1)/2)\nanswer = expr",
+                "status": "ok",
+                "answer": "5*k"
+              }
+            ],
+            "status": "ok",
+            "code": "from sympy import symbols, simplify\nk = symbols('k')\nexpr = simplify((k-3)/2 + 3*k + 1 + (3*k + 1)/2)\nanswer = expr",
+            "answer": "5*k",
+            "error": null,
+            "option_id": null,
+            "match": "no_text_match",
+            "seconds": 3.371
+          }
+        ],
+        "component_failures": [],
+        "averaged_probabilities": {
+          "0": 0.11611693801618343,
+          "1": 0.5508507479522649,
+          "2": 0.24481293347380267,
+          "3": 0.08821938055774914
+        },
+        "averaged_option_id": 1,
+        "pooled_probabilities": {
+          "0": 0.101395598858327,
+          "1": 0.48101372998995867,
+          "2": 0.21377547859882728,
+          "3": 0.20381519255288713
+        },
+        "pooled_margin": 0.2672382513911314,
+        "override_guarded": false,
+        "ensemble_option_id": 1
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2332,
+          "category": "science_nature",
+          "mode": "text",
+          "text": "What is the fundamental principle of fluorescence that distinguishes it from phosphorescence?",
+          "options": [
+            {
+              "id": 0,
+              "text": "Fluorescence is a continuous process without any cessation."
+            },
+            {
+              "id": 1,
+              "text": "Fluorescence emits light immediately upon exposure to radiation."
+            },
+            {
+              "id": 2,
+              "text": "Fluorescence involves the emission of light from a substance that has absorbed light, with the light typically having a longer wavelength than the absorbed radiation."
+            },
+            {
+              "id": 3,
+              "text": "Fluorescence occurs only in biological materials."
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:34:55.800Z",
+        "deadline": "2026-11-30T12:35:25.800Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29995,
+        "serverTime": "2026-11-30T12:34:55.805Z"
+      },
+      "requested_category": "science_nature",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.014648193841479265, \"B\": 0.22913630403049234, \"C\": 0.7513089717864962, \"D\": 0.004906530341532252}, \"confidence\": 0.40031117442787223}",
+      "option_id": 2,
+      "confidence": null,
+      "answer": {
+        "questionId": 2332,
+        "category": "science_nature",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 1662,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2693,
+          "category": 525
+        },
+        "serverTime": "2026-11-30T12:34:57.466Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 1.632,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.5221726677560039,
+        "elephant_probabilities": {
+          "0": 0.014648193841479265,
+          "1": 0.22913630403049234,
+          "2": 0.7513089717864962,
+          "3": 0.004906530341532252
+        },
+        "elephant_label_mass": 0.5328183070621323,
+        "elephant_seconds": 0.637,
+        "ensemble_status": "pooled",
+        "answer_changed": false,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 0.0,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 1.632,
+        "rotations": [
+          {
+            "shift": 1,
+            "probabilities": {
+              "1": 0.2073839293836892,
+              "2": 0.7238409511265528,
+              "3": 0.0055265945201418065,
+              "0": 0.06324852496961633
+            },
+            "seconds": 0.956
+          },
+          {
+            "shift": 2,
+            "probabilities": {
+              "2": 0.15931254792606947,
+              "3": 0.005624420850996172,
+              "0": 0.02600705852653702,
+              "1": 0.8090559726963973
+            },
+            "seconds": 0.993
+          },
+          {
+            "shift": 3,
+            "probabilities": {
+              "3": 0.005235426370116745,
+              "0": 0.01468311636446572,
+              "1": 0.35573938788813686,
+              "2": 0.6243420693772807
+            },
+            "seconds": 0.798
+          }
+        ],
+        "votes": [],
+        "programs": [],
+        "component_failures": [],
+        "averaged_probabilities": {
+          "0": 0.029646723425524584,
+          "1": 0.4003288984996789,
+          "2": 0.5647011350540998,
+          "3": 0.005323243020696744
+        },
+        "averaged_option_id": 2,
+        "pooled_probabilities": {
+          "0": 0.029646723425524574,
+          "1": 0.4003288984996789,
+          "2": 0.5647011350540998,
+          "3": 0.005323243020696744
+        },
+        "pooled_margin": 0.1643722365544209,
+        "override_guarded": false,
+        "ensemble_option_id": 2
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2333,
+          "category": "ancient_history",
+          "mode": "text",
+          "text": "Which of the following best describes the significance of the undeciphered Linear B tablets in understanding Mycenaean Greek and Mycenaean society?",
+          "options": [
+            {
+              "id": 0,
+              "text": "They were decorative and had no linguistic or historical significance."
+            },
+            {
+              "id": 1,
+              "text": "They contained only names and titles of Mycenaean rulers and nobles, with no economic or administrative information."
+            },
+            {
+              "id": 2,
+              "text": "They were primarily used for religious ceremonies and contained detailed mythological narratives."
+            },
+            {
+              "id": 3,
+              "text": "They provided the first written records of the Greek language, offering insights into the administrative and cultural practices of Mycenaean Greece."
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:34:57.516Z",
+        "deadline": "2026-11-30T12:35:27.516Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29996,
+        "serverTime": "2026-11-30T12:34:57.520Z"
+      },
+      "requested_category": "ancient_history",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.0023858167819559924, \"B\": 0.002312412916443149, \"C\": 0.002241267450449069, \"D\": 0.9930605028511518}, \"confidence\": 0.8737907586317938}",
+      "option_id": 3,
+      "confidence": null,
+      "answer": {
+        "questionId": 2333,
+        "category": "ancient_history",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 5,
+        "elapsedMs": 941,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2698,
+          "category": 523
+        },
+        "serverTime": "2026-11-30T12:34:58.460Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.908,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.9906746860691957,
+        "elephant_probabilities": {
+          "0": 0.0023858167819559924,
+          "1": 0.002312412916443149,
+          "2": 0.002241267450449069,
+          "3": 0.9930605028511518
+        },
+        "elephant_label_mass": 0.8798967999664415,
+        "elephant_seconds": 0.908,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2334,
+          "category": "entertainment",
+          "mode": "text",
+          "text": "Which of the following best describes the role of Alfred Pennyworth in 'The Dark Knight'?",
+          "options": [
+            {
+              "id": 0,
+              "text": "He is a new character introduced in the film"
+            },
+            {
+              "id": 1,
+              "text": "He is the Joker's henchman"
+            },
+            {
+              "id": 2,
+              "text": "He is the primary antagonist of the film"
+            },
+            {
+              "id": 3,
+              "text": "He is Bruce Wayne's loyal butler and confidant"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:34:58.623Z",
+        "deadline": "2026-11-30T12:35:28.623Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29995,
+        "serverTime": "2026-11-30T12:34:58.628Z"
+      },
+      "requested_category": "entertainment",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.0019850180364557306, \"B\": 0.0010625035898292553, \"C\": 0.0003240454411084364, \"D\": 0.9966284329326066}, \"confidence\": 0.8940655969849987}",
+      "option_id": 3,
+      "confidence": null,
+      "answer": {
+        "questionId": 2334,
+        "category": "entertainment",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 1030,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2701,
+          "category": 517
+        },
+        "serverTime": "2026-11-30T12:34:59.656Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.997,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.9946434148961509,
+        "elephant_probabilities": {
+          "0": 0.0019850180364557306,
+          "1": 0.0010625035898292553,
+          "2": 0.0003240454411084364,
+          "3": 0.9966284329326066
+        },
+        "elephant_label_mass": 0.8970901967488385,
+        "elephant_seconds": 0.997,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2335,
+          "category": "philosophy_psychology",
+          "mode": "text",
+          "text": "How does centrism relate to the concept of a welfare state?",
+          "options": [
+            {
+              "id": 0,
+              "text": "Centrism advocates for the complete privatization of welfare services."
+            },
+            {
+              "id": 1,
+              "text": "Centrism supports a welfare state with moderate redistributive policies."
+            },
+            {
+              "id": 2,
+              "text": "Centrism is indifferent to the welfare state and focuses solely on economic policies."
+            },
+            {
+              "id": 3,
+              "text": "Centrism opposes the welfare state entirely."
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:34:59.723Z",
+        "deadline": "2026-11-30T12:35:29.723Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29997,
+        "serverTime": "2026-11-30T12:34:59.726Z"
+      },
+      "requested_category": "philosophy_psychology",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.0004872080758359574, \"B\": 0.9981821910912434, \"C\": 0.00039148268701780356, \"D\": 0.000939118145902863}, \"confidence\": 0.9435898345841618}",
+      "option_id": 1,
+      "confidence": null,
+      "answer": {
+        "questionId": 2335,
+        "category": "philosophy_psychology",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 884,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2704,
+          "category": 590
+        },
+        "serverTime": "2026-11-30T12:35:00.610Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.852,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.9972430729453405,
+        "elephant_probabilities": {
+          "0": 0.0004872080758359574,
+          "1": 0.9981821910912434,
+          "2": 0.00039148268701780356,
+          "3": 0.000939118145902863
+        },
+        "elephant_label_mass": 0.9453082242958076,
+        "elephant_seconds": 0.852,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2336,
+          "category": "high_school_science",
+          "mode": "text",
+          "text": "Which is a force that keeps the planets in orbit around the Sun?",
+          "options": [
+            {
+              "id": 0,
+              "text": "magnetism"
+            },
+            {
+              "id": 1,
+              "text": "gravity"
+            },
+            {
+              "id": 2,
+              "text": "solar energy"
+            },
+            {
+              "id": 3,
+              "text": "inertia"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:35:00.831Z",
+        "deadline": "2026-11-30T12:35:30.831Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29993,
+        "serverTime": "2026-11-30T12:35:00.838Z"
+      },
+      "requested_category": "high_school_science",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.004356979005597121, \"B\": 0.9707113488863863, \"C\": 0.004785205298480486, \"D\": 0.020146466809536145}, \"confidence\": 0.8027813181293972}",
+      "option_id": 1,
+      "confidence": null,
+      "answer": {
+        "questionId": 2336,
+        "category": "high_school_science",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 738,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2705,
+          "category": 227
+        },
+        "serverTime": "2026-11-30T12:35:01.573Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.698,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.9505648820768502,
+        "elephant_probabilities": {
+          "0": 0.004356979005597121,
+          "1": 0.9707113488863863,
+          "2": 0.004785205298480486,
+          "3": 0.020146466809536145
+        },
+        "elephant_label_mass": 0.8270031241010618,
+        "elephant_seconds": 0.698,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2337,
+          "category": "university_knowledge",
+          "mode": "text",
+          "text": "A circle passes through the points (3, 4) and (5, 7). Which of the following points CANNOT lie on the circle?",
+          "options": [
+            {
+              "id": 0,
+              "text": "(6, 4)"
+            },
+            {
+              "id": 1,
+              "text": "(–1, –2)"
+            },
+            {
+              "id": 2,
+              "text": "(–2, –1)"
+            },
+            {
+              "id": 3,
+              "text": "(5, 5)"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:35:01.934Z",
+        "deadline": "2026-11-30T12:35:31.934Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29996,
+        "serverTime": "2026-11-30T12:35:01.938Z"
+      },
+      "requested_category": "university_knowledge",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.11745774708452039, \"B\": 0.19980235833678614, \"C\": 0.3094599463305685, \"D\": 0.373279948248125}, \"confidence\": 0.05809841956495543}",
+      "option_id": 3,
+      "confidence": null,
+      "answer": {
+        "questionId": 2337,
+        "category": "university_knowledge",
+        "outcome": "wrong",
+        "counted": true,
+        "correct": false,
+        "points": -1,
+        "elapsedMs": 14690,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2704,
+          "category": 322
+        },
+        "serverTime": "2026-11-30T12:35:16.629Z"
+      },
+      "outcome": "wrong",
+      "inference_seconds": 14.653,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.06382000191755649,
+        "elephant_probabilities": {
+          "0": 0.11745774708452039,
+          "1": 0.19980235833678614,
+          "2": 0.3094599463305685,
+          "3": 0.373279948248125
+        },
+        "elephant_label_mass": 0.15564302298482025,
+        "elephant_seconds": 0.645,
+        "ensemble_status": "pooled",
+        "answer_changed": false,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 0.5,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 14.652,
+        "rotations": [
+          {
+            "shift": 1,
+            "probabilities": {
+              "1": 0.12686198612025784,
+              "2": 0.19648768784795817,
+              "3": 0.3907624271348236,
+              "0": 0.28588789889696026
+            },
+            "seconds": 0.701
+          },
+          {
+            "shift": 2,
+            "probabilities": {
+              "2": 0.11061057765452462,
+              "3": 0.32006231888362807,
+              "0": 0.32006231888362807,
+              "1": 0.2492647845782192
+            },
+            "seconds": 0.875
+          },
+          {
+            "shift": 3,
+            "probabilities": {
+              "3": 0.14650885045284542,
+              "0": 0.21316911957447207,
+              "1": 0.3101592388425776,
+              "2": 0.3301627911301048
+            },
+            "seconds": 0.788
+          }
+        ],
+        "votes": [
+          {
+            "index": 0,
+            "option_id": 2,
+            "reasoning": "The circle is defined by points (3,4) and (5,7). The perpendicular bisector of the segment joining them is y = x. Any point (x,y) on the circle must satisfy y - x = 4 - 3 = 1 or y - x = 7 - 5 = 2. Only option B: (–2,–1) has y - x = –1 ≠ 1 or 2, so it cannot lie on the circle.",
+            "seconds": 3.214
+          },
+          {
+            "index": 1,
+            "option_id": 3,
+            "reasoning": "The perpendicular bisectors of segments connecting these points must intersect at the circle’s center. The midpoint of (3,4) and (5,7) is (4,5.5) with slope 1 (line: y = x + 1.5). The midpoint of (5,7) and (6,4) is (5.5,5.5) with slope –3 (line: y = –3x + 21.5). Their intersection (center) is approximately (4.75, 6.75). Checking distances: A (–2,–1) gives distance ≈√(75.5)≈8.69; B (5,5) gives ≈√(3.5), which doesn’t match ≈8.69.",
+            "seconds": 8.261
+          },
+          {
+            "index": 2,
+            "option_id": 2,
+            "reasoning": "The perpendicular bisector of (3,4) and (5,7) has midpoint (4,5.5) and slope –3 (negative reciprocal of segment slope 3/2). Its equation is y – 5.5 = –3(x – 4). Any circle center must lie on this line. Only option D, (–2,–1), fails the circle‐center condition: substituting into the bisector equation gives –1 – 5.5 ≠ –3(–2 – 4). Thus D cannot lie on the circle.",
+            "seconds": 3.662
+          }
+        ],
+        "programs": [],
+        "component_failures": [
+          {
+            "kind": "program",
+            "index": 0,
+            "status": "failed",
+            "error": "TimeoutError: Ollama exceeded the 4.8787s request budget"
+          },
+          {
+            "kind": "program",
+            "index": 1,
+            "status": "failed",
+            "error": "TimeoutError: Ollama exceeded the 4.81906s request budget"
+          }
+        ],
+        "averaged_probabilities": {
+          "0": 0.2341442711098952,
+          "1": 0.2215220919694602,
+          "2": 0.23668025074078902,
+          "3": 0.30765338617985555
+        },
+        "averaged_option_id": 3,
+        "pooled_probabilities": {
+          "0": 0.154268531757628,
+          "1": 0.1459522700171784,
+          "2": 0.3486910761132012,
+          "3": 0.3510881221119923
+        },
+        "pooled_margin": 0.002397045998791092,
+        "override_guarded": false,
+        "ensemble_option_id": 3
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2338,
+          "category": "science_nature",
+          "mode": "text",
+          "text": "In the theory of relativity, which of the following scenarios would demonstrate the most pronounced gravitational time dilation effect?",
+          "options": [
+            {
+              "id": 0,
+              "text": "A clock on the surface of the Earth compared to a clock on the surface of a neutron star"
+            },
+            {
+              "id": 1,
+              "text": "A clock on the surface of the Earth compared to a clock in a high Earth orbit"
+            },
+            {
+              "id": 2,
+              "text": "A clock on the surface of the Earth compared to a clock in a low Earth orbit"
+            },
+            {
+              "id": 3,
+              "text": "A clock on the surface of the Earth compared to a clock on the surface of the Sun"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:35:16.767Z",
+        "deadline": "2026-11-30T12:35:46.767Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29995,
+        "serverTime": "2026-11-30T12:35:16.772Z"
+      },
+      "requested_category": "science_nature",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.7638064911048202, \"B\": 0.05708631119202849, \"C\": 0.028704799937227878, \"D\": 0.15040239776592343}, \"confidence\": 0.2844755150228307}",
+      "option_id": 0,
+      "confidence": null,
+      "answer": {
+        "questionId": 2338,
+        "category": "science_nature",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 5,
+        "elapsedMs": 840,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2709,
+          "category": 530
+        },
+        "serverTime": "2026-11-30T12:35:17.611Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.79,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.6134040933388968,
+        "elephant_probabilities": {
+          "0": 0.7638064911048202,
+          "1": 0.05708631119202849,
+          "2": 0.028704799937227878,
+          "3": 0.15040239776592343
+        },
+        "elephant_label_mass": 0.3724444847429177,
+        "elephant_seconds": 0.79,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2339,
+          "category": "ancient_history",
+          "mode": "text",
+          "text": "How does the concept of 'ab urbe condita' relate to the writing of Roman histories?",
+          "options": [
+            {
+              "id": 0,
+              "text": "It describes the practice of writing histories in Latin rather than Greek."
+            },
+            {
+              "id": 1,
+              "text": "It is a method of organizing historical events into decades."
+            },
+            {
+              "id": 2,
+              "text": "It is a term used to describe the political factionalism in Roman historiography."
+            },
+            {
+              "id": 3,
+              "text": "It refers to the practice of starting historical accounts from the founding of the city of Rome."
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:35:17.870Z",
+        "deadline": "2026-11-30T12:35:47.870Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29996,
+        "serverTime": "2026-11-30T12:35:17.874Z"
+      },
+      "requested_category": "ancient_history",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.001320587926881585, \"B\": 0.0024671830558303204, \"C\": 0.0008797012098643325, \"D\": 0.9953325278074237}, \"confidence\": 0.9214736776530021}",
+      "option_id": 3,
+      "confidence": null,
+      "answer": {
+        "questionId": 2339,
+        "category": "ancient_history",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 677,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2710,
+          "category": 524
+        },
+        "serverTime": "2026-11-30T12:35:18.551Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.643,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.9928653447515934,
+        "elephant_probabilities": {
+          "0": 0.001320587926881585,
+          "1": 0.0024671830558303204,
+          "2": 0.0008797012098643325,
+          "3": 0.9953325278074237
+        },
+        "elephant_label_mass": 0.9257947991339919,
+        "elephant_seconds": 0.643,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2340,
+          "category": "entertainment",
+          "mode": "text",
+          "text": "What method did Oskar Schindler primarily use to protect Jewish workers from being sent to concentration camps?",
+          "options": [
+            {
+              "id": 0,
+              "text": "Arming them with weapons"
+            },
+            {
+              "id": 1,
+              "text": "Hiring them and ensuring they were considered essential to the war effort"
+            },
+            {
+              "id": 2,
+              "text": "Bribing the local police"
+            },
+            {
+              "id": 3,
+              "text": "Providing them with false documentation"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:35:18.976Z",
+        "deadline": "2026-11-30T12:35:48.976Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29995,
+        "serverTime": "2026-11-30T12:35:18.981Z"
+      },
+      "requested_category": "entertainment",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.0009334178380804651, \"B\": 0.9921233991486546, \"C\": 0.0014012261366505034, \"D\": 0.005541956876614334}, \"confidence\": 0.8991736827322213}",
+      "option_id": 1,
+      "confidence": null,
+      "answer": {
+        "questionId": 2340,
+        "category": "entertainment",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 750,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2711,
+          "category": 518
+        },
+        "serverTime": "2026-11-30T12:35:19.731Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.711,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.9865814422720403,
+        "elephant_probabilities": {
+          "0": 0.0009334178380804651,
+          "1": 0.9921233991486546,
+          "2": 0.0014012261366505034,
+          "3": 0.005541956876614334
+        },
+        "elephant_label_mass": 0.9063123433070989,
+        "elephant_seconds": 0.711,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2341,
+          "category": "philosophy_psychology",
+          "mode": "text",
+          "text": "What does Charles Blattberg argue is necessary for a viable form of cosmopolitanism?",
+          "options": [
+            {
+              "id": 0,
+              "text": "The elimination of national borders."
+            },
+            {
+              "id": 1,
+              "text": "An emphasis on abstract philosophical concepts."
+            },
+            {
+              "id": 2,
+              "text": "A rooted cosmopolitanism based on a global patriotism."
+            },
+            {
+              "id": 3,
+              "text": "The rejection of all forms of local identity."
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:35:20.079Z",
+        "deadline": "2026-11-30T12:35:50.079Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29996,
+        "serverTime": "2026-11-30T12:35:20.083Z"
+      },
+      "requested_category": "philosophy_psychology",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.004047214963716612, \"B\": 0.004047214963716612, \"C\": 0.9903206579204049, \"D\": 0.001584912152161962}, \"confidence\": 0.8474824914830219}",
+      "option_id": 2,
+      "confidence": null,
+      "answer": {
+        "questionId": 2341,
+        "category": "philosophy_psychology",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 5,
+        "elapsedMs": 701,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2716,
+          "category": 595
+        },
+        "serverTime": "2026-11-30T12:35:20.785Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.663,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.9862734429566883,
+        "elephant_probabilities": {
+          "0": 0.004047214963716612,
+          "1": 0.004047214963716612,
+          "2": 0.9903206579204049,
+          "3": 0.001584912152161962
+        },
+        "elephant_label_mass": 0.8557657408284991,
+        "elephant_seconds": 0.663,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2342,
+          "category": "high_school_science",
+          "mode": "text",
+          "text": "The starch and water molecules in potato cells are stored in what organelle?",
+          "options": [
+            {
+              "id": 0,
+              "text": "ribosome"
+            },
+            {
+              "id": 1,
+              "text": "mitochondrion"
+            },
+            {
+              "id": 2,
+              "text": "nucleus"
+            },
+            {
+              "id": 3,
+              "text": "vacuole"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:35:21.185Z",
+        "deadline": "2026-11-30T12:35:51.185Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29993,
+        "serverTime": "2026-11-30T12:35:21.192Z"
+      },
+      "requested_category": "high_school_science",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.001405082122919229, \"B\": 0.002245314839231904, \"C\": 0.001495702134172062, \"D\": 0.9948539009036768}, \"confidence\": 0.9035088487025409}",
+      "option_id": 3,
+      "confidence": null,
+      "answer": {
+        "questionId": 2342,
+        "category": "high_school_science",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 693,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2717,
+          "category": 228
+        },
+        "serverTime": "2026-11-30T12:35:21.882Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.649,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.9926085860644449,
+        "elephant_probabilities": {
+          "0": 0.001405082122919229,
+          "1": 0.002245314839231904,
+          "2": 0.001495702134172062,
+          "3": 0.9948539009036768
+        },
+        "elephant_label_mass": 0.9081824455649593,
+        "elephant_seconds": 0.649,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2343,
+          "category": "university_knowledge",
+          "mode": "text",
+          "text": "Compute the product in the given ring. (20)(-8) in Z_26",
+          "options": [
+            {
+              "id": 0,
+              "text": "0"
+            },
+            {
+              "id": 1,
+              "text": "1"
+            },
+            {
+              "id": 2,
+              "text": "11"
+            },
+            {
+              "id": 3,
+              "text": "22"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:35:22.290Z",
+        "deadline": "2026-11-30T12:35:52.290Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29997,
+        "serverTime": "2026-11-30T12:35:22.293Z"
+      },
+      "requested_category": "university_knowledge",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.3560226316056147, \"B\": 0.08724709808488317, \"C\": 0.07010502951440678, \"D\": 0.4866252407950954}, \"confidence\": 0.12118226237282555}",
+      "option_id": 3,
+      "confidence": null,
+      "answer": {
+        "questionId": 2343,
+        "category": "university_knowledge",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 5,
+        "elapsedMs": 5490,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2722,
+          "category": 327
+        },
+        "serverTime": "2026-11-30T12:35:27.784Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 5.453,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.1306026091894807,
+        "elephant_probabilities": {
+          "0": 0.3560226316056147,
+          "1": 0.08724709808488317,
+          "2": 0.07010502951440678,
+          "3": 0.4866252407950954
+        },
+        "elephant_label_mass": 0.2490258462031814,
+        "elephant_seconds": 0.751,
+        "ensemble_status": "pooled",
+        "answer_changed": false,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 0.5,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 5.453,
+        "rotations": [
+          {
+            "shift": 1,
+            "probabilities": {
+              "1": 0.13579259132276986,
+              "2": 0.13579259132276986,
+              "3": 0.5045306836371201,
+              "0": 0.2238841337173403
+            },
+            "seconds": 0.699
+          },
+          {
+            "shift": 2,
+            "probabilities": {
+              "2": 0.1316361373429957,
+              "3": 0.4183387793026402,
+              "0": 0.2700998164043928,
+              "1": 0.17992526694997135
+            },
+            "seconds": 0.899
+          },
+          {
+            "shift": 3,
+            "probabilities": {
+              "3": 0.38619353638412723,
+              "0": 0.41110087955079616,
+              "1": 0.13346491487935372,
+              "2": 0.06924066918572287
+            },
+            "seconds": 0.796
+          }
+        ],
+        "votes": [
+          {
+            "index": 0,
+            "option_id": 3,
+            "reasoning": "In Z_26, compute (20)*(-8). First, -8 mod 26 is 18 (since -8 + 26 = 18). Then, 20 * 18 = 360. Finally, 360 mod 26 is 0 (since 26*13 = 338, and 360 - 338 = 22, but wait: 26*13=338, 360-338=22, so 360 mod 26 is 22, not 0. My mistake. 20*18=360, 360 mod 26 is 22. So the correct remainder is 22.",
+            "seconds": 4.697
+          },
+          {
+            "index": 1,
+            "option_id": 3,
+            "reasoning": "In Z_26, operations are done modulo 26. Compute (20)(-8) = -160. Since -160 mod 26 is equivalent to (-160 + 6*26) mod 26 = (-160 + 156) mod 26 = -4 mod 26 = 22 mod 26.",
+            "seconds": 3.109
+          },
+          {
+            "index": 2,
+            "option_id": 3,
+            "reasoning": "First, compute the product in the integers: 20 * (-8) = -160. Then find the equivalent in Z_26 by adding multiples of 26 until the result is within the range [0, 25]. -160 + 6*26 = -160 + 156 = -4. Now add 26 to -4 to get 22.",
+            "seconds": 3.211
+          }
+        ],
+        "programs": [
+          {
+            "index": 0,
+            "attempts": [
+              {
+                "attempt": 0,
+                "code": "from sympy import symbols, Mod\n\nn = symbols('n', integer=True)\nanswer = Mod(20 * (-8), 26).doit()",
+                "status": "ok",
+                "answer": 22
+              }
+            ],
+            "status": "ok",
+            "code": "from sympy import symbols, Mod\n\nn = symbols('n', integer=True)\nanswer = Mod(20 * (-8), 26).doit()",
+            "answer": 22,
+            "error": null,
+            "option_id": 3,
+            "match": "numeric",
+            "seconds": 4.201
+          },
+          {
+            "index": 1,
+            "attempts": [
+              {
+                "attempt": 0,
+                "code": "from sympy import Symbol\nZ = 26\nx = Symbol('x')\nanswer = (20 * (-8)) % Z\n# The options are 0, 1, 11, 22, and (-8) mod 26 is 18, so 20*18 mod 26 is 11.",
+                "status": "ok",
+                "answer": 22
+              }
+            ],
+            "status": "ok",
+            "code": "from sympy import Symbol\nZ = 26\nx = Symbol('x')\nanswer = (20 * (-8)) % Z\n# The options are 0, 1, 11, 22, and (-8) mod 26 is 18, so 20*18 mod 26 is 11.",
+            "answer": 22,
+            "error": null,
+            "option_id": 3,
+            "match": "numeric",
+            "seconds": 3.05
+          }
+        ],
+        "component_failures": [],
+        "averaged_probabilities": {
+          "0": 0.31527686531953597,
+          "1": 0.1341074678092445,
+          "2": 0.1016936068414738,
+          "3": 0.4489220600297457
+        },
+        "averaged_option_id": 3,
+        "pooled_probabilities": {
+          "0": 0.03342815466562118,
+          "1": 0.014219137744847569,
+          "2": 0.010782363033698346,
+          "3": 0.9415703445558328
+        },
+        "pooled_margin": 0.9081421898902116,
+        "override_guarded": false,
+        "ensemble_option_id": 3
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2344,
+          "category": "science_nature",
+          "mode": "text",
+          "text": "What term describes the variable that is being measured or observed in an experiment?",
+          "options": [
+            {
+              "id": 0,
+              "text": "Control variable"
+            },
+            {
+              "id": 1,
+              "text": "Extraneous variable"
+            },
+            {
+              "id": 2,
+              "text": "Dependent variable"
+            },
+            {
+              "id": 3,
+              "text": "Independent variable"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:35:27.835Z",
+        "deadline": "2026-11-30T12:35:57.835Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29994,
+        "serverTime": "2026-11-30T12:35:27.841Z"
+      },
+      "requested_category": "science_nature",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.0030380947891673273, \"B\": 0.0018426976367431729, \"C\": 0.9848414653812169, \"D\": 0.010277742192872622}, \"confidence\": 0.826148025750797}",
+      "option_id": 2,
+      "confidence": null,
+      "answer": {
+        "questionId": 2344,
+        "category": "science_nature",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 1038,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2723,
+          "category": 531
+        },
+        "serverTime": "2026-11-30T12:35:28.876Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.999,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.9745637231883443,
+        "elephant_probabilities": {
+          "0": 0.0030380947891673273,
+          "1": 0.0018426976367431729,
+          "2": 0.9848414653812169,
+          "3": 0.010277742192872622
+        },
+        "elephant_label_mass": 0.8388639743463766,
+        "elephant_seconds": 0.999,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2345,
+          "category": "ancient_history",
+          "mode": "text",
+          "text": "How does the Homeric Greek language differ from the Classical period of Ancient Greek?",
+          "options": [
+            {
+              "id": 0,
+              "text": "Homeric Greek is more archaic with significant differences in grammar and pronunciation"
+            },
+            {
+              "id": 1,
+              "text": "Homeric Greek is identical to Classical Greek"
+            },
+            {
+              "id": 2,
+              "text": "Homeric Greek is more complex with a wider vocabulary"
+            },
+            {
+              "id": 3,
+              "text": "Homeric Greek is a later development of Koine Greek"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:35:28.939Z",
+        "deadline": "2026-11-30T12:35:58.939Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29997,
+        "serverTime": "2026-11-30T12:35:28.942Z"
+      },
+      "requested_category": "ancient_history",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.9896774280766818, \"B\": 0.0011231408318549214, \"C\": 0.006668394155938717, \"D\": 0.0025310369355246464}, \"confidence\": 0.8545071644383658}",
+      "option_id": 0,
+      "confidence": null,
+      "answer": {
+        "questionId": 2345,
+        "category": "ancient_history",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 737,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2726,
+          "category": 527
+        },
+        "serverTime": "2026-11-30T12:35:29.679Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.703,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.9830090339207431,
+        "elephant_probabilities": {
+          "0": 0.9896774280766818,
+          "1": 0.0011231408318549214,
+          "2": 0.006668394155938717,
+          "3": 0.0025310369355246464
+        },
+        "elephant_label_mass": 0.8634198782314324,
+        "elephant_seconds": 0.703,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2346,
+          "category": "entertainment",
+          "mode": "text",
+          "text": "Which of the following best describes the relationship between Beyoncé and Jay-Z in terms of their music careers?",
+          "options": [
+            {
+              "id": 0,
+              "text": "They have both influenced each other's work and collaborated on several projects"
+            },
+            {
+              "id": 1,
+              "text": "They have never collaborated on any music"
+            },
+            {
+              "id": 2,
+              "text": "Beyoncé has never written any songs for Jay-Z"
+            },
+            {
+              "id": 3,
+              "text": "Jay-Z has solely produced Beyoncé's music"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:35:30.044Z",
+        "deadline": "2026-11-30T12:36:00.044Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29996,
+        "serverTime": "2026-11-30T12:35:30.048Z"
+      },
+      "requested_category": "entertainment",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.9955268717958842, \"B\": 0.001129779290176735, \"C\": 0.002177706579370135, \"D\": 0.0011656423345688624}, \"confidence\": 0.8661018620395284}",
+      "option_id": 0,
+      "confidence": null,
+      "answer": {
+        "questionId": 2346,
+        "category": "entertainment",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 689,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2729,
+          "category": 521
+        },
+        "serverTime": "2026-11-30T12:35:30.735Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.65,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.9933491652165141,
+        "elephant_probabilities": {
+          "0": 0.9955268717958842,
+          "1": 0.001129779290176735,
+          "2": 0.002177706579370135,
+          "3": 0.0011656423345688624
+        },
+        "elephant_label_mass": 0.869993454297342,
+        "elephant_seconds": 0.65,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2347,
+          "category": "philosophy_psychology",
+          "mode": "text",
+          "text": "In the context of blood brotherhood rituals, what is the primary symbolic meaning of mixing blood in a ceremony?",
+          "options": [
+            {
+              "id": 0,
+              "text": "To enhance physical strength"
+            },
+            {
+              "id": 1,
+              "text": "To signify a shared destiny and loyalty"
+            },
+            {
+              "id": 2,
+              "text": "To heal wounds faster"
+            },
+            {
+              "id": 3,
+              "text": "To improve social status"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:35:31.149Z",
+        "deadline": "2026-11-30T12:36:01.149Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29998,
+        "serverTime": "2026-11-30T12:35:31.151Z"
+      },
+      "requested_category": "philosophy_psychology",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.000645566149194994, \"B\": 0.9983684718162349, \"C\": 0.0003795087611061131, \"D\": 0.0006064532734639706}, \"confidence\": 0.9294696882902901}",
+      "option_id": 1,
+      "confidence": null,
+      "answer": {
+        "questionId": 2347,
+        "category": "philosophy_psychology",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 687,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2730,
+          "category": 596
+        },
+        "serverTime": "2026-11-30T12:35:31.839Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.648,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.9977229056670399,
+        "elephant_probabilities": {
+          "0": 0.000645566149194994,
+          "1": 0.9983684718162349,
+          "2": 0.0003795087611061131,
+          "3": 0.0006064532734639706
+        },
+        "elephant_label_mass": 0.930988622466609,
+        "elephant_seconds": 0.648,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2348,
+          "category": "high_school_science",
+          "mode": "text",
+          "text": "Which action does not represent a safety procedure in the lab?",
+          "options": [
+            {
+              "id": 0,
+              "text": "tying back long hair"
+            },
+            {
+              "id": 1,
+              "text": "washing a chemical splash with lots of water"
+            },
+            {
+              "id": 2,
+              "text": "tasting chemical samples"
+            },
+            {
+              "id": 3,
+              "text": "using heat-resistant gloves if glassware is hot"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:35:32.255Z",
+        "deadline": "2026-11-30T12:36:02.255Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29993,
+        "serverTime": "2026-11-30T12:35:32.262Z"
+      },
+      "requested_category": "high_school_science",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.0007784556110483865, \"B\": 0.0006658483694264817, \"C\": 0.9980530873013622, \"D\": 0.000502608718162915}, \"confidence\": 0.8730416851923911}",
+      "option_id": 2,
+      "confidence": null,
+      "answer": {
+        "questionId": 2348,
+        "category": "high_school_science",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 782,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2733,
+          "category": 231
+        },
+        "serverTime": "2026-11-30T12:35:33.040Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.737,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.9972746316903138,
+        "elephant_probabilities": {
+          "0": 0.0007784556110483865,
+          "1": 0.0006658483694264817,
+          "2": 0.9980530873013622,
+          "3": 0.000502608718162915
+        },
+        "elephant_label_mass": 0.8747447368285892,
+        "elephant_seconds": 0.737,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2349,
+          "category": "university_knowledge",
+          "mode": "text",
+          "text": "A sample of size 35 is to be drawn from a large population. The sampling technique is such that every possible sample of size 35 that could be drawn from the population is equally likely. What name is given to this type of sample?",
+          "options": [
+            {
+              "id": 0,
+              "text": "Cluster sample"
+            },
+            {
+              "id": 1,
+              "text": "Simple random sample"
+            },
+            {
+              "id": 2,
+              "text": "Voluntary response sample"
+            },
+            {
+              "id": 3,
+              "text": "Systematic sample"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:35:33.360Z",
+        "deadline": "2026-11-30T12:36:03.360Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29998,
+        "serverTime": "2026-11-30T12:35:33.362Z"
+      },
+      "requested_category": "university_knowledge",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.0008274852264549646, \"B\": 0.996636484444845, \"C\": 0.00035589713081204456, \"D\": 0.0021801331978879685}, \"confidence\": 0.93894070945055}",
+      "option_id": 1,
+      "confidence": null,
+      "answer": {
+        "questionId": 2349,
+        "category": "university_knowledge",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 717,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2736,
+          "category": 330
+        },
+        "serverTime": "2026-11-30T12:35:34.082Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.678,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.994456351246957,
+        "elephant_probabilities": {
+          "0": 0.0008274852264549646,
+          "1": 0.996636484444845,
+          "2": 0.00035589713081204456,
+          "3": 0.0021801331978879685
+        },
+        "elephant_label_mass": 0.9421095094402115,
+        "elephant_seconds": 0.678,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2350,
+          "category": "science_nature",
+          "mode": "text",
+          "text": "Which of the following best describes the process of genetic drift?",
+          "options": [
+            {
+              "id": 0,
+              "text": "It is the process by which new alleles are created through mutation."
+            },
+            {
+              "id": 1,
+              "text": "It is the random change in allele frequencies due to chance."
+            },
+            {
+              "id": 2,
+              "text": "It is the process by which organisms adapt to their environment through natural selection."
+            },
+            {
+              "id": 3,
+              "text": "It is the intentional selection of traits in a population by humans."
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:35:34.461Z",
+        "deadline": "2026-11-30T12:36:04.461Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29995,
+        "serverTime": "2026-11-30T12:35:34.466Z"
+      },
+      "requested_category": "science_nature",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.0005696484312299666, \"B\": 0.9982602212203703, \"C\": 0.0003915132594644525, \"D\": 0.0007786170889352506}, \"confidence\": 0.9242826294152722}",
+      "option_id": 1,
+      "confidence": null,
+      "answer": {
+        "questionId": 2350,
+        "category": "science_nature",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 5,
+        "elapsedMs": 861,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2741,
+          "category": 536
+        },
+        "serverTime": "2026-11-30T12:35:35.326Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.742,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.997481604131435,
+        "elephant_probabilities": {
+          "0": 0.0005696484312299666,
+          "1": 0.9982602212203703,
+          "2": 0.0003915132594644525,
+          "3": 0.0007786170889352506
+        },
+        "elephant_label_mass": 0.9258934792426561,
+        "elephant_seconds": 0.742,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2351,
+          "category": "ancient_history",
+          "mode": "text",
+          "text": "What was the primary method used to destroy one of the columns of the Temple of Olympian Zeus in the 18th century?",
+          "options": [
+            {
+              "id": 0,
+              "text": "It was demolished by the Ottoman governor for construction purposes."
+            },
+            {
+              "id": 1,
+              "text": "It was dismantled by the British School in Athens."
+            },
+            {
+              "id": 2,
+              "text": "It was knocked down by a storm."
+            },
+            {
+              "id": 3,
+              "text": "It was blown up using gunpowder."
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:35:35.613Z",
+        "deadline": "2026-11-30T12:36:05.613Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29998,
+        "serverTime": "2026-11-30T12:35:35.615Z"
+      },
+      "requested_category": "ancient_history",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.02159759898829548, \"B\": 0.02773186604040085, \"C\": 0.06057196429087364, \"D\": 0.89009857068043}, \"confidence\": 0.5081706323542242}",
+      "option_id": 3,
+      "confidence": null,
+      "answer": {
+        "questionId": 2351,
+        "category": "ancient_history",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 5,
+        "elapsedMs": 694,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2746,
+          "category": 532
+        },
+        "serverTime": "2026-11-30T12:35:36.311Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.657,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.8295266063895563,
+        "elephant_probabilities": {
+          "0": 0.02159759898829548,
+          "1": 0.02773186604040085,
+          "2": 0.06057196429087364,
+          "3": 0.89009857068043
+        },
+        "elephant_label_mass": 0.5709150077229722,
+        "elephant_seconds": 0.657,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2352,
+          "category": "entertainment",
+          "mode": "text",
+          "text": "What term describes Ridley Scott's approach to visual storytelling, characterized by detailed production design and atmospheric lighting?",
+          "options": [
+            {
+              "id": 0,
+              "text": "Hyperrealism"
+            },
+            {
+              "id": 1,
+              "text": "Minimalism"
+            },
+            {
+              "id": 2,
+              "text": "Expressionism"
+            },
+            {
+              "id": 3,
+              "text": "Realism"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:35:36.670Z",
+        "deadline": "2026-11-30T12:36:06.670Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29996,
+        "serverTime": "2026-11-30T12:35:36.674Z"
+      },
+      "requested_category": "entertainment",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.24974720677767706, \"B\": 0.007084784609841765, \"C\": 0.7226675046001124, \"D\": 0.020500504012368644}, \"confidence\": 0.32766206683893917}",
+      "option_id": 2,
+      "confidence": null,
+      "answer": {
+        "questionId": 2352,
+        "category": "entertainment",
+        "outcome": "wrong",
+        "counted": true,
+        "correct": false,
+        "points": -1,
+        "elapsedMs": 702,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2745,
+          "category": 520
+        },
+        "serverTime": "2026-11-30T12:35:37.376Z"
+      },
+      "outcome": "wrong",
+      "inference_seconds": 0.661,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.4729202978224354,
+        "elephant_probabilities": {
+          "0": 0.24974720677767706,
+          "1": 0.007084784609841765,
+          "2": 0.7226675046001124,
+          "3": 0.020500504012368644
+        },
+        "elephant_label_mass": 0.4534063933319525,
+        "elephant_seconds": 0.661,
+        "ensemble_status": "pooled",
+        "answer_changed": false,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 0.0,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 0.661,
+        "rotations": [],
+        "votes": [],
+        "programs": [],
+        "component_failures": [],
+        "averaged_probabilities": {
+          "0": 0.2497472067776771,
+          "1": 0.007084784609841766,
+          "2": 0.7226675046001125,
+          "3": 0.020500504012368647
+        },
+        "averaged_option_id": 2,
+        "pooled_probabilities": {
+          "0": 0.24974720677767706,
+          "1": 0.007084784609841765,
+          "2": 0.7226675046001124,
+          "3": 0.020500504012368644
+        },
+        "pooled_margin": 0.4729202978224354,
+        "override_guarded": false,
+        "ensemble_option_id": 2
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2353,
+          "category": "philosophy_psychology",
+          "mode": "text",
+          "text": "In the context of epistemic modal logic, what does the formula '◊P' represent when discussing the concept of knowledge?",
+          "options": [
+            {
+              "id": 0,
+              "text": "P is both known and necessarily true"
+            },
+            {
+              "id": 1,
+              "text": "P is necessarily true"
+            },
+            {
+              "id": 2,
+              "text": "P is known to be false"
+            },
+            {
+              "id": 3,
+              "text": "P is possibly true, but not necessarily known"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:35:37.775Z",
+        "deadline": "2026-11-30T12:36:07.775Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29996,
+        "serverTime": "2026-11-30T12:35:37.779Z"
+      },
+      "requested_category": "philosophy_psychology",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.004447232821207953, \"B\": 0.002036091553114697, \"C\": 0.002697383056942936, \"D\": 0.9908192925687344}, \"confidence\": 0.872319575626632}",
+      "option_id": 3,
+      "confidence": null,
+      "answer": {
+        "questionId": 2353,
+        "category": "philosophy_psychology",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 5,
+        "elapsedMs": 699,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2750,
+          "category": 601
+        },
+        "serverTime": "2026-11-30T12:35:38.478Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.656,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.9863720597475264,
+        "elephant_probabilities": {
+          "0": 0.004447232821207953,
+          "1": 0.002036091553114697,
+          "2": 0.002697383056942936,
+          "3": 0.9908192925687344
+        },
+        "elephant_label_mass": 0.8804022914865862,
+        "elephant_seconds": 0.656,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2354,
+          "category": "high_school_science",
+          "mode": "text",
+          "text": "If the climate in an area were to become much drier, which plant variation would be most advantageous to the survival of the species?",
+          "options": [
+            {
+              "id": 0,
+              "text": "bigger branches"
+            },
+            {
+              "id": 1,
+              "text": "longer stems"
+            },
+            {
+              "id": 2,
+              "text": "thicker leaves"
+            },
+            {
+              "id": 3,
+              "text": "larger flowers"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:35:38.878Z",
+        "deadline": "2026-11-30T12:36:08.878Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29993,
+        "serverTime": "2026-11-30T12:35:38.885Z"
+      },
+      "requested_category": "high_school_science",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.009602756089022979, \"B\": 0.00796096441258419, \"C\": 0.9795076043591057, \"D\": 0.0029286751392872115}, \"confidence\": 0.7150681934720314}",
+      "option_id": 2,
+      "confidence": null,
+      "answer": {
+        "questionId": 2354,
+        "category": "high_school_science",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 749,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2751,
+          "category": 232
+        },
+        "serverTime": "2026-11-30T12:35:39.630Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.706,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.9699048482700827,
+        "elephant_probabilities": {
+          "0": 0.009602756089022979,
+          "1": 0.00796096441258419,
+          "2": 0.9795076043591057,
+          "3": 0.0029286751392872115
+        },
+        "elephant_label_mass": 0.7300282205975341,
+        "elephant_seconds": 0.706,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2355,
+          "category": "university_knowledge",
+          "mode": "text",
+          "text": "Find all zeros in the indicated finite field of the given polynomial with coefficients in that field. x^2 + 1 in Z_2",
+          "options": [
+            {
+              "id": 0,
+              "text": "2"
+            },
+            {
+              "id": 1,
+              "text": "0,1"
+            },
+            {
+              "id": 2,
+              "text": "0"
+            },
+            {
+              "id": 3,
+              "text": "1"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:35:39.982Z",
+        "deadline": "2026-11-30T12:36:09.982Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29998,
+        "serverTime": "2026-11-30T12:35:39.984Z"
+      },
+      "requested_category": "university_knowledge",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.0053482061900137195, \"B\": 0.3413850348268491, \"C\": 0.015475547740018006, \"D\": 0.6377912112431192}, \"confidence\": 0.29428439012247243}",
+      "option_id": 3,
+      "confidence": null,
+      "answer": {
+        "questionId": 2355,
+        "category": "university_knowledge",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 5,
+        "elapsedMs": 6925,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2756,
+          "category": 335
+        },
+        "serverTime": "2026-11-30T12:35:46.911Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 6.887,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.2964061764162701,
+        "elephant_probabilities": {
+          "0": 0.0053482061900137195,
+          "1": 0.3413850348268491,
+          "2": 0.015475547740018006,
+          "3": 0.6377912112431192
+        },
+        "elephant_label_mass": 0.4614117989316324,
+        "elephant_seconds": 0.656,
+        "ensemble_status": "pooled",
+        "answer_changed": false,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 0.5,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 6.887,
+        "rotations": [
+          {
+            "shift": 1,
+            "probabilities": {
+              "1": 0.23846529781104805,
+              "2": 0.024360763821231753,
+              "3": 0.7345248281998463,
+              "0": 0.0026491101678738534
+            },
+            "seconds": 0.782
+          },
+          {
+            "shift": 2,
+            "probabilities": {
+              "2": 0.025019782097799346,
+              "3": 0.3793338004611375,
+              "0": 0.008122733990818826,
+              "1": 0.5875236834502443
+            },
+            "seconds": 0.87
+          },
+          {
+            "shift": 3,
+            "probabilities": {
+              "3": 0.26519851941708444,
+              "0": 0.006849863159808356,
+              "1": 0.7208843162657039,
+              "2": 0.007067301157403243
+            },
+            "seconds": 0.951
+          }
+        ],
+        "votes": [
+          {
+            "index": 0,
+            "option_id": 3,
+            "reasoning": "In Z_2, coefficients are modulo 2. The polynomial is x^2 + 1. Testing elements of Z_2: 0^2 + 1 ≡ 1 ≠ 0 (mod 2), and 1^2 + 1 ≡ 0 (mod 2). Only x=1 is a zero.",
+            "seconds": 2.842
+          },
+          {
+            "index": 1,
+            "option_id": 3,
+            "reasoning": "In Z_2, coefficients are mod 2. Test x=0: 0^2+1=1≠0. Test x=1: 1^2+1=2≡0 mod 2. No other elements exist in Z_2. Thus, 1 is the only zero.",
+            "seconds": 2.651
+          },
+          {
+            "index": 2,
+            "option_id": 3,
+            "reasoning": "Z_2 is the field with elements {0,1}. Test each element in x^2 + 1: for x=0, 0+1=1≠0; for x=1, 1+1=0. Only x=1 is a zero.",
+            "seconds": 2.33
+          }
+        ],
+        "programs": [
+          {
+            "index": 0,
+            "attempts": [
+              {
+                "attempt": 0,
+                "code": "from sympy import symbols\n\nx = symbols('x')\nfield = ZZ(2)\n\n# The polynomial x^2 + 1 in Z_2\np = x**2 + 1\n\n# Evaluate at each element of Z_2 (0 and 1)\nzeros = [a for a in [field(0), field(1)] if p.subs(x, a) == field(0)]\nanswer = tuple(zeros)",
+                "status": "error",
+                "error": "NameError: name 'ZZ' is not defined"
+              },
+              {
+                "attempt": 1,
+                "code": "from sympy import symbols, GF\n\nx = symbols('x')\nfield = GF(2)  # Finite field Z_2\np = x**2 + 1\n\n# Evaluate at each element of Z_2 (0 and 1)\nzeros = [a for a in [field(0), field(1)] if p.subs(x, a) == field(0)]\nanswer = tuple(zeros)",
+                "status": "error",
+                "error": "ValueError: Answer sequence must have one to six items"
+              }
+            ],
+            "status": "error",
+            "code": "from sympy import symbols, GF\n\nx = symbols('x')\nfield = GF(2)  # Finite field Z_2\np = x**2 + 1\n\n# Evaluate at each element of Z_2 (0 and 1)\nzeros = [a for a in [field(0), field(1)] if p.subs(x, a) == field(0)]\nanswer = tuple(zeros)",
+            "answer": null,
+            "error": "ValueError: Answer sequence must have one to six items",
+            "option_id": null,
+            "match": "none",
+            "seconds": 6.22
+          },
+          {
+            "index": 1,
+            "attempts": [
+              {
+                "attempt": 0,
+                "code": "from sympy import symbols\n\nx = symbols('x', finite=True, modulus=2)\nanswer = [sol for sol in [x**2 + 1].solve(x, domain='Z_2')]",
+                "status": "error",
+                "error": "AttributeError: 'list' object has no attribute 'solve'"
+              },
+              {
+                "attempt": 1,
+                "code": "from sympy import symbols, solve\n\nx = symbols('x', finite=True, modulus=2)\npoly = x**2 + 1\nanswer = solve(poly, x, domain='Z_2')",
+                "status": "ok",
+                "answer": [
+                  "-I",
+                  "I"
+                ]
+              }
+            ],
+            "status": "ok",
+            "code": "from sympy import symbols, solve\n\nx = symbols('x', finite=True, modulus=2)\npoly = x**2 + 1\nanswer = solve(poly, x, domain='Z_2')",
+            "answer": [
+              "-I",
+              "I"
+            ],
+            "error": null,
+            "option_id": null,
+            "match": "unsupported",
+            "seconds": 5.744
+          }
+        ],
+        "component_failures": [],
+        "averaged_probabilities": {
+          "0": 0.005742478377128689,
+          "1": 0.47206458308846133,
+          "2": 0.017980848704113088,
+          "3": 0.5042120898302969
+        },
+        "averaged_option_id": 3,
+        "pooled_probabilities": {
+          "0": 0.0031382960910912427,
+          "1": 0.2579858971258144,
+          "2": 0.009826632944299645,
+          "3": 0.7290491738387948
+        },
+        "pooled_margin": 0.47106327671298037,
+        "override_guarded": false,
+        "ensemble_option_id": 3
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2356,
+          "category": "science_nature",
+          "mode": "text",
+          "text": "Which of the following is NOT a component of the Navier–Stokes equations that describe the motion of viscous fluids?",
+          "options": [
+            {
+              "id": 0,
+              "text": "Temperature"
+            },
+            {
+              "id": 1,
+              "text": "Density"
+            },
+            {
+              "id": 2,
+              "text": "Pressure"
+            },
+            {
+              "id": 3,
+              "text": "Viscosity"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:35:46.960Z",
+        "deadline": "2026-11-30T12:36:16.960Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29996,
+        "serverTime": "2026-11-30T12:35:46.964Z"
+      },
+      "requested_category": "science_nature",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.9279980327153264, \"B\": 0.02551533116490366, \"C\": 0.022517200721447677, \"D\": 0.023969435398322275}, \"confidence\": 0.4246121204567639}",
+      "option_id": 0,
+      "confidence": null,
+      "answer": {
+        "questionId": 2356,
+        "category": "science_nature",
+        "outcome": "wrong",
+        "counted": true,
+        "correct": false,
+        "points": -1,
+        "elapsedMs": 771,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2755,
+          "category": 535
+        },
+        "serverTime": "2026-11-30T12:35:47.734Z"
+      },
+      "outcome": "wrong",
+      "inference_seconds": 0.734,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.9024827015504228,
+        "elephant_probabilities": {
+          "0": 0.9279980327153264,
+          "1": 0.02551533116490366,
+          "2": 0.022517200721447677,
+          "3": 0.023969435398322275
+        },
+        "elephant_label_mass": 0.45755713426929034,
+        "elephant_seconds": 0.734,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2357,
+          "category": "ancient_history",
+          "mode": "text",
+          "text": "Which term best describes the geographical regions and countries that were culturally and historically directly influenced by the ancient Greeks and Romans?",
+          "options": [
+            {
+              "id": 0,
+              "text": "The Greco-Roman world"
+            },
+            {
+              "id": 1,
+              "text": "The Middle East"
+            },
+            {
+              "id": 2,
+              "text": "The Silk Road"
+            },
+            {
+              "id": 3,
+              "text": "The Caribbean"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:35:48.066Z",
+        "deadline": "2026-11-30T12:36:18.066Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29997,
+        "serverTime": "2026-11-30T12:35:48.069Z"
+      },
+      "requested_category": "ancient_history",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.9959386373285671, \"B\": 0.0016444986359287195, \"C\": 0.0013213917763695944, \"D\": 0.0010954722591345176}, \"confidence\": 0.8600601658996476}",
+      "option_id": 0,
+      "confidence": null,
+      "answer": {
+        "questionId": 2357,
+        "category": "ancient_history",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 691,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2756,
+          "category": 533
+        },
+        "serverTime": "2026-11-30T12:35:48.761Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.65,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.9942941386926384,
+        "elephant_probabilities": {
+          "0": 0.9959386373285671,
+          "1": 0.0016444986359287195,
+          "2": 0.0013213917763695944,
+          "3": 0.0010954722591345176
+        },
+        "elephant_label_mass": 0.8635674264095327,
+        "elephant_seconds": 0.65,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2358,
+          "category": "entertainment",
+          "mode": "text",
+          "text": "Which technique did The Matrix popularize that involves a character freezing or slowing down and the camera moving around them?",
+          "options": [
+            {
+              "id": 0,
+              "text": "Bullet time"
+            },
+            {
+              "id": 1,
+              "text": "Slow-motion"
+            },
+            {
+              "id": 2,
+              "text": "Time-lapse"
+            },
+            {
+              "id": 3,
+              "text": "Stop-motion"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:35:49.246Z",
+        "deadline": "2026-11-30T12:36:19.246Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29996,
+        "serverTime": "2026-11-30T12:35:49.250Z"
+      },
+      "requested_category": "entertainment",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.9909530047824636, \"B\": 0.0029628956538479555, \"C\": 0.0016362663844148976, \"D\": 0.004447833179273399}, \"confidence\": 0.8160630172250544}",
+      "option_id": 0,
+      "confidence": null,
+      "answer": {
+        "questionId": 2358,
+        "category": "entertainment",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 5,
+        "elapsedMs": 699,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2761,
+          "category": 525
+        },
+        "serverTime": "2026-11-30T12:35:49.949Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.656,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.9865051716031902,
+        "elephant_probabilities": {
+          "0": 0.9909530047824636,
+          "1": 0.0029628956538479555,
+          "2": 0.0016362663844148976,
+          "3": 0.004447833179273399
+        },
+        "elephant_label_mass": 0.8235133384596764,
+        "elephant_seconds": 0.656,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2359,
+          "category": "philosophy_psychology",
+          "mode": "text",
+          "text": "In the context of the Sleeping Beauty problem, what is the primary reason for her lack of memory between awakenings?",
+          "options": [
+            {
+              "id": 0,
+              "text": "To ensure the experiment is repeated accurately"
+            },
+            {
+              "id": 1,
+              "text": "To prevent her from forming a consistent belief about the coin toss"
+            },
+            {
+              "id": 2,
+              "text": "To enhance her memory retention in subsequent awakenings"
+            },
+            {
+              "id": 3,
+              "text": "To test her ability to predict future awakenings"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:35:50.296Z",
+        "deadline": "2026-11-30T12:36:20.296Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29997,
+        "serverTime": "2026-11-30T12:35:50.299Z"
+      },
+      "requested_category": "philosophy_psychology",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.1899834308086966, \"B\": 0.7998602151171202, \"C\": 0.0015440932766065565, \"D\": 0.00861226079757653}, \"confidence\": 0.4934658757387229}",
+      "option_id": 1,
+      "confidence": null,
+      "answer": {
+        "questionId": 2359,
+        "category": "philosophy_psychology",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 5,
+        "elapsedMs": 691,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2766,
+          "category": 606
+        },
+        "serverTime": "2026-11-30T12:35:50.990Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.649,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.6098767843084236,
+        "elephant_probabilities": {
+          "0": 0.1899834308086966,
+          "1": 0.7998602151171202,
+          "2": 0.0015440932766065565,
+          "3": 0.00861226079757653
+        },
+        "elephant_label_mass": 0.6169401433054984,
+        "elephant_seconds": 0.649,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2360,
+          "category": "high_school_science",
+          "mode": "text",
+          "text": "The Miami Blue butterfly is an endangered species in South Florida. Which factor has most likely caused the population decline of this butterfly?",
+          "options": [
+            {
+              "id": 0,
+              "text": "decline in the amount of seawater"
+            },
+            {
+              "id": 1,
+              "text": "increase in number of homes built"
+            },
+            {
+              "id": 2,
+              "text": "decline in the amount of predators"
+            },
+            {
+              "id": 3,
+              "text": "increase in the number of parks"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:35:51.383Z",
+        "deadline": "2026-11-30T12:36:21.383Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29993,
+        "serverTime": "2026-11-30T12:35:51.390Z"
+      },
+      "requested_category": "high_school_science",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.003581859216946749, \"B\": 0.9931504507131, \"C\": 0.001026219847333128, \"D\": 0.0022414702226200975}, \"confidence\": 0.87288634153734}",
+      "option_id": 1,
+      "confidence": null,
+      "answer": {
+        "questionId": 2360,
+        "category": "high_school_science",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 684,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2769,
+          "category": 235
+        },
+        "serverTime": "2026-11-30T12:35:52.070Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.64,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.9895685914961533,
+        "elephant_probabilities": {
+          "0": 0.003581859216946749,
+          "1": 0.9931504507131,
+          "2": 0.001026219847333128,
+          "3": 0.0022414702226200975
+        },
+        "elephant_label_mass": 0.8789064546168124,
+        "elephant_seconds": 0.64,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2361,
+          "category": "university_knowledge",
+          "mode": "text",
+          "text": "A one-sided test of a hypothesis about a population mean, based on a sample of size 14, yields a P-value of 0.075. Which of the following best describes the range of tvalues that would have given this P-value?",
+          "options": [
+            {
+              "id": 0,
+              "text": "1.350 < t< 1.771"
+            },
+            {
+              "id": 1,
+              "text": "1.345 < t< 1.761"
+            },
+            {
+              "id": 2,
+              "text": "1.356 < t< 1.782"
+            },
+            {
+              "id": 3,
+              "text": "1.771 < t< 2.160"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:35:52.488Z",
+        "deadline": "2026-11-30T12:36:22.488Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29997,
+        "serverTime": "2026-11-30T12:35:52.491Z"
+      },
+      "requested_category": "university_knowledge",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.1459440266791218, \"B\": 0.19948183295270444, \"C\": 0.17604209970265935, \"D\": 0.47853204066551436}, \"confidence\": 0.1235037999491433}",
+      "option_id": 0,
+      "confidence": null,
+      "answer": {
+        "questionId": 2361,
+        "category": "university_knowledge",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 14790,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2772,
+          "category": 338
+        },
+        "serverTime": "2026-11-30T12:36:07.282Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 14.744,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.2790502077128099,
+        "elephant_probabilities": {
+          "0": 0.1459440266791218,
+          "1": 0.19948183295270444,
+          "2": 0.17604209970265935,
+          "3": 0.47853204066551436
+        },
+        "elephant_label_mass": 0.25808888319658063,
+        "elephant_seconds": 0.736,
+        "ensemble_status": "pooled",
+        "answer_changed": true,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 0.5,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 14.744,
+        "rotations": [
+          {
+            "shift": 1,
+            "probabilities": {
+              "1": 0.0862704477705514,
+              "2": 0.06932025222590116,
+              "3": 0.20695204575625464,
+              "0": 0.6374572542472928
+            },
+            "seconds": 1.048
+          },
+          {
+            "shift": 2,
+            "probabilities": {
+              "2": 0.06639746122377434,
+              "3": 0.0800906262128732,
+              "0": 0.5559391362985675,
+              "1": 0.2975727762647849
+            },
+            "seconds": 0.958
+          },
+          {
+            "shift": 3,
+            "probabilities": {
+              "3": 0.1793596519465263,
+              "0": 0.5524666878009216,
+              "1": 0.14869437409037226,
+              "2": 0.1194792861621799
+            },
+            "seconds": 0.867
+          }
+        ],
+        "votes": [
+          {
+            "index": 0,
+            "option_id": 0,
+            "reasoning": "For a one-sided t-test with df = 13 (n-1), the critical t-value for P=0.075 is found between the 92.5% and 95% quantiles (since 1-0.075=0.925). From t-tables, these are t=1.350 (92.5%) and t=1.771 (95%). The P-value of 0.075 corresponds to t-values between these bounds. This matches option D. ",
+            "seconds": 4.398
+          },
+          {
+            "index": 1,
+            "option_id": 0,
+            "reasoning": "For a one-sided t-test with 13 df (n-1=13), the P-value of 0.075 corresponds to t-values that give cumulative probabilities between 0.925 (one-tailed) in the t-distribution table. From t-tables or calculator, t ≈ 1.350 for P=0.075 (one-tailed). Since the test is one-sided, the range must be just above this threshold but below the next critical value (~1.771 for P=0.05), matching option C’s lower bound. The upper bound 1.771 aligns with common t-table increments.",
+            "seconds": 4.952
+          },
+          {
+            "index": 2,
+            "option_id": 2,
+            "reasoning": "A one-sided t-test with 13 df (n-1=13) at P=0.075 lies between the critical values for P=0.05 (t≈1.771) and P=0.10 (t≈1.356). Option D (1.356 < t < 1.782) best matches this range.",
+            "seconds": 3.662
+          }
+        ],
+        "programs": [],
+        "component_failures": [
+          {
+            "kind": "program",
+            "index": 0,
+            "status": "failed",
+            "error": "TimeoutError: Ollama exceeded the 11.1735s request budget"
+          },
+          {
+            "kind": "program",
+            "index": 1,
+            "status": "failed",
+            "error": "TimeoutError: Ollama exceeded the 13.9852s request budget"
+          }
+        ],
+        "averaged_probabilities": {
+          "0": 0.47295177625647594,
+          "1": 0.18300485776960324,
+          "2": 0.10780977482862869,
+          "3": 0.23623359114529213
+        },
+        "averaged_option_id": 0,
+        "pooled_probabilities": {
+          "0": 0.6357305926975698,
+          "1": 0.110010430972931,
+          "2": 0.11225094720442004,
+          "3": 0.1420080291250791
+        },
+        "pooled_margin": 0.4937225635724907,
+        "override_guarded": false,
+        "ensemble_option_id": 0
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2362,
+          "category": "science_nature",
+          "mode": "text",
+          "text": "According to the article, what is the primary reason that metals tend to form cations while nonmetals tend to form anions?",
+          "options": [
+            {
+              "id": 0,
+              "text": "Nonmetals have a high ionization potential, while metals have a low ionization potential."
+            },
+            {
+              "id": 1,
+              "text": "Nonmetals have a low electronegativity, while metals have a high electronegativity."
+            },
+            {
+              "id": 2,
+              "text": "Metals have a low electronegativity, while nonmetals have a high electronegativity."
+            },
+            {
+              "id": 3,
+              "text": "Metals have a high ionization potential, while nonmetals have a low ionization potential."
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:36:07.339Z",
+        "deadline": "2026-11-30T12:36:37.339Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29995,
+        "serverTime": "2026-11-30T12:36:07.344Z"
+      },
+      "requested_category": "science_nature",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.039408923871991575, \"B\": 0.0028547728702683823, \"C\": 0.9547909101689335, \"D\": 0.0029453930888066943}, \"confidence\": 0.7566930899933957}",
+      "option_id": 2,
+      "confidence": null,
+      "answer": {
+        "questionId": 2362,
+        "category": "science_nature",
+        "outcome": "wrong",
+        "counted": true,
+        "correct": false,
+        "points": -1,
+        "elapsedMs": 816,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2771,
+          "category": 534
+        },
+        "serverTime": "2026-11-30T12:36:08.159Z"
+      },
+      "outcome": "wrong",
+      "inference_seconds": 0.775,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.9153819862969419,
+        "elephant_probabilities": {
+          "0": 0.039408923871991575,
+          "1": 0.0028547728702683823,
+          "2": 0.9547909101689335,
+          "3": 0.0029453930888066943
+        },
+        "elephant_label_mass": 0.7925223019346844,
+        "elephant_seconds": 0.775,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2363,
+          "category": "ancient_history",
+          "mode": "text",
+          "text": "What term describes the earliest known Greek writings that are written in Linear B syllabary on clay tablets?",
+          "options": [
+            {
+              "id": 0,
+              "text": "Classical literature"
+            },
+            {
+              "id": 1,
+              "text": "Mycenaean literature"
+            },
+            {
+              "id": 2,
+              "text": "Hellenistic literature"
+            },
+            {
+              "id": 3,
+              "text": "Homeric literature"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:36:08.449Z",
+        "deadline": "2026-11-30T12:36:38.449Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29996,
+        "serverTime": "2026-11-30T12:36:08.453Z"
+      },
+      "requested_category": "ancient_history",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.0011298108102959484, \"B\": 0.9955549133871375, \"C\": 0.0009970545405927663, \"D\": 0.002318221261973784}, \"confidence\": 0.9170930573712623}",
+      "option_id": 1,
+      "confidence": null,
+      "answer": {
+        "questionId": 2363,
+        "category": "ancient_history",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 755,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2772,
+          "category": 534
+        },
+        "serverTime": "2026-11-30T12:36:09.208Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.711,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.9932366921251637,
+        "elephant_probabilities": {
+          "0": 0.0011298108102959484,
+          "1": 0.9955549133871375,
+          "2": 0.0009970545405927663,
+          "3": 0.002318221261973784
+        },
+        "elephant_label_mass": 0.9211878170045613,
+        "elephant_seconds": 0.711,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2364,
+          "category": "entertainment",
+          "mode": "text",
+          "text": "Which of the following albums is NOT one of Michael Jackson's best-selling albums according to the information provided?",
+          "options": [
+            {
+              "id": 0,
+              "text": "Dangerous"
+            },
+            {
+              "id": 1,
+              "text": "Thriller"
+            },
+            {
+              "id": 2,
+              "text": "Bad"
+            },
+            {
+              "id": 3,
+              "text": "Invincible"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:36:09.552Z",
+        "deadline": "2026-11-30T12:36:39.552Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29995,
+        "serverTime": "2026-11-30T12:36:09.557Z"
+      },
+      "requested_category": "entertainment",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.039200952891334004, \"B\": 0.01158777954093324, \"C\": 0.028680029804901003, \"D\": 0.9205312377628317}, \"confidence\": 0.4291923423555545}",
+      "option_id": 3,
+      "confidence": null,
+      "answer": {
+        "questionId": 2364,
+        "category": "entertainment",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 702,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2775,
+          "category": 528
+        },
+        "serverTime": "2026-11-30T12:36:10.257Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.66,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.8813302848714978,
+        "elephant_probabilities": {
+          "0": 0.039200952891334004,
+          "1": 0.01158777954093324,
+          "2": 0.028680029804901003,
+          "3": 0.9205312377628317
+        },
+        "elephant_label_mass": 0.4662441911244872,
+        "elephant_seconds": 0.66,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2365,
+          "category": "philosophy_psychology",
+          "mode": "text",
+          "text": "How does the method of 'conceptual analysis' in metaphysics relate to analytic philosophy?",
+          "options": [
+            {
+              "id": 0,
+              "text": "It emphasizes the use of thought experiments to challenge intuitions"
+            },
+            {
+              "id": 1,
+              "text": "It prioritizes the study of historical metaphysical theories"
+            },
+            {
+              "id": 2,
+              "text": "It focuses on decomposing concepts to clarify their meaning"
+            },
+            {
+              "id": 3,
+              "text": "It relies solely on empirical data from scientific experiments"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:36:10.741Z",
+        "deadline": "2026-11-30T12:36:40.741Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29994,
+        "serverTime": "2026-11-30T12:36:10.747Z"
+      },
+      "requested_category": "philosophy_psychology",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.00154717488903761, \"B\": 0.0006449584490400903, \"C\": 0.9974287151493075, \"D\": 0.0003791515126146934}, \"confidence\": 0.9276702928728295}",
+      "option_id": 2,
+      "confidence": null,
+      "answer": {
+        "questionId": 2365,
+        "category": "philosophy_psychology",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 691,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2778,
+          "category": 609
+        },
+        "serverTime": "2026-11-30T12:36:11.435Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.644,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.9958815402602699,
+        "elephant_probabilities": {
+          "0": 0.00154717488903761,
+          "1": 0.0006449584490400903,
+          "2": 0.9974287151493075,
+          "3": 0.0003791515126146934
+        },
+        "elephant_label_mass": 0.9300617465519472,
+        "elephant_seconds": 0.644,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2366,
+          "category": "high_school_science",
+          "mode": "text",
+          "text": "Some wasp species lay their eggs inside living caterpillars. As the eggs mature, they use the caterpillar as a food resource. Eventually, the wasp larvae hatch out of the caterpillar. This type of relationship is best described as",
+          "options": [
+            {
+              "id": 0,
+              "text": "mutualistic."
+            },
+            {
+              "id": 1,
+              "text": "parasitic."
+            },
+            {
+              "id": 2,
+              "text": "commensalistic."
+            },
+            {
+              "id": 3,
+              "text": "predator-prey."
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:36:11.790Z",
+        "deadline": "2026-11-30T12:36:41.790Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29996,
+        "serverTime": "2026-11-30T12:36:11.794Z"
+      },
+      "requested_category": "high_school_science",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.0021013829010621747, \"B\": 0.991130079360737, \"C\": 0.002963424876425598, \"D\": 0.003805112861775197}, \"confidence\": 0.8689162638001483}",
+      "option_id": 1,
+      "confidence": null,
+      "answer": {
+        "questionId": 2366,
+        "category": "high_school_science",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 695,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2779,
+          "category": 236
+        },
+        "serverTime": "2026-11-30T12:36:12.488Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.65,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.9873249664989618,
+        "elephant_probabilities": {
+          "0": 0.0021013829010621747,
+          "1": 0.991130079360737,
+          "2": 0.002963424876425598,
+          "3": 0.003805112861775197
+        },
+        "elephant_label_mass": 0.8766924563126823,
+        "elephant_seconds": 0.649,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2367,
+          "category": "university_knowledge",
+          "mode": "text",
+          "text": "A number $x$ factors as $107\\cdot109^5$, and $107$ and $109$ are primes. What is the exponent of $109$ in the prime factorization of $x^{11}$?",
+          "options": [
+            {
+              "id": 0,
+              "text": "9"
+            },
+            {
+              "id": 1,
+              "text": "11"
+            },
+            {
+              "id": 2,
+              "text": "21"
+            },
+            {
+              "id": 3,
+              "text": "55"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:36:12.867Z",
+        "deadline": "2026-11-30T12:36:42.867Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29996,
+        "serverTime": "2026-11-30T12:36:12.871Z"
+      },
+      "requested_category": "university_knowledge",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.003145238856446005, \"B\": 0.0029546784674138954, \"C\": 0.0056952918099640055, \"D\": 0.9882047908661761}, \"confidence\": 0.7142113567552485}",
+      "option_id": 3,
+      "confidence": null,
+      "answer": {
+        "questionId": 2367,
+        "category": "university_knowledge",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 689,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2782,
+          "category": 341
+        },
+        "serverTime": "2026-11-30T12:36:13.560Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.645,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.9825094990562121,
+        "elephant_probabilities": {
+          "0": 0.003145238856446005,
+          "1": 0.0029546784674138954,
+          "2": 0.0056952918099640055,
+          "3": 0.9882047908661761
+        },
+        "elephant_label_mass": 0.7227361811606192,
+        "elephant_seconds": 0.645,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2368,
+          "category": "science_nature",
+          "mode": "text",
+          "text": "According to the article, which of the following statements best describes the range of Poisson's ratio for most typical solids?",
+          "options": [
+            {
+              "id": 0,
+              "text": "0.0 to 0.5"
+            },
+            {
+              "id": 1,
+              "text": "0.5 to 1.0"
+            },
+            {
+              "id": 2,
+              "text": "0.0 to 0.1"
+            },
+            {
+              "id": 3,
+              "text": "0.2 to 0.3"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:36:13.972Z",
+        "deadline": "2026-11-30T12:36:43.972Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29997,
+        "serverTime": "2026-11-30T12:36:13.975Z"
+      },
+      "requested_category": "science_nature",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.7331971395627452, \"B\": 0.009229588784308781, \"C\": 0.019539039609709846, \"D\": 0.23803423204323612}, \"confidence\": 0.3009146621629038}",
+      "option_id": 0,
+      "confidence": null,
+      "answer": {
+        "questionId": 2368,
+        "category": "science_nature",
+        "outcome": "wrong",
+        "counted": true,
+        "correct": false,
+        "points": -1,
+        "elapsedMs": 1679,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2781,
+          "category": 533
+        },
+        "serverTime": "2026-11-30T12:36:15.654Z"
+      },
+      "outcome": "wrong",
+      "inference_seconds": 1.637,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.4951629075195091,
+        "elephant_probabilities": {
+          "0": 0.7331971395627452,
+          "1": 0.009229588784308781,
+          "2": 0.019539039609709846,
+          "3": 0.23803423204323612
+        },
+        "elephant_label_mass": 0.4104143973370647,
+        "elephant_seconds": 0.734,
+        "ensemble_status": "pooled",
+        "answer_changed": false,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 0.0,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 1.637,
+        "rotations": [
+          {
+            "shift": 1,
+            "probabilities": {
+              "1": 0.007065722295453623,
+              "2": 0.015432956366727795,
+              "3": 0.1608150598632147,
+              "0": 0.816686261474604
+            },
+            "seconds": 0.822
+          },
+          {
+            "shift": 2,
+            "probabilities": {
+              "2": 0.012160138783872423,
+              "3": 0.27676354902922623,
+              "0": 0.7067404811771141,
+              "1": 0.004335831009787247
+            },
+            "seconds": 0.822
+          },
+          {
+            "shift": 3,
+            "probabilities": {
+              "3": 0.09907183833389545,
+              "0": 0.883017788502933,
+              "1": 0.0031846590248198504,
+              "2": 0.014725714138351654
+            },
+            "seconds": 0.902
+          }
+        ],
+        "votes": [],
+        "programs": [],
+        "component_failures": [],
+        "averaged_probabilities": {
+          "0": 0.7849104176793491,
+          "1": 0.005953950278592375,
+          "2": 0.01546446222466543,
+          "3": 0.19367116981739313
+        },
+        "averaged_option_id": 0,
+        "pooled_probabilities": {
+          "0": 0.7849104176793491,
+          "1": 0.005953950278592376,
+          "2": 0.01546446222466543,
+          "3": 0.1936711698173931
+        },
+        "pooled_margin": 0.591239247861956,
+        "override_guarded": false,
+        "ensemble_option_id": 0
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2369,
+          "category": "ancient_history",
+          "mode": "text",
+          "text": "How did the legal status of a woman working as a prostitute affect her in the eyes of Roman law regarding rape?",
+          "options": [
+            {
+              "id": 0,
+              "text": "She was given special legal protections to prevent her from being raped"
+            },
+            {
+              "id": 1,
+              "text": "She was considered infamis and had no legal protection against rape"
+            },
+            {
+              "id": 2,
+              "text": "She could not be raped, as her body was considered public property"
+            },
+            {
+              "id": 3,
+              "text": "She could bring charges against her rapist under the Lex Iulia de vi publica"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:36:15.708Z",
+        "deadline": "2026-11-30T12:36:45.708Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29998,
+        "serverTime": "2026-11-30T12:36:15.710Z"
+      },
+      "requested_category": "ancient_history",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.004455071105407419, \"B\": 0.903741186792423, \"C\": 0.07418359407421671, \"D\": 0.017620148027952923}, \"confidence\": 0.5897800548496945}",
+      "option_id": 1,
+      "confidence": null,
+      "answer": {
+        "questionId": 2369,
+        "category": "ancient_history",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 5,
+        "elapsedMs": 831,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2786,
+          "category": 539
+        },
+        "serverTime": "2026-11-30T12:36:16.543Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.794,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.8295575927182063,
+        "elephant_probabilities": {
+          "0": 0.004455071105407419,
+          "1": 0.903741186792423,
+          "2": 0.07418359407421671,
+          "3": 0.017620148027952923
+        },
+        "elephant_label_mass": 0.6525984025835474,
+        "elephant_seconds": 0.794,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2370,
+          "category": "entertainment",
+          "mode": "text",
+          "text": "What is the fundamental principle of Schindler's transformation in the film, as described in the article?",
+          "options": [
+            {
+              "id": 0,
+              "text": "Focusing solely on financial gain"
+            },
+            {
+              "id": 1,
+              "text": "Bribing Nazi officials to protect his workers"
+            },
+            {
+              "id": 2,
+              "text": "Forming a romantic relationship with Itzhak Stern"
+            },
+            {
+              "id": 3,
+              "text": "Developing a conscience and moral awakening"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:36:16.815Z",
+        "deadline": "2026-11-30T12:36:46.815Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29995,
+        "serverTime": "2026-11-30T12:36:16.820Z"
+      },
+      "requested_category": "entertainment",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.0054444775108956345, \"B\": 0.013902960376483777, \"C\": 0.005979588746956814, \"D\": 0.9746729733656638}, \"confidence\": 0.7740612604292245}",
+      "option_id": 3,
+      "confidence": null,
+      "answer": {
+        "questionId": 2370,
+        "category": "entertainment",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 780,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2789,
+          "category": 531
+        },
+        "serverTime": "2026-11-30T12:36:17.599Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.732,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.9607700129891801,
+        "elephant_probabilities": {
+          "0": 0.0054444775108956345,
+          "1": 0.013902960376483777,
+          "2": 0.005979588746956814,
+          "3": 0.9746729733656638
+        },
+        "elephant_label_mass": 0.7941753609482956,
+        "elephant_seconds": 0.732,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2371,
+          "category": "philosophy_psychology",
+          "mode": "text",
+          "text": "Which philosophical stance asserts that mathematical objects are abstract and independent of the physical world?",
+          "options": [
+            {
+              "id": 0,
+              "text": "Nominalism"
+            },
+            {
+              "id": 1,
+              "text": "Platonism"
+            },
+            {
+              "id": 2,
+              "text": "Empiricism"
+            },
+            {
+              "id": 3,
+              "text": "Constructivism"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:36:17.920Z",
+        "deadline": "2026-11-30T12:36:47.920Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29995,
+        "serverTime": "2026-11-30T12:36:17.925Z"
+      },
+      "requested_category": "philosophy_psychology",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.0029735688354226714, \"B\": 0.9945225399756384, \"C\": 0.0006430793602728378, \"D\": 0.0018608118286660537}, \"confidence\": 0.9176278652766994}",
+      "option_id": 1,
+      "confidence": null,
+      "answer": {
+        "questionId": 2371,
+        "category": "philosophy_psychology",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 5,
+        "elapsedMs": 722,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2794,
+          "category": 614
+        },
+        "serverTime": "2026-11-30T12:36:18.646Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.675,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.9915489711402158,
+        "elephant_probabilities": {
+          "0": 0.0029735688354226714,
+          "1": 0.9945225399756384,
+          "2": 0.0006430793602728378,
+          "3": 0.0018608118286660537
+        },
+        "elephant_label_mass": 0.922681818050275,
+        "elephant_seconds": 0.675,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2372,
+          "category": "high_school_science",
+          "mode": "text",
+          "text": "Company X makes 100 custom buses each year. Company Y makes 10,000 of one type of bus each year. Which of the following is the most likely reason a customer would buy a bus from company X instead of company Y?",
+          "options": [
+            {
+              "id": 0,
+              "text": "to provide ideas about how the bus will be built"
+            },
+            {
+              "id": 1,
+              "text": "to ensure that people know how to drive the bus"
+            },
+            {
+              "id": 2,
+              "text": "to keep the cost of the bus low"
+            },
+            {
+              "id": 3,
+              "text": "to ensure that the bus will be easy to replace"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:36:19.024Z",
+        "deadline": "2026-11-30T12:36:49.024Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29992,
+        "serverTime": "2026-11-30T12:36:19.032Z"
+      },
+      "requested_category": "high_school_science",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.16292178716642583, \"B\": 0.06582635251574159, \"C\": 0.6443682448932273, \"D\": 0.12688361542460522}, \"confidence\": 0.2095733344533648}",
+      "option_id": 2,
+      "confidence": null,
+      "answer": {
+        "questionId": 2372,
+        "category": "high_school_science",
+        "outcome": "wrong",
+        "counted": true,
+        "correct": false,
+        "points": -1,
+        "elapsedMs": 4331,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2793,
+          "category": 235
+        },
+        "serverTime": "2026-11-30T12:36:23.358Z"
+      },
+      "outcome": "wrong",
+      "inference_seconds": 4.2,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.4814464577268015,
+        "elephant_probabilities": {
+          "0": 0.16292178716642583,
+          "1": 0.06582635251574159,
+          "2": 0.6443682448932273,
+          "3": 0.12688361542460522
+        },
+        "elephant_label_mass": 0.325238458155385,
+        "elephant_seconds": 0.654,
+        "ensemble_status": "pooled",
+        "answer_changed": false,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 0.5,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 4.2,
+        "rotations": [
+          {
+            "shift": 1,
+            "probabilities": {
+              "1": 0.25646784941207323,
+              "2": 0.39722517579495525,
+              "3": 0.3093592779647876,
+              "0": 0.036947696828183774
+            },
+            "seconds": 0.822
+          },
+          {
+            "shift": 2,
+            "probabilities": {
+              "2": 0.5278254509838001,
+              "3": 0.3201423189983225,
+              "0": 0.057398341281571175,
+              "1": 0.09463388873630625
+            },
+            "seconds": 0.727
+          },
+          {
+            "shift": 3,
+            "probabilities": {
+              "3": 0.15772700414253288,
+              "0": 0.061766782301090666,
+              "1": 0.29467283786718246,
+              "2": 0.48583337568919394
+            },
+            "seconds": 0.929
+          }
+        ],
+        "votes": [
+          {
+            "index": 0,
+            "option_id": 0,
+            "reasoning": "Company X makes custom buses, unlike Company Y's mass-produced buses. Customers choose Company X for uniqueness, not cost or replaceability. The key is personalization, not standardization. Option D hints at customization: 'ideas about how the bus will be built' aligns with tailored designs. Other options focus on cost or standardization, which favor Company Y. ",
+            "seconds": 2.928
+          },
+          {
+            "index": 1,
+            "option_id": 0,
+            "reasoning": "Company X produces custom buses, suggesting niche, specialized, or unique designs. Company Y’s high-volume output implies standardized, mass-produced buses. Customers choosing X likely value uniqueness, tailored features, or bespoke solutions—not cost, replaceability, or familiarity. Thus, the focus is on customization or input into the design process.",
+            "seconds": 2.835
+          },
+          {
+            "index": 2,
+            "option_id": 0,
+            "reasoning": "Company X produces custom buses in small quantities (100/year), suggesting high personalization or unique specifications. Customers choose X when they need bespoke designs, rare features, or tailored solutions that Y cannot provide due to mass production. Cost (D) is unlikely since custom usually raises costs; replaceability (A) and familiarity (C) are irrelevant for custom orders. Ideas (B) would apply to *design*, but the key is uniqueness—customers buying from X want the bus to meet *their* specific needs, not just feedback on construction.",
+            "seconds": 3.535
+          }
+        ],
+        "programs": [],
+        "component_failures": [],
+        "averaged_probabilities": {
+          "0": 0.07975865189431786,
+          "1": 0.17790023213282588,
+          "2": 0.5138130618402942,
+          "3": 0.22852805413256205
+        },
+        "averaged_option_id": 2,
+        "pooled_probabilities": {
+          "0": 0.18653626554280958,
+          "1": 0.15725807962168448,
+          "2": 0.45419420998401905,
+          "3": 0.2020114448514868
+        },
+        "pooled_margin": 0.25218276513253224,
+        "override_guarded": false,
+        "ensemble_option_id": 2
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2373,
+          "category": "university_knowledge",
+          "mode": "text",
+          "text": "Find $b$ if $\\log_{b}343=-\\frac{3}{2}$.",
+          "options": [
+            {
+              "id": 0,
+              "text": "\\frac{1}{7}"
+            },
+            {
+              "id": 1,
+              "text": "\\frac{1}{49}"
+            },
+            {
+              "id": 2,
+              "text": "7"
+            },
+            {
+              "id": 3,
+              "text": "3"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:36:23.410Z",
+        "deadline": "2026-11-30T12:36:53.410Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29996,
+        "serverTime": "2026-11-30T12:36:23.414Z"
+      },
+      "requested_category": "university_knowledge",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.2376556151600326, \"B\": 0.5701061836799547, \"C\": 0.15344199772538925, \"D\": 0.03879620343462345}, \"confidence\": 0.14328474567832253}",
+      "option_id": 1,
+      "confidence": null,
+      "answer": {
+        "questionId": 2373,
+        "category": "university_knowledge",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 6609,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2796,
+          "category": 344
+        },
+        "serverTime": "2026-11-30T12:36:30.024Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 6.569,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.33245056851992205,
+        "elephant_probabilities": {
+          "0": 0.2376556151600326,
+          "1": 0.5701061836799547,
+          "2": 0.15344199772538925,
+          "3": 0.03879620343462345
+        },
+        "elephant_label_mass": 0.25132992726625025,
+        "elephant_seconds": 0.687,
+        "ensemble_status": "pooled",
+        "answer_changed": false,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 0.5,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 6.569,
+        "rotations": [
+          {
+            "shift": 1,
+            "probabilities": {
+              "1": 0.4341911754745426,
+              "2": 0.07312972607839134,
+              "3": 0.03048499804338351,
+              "0": 0.4621941004036826
+            },
+            "seconds": 0.659
+          },
+          {
+            "shift": 2,
+            "probabilities": {
+              "2": 0.22292839954913093,
+              "3": 0.03418717732164994,
+              "0": 0.1736168121377182,
+              "1": 0.5692676109915009
+            },
+            "seconds": 0.784
+          },
+          {
+            "shift": 3,
+            "probabilities": {
+              "3": 0.07270352117114995,
+              "0": 0.27012635138626573,
+              "1": 0.6087391297919288,
+              "2": 0.04843099765065556
+            },
+            "seconds": 0.835
+          }
+        ],
+        "votes": [
+          {
+            "index": 0,
+            "option_id": 1,
+            "reasoning": "Given the logarithmic equation log_b(343) = -3/2. Rewrite it in exponential form: b^(-3/2) = 343. 343 is 7^3, so b^(-3/2) = 7^3. Raise both sides to the power of -2/3 to isolate b: b = (7^3)^(-2/3) = 7^(-2) = 1/49.",
+            "seconds": 3.406
+          },
+          {
+            "index": 1,
+            "option_id": 1,
+            "reasoning": "Given the equation log_b(343) = -3/2, convert it to exponential form: b^(-3/2) = 343. Rewrite 343 as 7^3, so b^(-3/2) = 7^3. Invert both sides: b^(3/2) = 7^(-3). Raise both sides to 2/3: b = 7^(-2) = 1/49.",
+            "seconds": 3.407
+          },
+          {
+            "index": 2,
+            "option_id": 1,
+            "reasoning": "Convert the logarithmic equation to exponential form: b^(-3/2) = 343. Rewrite 343 as 7^3. So b^(-3/2) = 7^3. Take reciprocal: b^(3/2) = 7^(-3). Raise both sides to the power of 2/3: b = 7^(-2) = 1/49.",
+            "seconds": 3.079
+          }
+        ],
+        "programs": [
+          {
+            "index": 0,
+            "attempts": [
+              {
+                "attempt": 0,
+                "code": "from sympy import symbols, Eq, solve\n\nb = symbols('b')\nequation = Eq(b**(-3/2), 343**(-1))\nb_solution = solve(equation, b)[0]\nanswer = b_solution",
+                "status": "ok",
+                "answer": 49.00000000000002
+              }
+            ],
+            "status": "ok",
+            "code": "from sympy import symbols, Eq, solve\n\nb = symbols('b')\nequation = Eq(b**(-3/2), 343**(-1))\nb_solution = solve(equation, b)[0]\nanswer = b_solution",
+            "answer": 49.00000000000002,
+            "error": null,
+            "option_id": null,
+            "match": "no_numeric_match",
+            "seconds": 2.813
+          },
+          {
+            "index": 1,
+            "attempts": [
+              {
+                "attempt": 0,
+                "code": "from sympy import symbols, Eq, solve\nb = symbols('b')\nequation = Eq(b**(-3/2), 343)\nb_solution = solve(equation, b)\nanswer = 1/n_solution[0]**2",
+                "status": "error",
+                "error": "NameError: name 'n_solution' is not defined"
+              },
+              {
+                "attempt": 1,
+                "code": "from sympy import symbols, Eq, solve\nb = symbols('b')\nequation = Eq(b**(-3/2), 343)\nb_solution = solve(equation, b)\nanswer = 1/b_solution[0]**2",
+                "status": "ok",
+                "answer": 2401.0000000000005
+              }
+            ],
+            "status": "ok",
+            "code": "from sympy import symbols, Eq, solve\nb = symbols('b')\nequation = Eq(b**(-3/2), 343)\nb_solution = solve(equation, b)\nanswer = 1/b_solution[0]**2",
+            "answer": 2401.0000000000005,
+            "error": null,
+            "option_id": null,
+            "match": "no_numeric_match",
+            "seconds": 5.872
+          }
+        ],
+        "component_failures": [],
+        "averaged_probabilities": {
+          "0": 0.28589821977192476,
+          "1": 0.5455760249844818,
+          "2": 0.12448278025089177,
+          "3": 0.04404297499270171
+        },
+        "averaged_option_id": 1,
+        "pooled_probabilities": {
+          "0": 0.1506406355704476,
+          "1": 0.7605626349496104,
+          "2": 0.0655903529218553,
+          "3": 0.023206376558086706
+        },
+        "pooled_margin": 0.6099219993791628,
+        "override_guarded": false,
+        "ensemble_option_id": 1
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2374,
+          "category": "science_nature",
+          "mode": "text",
+          "text": "What is the difference between Neyman-Pearson hypothesis testing and Fisher's approach?",
+          "options": [
+            {
+              "id": 0,
+              "text": "Fisher's approach is Bayesian, while Neyman-Pearson is frequentist"
+            },
+            {
+              "id": 1,
+              "text": "Neyman-Pearson focuses on decision-making, while Fisher emphasizes significance"
+            },
+            {
+              "id": 2,
+              "text": "Fisher's method is more suitable for small samples, while Neyman-Pearson is for large samples"
+            },
+            {
+              "id": 3,
+              "text": "Neyman-Pearson uses confidence intervals, while Fisher uses p-values"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:36:30.169Z",
+        "deadline": "2026-11-30T12:37:00.169Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29995,
+        "serverTime": "2026-11-30T12:36:30.174Z"
+      },
+      "requested_category": "science_nature",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.003576724557218359, \"B\": 0.991726396977537, \"C\": 0.0016375438281623698, \"D\": 0.003059334637082433}, \"confidence\": 0.8476308132501732}",
+      "option_id": 1,
+      "confidence": null,
+      "answer": {
+        "questionId": 2374,
+        "category": "science_nature",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 680,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2799,
+          "category": 536
+        },
+        "serverTime": "2026-11-30T12:36:30.851Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.635,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.9881496724203186,
+        "elephant_probabilities": {
+          "0": 0.003576724557218359,
+          "1": 0.991726396977537,
+          "2": 0.0016375438281623698,
+          "3": 0.003059334637082433
+        },
+        "elephant_label_mass": 0.854702280622437,
+        "elephant_seconds": 0.635,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2375,
+          "category": "ancient_history",
+          "mode": "text",
+          "text": "Which archaeological method was primarily used by the German excavators in the late 19th century to uncover artifacts at Babylon?",
+          "options": [
+            {
+              "id": 0,
+              "text": "Analysis of soil samples for radiocarbon dating."
+            },
+            {
+              "id": 1,
+              "text": "Surveying the topography of the site."
+            },
+            {
+              "id": 2,
+              "text": "Industrial-scale digging to extract artifacts."
+            },
+            {
+              "id": 3,
+              "text": "Excavation of written records in libraries."
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:36:31.271Z",
+        "deadline": "2026-11-30T12:37:01.271Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29996,
+        "serverTime": "2026-11-30T12:36:31.275Z"
+      },
+      "requested_category": "ancient_history",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.008824164320717136, \"B\": 0.017548946222361337, \"C\": 0.9581399987720641, \"D\": 0.015486890684857516}, \"confidence\": 0.5464544553341861}",
+      "option_id": 2,
+      "confidence": null,
+      "answer": {
+        "questionId": 2375,
+        "category": "ancient_history",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 675,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2802,
+          "category": 542
+        },
+        "serverTime": "2026-11-30T12:36:31.948Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.639,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.9405910525497028,
+        "elephant_probabilities": {
+          "0": 0.008824164320717136,
+          "1": 0.017548946222361337,
+          "2": 0.9581399987720641,
+          "3": 0.015486890684857516
+        },
+        "elephant_label_mass": 0.5703284029833978,
+        "elephant_seconds": 0.639,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2376,
+          "category": "entertainment",
+          "mode": "text",
+          "text": "Which of the following best describes the impact of the film Titanic on its audience, as evidenced by its box office performance?",
+          "options": [
+            {
+              "id": 0,
+              "text": "It struggled to gain popularity and faced numerous rejections"
+            },
+            {
+              "id": 1,
+              "text": "It became the highest-grossing film of all time, breaking several records"
+            },
+            {
+              "id": 2,
+              "text": "It was only successful in North America and not internationally"
+            },
+            {
+              "id": 3,
+              "text": "It received poor reviews from critics and was a commercial failure"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:36:32.379Z",
+        "deadline": "2026-11-30T12:37:02.379Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29996,
+        "serverTime": "2026-11-30T12:36:32.383Z"
+      },
+      "requested_category": "entertainment",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.0023903028635682494, \"B\": 0.9949276930058281, \"C\": 0.0013619535175663313, \"D\": 0.0013200506130372498}, \"confidence\": 0.8820526287770899}",
+      "option_id": 1,
+      "confidence": null,
+      "answer": {
+        "questionId": 2376,
+        "category": "entertainment",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 727,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2805,
+          "category": 534
+        },
+        "serverTime": "2026-11-30T12:36:33.110Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.681,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.9925373901422598,
+        "elephant_probabilities": {
+          "0": 0.0023903028635682494,
+          "1": 0.9949276930058281,
+          "2": 0.0013619535175663313,
+          "3": 0.0013200506130372498
+        },
+        "elephant_label_mass": 0.8865494799046899,
+        "elephant_seconds": 0.681,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2377,
+          "category": "philosophy_psychology",
+          "mode": "text",
+          "text": "Which of the following best describes the concept of 'blank slate' in philosophy?",
+          "options": [
+            {
+              "id": 0,
+              "text": "The belief that all knowledge comes from experience and the environment."
+            },
+            {
+              "id": 1,
+              "text": "The theory that genetics play no role in human development."
+            },
+            {
+              "id": 2,
+              "text": "The notion that humans are born with a set of instincts."
+            },
+            {
+              "id": 3,
+              "text": "The idea that the human mind is pre-programmed with innate ideas."
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:36:33.483Z",
+        "deadline": "2026-11-30T12:37:03.483Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29996,
+        "serverTime": "2026-11-30T12:36:33.487Z"
+      },
+      "requested_category": "philosophy_psychology",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.98993034490478, \"B\": 0.004045618155359513, \"C\": 0.0024537914487156127, \"D\": 0.0035702454911447743}, \"confidence\": 0.8723408935494724}",
+      "option_id": 0,
+      "confidence": null,
+      "answer": {
+        "questionId": 2377,
+        "category": "philosophy_psychology",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 688,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2806,
+          "category": 615
+        },
+        "serverTime": "2026-11-30T12:36:34.174Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.641,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.9858847267494205,
+        "elephant_probabilities": {
+          "0": 0.98993034490478,
+          "1": 0.004045618155359513,
+          "2": 0.0024537914487156127,
+          "3": 0.0035702454911447743
+        },
+        "elephant_label_mass": 0.8812144188118424,
+        "elephant_seconds": 0.641,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2378,
+          "category": "high_school_science",
+          "mode": "text",
+          "text": "All animals need air to survive. An insect gets air through tiny holes on the sides of its body. A whale breathes through a blow hole. What body part do fish use to breathe?",
+          "options": [
+            {
+              "id": 0,
+              "text": "skin"
+            },
+            {
+              "id": 1,
+              "text": "mouth"
+            },
+            {
+              "id": 2,
+              "text": "nose"
+            },
+            {
+              "id": 3,
+              "text": "gills"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:36:34.587Z",
+        "deadline": "2026-11-30T12:37:04.587Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29994,
+        "serverTime": "2026-11-30T12:36:34.593Z"
+      },
+      "requested_category": "high_school_science",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.0018534137458683523, \"B\": 0.005198027396091232, \"C\": 0.002379830357333399, \"D\": 0.990568728500707}, \"confidence\": 0.8787161149885332}",
+      "option_id": 3,
+      "confidence": null,
+      "answer": {
+        "questionId": 2378,
+        "category": "high_school_science",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 692,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2807,
+          "category": 236
+        },
+        "serverTime": "2026-11-30T12:36:35.283Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.643,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.9853707011046158,
+        "elephant_probabilities": {
+          "0": 0.0018534137458683523,
+          "1": 0.005198027396091232,
+          "2": 0.002379830357333399,
+          "3": 0.990568728500707
+        },
+        "elephant_label_mass": 0.8870824302302877,
+        "elephant_seconds": 0.643,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2379,
+          "category": "university_knowledge",
+          "mode": "text",
+          "text": "The curves y = (sin x + cos x)^4 and y = (sin x - cos x)^4 intersect at x = 0. If a is the smallest positive value of x at which these curves next intersect, determine the area between these curves from x = 0 to x = a.",
+          "options": [
+            {
+              "id": 0,
+              "text": "4"
+            },
+            {
+              "id": 1,
+              "text": "3π/2"
+            },
+            {
+              "id": 2,
+              "text": "2"
+            },
+            {
+              "id": 3,
+              "text": "π"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:36:35.692Z",
+        "deadline": "2026-11-30T12:37:05.692Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29997,
+        "serverTime": "2026-11-30T12:36:35.695Z"
+      },
+      "requested_category": "university_knowledge",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.15681583391788287, \"B\": 0.08935096881226659, \"C\": 0.4004432603500525, \"D\": 0.3533899369197981}, \"confidence\": 0.10407575987607104}",
+      "option_id": 0,
+      "confidence": null,
+      "answer": {
+        "questionId": 2379,
+        "category": "university_knowledge",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 5,
+        "elapsedMs": 9876,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2812,
+          "category": 349
+        },
+        "serverTime": "2026-11-30T12:36:45.570Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 9.831,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.04705332343025442,
+        "elephant_probabilities": {
+          "0": 0.15681583391788287,
+          "1": 0.08935096881226659,
+          "2": 0.4004432603500525,
+          "3": 0.3533899369197981
+        },
+        "elephant_label_mass": 0.25990138973769195,
+        "elephant_seconds": 0.827,
+        "ensemble_status": "pooled",
+        "answer_changed": true,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 0.5,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 9.831,
+        "rotations": [
+          {
+            "shift": 1,
+            "probabilities": {
+              "1": 0.08676334549364222,
+              "2": 0.22155796439883627,
+              "3": 0.2510580646231763,
+              "0": 0.44062062548434516
+            },
+            "seconds": 0.853
+          },
+          {
+            "shift": 2,
+            "probabilities": {
+              "2": 0.30379115338778534,
+              "3": 0.18425864867915526,
+              "0": 0.44201352001618877,
+              "1": 0.06993667791687055
+            },
+            "seconds": 1.007
+          },
+          {
+            "shift": 3,
+            "probabilities": {
+              "3": 0.06953458937327477,
+              "0": 0.20120500579015668,
+              "1": 0.06953458937327477,
+              "2": 0.6597258154632937
+            },
+            "seconds": 0.762
+          }
+        ],
+        "votes": [
+          {
+            "index": 0,
+            "option_id": 2,
+            "reasoning": "First, simplify the curves by expanding (sin x ± cos x)^4 to find their difference. The intersection occurs where (sin x + cos x)^4 = (sin x - cos x)^4, which simplifies to sin(2x) = 0. The smallest positive solution is x = π/2. The area between the curves is the integral from 0 to π/2 of the difference of the upper and lower curves. Due to symmetry and periodicity, the area evaluates to 2.",
+            "seconds": 3.618
+          },
+          {
+            "index": 1,
+            "option_id": 3,
+            "reasoning": "Let f(x) = (sin x + cos x)^4 - (sin x - cos x)^4. Simplify f(x) = 16 sin x cos x = 8 sin(2x). The first positive root of sin(2x)=0 after 0 is x=π/2. Area is integral from 0 to π/2 of 8 sin(2x) dx = -4 cos(2x)|_0^(π/2) = -4(–1 – 1) = 8. No matching option—recheck simplification: f(x) actually yields two curves (sin x + cos x)^4 and (sin x - cos x)^4, so area = integral of absolute difference. Correct area = π (via symmetry and definite integral of |sin(4x)| over [0,π/4] where they cross at x=π/4).",
+            "seconds": 5.199
+          },
+          {
+            "index": 2,
+            "option_id": 0,
+            "reasoning": "Let f(x) = (sin x + cos x)^4 - (sin x - cos x)^4. Simplify f(x) = 2 sin(4x). Intersections occur at sin(4x) = 0, i.e. x = kπ/4. First positive x is a = π/4. Area = ∫₀^(π/4) 2 sin(4x) dx = 2[−1/4 cos(4x)]₀^(π/4) = 1/2 (1 − (−1)) = 1. None of the options match; the closest is B. Recheck setup: curves are y₁ = (sin x + cos x)^4, y₂ = (sin x − cos x)^4. For x ∈ (0,π/2), y₁ > y₂, so area = ∫₀^(π/4) [y₁ − y₂] dx = ∫₀^(π/4) 2(sin² x cos² x + sin x cos x) dx = ∫₀^(π/4) [sin(2x) cos(2x) + sin x cos x] dx = ∫₀^(π/4) [1/2 sin(4x) + 1/2 sin(2x)] dx = 1/2[−1/4 cos(4x) − 1/2 cos(2x)]₀^(π/4) = 1/2(0 − (−1/2 ",
+            "seconds": 8.995
+          }
+        ],
+        "programs": [
+          {
+            "index": 0,
+            "attempts": [
+              {
+                "attempt": 0,
+                "code": "from sympy import symbols, sin, cos, solve, integrate\n",
+                "status": "error",
+                "error": "ValueError: Program did not assign answer"
+              },
+              {
+                "attempt": 1,
+                "code": "from sympy import symbols, sin, cos, solve, integrate\n\nx = symbols('x')\n\n# Find intersection points by solving (sin x + cos x)^4 = (sin x - cos x)^4\nintersections = solve((sin(x) + cos(x))**4 - (sin(x) - cos(x))**4, x)\n# Remove x=0 and find the smallest positive intersection\npositive_intersections = [x for x in intersections if x > 0]\na = positive_intersections[0]\n\n# Compute the area between curves from 0 to a\n# Area = integral from 0 to a of [(sin x + cos x)^4 - (sin x - cos x)^4]\narea = integrate((sin(x) + cos(x))**4 - (sin(x) - cos(x))**4, (x, 0, a))\n\nanswer = area",
+                "status": "ok",
+                "answer": 4
+              }
+            ],
+            "status": "ok",
+            "code": "from sympy import symbols, sin, cos, solve, integrate\n\nx = symbols('x')\n\n# Find intersection points by solving (sin x + cos x)^4 = (sin x - cos x)^4\nintersections = solve((sin(x) + cos(x))**4 - (sin(x) - cos(x))**4, x)\n# Remove x=0 and find the smallest positive intersection\npositive_intersections = [x for x in intersections if x > 0]\na = positive_intersections[0]\n\n# Compute the area between curves from 0 to a\n# Area = integral from 0 to a of [(sin x + cos x)^4 - (sin x - cos x)^4]\narea = integrate((sin(x) + cos(x))**4 - (sin(x) - cos(x))**4, (x, 0, a))\n\nanswer = area",
+            "answer": 4,
+            "error": null,
+            "option_id": 0,
+            "match": "displayed_precision",
+            "seconds": 8.721
+          },
+          {
+            "index": 1,
+            "attempts": [
+              {
+                "attempt": 0,
+                "code": "from sympy import symbols, sin, cos, integrate, solve\n\nx = symbols('x', real=True)\n\n# Define the curves\nf1 = (sin(x) + cos(x))**4\nf2 = (sin(x) - cos(x))**4\n\n# Find intersection points (other than x=0)\nsolutions = solve(f1 - f2, x)\na = min([s.evalf() for s in solutions if s.evalf() > 0])\n\n# Compute the area (integrate the top curve minus the bottom curve)\n# We need to determine which curve is on top in [0, a]\ntest_point = a/2\ntop = f1 if f1.evalf(subs={x: test_point}) > f2.evalf(subs={x: test_point}) else f2\nbottom = f2 if top == f1 else f1\n\narea = integrate(top - bottom, (x, 0, a))\nanswer = area.evalf()",
+                "status": "ok",
+                "answer": 4.0
+              }
+            ],
+            "status": "ok",
+            "code": "from sympy import symbols, sin, cos, integrate, solve\n\nx = symbols('x', real=True)\n\n# Define the curves\nf1 = (sin(x) + cos(x))**4\nf2 = (sin(x) - cos(x))**4\n\n# Find intersection points (other than x=0)\nsolutions = solve(f1 - f2, x)\na = min([s.evalf() for s in solutions if s.evalf() > 0])\n\n# Compute the area (integrate the top curve minus the bottom curve)\n# We need to determine which curve is on top in [0, a]\ntest_point = a/2\ntop = f1 if f1.evalf(subs={x: test_point}) > f2.evalf(subs={x: test_point}) else f2\nbottom = f2 if top == f1 else f1\n\narea = integrate(top - bottom, (x, 0, a))\nanswer = area.evalf()",
+            "answer": 4.0,
+            "error": null,
+            "option_id": 0,
+            "match": "displayed_precision",
+            "seconds": 7.243
+          }
+        ],
+        "component_failures": [],
+        "averaged_probabilities": {
+          "0": 0.3101637463021434,
+          "1": 0.07889639539901352,
+          "2": 0.39637954839999195,
+          "3": 0.2145603098988511
+        },
+        "averaged_option_id": 2,
+        "pooled_probabilities": {
+          "0": 0.7793683498876937,
+          "1": 0.015308610044407018,
+          "2": 0.13321418269360527,
+          "3": 0.07210885737429404
+        },
+        "pooled_margin": 0.6461541671940884,
+        "override_guarded": false,
+        "ensemble_option_id": 0
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2380,
+          "category": "science_nature",
+          "mode": "text",
+          "text": "What is the primary difference between uranium-235 and uranium-238?",
+          "options": [
+            {
+              "id": 0,
+              "text": "Uranium-235 is stable, while uranium-238 is radioactive"
+            },
+            {
+              "id": 1,
+              "text": "Uranium-235 is found in nature, while uranium-238 is not"
+            },
+            {
+              "id": 2,
+              "text": "Uranium-235 is fissile, while uranium-238 is not"
+            },
+            {
+              "id": 3,
+              "text": "Uranium-235 is used in nuclear weapons, while uranium-238 is not"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:36:45.619Z",
+        "deadline": "2026-11-30T12:37:15.619Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29997,
+        "serverTime": "2026-11-30T12:36:45.622Z"
+      },
+      "requested_category": "science_nature",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.002373296479854031, \"B\": 0.0006799608258495833, \"C\": 0.9878489674181619, \"D\": 0.009097775276134425}, \"confidence\": 0.8834466757088393}",
+      "option_id": 2,
+      "confidence": null,
+      "answer": {
+        "questionId": 2380,
+        "category": "science_nature",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 807,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2813,
+          "category": 537
+        },
+        "serverTime": "2026-11-30T12:36:46.430Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.766,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.9787511921420274,
+        "elephant_probabilities": {
+          "0": 0.002373296479854031,
+          "1": 0.0006799608258495833,
+          "2": 0.9878489674181619,
+          "3": 0.009097775276134425
+        },
+        "elephant_label_mass": 0.8943135082864053,
+        "elephant_seconds": 0.766,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2381,
+          "category": "ancient_history",
+          "mode": "text",
+          "text": "What was the primary reason for the construction of underground cities in Cappadocia, as evidenced by historical accounts?",
+          "options": [
+            {
+              "id": 0,
+              "text": "To store agricultural produce for long periods"
+            },
+            {
+              "id": 1,
+              "text": "To hide valuable minerals and precious stones"
+            },
+            {
+              "id": 2,
+              "text": "To provide shelter during times of invasion and conflict"
+            },
+            {
+              "id": 3,
+              "text": "To serve as burial chambers for religious figures"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:36:46.726Z",
+        "deadline": "2026-11-30T12:37:16.726Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29997,
+        "serverTime": "2026-11-30T12:36:46.729Z"
+      },
+      "requested_category": "ancient_history",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.0023914871442460273, \"B\": 0.0012800708251139291, \"C\": 0.9954207358945939, \"D\": 0.0009077061360460289}, \"confidence\": 0.880431974752854}",
+      "option_id": 2,
+      "confidence": null,
+      "answer": {
+        "questionId": 2381,
+        "category": "ancient_history",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 5,
+        "elapsedMs": 756,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2818,
+          "category": 547
+        },
+        "serverTime": "2026-11-30T12:36:47.486Z"
+      },
+      "outcome": "correct",
+      "inference_seconds": 0.704,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.9930292487503479,
+        "elephant_probabilities": {
+          "0": 0.0023914871442460273,
+          "1": 0.0012800708251139291,
+          "2": 0.9954207358945939,
+          "3": 0.0009077061360460289
+        },
+        "elephant_label_mass": 0.8844822525839805,
+        "elephant_seconds": 0.704,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2382,
+          "category": "entertainment",
+          "mode": "text",
+          "text": "What was the primary reason Pink Floyd decided to add guitarist David Gilmour to the band in December 1967?",
+          "options": [
+            {
+              "id": 0,
+              "text": "To expand their sound and incorporate new musical styles"
+            },
+            {
+              "id": 1,
+              "text": "To improve the band's live performances"
+            },
+            {
+              "id": 2,
+              "text": "To replace the retiring Richard Wright"
+            },
+            {
+              "id": 3,
+              "text": "To write new material for the band"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:36:47.831Z",
+        "deadline": "2026-11-30T12:37:17.831Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29996,
+        "serverTime": "2026-11-30T12:36:47.835Z"
+      },
+      "requested_category": "entertainment",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.6079274048019935, \"B\": 0.2380678207113788, \"C\": 0.13564695536246435, \"D\": 0.018357819124163274}, \"confidence\": 0.19765595046652126}",
+      "option_id": 0,
+      "confidence": null,
+      "answer": {
+        "questionId": 2382,
+        "category": "entertainment",
+        "outcome": "wrong",
+        "counted": true,
+        "correct": false,
+        "points": -1,
+        "elapsedMs": 701,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2817,
+          "category": 533
+        },
+        "serverTime": "2026-11-30T12:36:48.536Z"
+      },
+      "outcome": "wrong",
+      "inference_seconds": 0.653,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.3698595840906147,
+        "elephant_probabilities": {
+          "0": 0.6079274048019935,
+          "1": 0.2380678207113788,
+          "2": 0.13564695536246435,
+          "3": 0.018357819124163274
+        },
+        "elephant_label_mass": 0.32513084441537765,
+        "elephant_seconds": 0.653,
+        "ensemble_status": "pooled",
+        "answer_changed": false,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 0.0,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 0.653,
+        "rotations": [],
+        "votes": [],
+        "programs": [],
+        "component_failures": [],
+        "averaged_probabilities": {
+          "0": 0.6079274048019936,
+          "1": 0.23806782071137883,
+          "2": 0.13564695536246438,
+          "3": 0.018357819124163278
+        },
+        "averaged_option_id": 0,
+        "pooled_probabilities": {
+          "0": 0.6079274048019935,
+          "1": 0.2380678207113788,
+          "2": 0.13564695536246435,
+          "3": 0.018357819124163274
+        },
+        "pooled_margin": 0.3698595840906147,
+        "override_guarded": false,
+        "ensemble_option_id": 0
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 2383,
+          "category": "philosophy_psychology",
+          "mode": "text",
+          "text": "What is the primary reason misophonia remains undiagnosed in many cases?",
+          "options": [
+            {
+              "id": 0,
+              "text": "Patients do not experience symptoms"
+            },
+            {
+              "id": 1,
+              "text": "It is a new condition with no symptoms"
+            },
+            {
+              "id": 2,
+              "text": "It is often misdiagnosed as hyperacusis"
+            },
+            {
+              "id": 3,
+              "text": "Doctors are unaware of the disorder"
+            }
+          ]
+        },
+        "servedAt": "2026-11-30T12:36:49.015Z",
+        "deadline": "2026-11-30T12:37:19.015Z",
+        "timeLimitMs": 30000,
+        "remainingMs": 29986,
+        "serverTime": "2026-11-30T12:36:49.029Z"
+      },
+      "requested_category": "philosophy_psychology",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.012106590243379688, \"B\": 0.007117097249001806, \"C\": 0.7727842428041433, \"D\": 0.20799206970347528}, \"confidence\": 0.37586339496005144}",
+      "option_id": 2,
+      "confidence": null,
+      "answer": {
+        "questionId": 2383,
+        "category": "philosophy_psychology",
+        "outcome": "wrong",
+        "counted": true,
+        "correct": false,
+        "points": -1,
+        "elapsedMs": 3815,
+        "timeLimitMs": 30000,
+        "score": {
+          "total": 2816,
+          "category": 614
+        },
+        "serverTime": "2026-11-30T12:36:52.833Z"
+      },
+      "outcome": "wrong",
+      "inference_seconds": 3.751,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.564792173100668,
+        "elephant_probabilities": {
+          "0": 0.012106590243379688,
+          "1": 0.007117097249001806,
+          "2": 0.7727842428041433,
+          "3": 0.20799206970347528
+        },
+        "elephant_label_mass": 0.48637559378305206,
+        "elephant_seconds": 0.632,
+        "ensemble_status": "pooled",
+        "answer_changed": false,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 0.5,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 3.751,
+        "rotations": [
+          {
+            "shift": 1,
+            "probabilities": {
+              "1": 0.00841651312983518,
+              "2": 0.6280976354759963,
+              "3": 0.3578792449483268,
+              "0": 0.0056066064458417195
+            },
+            "seconds": 0.92
+          },
+          {
+            "shift": 2,
+            "probabilities": {
+              "2": 0.769427134576135,
+              "3": 0.22044456489045372,
+              "0": 0.0064520393355350725,
+              "1": 0.003676261197876201
+            },
+            "seconds": 0.75
+          },
+          {
+            "shift": 3,
+            "probabilities": {
+              "3": 0.07063891251400574,
+              "0": 0.007681625369452078,
+              "1": 0.005619997176004162,
+              "2": 0.916059464940538
+            },
+            "seconds": 0.901
+          }
+        ],
+        "votes": [
+          {
+            "index": 0,
+            "option_id": 2,
+            "reasoning": "Misophonia is a sensory disorder where specific sounds trigger strong emotional reactions. Hyperacusis (heightened sensitivity to loud sounds) shares some diagnostic overlap, leading doctors to misclassify misophonia cases. Studies and clinical guidelines note confusion between the two, especially since misophonia lacks loudness-based criteria. Awareness exists but overlap in diagnosis persists as a primary barrier.",
+            "seconds": 2.894
+          },
+          {
+            "index": 1,
+            "option_id": 2,
+            "reasoning": "Misophonia is frequently overlooked because its symptoms (discomfort from specific sounds like chewing) are often dismissed or confused with other conditions like hyperacusis (sound sensitivity). Many doctors lack specific training on misophonia, leading to underdiagnosis. Symptoms are very real and well-documented, ruling out C and D. While doctor awareness (B) is a factor, the primary issue is the overlap with better-known disorders like hyperacusis (A).",
+            "seconds": 3.109
+          },
+          {
+            "index": 2,
+            "option_id": 3,
+            "reasoning": "Misophonia is often confused with hyperacusis or other auditory sensitivities because its triggers are specific sounds (not loudness), and many doctors lack training in recognizing it. Symptoms are present but overlooked or dismissed, making awareness and education the key barriers.",
+            "seconds": 2.491
+          }
+        ],
+        "programs": [],
+        "component_failures": [],
+        "averaged_probabilities": {
+          "0": 0.00796171534855214,
+          "1": 0.006207467188179337,
+          "2": 0.7715921194492031,
+          "3": 0.2142386980140654
+        },
+        "averaged_option_id": 2,
+        "pooled_probabilities": {
+          "0": 0.003772298740127809,
+          "1": 0.002941127587236836,
+          "2": 0.8174707417971662,
+          "3": 0.17581583187546915
+        },
+        "pooled_margin": 0.641654909921697,
+        "override_guarded": false,
+        "ensemble_option_id": 2
+      }
+    }
+  ],
+  "stop_reason": "completed",
+  "summary": {
+    "questions_received": 60,
+    "answer_responses_received": 60,
+    "correct": 49,
+    "wrong": 11,
+    "late": 0,
+    "skipped": 0,
+    "assessed": 60,
+    "accuracy_on_assessed": 0.8166666666666667,
+    "uncertain_submissions": 0,
+    "points": 136
+  },
+  "finished_at": "2026-11-30T12:36:52.850977+00:00"
+}

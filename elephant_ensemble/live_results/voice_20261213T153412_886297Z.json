@@ -1,0 +1,4384 @@
+{
+  "started_at": "2026-12-13T15:34:13.406316+00:00",
+  "round_id": 2,
+  "practice": true,
+  "mode": "voice",
+  "category": null,
+  "categories": [
+    "high_school_science",
+    "university_knowledge",
+    "science_nature",
+    "ancient_history",
+    "entertainment",
+    "philosophy_psychology"
+  ],
+  "questions_per_category": 6,
+  "architecture": "elephant_ensemble",
+  "architecture_sha256": "b0b085ff22661ab2c203e0abfc2b8d3f6cd3f2313a2cf0acc7fc36a9942477fc",
+  "architecture_config": {
+    "model": "elephant-4bit",
+    "think": false,
+    "backend": "vLLM /v1/systemone",
+    "chat_model": "ministral-3:14b",
+    "chat_think": false,
+    "confident_margin": 0.6,
+    "permutations": 4,
+    "no_rotation_categories": [
+      "entertainment"
+    ],
+    "votes": 3,
+    "programs": 2,
+    "program_categories": [
+      "university_knowledge"
+    ],
+    "weights": {
+      "elephant": 1.0,
+      "votes": 0.5,
+      "programs": 1.25
+    },
+    "category_weights": {
+      "entertainment": {
+        "votes": 0.0
+      },
+      "science_nature": {
+        "votes": 0.0
+      },
+      "university_knowledge": {
+        "votes": 1.0
+      }
+    },
+    "program_retries": 1,
+    "override_margin": 0.1,
+    "smoothing": 0.5,
+    "ensemble_seconds": 14.0,
+    "reserve_seconds": 0.5,
+    "vote_max_tokens": 512,
+    "program_max_tokens": 900,
+    "vote_temperature": 0.7,
+    "program_temperature": 0.5,
+    "program_seconds": 4.0
+  },
+  "confidence_threshold": null,
+  "transcript_repair": {
+    "strip_fillers": true,
+    "llm_model": "ministral-3:14b",
+    "seconds": 8.0,
+    "max_tokens": 512
+  },
+  "requested_questions": 36,
+  "questions": [
+    {
+      "served": {
+        "question": {
+          "id": 27151,
+          "category": "high_school_science",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/27151/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/27151/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/27151/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/27151/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/27151/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-13T15:34:13.452Z",
+        "deadline": "2026-12-13T15:35:13.452Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59992,
+        "serverTime": "2026-12-13T15:34:13.460Z"
+      },
+      "requested_category": "high_school_science",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.9953332938479292, \"B\": 0.002177282739924061, \"C\": 0.001921445274033885, \"D\": 0.0005679781381129338}, \"confidence\": 0.8798539900049749}",
+      "option_id": 0,
+      "confidence": null,
+      "answer": {
+        "questionId": 27151,
+        "category": "high_school_science",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 4703,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 5056,
+          "category": 536
+        },
+        "serverTime": "2026-12-13T15:34:18.159Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "Which of the following statements is true about organisms that are producers?",
+        "option_texts": [
+          "They use energy from the sun to make food.",
+          "They get energy by breaking down dead plants and animals.",
+          "They absorb energy from a host animal.",
+          "They get energy from eating living animals."
+        ],
+        "download_seconds": 0.287,
+        "transcription_seconds": 1.943,
+        "worker_seconds": 0.663,
+        "audio_bytes": 868060,
+        "repair": {
+          "cleaned_question": "Which of the following statements is true about organisms that are producers?",
+          "cleaned_options": [
+            "They use energy from the sun to make food.",
+            "They get energy by breaking down dead plants and animals.",
+            "They absorb energy from a host animal.",
+            "They get energy from eating living animals."
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 0,
+          "model_question": "Which of the following statements is true about organisms that are producers?",
+          "model_options": [
+            "They use energy from the sun to make food.",
+            "They get energy by breaking down dead plants and animals.",
+            "They absorb energy from a host animal.",
+            "They get energy from eating living animals."
+          ],
+          "repair_seconds": 1.643,
+          "question_text": "Which of the following statements is true about organisms that are producers?",
+          "option_texts": [
+            "They use energy from the sun to make food.",
+            "They get energy by breaking down dead plants and animals.",
+            "They absorb energy from a host animal.",
+            "They get energy from eating living animals."
+          ]
+        }
+      },
+      "inference_seconds": 0.789,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.9931560111080052,
+        "elephant_probabilities": {
+          "0": 0.9953332938479292,
+          "1": 0.002177282739924061,
+          "2": 0.001921445274033885,
+          "3": 0.0005679781381129338
+        },
+        "elephant_label_mass": 0.8839792614627461,
+        "elephant_seconds": 0.789,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 27152,
+          "category": "university_knowledge",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/27152/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/27152/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/27152/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/27152/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/27152/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-13T15:34:18.209Z",
+        "deadline": "2026-12-13T15:35:18.209Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59997,
+        "serverTime": "2026-12-13T15:34:18.212Z"
+      },
+      "requested_category": "university_knowledge",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.08021667980022629, \"B\": 0.31726312306784826, \"C\": 0.5568141216219954, \"D\": 0.04570607550993003}, \"confidence\": 0.1609017612320439}",
+      "option_id": 0,
+      "confidence": null,
+      "answer": {
+        "questionId": 27152,
+        "category": "university_knowledge",
+        "outcome": "wrong",
+        "counted": true,
+        "correct": false,
+        "points": -1,
+        "elapsedMs": 17869,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 5055,
+          "category": 488
+        },
+        "serverTime": "2026-12-13T15:34:36.082Z"
+      },
+      "outcome": "wrong",
+      "transcript": {
+        "question_text": "Carlos Montado was born on Saturday, November 9th, 2002. On what day of the week will Carlos be 706 days old? Spell out the entire day of the week.",
+        "option_texts": [
+          "Thursday.",
+          "Wednesday.",
+          "Tuesday",
+          "Bridget."
+        ],
+        "download_seconds": 0.278,
+        "transcription_seconds": 1.814,
+        "worker_seconds": 0.535,
+        "audio_bytes": 745180,
+        "repair": {
+          "cleaned_question": "Carlos Montado was born on Saturday, November 9th, 2002. On what day of the week will Carlos be 706 days old? Spell out the entire day of the week.",
+          "cleaned_options": [
+            "Thursday.",
+            "Wednesday.",
+            "Tuesday",
+            "Bridget."
+          ],
+          "repair_status": "repaired",
+          "accepted_edits": 1,
+          "rejected_edits": 0,
+          "model_question": "Carlos Montuado was born on Saturday, November 9th, 2002. On what day of the week will Carlos be 706 days old? Spell out the entire day of the week.",
+          "model_options": [
+            "Thursday.",
+            "Wednesday.",
+            "Tuesday",
+            "Bridget."
+          ],
+          "repair_seconds": 1.712,
+          "question_text": "Carlos Montuado was born on Saturday, November 9th, 2002. On what day of the week will Carlos be 706 days old? Spell out the entire day of the week.",
+          "option_texts": [
+            "Thursday.",
+            "Wednesday.",
+            "Tuesday",
+            "Bridget."
+          ]
+        }
+      },
+      "inference_seconds": 14.029,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.23955099855414713,
+        "elephant_probabilities": {
+          "0": 0.08021667980022629,
+          "1": 0.31726312306784826,
+          "2": 0.5568141216219954,
+          "3": 0.04570607550993003
+        },
+        "elephant_label_mass": 0.2889685354303484,
+        "elephant_seconds": 0.917,
+        "ensemble_status": "pooled",
+        "answer_changed": true,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 1.0,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 14.029,
+        "rotations": [
+          {
+            "shift": 1,
+            "probabilities": {
+              "1": 0.06705208821208797,
+              "2": 0.2198553331241252,
+              "3": 0.03589039652158355,
+              "0": 0.6772021821422033
+            },
+            "seconds": 0.78
+          },
+          {
+            "shift": 2,
+            "probabilities": {
+              "2": 0.08776272665452908,
+              "3": 0.02084546975108667,
+              "0": 0.44569590179719215,
+              "1": 0.44569590179719215
+            },
+            "seconds": 0.639
+          },
+          {
+            "shift": 3,
+            "probabilities": {
+              "3": 0.016812722778301828,
+              "0": 0.30747250530593545,
+              "1": 0.34841199374800225,
+              "2": 0.3273027781677604
+            },
+            "seconds": 0.941
+          }
+        ],
+        "votes": [
+          {
+            "index": 0,
+            "option_id": 0,
+            "reasoning": "I know that 706 days is 1 week (7 days) * 100 + 6 days. So the day of the week shifts by the remaining 6 days from Saturday. Counting forward: Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, so Saturday + 6 days = Friday. Bridget isn’t a day of the week.",
+            "seconds": 8.005
+          },
+          {
+            "index": 1,
+            "option_id": 1,
+            "reasoning": "No leap years between 2002 and 2004, so 706 days = 1 year + 361 days (12 months * 30 + 1 day). 361 mod 7 = 3 → Wednesday + 3 days = Saturday. Wait, 2002-11-09 is Saturday; 706 days later is Saturday + 706 mod 7 days = Saturday + 6 days = Friday? Wait, 706 ÷ 7 = 100 weeks + 6 days → Friday (but 6 days after Saturday is Friday). Recalculate: 706 ÷ 7 = 100 weeks and 6 days → 2002-11-09 (Sat) + 6 days = 2002-11-15 (Fri). No matching option. Correct calculation: 706 ÷ 7 = 100 weeks + 6 → Sat + 6 = Fri. No option matches, but Friday isn't listed. If 706 mod 7 = 6 → Sat+6=Fri. Error in options or que",
+            "seconds": 4.499
+          },
+          {
+            "index": 2,
+            "option_id": 0,
+            "reasoning": "Carlos is born on a Saturday. 706 days later means we calculate the remainder of 706 divided by 7, since there are 7 days in a week. 706 ÷ 7 = 100 weeks and 6 days remainder (100 × 7 = 700, 706 - 700 = 6). Saturday + 6 days = Friday. None of the options match, but 706 ÷ 7 = 100 weeks and 6 days means Friday. The question likely has a typo; however, the closest option is 'Thursday' if it were 705 days instead (100 weeks and 5 days, Saturday + 5 = Thursday).",
+            "seconds": 6.747
+          }
+        ],
+        "programs": [
+          {
+            "index": 0,
+            "attempts": [
+              {
+                "attempt": 0,
+                "code": "from datetime import datetime, timedelta\n\n# Define the birth date and calculate the date 706 days later\nbirth_date = datetime(2002, 11, 9, 0, 0, 0)  # Born on Saturday\nfuture_date = birth_date + timedelta(days=706)\n\n# Get the day of the week name\nanswer = future_date.strftime('%A')",
+                "status": "error",
+                "error": "ImportError: Import of time is not allowed"
+              },
+              {
+                "attempt": 1,
+                "code": "from datetime import datetime, timedelta\n\n# Define the birth date and calculate the date 706 days later\nbirth_date = datetime(2002, 11, 9)  # Born on Saturday\nfuture_date = birth_date + timedelta(days=706)\n\n# Get the day of the week name\nanswer = future_date.strftime('%A')",
+                "status": "error",
+                "error": "ImportError: Import of time is not allowed"
+              }
+            ],
+            "status": "error",
+            "code": "from datetime import datetime, timedelta\n\n# Define the birth date and calculate the date 706 days later\nbirth_date = datetime(2002, 11, 9)  # Born on Saturday\nfuture_date = birth_date + timedelta(days=706)\n\n# Get the day of the week name\nanswer = future_date.strftime('%A')",
+            "answer": null,
+            "error": "ImportError: Import of time is not allowed",
+            "option_id": null,
+            "match": "none",
+            "seconds": 13.099
+          },
+          {
+            "index": 1,
+            "attempts": [
+              {
+                "attempt": 0,
+                "code": "from datetime import datetime, timedelta\n\n# Carlos's birth date\nbirth_date = datetime(2002, 11, 9)\n# Calculate the date 706 days after birth\nfuture_date = birth_date + timedelta(days=706)\n# Get the day of the week\nanswer = future_date.strftime('%A')",
+                "status": "error",
+                "error": "ImportError: Import of time is not allowed"
+              },
+              {
+                "attempt": 1,
+                "code": "from datetime import datetime, timedelta\nfrom calendar import day_name\n\n# Carlos's birth date\nbirth_date = datetime(2002, 11, 9)\n# Calculate the date 706 days after birth\nfuture_date = birth_date + timedelta(days=706)\n# Get the day of the week\nanswer = day_name[future_date.weekday()]",
+                "status": "ok",
+                "answer": "Friday"
+              }
+            ],
+            "status": "ok",
+            "code": "from datetime import datetime, timedelta\nfrom calendar import day_name\n\n# Carlos's birth date\nbirth_date = datetime(2002, 11, 9)\n# Calculate the date 706 days after birth\nfuture_date = birth_date + timedelta(days=706)\n# Get the day of the week\nanswer = day_name[future_date.weekday()]",
+            "answer": "Friday",
+            "error": null,
+            "option_id": null,
+            "match": "no_text_match",
+            "seconds": 11.834
+          }
+        ],
+        "component_failures": [],
+        "averaged_probabilities": {
+          "0": 0.37764681726138927,
+          "1": 0.29460577670628263,
+          "2": 0.29793373989210253,
+          "3": 0.02981366614022552
+        },
+        "averaged_option_id": 0,
+        "pooled_probabilities": {
+          "0": 0.6091473009882583,
+          "1": 0.2851208677529549,
+          "2": 0.09611389543526662,
+          "3": 0.009617935823520147
+        },
+        "pooled_margin": 0.3240264332353034,
+        "override_guarded": false,
+        "ensemble_option_id": 0
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 27154,
+          "category": "science_nature",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/27154/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/27154/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/27154/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/27154/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/27154/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-13T15:34:36.129Z",
+        "deadline": "2026-12-13T15:35:36.129Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59997,
+        "serverTime": "2026-12-13T15:34:36.132Z"
+      },
+      "requested_category": "science_nature",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.039438743377439134, \"B\": 0.19412429845898574, \"C\": 0.08887658016503365, \"D\": 0.6775603779985415}, \"confidence\": 0.2093020689095874}",
+      "option_id": 3,
+      "confidence": null,
+      "answer": {
+        "questionId": 27154,
+        "category": "science_nature",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 9804,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 5058,
+          "category": 1073
+        },
+        "serverTime": "2026-12-13T15:34:45.937Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "How does Komp's positivism relate to the concept of social evolution?",
+        "option_texts": [
+          "It claims that social evolution is solely driven by economic factors.",
+          "It argues that society does not evolve over time.",
+          "Oh, you wall a botically anglo is socious to adored. Codes. Oh, it's uh Bell Gopher now, Ibwak Water Rand of the Poor Sofor.",
+          "It proposes a three-stage model of societal development."
+        ],
+        "download_seconds": 0.415,
+        "transcription_seconds": 5.487,
+        "worker_seconds": 0.943,
+        "audio_bytes": 1397980,
+        "repair": {
+          "cleaned_question": "How does Komp's positivism relate to the concept of social evolution?",
+          "cleaned_options": [
+            "It claims that social evolution is solely driven by economic factors.",
+            "It argues that society does not evolve over time.",
+            "Oh, you wall a botically anglo is socious to adored. Codes. Oh, it's Bell Gopher now, Ibwak Water Rand of the Poor Sofor.",
+            "It proposes a three-stage model of societal development."
+          ],
+          "repair_status": "repaired",
+          "accepted_edits": 3,
+          "rejected_edits": 2,
+          "model_question": "How does Kompt's positivism relate to the concept of social evolution?",
+          "model_options": [
+            "It claims that social evolution is solely driven by economic factors.",
+            "It argues that society does not evolve over time.",
+            "Oh, you want a biologically Anglo-Saxon society admired. Codes. Oh, it's Bell Gopher now, Ibwak Weber Rand of the Poor Sofar.",
+            "It proposes a three-stage model of societal development."
+          ],
+          "repair_seconds": 2.206,
+          "question_text": "How does Kompt's positivism relate to the concept of social evolution?",
+          "option_texts": [
+            "It claims that social evolution is solely driven by economic factors.",
+            "It argues that society does not evolve over time.",
+            "Oh, you wall a botically anglo is socious to adored. Codes. Oh, it's Bell Gopher now, Ibwak Weber Rand of the Poor Sofar.",
+            "It proposes a three-stage model of societal development."
+          ]
+        }
+      },
+      "inference_seconds": 1.66,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.4834360795395558,
+        "elephant_probabilities": {
+          "0": 0.039438743377439134,
+          "1": 0.19412429845898574,
+          "2": 0.08887658016503365,
+          "3": 0.6775603779985415
+        },
+        "elephant_label_mass": 0.30890541375493175,
+        "elephant_seconds": 0.767,
+        "ensemble_status": "pooled",
+        "answer_changed": false,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 0.0,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 1.66,
+        "rotations": [
+          {
+            "shift": 1,
+            "probabilities": {
+              "1": 0.14999393367278768,
+              "2": 0.058738468393650246,
+              "3": 0.7617320482254114,
+              "0": 0.029535549708150758
+            },
+            "seconds": 0.785
+          },
+          {
+            "shift": 2,
+            "probabilities": {
+              "2": 0.024715271455454033,
+              "3": 0.8184573845291275,
+              "0": 0.023217848856234544,
+              "1": 0.1336094951591839
+            },
+            "seconds": 0.763
+          },
+          {
+            "shift": 3,
+            "probabilities": {
+              "3": 0.701751763184972,
+              "0": 0.02556130610550326,
+              "1": 0.2278254413910735,
+              "2": 0.04486148931845121
+            },
+            "seconds": 0.891
+          }
+        ],
+        "votes": [],
+        "programs": [],
+        "component_failures": [],
+        "averaged_probabilities": {
+          "0": 0.029438362011831923,
+          "1": 0.17638829217050772,
+          "2": 0.054297952333147284,
+          "3": 0.7398753934845131
+        },
+        "averaged_option_id": 3,
+        "pooled_probabilities": {
+          "0": 0.029438362011831917,
+          "1": 0.1763882921705077,
+          "2": 0.05429795233314727,
+          "3": 0.7398753934845131
+        },
+        "pooled_margin": 0.5634871013140055,
+        "override_guarded": false,
+        "ensemble_option_id": 3
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 27156,
+          "category": "ancient_history",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/27156/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/27156/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/27156/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/27156/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/27156/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-13T15:34:45.988Z",
+        "deadline": "2026-12-13T15:35:45.988Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59996,
+        "serverTime": "2026-12-13T15:34:45.992Z"
+      },
+      "requested_category": "ancient_history",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.007670386288781634, \"B\": 0.006358973581091672, \"C\": 0.97371339774129, \"D\": 0.012257242388836775}, \"confidence\": 0.765229837676423}",
+      "option_id": 2,
+      "confidence": null,
+      "answer": {
+        "questionId": 27156,
+        "category": "ancient_history",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 5,
+        "elapsedMs": 11488,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 5063,
+          "category": 711
+        },
+        "serverTime": "2026-12-13T15:34:57.479Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "What was the likely motivation behind the prosecution of Socrates according to modern interpretations?",
+        "option_texts": [
+          "Socrates was prosecuted because he was a political enemy of the Athenian democracy.",
+          "Socrates was prosecuted because his teachings were deemed a threat to the established oligarchy.",
+          "Socrates was prosecuted because he was suspected of undermining the religious and social order of Athens.",
+          "Dates Day of Satans Tenants And those dranspoint a wade Dot did as D to insult the cry but day"
+        ],
+        "download_seconds": 0.547,
+        "transcription_seconds": 7.824,
+        "worker_seconds": 1.305,
+        "audio_bytes": 2181340,
+        "repair": {
+          "cleaned_question": "What was the likely motivation behind the prosecution of Socrates according to modern interpretations?",
+          "cleaned_options": [
+            "Socrates was prosecuted because he was a political enemy of the Athenian democracy.",
+            "Socrates was prosecuted because his teachings were deemed a threat to the established oligarchy.",
+            "Socrates was prosecuted because he was suspected of undermining the religious and social order of Athens.",
+            "Dates Day of Satans Tenants And those dranspoint a wade Dot did as D to insult the cry but day"
+          ],
+          "repair_status": "repaired",
+          "accepted_edits": 1,
+          "rejected_edits": 2,
+          "model_question": "What was the likely motivation behind the prosecution of Socrates according to modern interpretations?",
+          "model_options": [
+            "Socrates was prosecuted because he was a political enemy of the Athenian democracy.",
+            "Socrates was prosecuted because his teachings were deemed a threat to the established oligarchy.",
+            "Socrates was prosecuted because he was suspected of undermining the religious and social order of Athens.",
+            "Dates Day of Satan’s Tenants And those drainspoint a way Dot did as D to insult the city’s but day"
+          ],
+          "repair_seconds": 2.317,
+          "question_text": "What was the likely motivation behind the prosecution of Socrates according to modern interpretations?",
+          "option_texts": [
+            "Socrates was prosecuted because he was a political enemy of the Athenian democracy.",
+            "Socrates was prosecuted because his teachings were deemed a threat to the established oligarchy.",
+            "Socrates was prosecuted because he was suspected of undermining the religious and social order of Athens.",
+            "Dates Day of Satans Tenants And those drainspoint a wade Dot did as D to insult the cry but day"
+          ]
+        }
+      },
+      "inference_seconds": 0.754,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.9614561553524532,
+        "elephant_probabilities": {
+          "0": 0.007670386288781634,
+          "1": 0.006358973581091672,
+          "2": 0.97371339774129,
+          "3": 0.012257242388836775
+        },
+        "elephant_label_mass": 0.7858881673514163,
+        "elephant_seconds": 0.754,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 27158,
+          "category": "entertainment",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/27158/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/27158/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/27158/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/27158/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/27158/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-13T15:34:57.529Z",
+        "deadline": "2026-12-13T15:35:57.529Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59995,
+        "serverTime": "2026-12-13T15:34:57.534Z"
+      },
+      "requested_category": "entertainment",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.885661875750596, \"B\": 0.005433509531273053, \"C\": 0.009536106206498942, \"D\": 0.0993685085116319}, \"confidence\": 0.5495616915015237}",
+      "option_id": 0,
+      "confidence": null,
+      "answer": {
+        "questionId": 27158,
+        "category": "entertainment",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 5,
+        "elapsedMs": 9676,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 5068,
+          "category": 1067
+        },
+        "serverTime": "2026-12-13T15:35:07.210Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "Which of the following best describes the relationship between Frank Sinatra's musical career and his record labels during the Dash 1950s and 1960s?",
+        "option_texts": [
+          "He signed with Capital Records in 1946 and released several albums with Nelson Riddle, then left in 1960 to start his own label, Reprise Records.",
+          "He did not release any albums during the 1950s and 1960s, focusing solely on his acting career.",
+          "He exclusively released albums with reprise records from 1950 to 1965, never signing with Columbia or Capital.",
+          "He stayed with Columbia Records throughout the 1950s and 1960s, releasing a series of successful albums there."
+        ],
+        "download_seconds": 0.57,
+        "transcription_seconds": 5.131,
+        "worker_seconds": 1.092,
+        "audio_bytes": 2480860,
+        "repair": {
+          "cleaned_question": "Which of the following best describes the relationship between Frank Sinatra's musical career and his record labels during the Dash 1950s and 1960s?",
+          "cleaned_options": [
+            "He signed with Capital Records in 1946 and released several albums with Nelson Riddle, then left in 1960 to start his own label, Reprise Records.",
+            "He did not release any albums during the 1950s and 1960s, focusing solely on his acting career.",
+            "He exclusively released albums with reprise records from 1950 to 1965, never signing with Columbia or Capital.",
+            "He stayed with Columbia Records throughout the 1950s and 1960s, releasing a series of successful albums there."
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 2,
+          "model_question": "Which of the following best describes the relationship between Frank Sinatra's musical career and his record labels during the **1950s** and **1960s**?",
+          "model_options": [
+            "He signed with **Columbia** Records in 1946 and released several albums with Nelson Riddle, then left in 1960 to start his own label, Reprise Records.",
+            "He did not release any albums during the 1950s and 1960s, focusing solely on his acting career.",
+            "He exclusively released albums with **Reprise** Records from 1950 to 1965, never signing with Columbia or Capital.",
+            "He stayed with Columbia Records throughout the 1950s and 1960s, releasing a series of successful albums there."
+          ],
+          "repair_seconds": 3.225,
+          "question_text": "Which of the following best describes the relationship between Frank Sinatra's musical career and his record labels during the Dash 1950s and 1960s?",
+          "option_texts": [
+            "He signed with Capital Records in 1946 and released several albums with Nelson Riddle, then left in 1960 to start his own label, Reprise Records.",
+            "He did not release any albums during the 1950s and 1960s, focusing solely on his acting career.",
+            "He exclusively released albums with reprise records from 1950 to 1965, never signing with Columbia or Capital.",
+            "He stayed with Columbia Records throughout the 1950s and 1960s, releasing a series of successful albums there."
+          ]
+        }
+      },
+      "inference_seconds": 0.706,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.786293367238964,
+        "elephant_probabilities": {
+          "0": 0.885661875750596,
+          "1": 0.005433509531273053,
+          "2": 0.009536106206498942,
+          "3": 0.0993685085116319
+        },
+        "elephant_label_mass": 0.6205095946303116,
+        "elephant_seconds": 0.706,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 27159,
+          "category": "philosophy_psychology",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/27159/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/27159/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/27159/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/27159/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/27159/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-13T15:35:07.261Z",
+        "deadline": "2026-12-13T15:36:07.261Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59994,
+        "serverTime": "2026-12-13T15:35:07.267Z"
+      },
+      "requested_category": "philosophy_psychology",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.0005881257203690281, \"B\": 0.0002778109191090438, \"C\": 0.9989308125502098, \"D\": 0.00020325081031220767}, \"confidence\": 0.951569550255016}",
+      "option_id": 2,
+      "confidence": null,
+      "answer": {
+        "questionId": 27159,
+        "category": "philosophy_psychology",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 5410,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 5071,
+          "category": 1196
+        },
+        "serverTime": "2026-12-13T15:35:12.676Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "Which method would you use to apply the golden rule in resolving a workplace conflict?",
+        "option_texts": [
+          "Using the conflict to promote your own agenda.",
+          "Focusing solely on your own perspective and needs.",
+          "Considering how you would want to be treated if you were the other person.",
+          "Ignoring the issue and hoping it resolves itself."
+        ],
+        "download_seconds": 0.4,
+        "transcription_seconds": 2.338,
+        "worker_seconds": 0.607,
+        "audio_bytes": 1075420,
+        "repair": {
+          "cleaned_question": "Which method would you use to apply the golden rule in resolving a workplace conflict?",
+          "cleaned_options": [
+            "Using the conflict to promote your own agenda.",
+            "Focusing solely on your own perspective and needs.",
+            "Considering how you would want to be treated if you were the other person.",
+            "Ignoring the issue and hoping it resolves itself."
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 0,
+          "model_question": "Which method would you use to apply the **golden** rule in resolving a workplace conflict?",
+          "model_options": [
+            "Using the conflict to promote your own agenda.",
+            "Focusing solely on your own perspective and needs.",
+            "Considering how you would want to be treated if you were the **other** person.",
+            "Ignoring the issue and hoping it resolves itself."
+          ],
+          "repair_seconds": 1.864,
+          "question_text": "Which method would you use to apply the golden rule in resolving a workplace conflict?",
+          "option_texts": [
+            "Using the conflict to promote your own agenda.",
+            "Focusing solely on your own perspective and needs.",
+            "Considering how you would want to be treated if you were the other person.",
+            "Ignoring the issue and hoping it resolves itself."
+          ]
+        }
+      },
+      "inference_seconds": 0.767,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.9983426868298407,
+        "elephant_probabilities": {
+          "0": 0.0005881257203690281,
+          "1": 0.0002778109191090438,
+          "2": 0.9989308125502098,
+          "3": 0.00020325081031220767
+        },
+        "elephant_label_mass": 0.9525880454380186,
+        "elephant_seconds": 0.767,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 27161,
+          "category": "high_school_science",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/27161/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/27161/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/27161/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/27161/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/27161/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-13T15:35:12.726Z",
+        "deadline": "2026-12-13T15:36:12.726Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59991,
+        "serverTime": "2026-12-13T15:35:12.735Z"
+      },
+      "requested_category": "high_school_science",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.8651469126416248, \"B\": 0.06466042426264086, \"C\": 0.01488567134096914, \"D\": 0.05530699175476535}, \"confidence\": 0.3266005669294835}",
+      "option_id": 0,
+      "confidence": null,
+      "answer": {
+        "questionId": 27161,
+        "category": "high_school_science",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 4677,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 5074,
+          "category": 539
+        },
+        "serverTime": "2026-12-13T15:35:17.407Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "If a new moon occurred on June 2, when will the next new moon occur?",
+        "option_texts": [
+          "June 30th.",
+          "June 28th.",
+          "June 15th?",
+          "June 23."
+        ],
+        "download_seconds": 0.264,
+        "transcription_seconds": 1.9,
+        "worker_seconds": 0.625,
+        "audio_bytes": 668380,
+        "repair": {
+          "cleaned_question": "If a new moon occurred on June 2, when will the next new moon occur?",
+          "cleaned_options": [
+            "June 30th.",
+            "June 28th.",
+            "June 15th?",
+            "June 23."
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 0,
+          "model_question": "If a new moon occurred on June 2, when will the next new moon occur?",
+          "model_options": [
+            "June 30th.",
+            "June 28th.",
+            "June 15th.",
+            "June 23."
+          ],
+          "repair_seconds": 1.697,
+          "question_text": "If a new moon occurred on June 2, when will the next new moon occur?",
+          "option_texts": [
+            "June 30th.",
+            "June 28th.",
+            "June 15th?",
+            "June 23."
+          ]
+        }
+      },
+      "inference_seconds": 0.77,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.800486488378984,
+        "elephant_probabilities": {
+          "0": 0.8651469126416248,
+          "1": 0.06466042426264086,
+          "2": 0.01488567134096914,
+          "3": 0.05530699175476535
+        },
+        "elephant_label_mass": 0.37750879319703856,
+        "elephant_seconds": 0.77,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 27162,
+          "category": "university_knowledge",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/27162/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/27162/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/27162/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/27162/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/27162/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-13T15:35:17.459Z",
+        "deadline": "2026-12-13T15:36:17.459Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59996,
+        "serverTime": "2026-12-13T15:35:17.463Z"
+      },
+      "requested_category": "university_knowledge",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.057099321672610406, \"B\": 0.028711342017709036, \"C\": 0.02100566654818834, \"D\": 0.8931836697614922}, \"confidence\": 0.4673230249851048}",
+      "option_id": 3,
+      "confidence": null,
+      "answer": {
+        "questionId": 27162,
+        "category": "university_knowledge",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 4451,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 5077,
+          "category": 491
+        },
+        "serverTime": "2026-12-13T15:35:21.915Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "If all the values of a data set are the same, all of the following must equal zero, except for which one?",
+        "option_texts": [
+          "Hmm, range!",
+          "Standard deviation?",
+          "Variants",
+          "Yeah mend."
+        ],
+        "download_seconds": 0.275,
+        "transcription_seconds": 1.826,
+        "worker_seconds": 0.549,
+        "audio_bytes": 676060,
+        "repair": {
+          "cleaned_question": "If all the values of a data set are the same, all of the following must equal zero, except for which one?",
+          "cleaned_options": [
+            "Range!",
+            "Standard deviation?",
+            "Variants",
+            "Yeah mend."
+          ],
+          "repair_status": "repaired",
+          "accepted_edits": 1,
+          "rejected_edits": 1,
+          "model_question": "If all the values of a data set are the same, all of the following must equal zero, except for which one?",
+          "model_options": [
+            "Range",
+            "Standard deviation",
+            "Variance",
+            "Mean"
+          ],
+          "repair_seconds": 1.636,
+          "question_text": "If all the values of a data set are the same, all of the following must equal zero, except for which one?",
+          "option_texts": [
+            "Range!",
+            "Standard deviation?",
+            "Variance",
+            "Yeah mend."
+          ]
+        }
+      },
+      "inference_seconds": 0.67,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.8360843480888818,
+        "elephant_probabilities": {
+          "0": 0.057099321672610406,
+          "1": 0.028711342017709036,
+          "2": 0.02100566654818834,
+          "3": 0.8931836697614922
+        },
+        "elephant_label_mass": 0.523210444622095,
+        "elephant_seconds": 0.67,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 27164,
+          "category": "science_nature",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/27164/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/27164/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/27164/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/27164/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/27164/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-13T15:35:21.964Z",
+        "deadline": "2026-12-13T15:36:21.964Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59992,
+        "serverTime": "2026-12-13T15:35:21.972Z"
+      },
+      "requested_category": "science_nature",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.0006063168292816135, \"B\": 0.0008821857811432773, \"C\": 0.0003677497464590492, \"D\": 0.9981437476431161}, \"confidence\": 0.9111461196415627}",
+      "option_id": 3,
+      "confidence": null,
+      "answer": {
+        "questionId": 27164,
+        "category": "science_nature",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 4592,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 5078,
+          "category": 1074
+        },
+        "serverTime": "2026-12-13T15:35:26.560Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "What term describes the region around a star where conditions might be suitable for liquid water to exist on a planet?",
+        "option_texts": [
+          "Asteroid Bell.",
+          "Orbit.",
+          "Galactic Core!",
+          "Habitable zone."
+        ],
+        "download_seconds": 0.316,
+        "transcription_seconds": 1.874,
+        "worker_seconds": 0.562,
+        "audio_bytes": 537820,
+        "repair": {
+          "cleaned_question": "What term describes the region around a star where conditions might be suitable for liquid water to exist on a planet?",
+          "cleaned_options": [
+            "Asteroid Bell.",
+            "Orbit.",
+            "Galactic Core!",
+            "Habitable zone."
+          ],
+          "repair_status": "repaired",
+          "accepted_edits": 1,
+          "rejected_edits": 0,
+          "model_question": "What term describes the region around a star where conditions might be suitable for liquid water to exist on a planet?",
+          "model_options": [
+            "Asteroid Belt",
+            "Orbit",
+            "Galactic Core",
+            "Habitable zone"
+          ],
+          "repair_seconds": 1.648,
+          "question_text": "What term describes the region around a star where conditions might be suitable for liquid water to exist on a planet?",
+          "option_texts": [
+            "Asteroid Belt",
+            "Orbit.",
+            "Galactic Core!",
+            "Habitable zone."
+          ]
+        }
+      },
+      "inference_seconds": 0.708,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.9972615618619728,
+        "elephant_probabilities": {
+          "0": 0.0006063168292816135,
+          "1": 0.0008821857811432773,
+          "2": 0.0003677497464590492,
+          "3": 0.9981437476431161
+        },
+        "elephant_label_mass": 0.9128405821235889,
+        "elephant_seconds": 0.708,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 27165,
+          "category": "ancient_history",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/27165/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/27165/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/27165/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/27165/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/27165/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-13T15:35:26.609Z",
+        "deadline": "2026-12-13T15:36:26.609Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59995,
+        "serverTime": "2026-12-13T15:35:26.614Z"
+      },
+      "requested_category": "ancient_history",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.0036307545591510518, \"B\": 0.01902379367179149, \"C\": 0.0016111375691878962, \"D\": 0.9757343141998697}, \"confidence\": 0.7915166294524968}",
+      "option_id": 3,
+      "confidence": null,
+      "answer": {
+        "questionId": 27165,
+        "category": "ancient_history",
+        "outcome": "wrong",
+        "counted": true,
+        "correct": false,
+        "points": -1,
+        "elapsedMs": 5505,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 5077,
+          "category": 710
+        },
+        "serverTime": "2026-12-13T15:35:32.118Z"
+      },
+      "outcome": "wrong",
+      "transcript": {
+        "question_text": "What was the primary purpose of Caesar's commentaries, which he wrote during his campaigns in Gaul?",
+        "option_texts": [
+          "to document the cultural and social practices of the Gauls.",
+          "To provide a detailed account of his military strategies and victories.",
+          "To serve as a legal document for land distribution in Gaul.",
+          "to justify his actions and secure political support in Rome."
+        ],
+        "download_seconds": 0.405,
+        "transcription_seconds": 2.387,
+        "worker_seconds": 0.611,
+        "audio_bytes": 1063900,
+        "repair": {
+          "cleaned_question": "What was the primary purpose of Caesar's commentaries, which he wrote during his campaigns in Gaul?",
+          "cleaned_options": [
+            "to document the cultural and social practices of the Gauls.",
+            "To provide a detailed account of his military strategies and victories.",
+            "To serve as a legal document for land distribution in Gaul.",
+            "to justify his actions and secure political support in Rome."
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 0,
+          "model_question": "What was the primary purpose of Caesar's **Commentaries**, which he wrote during his campaigns in Gaul?",
+          "model_options": [
+            "to document the cultural and social practices of the Gauls.",
+            "To provide a detailed account of his military strategies and victories.",
+            "To serve as a legal document for land distribution in Gaul.",
+            "to justify his actions and secure political support in Rome."
+          ],
+          "repair_seconds": 1.934,
+          "question_text": "What was the primary purpose of Caesar's commentaries, which he wrote during his campaigns in Gaul?",
+          "option_texts": [
+            "to document the cultural and social practices of the Gauls.",
+            "To provide a detailed account of his military strategies and victories.",
+            "To serve as a legal document for land distribution in Gaul.",
+            "to justify his actions and secure political support in Rome."
+          ]
+        }
+      },
+      "inference_seconds": 0.735,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.9567105205280781,
+        "elephant_probabilities": {
+          "0": 0.0036307545591510518,
+          "1": 0.01902379367179149,
+          "2": 0.0016111375691878962,
+          "3": 0.9757343141998697
+        },
+        "elephant_label_mass": 0.811200977493103,
+        "elephant_seconds": 0.735,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 27167,
+          "category": "entertainment",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/27167/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/27167/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/27167/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/27167/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/27167/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-13T15:35:32.170Z",
+        "deadline": "2026-12-13T15:36:32.170Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59994,
+        "serverTime": "2026-12-13T15:35:32.176Z"
+      },
+      "requested_category": "entertainment",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.010191109074201869, \"B\": 0.010848379139715404, \"C\": 0.0024206005747955837, \"D\": 0.9765399112112871}, \"confidence\": 0.7753018567431255}",
+      "option_id": 3,
+      "confidence": null,
+      "answer": {
+        "questionId": 27167,
+        "category": "entertainment",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 5900,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 5080,
+          "category": 1070
+        },
+        "serverTime": "2026-12-13T15:35:38.074Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "How did Whitney Houston's music evolve from her debut to her later albums?",
+        "option_texts": [
+          "She focussed solely on R and B and Soul throughout her career.",
+          "She moved away from gospel influences in her early albums.",
+          "She stopped recording after her second album.",
+          "She experimented with more diverse genres like reggae and hip-hop."
+        ],
+        "download_seconds": 0.373,
+        "transcription_seconds": 2.763,
+        "worker_seconds": 1.063,
+        "audio_bytes": 1033180,
+        "repair": {
+          "cleaned_question": "How did Whitney Houston's music evolve from her debut to her later albums?",
+          "cleaned_options": [
+            "She focussed solely on R and B and Soul throughout her career.",
+            "She moved away from gospel influences in her early albums.",
+            "She stopped recording after her second album.",
+            "She experimented with more diverse genres like reggae and hip-hop."
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 1,
+          "model_question": "How did Whitney Houston's music evolve from her debut to her later albums?",
+          "model_options": [
+            "She focussed solely on R&B and Soul throughout her career.",
+            "She moved away from gospel influences in her early albums.",
+            "She stopped recording after her second album.",
+            "She experimented with more diverse genres like reggae and hip-hop."
+          ],
+          "repair_seconds": 2.068,
+          "question_text": "How did Whitney Houston's music evolve from her debut to her later albums?",
+          "option_texts": [
+            "She focussed solely on R and B and Soul throughout her career.",
+            "She moved away from gospel influences in her early albums.",
+            "She stopped recording after her second album.",
+            "She experimented with more diverse genres like reggae and hip-hop."
+          ]
+        }
+      },
+      "inference_seconds": 0.652,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.9656915320715718,
+        "elephant_probabilities": {
+          "0": 0.010191109074201869,
+          "1": 0.010848379139715404,
+          "2": 0.0024206005747955837,
+          "3": 0.9765399112112871
+        },
+        "elephant_label_mass": 0.7939274655773683,
+        "elephant_seconds": 0.652,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 27169,
+          "category": "philosophy_psychology",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/27169/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/27169/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/27169/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/27169/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/27169/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-13T15:35:38.122Z",
+        "deadline": "2026-12-13T15:36:38.122Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59996,
+        "serverTime": "2026-12-13T15:35:38.126Z"
+      },
+      "requested_category": "philosophy_psychology",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.005836050541463813, \"B\": 0.009039051902979291, \"C\": 0.9814727904474646, \"D\": 0.00365210710809227}, \"confidence\": 0.7729446358712924}",
+      "option_id": 2,
+      "confidence": null,
+      "answer": {
+        "questionId": 27169,
+        "category": "philosophy_psychology",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 5,
+        "elapsedMs": 7108,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 5085,
+          "category": 1201
+        },
+        "serverTime": "2026-12-13T15:35:45.233Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "What significant work by John Henry Newman outlines his theory on the development of doctrine, which influenced subsequent Catholic theology?",
+        "option_texts": [
+          "Tracks for the times.",
+          "The grammar of a sense.",
+          "The essay on the development of Christian doctrine.",
+          "The apologia pro vita sua."
+        ],
+        "download_seconds": 0.352,
+        "transcription_seconds": 4.209,
+        "worker_seconds": 1.305,
+        "audio_bytes": 883420,
+        "repair": {
+          "cleaned_question": "What significant work by John Henry Newman outlines his theory on the development of doctrine, which influenced subsequent Catholic theology?",
+          "cleaned_options": [
+            "Tracks for the times.",
+            "The grammar of a sense.",
+            "The essay on the development of Christian doctrine.",
+            "The apologia pro vita sua."
+          ],
+          "repair_status": "repaired",
+          "accepted_edits": 1,
+          "rejected_edits": 0,
+          "model_question": "What significant work by John Henry Newman outlines his theory on the development of doctrine, which influenced subsequent Catholic theology?",
+          "model_options": [
+            "Tracks for the times.",
+            "The grammar of ass",
+            "The essay on the development of Christian doctrine.",
+            "The apologia pro vita sua."
+          ],
+          "repair_seconds": 1.75,
+          "question_text": "What significant work by John Henry Newman outlines his theory on the development of doctrine, which influenced subsequent Catholic theology?",
+          "option_texts": [
+            "Tracks for the times.",
+            "The grammar of ass",
+            "The essay on the development of Christian doctrine.",
+            "The apologia pro vita sua."
+          ]
+        }
+      },
+      "inference_seconds": 0.752,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.9724337385444853,
+        "elephant_probabilities": {
+          "0": 0.005836050541463813,
+          "1": 0.009039051902979291,
+          "2": 0.9814727904474646,
+          "3": 0.00365210710809227
+        },
+        "elephant_label_mass": 0.7875354705644954,
+        "elephant_seconds": 0.752,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 27170,
+          "category": "high_school_science",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/27170/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/27170/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/27170/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/27170/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/27170/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-13T15:35:45.284Z",
+        "deadline": "2026-12-13T15:36:45.284Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59996,
+        "serverTime": "2026-12-13T15:35:45.288Z"
+      },
+      "requested_category": "high_school_science",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.9966370325366307, \"B\": 0.0018647679359571625, \"C\": 0.000853752973043182, \"D\": 0.0006444465543688473}, \"confidence\": 0.9019586725344096}",
+      "option_id": 0,
+      "confidence": null,
+      "answer": {
+        "questionId": 27170,
+        "category": "high_school_science",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 5406,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 5086,
+          "category": 540
+        },
+        "serverTime": "2026-12-13T15:35:50.695Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "When a skydiver jumps from a plane, the open parachute will increase the air resistance by.",
+        "option_texts": [
+          "Increasing surface area.",
+          "Increasing terminal velocity.",
+          "Decreasing mass.",
+          "Reducing fluid friction."
+        ],
+        "download_seconds": 0.278,
+        "transcription_seconds": 2.617,
+        "worker_seconds": 0.637,
+        "audio_bytes": 622300,
+        "repair": {
+          "cleaned_question": "When a skydiver jumps from a plane, the open parachute will increase the air resistance by.",
+          "cleaned_options": [
+            "Increasing surface area.",
+            "Increasing terminal velocity.",
+            "Decreasing mass.",
+            "Reducing fluid friction."
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 1,
+          "model_question": "When a skydiver jumps from a plane, the open parachute will increase the air resistance by",
+          "model_options": [
+            "Increasing surface area.",
+            "Increasing terminal velocity.",
+            "Decreasing mass.",
+            "Increasing fluid friction."
+          ],
+          "repair_seconds": 1.793,
+          "question_text": "When a skydiver jumps from a plane, the open parachute will increase the air resistance by.",
+          "option_texts": [
+            "Increasing surface area.",
+            "Increasing terminal velocity.",
+            "Decreasing mass.",
+            "Reducing fluid friction."
+          ]
+        }
+      },
+      "inference_seconds": 0.671,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.9947722646006736,
+        "elephant_probabilities": {
+          "0": 0.9966370325366307,
+          "1": 0.0018647679359571625,
+          "2": 0.000853752973043182,
+          "3": 0.0006444465543688473
+        },
+        "elephant_label_mass": 0.9050021653708304,
+        "elephant_seconds": 0.671,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 27172,
+          "category": "university_knowledge",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/27172/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/27172/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/27172/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/27172/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/27172/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-13T15:35:50.748Z",
+        "deadline": "2026-12-13T15:36:50.748Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59996,
+        "serverTime": "2026-12-13T15:35:50.752Z"
+      },
+      "requested_category": "university_knowledge",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.09068060556637754, \"B\": 0.44634558385749634, \"C\": 0.17479144208093658, \"D\": 0.28818236849518963}, \"confidence\": 0.1049985752060817}",
+      "option_id": 1,
+      "confidence": null,
+      "answer": {
+        "questionId": 27172,
+        "category": "university_knowledge",
+        "outcome": "wrong",
+        "counted": true,
+        "correct": false,
+        "points": -1,
+        "elapsedMs": 20356,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 5085,
+          "category": 490
+        },
+        "serverTime": "2026-12-13T15:36:11.110Z"
+      },
+      "outcome": "wrong",
+      "transcript": {
+        "question_text": "Let A and B be sets. A, B and G, B A be functions such that, for all A in A G F of A equals A, statement 1. Ending the function G must necessarily be injective. Statement 2. The function G must necessarily be surjective.",
+        "option_texts": [
+          "True, true.",
+          "True false.",
+          "Fuss, fuss.",
+          "False. True?"
+        ],
+        "download_seconds": 0.417,
+        "transcription_seconds": 3.626,
+        "worker_seconds": 0.838,
+        "audio_bytes": 1225180,
+        "repair": {
+          "cleaned_question": "Let A and B be sets. A, B and G, B A be functions such that, for all A in A G F of A equals A, statement 1. Ending the function G must necessarily be injective. Statement 2. The function G must necessarily be surjective.",
+          "cleaned_options": [
+            "True, true.",
+            "True false.",
+            "Fuss, fuss.",
+            "False. True?"
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 4,
+          "model_question": "Let A and B be sets. A, B and G: B → A be functions such that, for all a in A G⁻¹(a) = a. Statement 1. The function G must necessarily be injective. Statement 2. The function G must necessarily be surjective.",
+          "model_options": [
+            "True, true.",
+            "True false.",
+            "False, false.",
+            "False, True?"
+          ],
+          "repair_seconds": 2.001,
+          "question_text": "Let A and B be sets. A, B and G, B A be functions such that, for all A in A G F of A equals A, statement 1. Ending the function G must necessarily be injective. Statement 2. The function G must necessarily be surjective.",
+          "option_texts": [
+            "True, true.",
+            "True false.",
+            "Fuss, fuss.",
+            "False. True?"
+          ]
+        }
+      },
+      "inference_seconds": 14.269,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.1581632153623067,
+        "elephant_probabilities": {
+          "0": 0.09068060556637754,
+          "1": 0.44634558385749634,
+          "2": 0.17479144208093658,
+          "3": 0.28818236849518963
+        },
+        "elephant_label_mass": 0.23524053783313412,
+        "elephant_seconds": 0.745,
+        "ensemble_status": "pooled",
+        "answer_changed": false,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 1.0,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 14.269,
+        "rotations": [
+          {
+            "shift": 1,
+            "probabilities": {
+              "1": 0.128382624188967,
+              "2": 0.1500944941069685,
+              "3": 0.38327971786484294,
+              "0": 0.33824316383922154
+            },
+            "seconds": 0.717
+          },
+          {
+            "shift": 2,
+            "probabilities": {
+              "2": 0.04974177549498512,
+              "3": 0.1736158971838199,
+              "0": 0.3047053888748035,
+              "1": 0.4719369384463915
+            },
+            "seconds": 0.89
+          },
+          {
+            "shift": 3,
+            "probabilities": {
+              "3": 0.11882671461418806,
+              "0": 0.35475104158251175,
+              "1": 0.42791143737042586,
+              "2": 0.09851080643287442
+            },
+            "seconds": 1.025
+          }
+        ],
+        "votes": [
+          {
+            "index": 0,
+            "option_id": 1,
+            "reasoning": "For G to satisfy G(A) = A for all A in A, G must map each element of A’s powerset to itself (identity on inputs). Since A could be any subset, G must uniquely identify each subset—hence injective. However, surjectivity requires that every possible subset of B (the codomain) is an output, which isn’t guaranteed by G(A) = A alone. Thus, Statement 1 is true; Statement 2 is false.",
+            "seconds": 2.451
+          },
+          {
+            "index": 1,
+            "option_id": 1,
+            "reasoning": "G is the identity on A ⇒ injective (distinct inputs map to distinct outputs). For surjectivity, we need every element in the codomain to be hit. Since G: A → codomain, but codomain is not specified to equal A, G need not be surjective. Only injectivity is guaranteed.",
+            "seconds": 3.65
+          },
+          {
+            "index": 2,
+            "option_id": 0,
+            "reasoning": "A function G with G(A) = A for all A in A implies G is the identity on A. Identity functions are bijective, hence both injective and surjective. Thus, both statements are true.",
+            "seconds": 4.47
+          }
+        ],
+        "programs": [
+          {
+            "index": 0,
+            "attempts": [
+              {
+                "attempt": 0,
+                "code": "from sympy import symbols, Function, Eq, solve\n\n# Define the problem symbolically\nA = symbols('A', finite=True)\nB = symbols('B', finite=True)\nG = Function('G')\n\n# Given condition: G(A) = A for all A in A (interpreted as G restricted to A is the identity)\n# This implies that G is injective (one-to-one) on A, but not necessarily globally injective unless A is the entire domain\n# However, the question seems to imply G is defined on A with G(A) = A for all A in A\n# This means G is the identity on A, so G is injective on A (but not necessarily on a larger domain if A is a proper subset)\n# Surjectivity (onto) is not necessarily implied unless the codomain is A itself\n\n# The problem is ambiguous, but likely the intended interpretation is:\n# G is a function from A to B such that G(A) = A (identity on A)\n# Then:\n# - Injectivity: G is injective on A (since it's the identity), but not necessarily globally injective unless A = B and G is defined on B\n# - Surjectivity: Only if B = A (not given)\n\n# Since the problem states \"A, B and G, B A be functions\", it seems G: A -> B with G(A) = A for all A in A\n# This is only possible if B = A and G is the identity on A\n# But the notation is unclear. The most reasonable interpretation is:\n# G is defined on A, with G(A) = A (identity on A), but not necessarily defined elsewhere\n# Then G is injective on A (identity is injective), but not necessarily surjective unless B = A\n\n# Given the ambiguity, the most plausible answer is that injectivity is true (since G is identity on A), but surjectivity is false (unless B = A)\n\nanswer = ('True', 'False')",
+                "status": "ok",
+                "answer": [
+                  "True",
+                  "False"
+                ]
+              }
+            ],
+            "status": "ok",
+            "code": "from sympy import symbols, Function, Eq, solve\n\n# Define the problem symbolically\nA = symbols('A', finite=True)\nB = symbols('B', finite=True)\nG = Function('G')\n\n# Given condition: G(A) = A for all A in A (interpreted as G restricted to A is the identity)\n# This implies that G is injective (one-to-one) on A, but not necessarily globally injective unless A is the entire domain\n# However, the question seems to imply G is defined on A with G(A) = A for all A in A\n# This means G is the identity on A, so G is injective on A (but not necessarily on a larger domain if A is a proper subset)\n# Surjectivity (onto) is not necessarily implied unless the codomain is A itself\n\n# The problem is ambiguous, but likely the intended interpretation is:\n# G is a function from A to B such that G(A) = A (identity on A)\n# Then:\n# - Injectivity: G is injective on A (since it's the identity), but not necessarily globally injective unless A = B and G is defined on B\n# - Surjectivity: Only if B = A (not given)\n\n# Since the problem states \"A, B and G, B A be functions\", it seems G: A -> B with G(A) = A for all A in A\n# This is only possible if B = A and G is the identity on A\n# But the notation is unclear. The most reasonable interpretation is:\n# G is defined on A, with G(A) = A (identity on A), but not necessarily defined elsewhere\n# Then G is injective on A (identity is injective), but not necessarily surjective unless B = A\n\n# Given the ambiguity, the most plausible answer is that injectivity is true (since G is identity on A), but surjectivity is false (unless B = A)\n\nanswer = ('True', 'False')",
+            "answer": [
+              "True",
+              "False"
+            ],
+            "error": null,
+            "option_id": null,
+            "match": "unsupported",
+            "seconds": 13.51
+          },
+          {
+            "index": 1,
+            "attempts": [
+              {
+                "attempt": 0,
+                "code": "from sympy import symbols, Eq, solve\n\n# Define the sets and functions symbolically\nA, B = symbols('A B')  # Sets\nG = symbols('G')       # Function name\n\n# Statement 1: G must necessarily be injective\n# Proof by contradiction: Assume G is not injective, then there exist a1, a2 in A such that G(a1) = G(a2) = A.\n# But then G(a1) = G(a2) implies a1 = a2 (by definition of G), which is a contradiction.\n# Thus G must be injective.\nstatement1 = True\n\n# Statement 2: G must necessarily be surjective\n# Counterexample: Let A = {1}, B = {2}, G(1) = 2. Then G is injective but not surjective.\n# Thus G does not have to be surjective.\nstatement2 = False\n\nanswer = (statement1, statement2)",
+                "status": "ok",
+                "answer": [
+                  "True",
+                  "False"
+                ]
+              }
+            ],
+            "status": "ok",
+            "code": "from sympy import symbols, Eq, solve\n\n# Define the sets and functions symbolically\nA, B = symbols('A B')  # Sets\nG = symbols('G')       # Function name\n\n# Statement 1: G must necessarily be injective\n# Proof by contradiction: Assume G is not injective, then there exist a1, a2 in A such that G(a1) = G(a2) = A.\n# But then G(a1) = G(a2) implies a1 = a2 (by definition of G), which is a contradiction.\n# Thus G must be injective.\nstatement1 = True\n\n# Statement 2: G must necessarily be surjective\n# Counterexample: Let A = {1}, B = {2}, G(1) = 2. Then G is injective but not surjective.\n# Thus G does not have to be surjective.\nstatement2 = False\n\nanswer = (statement1, statement2)",
+            "answer": [
+              "True",
+              "False"
+            ],
+            "error": null,
+            "option_id": null,
+            "match": "unsupported",
+            "seconds": 7.743
+          }
+        ],
+        "component_failures": [],
+        "averaged_probabilities": {
+          "0": 0.2720950499657286,
+          "1": 0.3686441459658202,
+          "2": 0.11828462952894116,
+          "3": 0.24097617453951015
+        },
+        "averaged_option_id": 1,
+        "pooled_probabilities": {
+          "0": 0.27040352415413405,
+          "1": 0.61058734340876,
+          "2": 0.0391830975755475,
+          "3": 0.07982603486155856
+        },
+        "pooled_margin": 0.34018381925462593,
+        "override_guarded": false,
+        "ensemble_option_id": 1
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 27176,
+          "category": "science_nature",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/27176/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/27176/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/27176/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/27176/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/27176/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-13T15:36:11.160Z",
+        "deadline": "2026-12-13T15:37:11.160Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59995,
+        "serverTime": "2026-12-13T15:36:11.165Z"
+      },
+      "requested_category": "science_nature",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.03656981520747472, \"B\": 0.01524456702665774, \"C\": 0.3579786322761083, \"D\": 0.5902069854897593}, \"confidence\": 0.2297169066238186}",
+      "option_id": 2,
+      "confidence": null,
+      "answer": {
+        "questionId": 27176,
+        "category": "science_nature",
+        "outcome": "wrong",
+        "counted": true,
+        "correct": false,
+        "points": -1,
+        "elapsedMs": 8633,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 5084,
+          "category": 1073
+        },
+        "serverTime": "2026-12-13T15:36:19.796Z"
+      },
+      "outcome": "wrong",
+      "transcript": {
+        "question_text": "What is the primary reason for the decomposition of ammonium chloride upon heating? And how does this process occur?",
+        "option_texts": [
+          "The reaction is exothermic, producing heat and causing the compound to decompose into ammonia and hydrogen chloride gases.",
+          "The reaction is exothermic, absorbing heat from the surroundings and causing the compound to sublime directly into a gas.",
+          "The reaction is endothermic, absorbing heat from the surroundings and causing the compound to sublime directly into a gas.",
+          "The reaction is endothermic, producing heat and causing the compound to decompose into ammonia and hydrogen chloride gases."
+        ],
+        "download_seconds": 0.52,
+        "transcription_seconds": 3.743,
+        "worker_seconds": 0.87,
+        "audio_bytes": 2020060,
+        "repair": {
+          "cleaned_question": "What is the primary reason for the decomposition of ammonium chloride upon heating? And how does this process occur?",
+          "cleaned_options": [
+            "The reaction is exothermic, producing heat and causing the compound to decompose into ammonia and hydrogen chloride gases.",
+            "The reaction is exothermic, absorbing heat from the surroundings and causing the compound to sublime directly into a gas.",
+            "The reaction is endothermic, absorbing heat from the surroundings and causing the compound to sublime directly into a gas.",
+            "The reaction is endothermic, producing heat and causing the compound to decompose into ammonia and hydrogen chloride gases."
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 0,
+          "model_question": "What is the primary reason for the decomposition of ammonium chloride upon heating? And how does this process occur?",
+          "model_options": [
+            "The reaction is exothermic, producing heat and causing the compound to decompose into ammonia and hydrogen chloride gases.",
+            "The reaction is exothermic, absorbing heat from the surroundings and causing the compound to sublime directly into a gas.",
+            "The reaction is endothermic, absorbing heat from the surroundings and causing the compound to sublime directly into a gas.",
+            "The reaction is endothermic, producing heat and causing the compound to decompose into ammonia and hydrogen chloride gases."
+          ],
+          "repair_seconds": 2.751,
+          "question_text": "What is the primary reason for the decomposition of ammonium chloride upon heating? And how does this process occur?",
+          "option_texts": [
+            "The reaction is exothermic, producing heat and causing the compound to decompose into ammonia and hydrogen chloride gases.",
+            "The reaction is exothermic, absorbing heat from the surroundings and causing the compound to sublime directly into a gas.",
+            "The reaction is endothermic, absorbing heat from the surroundings and causing the compound to sublime directly into a gas.",
+            "The reaction is endothermic, producing heat and causing the compound to decompose into ammonia and hydrogen chloride gases."
+          ]
+        }
+      },
+      "inference_seconds": 1.57,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.23222835321365093,
+        "elephant_probabilities": {
+          "0": 0.03656981520747472,
+          "1": 0.01524456702665774,
+          "2": 0.3579786322761083,
+          "3": 0.5902069854897593
+        },
+        "elephant_label_mass": 0.38921414397221576,
+        "elephant_seconds": 0.679,
+        "ensemble_status": "pooled",
+        "answer_changed": true,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 0.0,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 1.57,
+        "rotations": [
+          {
+            "shift": 1,
+            "probabilities": {
+              "1": 0.022081115709422512,
+              "2": 0.48710167019429657,
+              "3": 0.2607267047411381,
+              "0": 0.23009050935514277
+            },
+            "seconds": 0.891
+          },
+          {
+            "shift": 2,
+            "probabilities": {
+              "2": 0.35443621691807553,
+              "3": 0.22884122116583214,
+              "0": 0.40162885091157535,
+              "1": 0.015093711004516971
+            },
+            "seconds": 0.672
+          },
+          {
+            "shift": 3,
+            "probabilities": {
+              "3": 0.1782432243435549,
+              "0": 0.1304055286835873,
+              "1": 0.029097406499409492,
+              "2": 0.6622538404734483
+            },
+            "seconds": 0.777
+          }
+        ],
+        "votes": [],
+        "programs": [],
+        "component_failures": [],
+        "averaged_probabilities": {
+          "0": 0.19967367603944502,
+          "1": 0.020379200060001677,
+          "2": 0.46544258996548216,
+          "3": 0.3145045339350711
+        },
+        "averaged_option_id": 2,
+        "pooled_probabilities": {
+          "0": 0.19967367603944505,
+          "1": 0.020379200060001677,
+          "2": 0.4654425899654822,
+          "3": 0.3145045339350711
+        },
+        "pooled_margin": 0.1509380560304111,
+        "override_guarded": false,
+        "ensemble_option_id": 2
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 27178,
+          "category": "ancient_history",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/27178/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/27178/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/27178/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/27178/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/27178/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-13T15:36:19.844Z",
+        "deadline": "2026-12-13T15:37:19.844Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59998,
+        "serverTime": "2026-12-13T15:36:19.846Z"
+      },
+      "requested_category": "ancient_history",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.48369357934074647, \"B\": 0.29337498577630794, \"C\": 0.04499051121685707, \"D\": 0.17794092366608852}, \"confidence\": 0.11507525427391997}",
+      "option_id": 0,
+      "confidence": null,
+      "answer": {
+        "questionId": 27178,
+        "category": "ancient_history",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 8721,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 5085,
+          "category": 711
+        },
+        "serverTime": "2026-12-13T15:36:28.568Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "Which Pharaoh is credited with the reunification of Egypt, thus marking the start of the Middle Kingdom?",
+        "option_texts": [
+          "Mental tap the tube.",
+          "I'm in here the third.",
+          "Nefer Hotep, bye?",
+          "So we come up for"
+        ],
+        "download_seconds": 0.259,
+        "transcription_seconds": 1.586,
+        "worker_seconds": 0.52,
+        "audio_bytes": 580060,
+        "repair": {
+          "cleaned_question": "Which Pharaoh is credited with the reunification of Egypt, thus marking the start of the Middle Kingdom?",
+          "cleaned_options": [
+            "Mental tap the tube.",
+            "I'm in here the third.",
+            "Nefer Hotep, bye?",
+            "So we come up for"
+          ],
+          "repair_status": "repaired",
+          "accepted_edits": 2,
+          "rejected_edits": 1,
+          "model_question": "Which Pharaoh is credited with the reunification of Egypt, thus marking the start of the Middle Kingdom?",
+          "model_options": [
+            "Mentuhotep the first.",
+            "I'm in here the third.",
+            "Neferhotep, bye?",
+            "So we come up for"
+          ],
+          "repair_seconds": 1.742,
+          "question_text": "Which Pharaoh is credited with the reunification of Egypt, thus marking the start of the Middle Kingdom?",
+          "option_texts": [
+            "Mentuhotep the tube.",
+            "I'm in here the third.",
+            "Neferhotep, bye?",
+            "So we come up for"
+          ]
+        }
+      },
+      "inference_seconds": 5.09,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.19031859356443853,
+        "elephant_probabilities": {
+          "0": 0.48369357934074647,
+          "1": 0.29337498577630794,
+          "2": 0.04499051121685707,
+          "3": 0.17794092366608852
+        },
+        "elephant_label_mass": 0.2379094103973069,
+        "elephant_seconds": 0.67,
+        "ensemble_status": "pooled",
+        "answer_changed": false,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 0.5,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 5.09,
+        "rotations": [
+          {
+            "shift": 1,
+            "probabilities": {
+              "1": 0.11236783253210793,
+              "2": 0.07968072475560796,
+              "3": 0.11961493509103888,
+              "0": 0.6883365076212452
+            },
+            "seconds": 0.744
+          },
+          {
+            "shift": 2,
+            "probabilities": {
+              "2": 0.08777424250931704,
+              "3": 0.16398387373470708,
+              "0": 0.5376824219536986,
+              "1": 0.21055946180227722
+            },
+            "seconds": 0.884
+          },
+          {
+            "shift": 3,
+            "probabilities": {
+              "3": 0.2520353711282032,
+              "0": 0.2855934909120469,
+              "1": 0.3667093011716477,
+              "2": 0.09566183678810224
+            },
+            "seconds": 0.962
+          }
+        ],
+        "votes": [
+          {
+            "index": 0,
+            "option_id": 0,
+            "reasoning": "The Middle Kingdom of Egypt (c. 2055–1650 BCE) began after the First Intermediate Period. The pharaoh Mentuhotep II reunited Egypt, ending the fragmentation. His name is often referenced as Mentuhotep (not 'the tube'). Option D is the closest correct name, despite the incorrect suffix.",
+            "seconds": 4.411
+          },
+          {
+            "index": 1,
+            "option_id": 0,
+            "reasoning": "The Middle Kingdom (c. 2055–1650 BCE) began after the First Intermediate Period. Mentuhotep II (not III) reunified Egypt around 2040 BCE, ending fragmentation. The other options are either incorrect names, misphrased, or refer to later pharaohs (e.g., Neferhotep I ruled much later).",
+            "seconds": 2.208
+          },
+          {
+            "index": 2,
+            "option_id": 0,
+            "reasoning": "Mentuhotep II (not 'tube') is historically recognized as the pharaoh who reunified Egypt after the First Intermediate Period, founding the Eleventh Dynasty and marking the start of the Middle Kingdom (~2055 BCE). The other options are nonsensical or mistyped. ",
+            "seconds": 3.197
+          }
+        ],
+        "programs": [],
+        "component_failures": [],
+        "averaged_probabilities": {
+          "0": 0.4988264999569343,
+          "1": 0.2457528953205852,
+          "2": 0.07702682881747108,
+          "3": 0.1783937759050094
+        },
+        "averaged_option_id": 0,
+        "pooled_probabilities": {
+          "0": 0.7247727556542607,
+          "1": 0.13495903547027027,
+          "2": 0.04230048443164265,
+          "3": 0.0979677244438265
+        },
+        "pooled_margin": 0.5898137201839904,
+        "override_guarded": false,
+        "ensemble_option_id": 0
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 27179,
+          "category": "entertainment",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/27179/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/27179/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/27179/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/27179/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/27179/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-13T15:36:28.705Z",
+        "deadline": "2026-12-13T15:37:28.705Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59996,
+        "serverTime": "2026-12-13T15:36:28.709Z"
+      },
+      "requested_category": "entertainment",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.05168620499456198, \"B\": 0.7135061363002569, \"C\": 0.030384752435087745, \"D\": 0.20442290627009335}, \"confidence\": 0.3160105107633668}",
+      "option_id": 1,
+      "confidence": null,
+      "answer": {
+        "questionId": 27179,
+        "category": "entertainment",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 5,
+        "elapsedMs": 5584,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 5090,
+          "category": 1075
+        },
+        "serverTime": "2026-12-13T15:36:34.292Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "How does the film's cinematography, particularly the use of black and white, contribute to its portrayal of the Holocaust? And what is the intended effect on the audience?",
+        "option_texts": [
+          "It creates a sense of realism and historical accuracy.",
+          "It symbolizes the absence of light and hope in the face of darkness and suffering.",
+          "It makes the film less impactful by reducing vividness.",
+          "It emphasizes the emotional impact of the atrocities through stark contrasts."
+        ],
+        "download_seconds": 0.374,
+        "transcription_seconds": 2.221,
+        "worker_seconds": 0.653,
+        "audio_bytes": 1493980,
+        "repair": {
+          "cleaned_question": "How does the film's cinematography, particularly the use of black and white, contribute to its portrayal of the Holocaust? And what is the intended effect on the audience?",
+          "cleaned_options": [
+            "It creates a sense of realism and historical accuracy.",
+            "It symbolizes the absence of light and hope in the face of darkness and suffering.",
+            "It makes the film less impactful by reducing vividness.",
+            "It emphasizes the emotional impact of the atrocities through stark contrasts."
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 0,
+          "model_question": "How does the film's cinematography, particularly the use of black and white, contribute to its portrayal of the **Holocaust**? And what is the intended effect on the audience?",
+          "model_options": [
+            "It creates a sense of realism and historical accuracy.",
+            "It symbolizes the absence of light and hope in the face of darkness and suffering.",
+            "It makes the film less impactful by reducing vividness.",
+            "It emphasizes the emotional impact of the atrocities through stark contrasts."
+          ],
+          "repair_seconds": 2.267,
+          "question_text": "How does the film's cinematography, particularly the use of black and white, contribute to its portrayal of the Holocaust? And what is the intended effect on the audience?",
+          "option_texts": [
+            "It creates a sense of realism and historical accuracy.",
+            "It symbolizes the absence of light and hope in the face of darkness and suffering.",
+            "It makes the film less impactful by reducing vividness.",
+            "It emphasizes the emotional impact of the atrocities through stark contrasts."
+          ]
+        }
+      },
+      "inference_seconds": 0.671,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.5090832300301635,
+        "elephant_probabilities": {
+          "0": 0.05168620499456198,
+          "1": 0.7135061363002569,
+          "2": 0.030384752435087745,
+          "3": 0.20442290627009335
+        },
+        "elephant_label_mass": 0.4428980981186454,
+        "elephant_seconds": 0.671,
+        "ensemble_status": "pooled",
+        "answer_changed": false,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 0.0,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 0.671,
+        "rotations": [],
+        "votes": [],
+        "programs": [],
+        "component_failures": [],
+        "averaged_probabilities": {
+          "0": 0.05168620499456198,
+          "1": 0.7135061363002569,
+          "2": 0.030384752435087745,
+          "3": 0.20442290627009335
+        },
+        "averaged_option_id": 1,
+        "pooled_probabilities": {
+          "0": 0.05168620499456198,
+          "1": 0.7135061363002569,
+          "2": 0.030384752435087745,
+          "3": 0.20442290627009335
+        },
+        "pooled_margin": 0.5090832300301635,
+        "override_guarded": false,
+        "ensemble_option_id": 1
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 27180,
+          "category": "philosophy_psychology",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/27180/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/27180/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/27180/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/27180/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/27180/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-13T15:36:34.343Z",
+        "deadline": "2026-12-13T15:37:34.343Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59995,
+        "serverTime": "2026-12-13T15:36:34.348Z"
+      },
+      "requested_category": "philosophy_psychology",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.025772969958731944, \"B\": 0.00523609644102143, \"C\": 0.7531964981712005, \"D\": 0.21579443542904614}, \"confidence\": 0.2562335758270025}",
+      "option_id": 2,
+      "confidence": null,
+      "answer": {
+        "questionId": 27180,
+        "category": "philosophy_psychology",
+        "outcome": "wrong",
+        "counted": true,
+        "correct": false,
+        "points": -1,
+        "elapsedMs": 12403,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 5089,
+          "category": 1200
+        },
+        "serverTime": "2026-12-13T15:36:46.750Z"
+      },
+      "outcome": "wrong",
+      "transcript": {
+        "question_text": "Which sensory modality is primarily responsible for understanding spoken language?",
+        "option_texts": [
+          "Vision",
+          "Taste",
+          "Such.",
+          "Pairing and the pace is would be up because fun at this mind perfected by the Riadone Hearing for Kinich come thousand seventy Ugh So conservated too softly his for the such weight use mund mund wait I and their state birds so back on waits I I mean mate there's Fafona so sochronous"
+        ],
+        "download_seconds": 0.554,
+        "transcription_seconds": 3.485,
+        "worker_seconds": 0.875,
+        "audio_bytes": 2507740,
+        "repair": {
+          "cleaned_question": "Which sensory modality is primarily responsible for understanding spoken language?",
+          "cleaned_options": [
+            "Vision",
+            "Taste",
+            "Such.",
+            "Pairing and the pace is would be up because fun at this mind perfected by the Riadone Hearing for Kinich come thousand seventy Ugh So conservated too softly his for the such weight use mund mund wait I and their state birds so back on waits I I mean mate there's Fafona so sochronous"
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 1,
+          "model_question": "Which sensory modality is primarily responsible for understanding spoken language?",
+          "model_options": [
+            "Vision",
+            "Taste",
+            "Hearing",
+            "Pairing and the pace is would be up because fun at this mind perfected by the Riadone Hearing for Kinich come thousand seventy Ugh So conservated too softly his for the such weight use mund mund wait I and their state birds so back on waits I I mean mate there's Fafona so sochronous"
+          ],
+          "repair_seconds": 2.375,
+          "question_text": "Which sensory modality is primarily responsible for understanding spoken language?",
+          "option_texts": [
+            "Vision",
+            "Taste",
+            "Such.",
+            "Pairing and the pace is would be up because fun at this mind perfected by the Riadone Hearing for Kinich come thousand seventy Ugh So conservated too softly his for the such weight use mund mund wait I and their state birds so back on waits I I mean mate there's Fafona so sochronous"
+          ]
+        }
+      },
+      "inference_seconds": 5.866,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.5374020627421543,
+        "elephant_probabilities": {
+          "0": 0.025772969958731944,
+          "1": 0.00523609644102143,
+          "2": 0.7531964981712005,
+          "3": 0.21579443542904614
+        },
+        "elephant_label_mass": 0.3401948581135875,
+        "elephant_seconds": 0.723,
+        "ensemble_status": "pooled",
+        "answer_changed": false,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 0.5,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 5.866,
+        "rotations": [
+          {
+            "shift": 1,
+            "probabilities": {
+              "1": 0.015145593589928957,
+              "2": 0.4861220079214384,
+              "3": 0.4030092995551957,
+              "0": 0.09572309893343693
+            },
+            "seconds": 0.639
+          },
+          {
+            "shift": 2,
+            "probabilities": {
+              "2": 0.588582898071875,
+              "3": 0.24535782638953757,
+              "0": 0.1584149190559555,
+              "1": 0.007644356482631898
+            },
+            "seconds": 0.809
+          },
+          {
+            "shift": 3,
+            "probabilities": {
+              "3": 0.49417921265299936,
+              "0": 0.08587547055394781,
+              "1": 0.010256359904252216,
+              "2": 0.4096889568888006
+            },
+            "seconds": 0.95
+          }
+        ],
+        "votes": [
+          {
+            "index": 0,
+            "option_id": 3,
+            "reasoning": "Spoken language is processed by auditory signals received through the ears. The primary sensory modality for understanding spoken language is hearing. The given option C refers to 'Hearing,' which correctly aligns with this function. The other options (A: taste, B: unclear/irrelevant, D: vision) are unrelated to auditory processing.",
+            "seconds": 5.137
+          },
+          {
+            "index": 1,
+            "option_id": 0,
+            "reasoning": "Spoken language comprehension relies on converting auditory signals (sound waves) into neural signals by the auditory system, primarily processed in the brain’s auditory cortex. Vision, taste, or unclear options (A/B) are irrelevant for this function.",
+            "seconds": 1.774
+          },
+          {
+            "index": 2,
+            "option_id": 0,
+            "reasoning": "The question asks for the primary sensory modality for understanding spoken language. Spoken language relies on auditory input (sound waves entering the ear) to decode speech via the auditory cortex. The given options are unclear or irrelevant (A appears gibberish, B is vision, C is taste, D is unclear). Vision helps with lip-reading or sign language, but not spoken language directly. Taste and unclear options are irrelevant. Auditory (hearing) is the primary modality for speech comprehension, but it’s not explicitly listed. The gibberish in A is nonsensical, so B (vision) is the *closest* fun",
+            "seconds": 3.916
+          }
+        ],
+        "programs": [],
+        "component_failures": [],
+        "averaged_probabilities": {
+          "0": 0.09144661462551805,
+          "1": 0.009570601604458625,
+          "2": 0.5593975902633286,
+          "3": 0.3395851935066947
+        },
+        "averaged_option_id": 2,
+        "pooled_probabilities": {
+          "0": 0.15017381367840452,
+          "1": 0.007028793972303453,
+          "2": 0.41083001602869174,
+          "3": 0.43196737632060034
+        },
+        "pooled_margin": 0.021137360291908602,
+        "override_guarded": true,
+        "ensemble_option_id": 2
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 27182,
+          "category": "high_school_science",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/27182/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/27182/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/27182/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/27182/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/27182/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-13T15:36:46.801Z",
+        "deadline": "2026-12-13T15:37:46.801Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59993,
+        "serverTime": "2026-12-13T15:36:46.808Z"
+      },
+      "requested_category": "high_school_science",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.0014500909527058378, \"B\": 0.9951327361805433, \"C\": 0.001240328520567707, \"D\": 0.0021768443461830317}, \"confidence\": 0.8920592939601164}",
+      "option_id": 1,
+      "confidence": null,
+      "answer": {
+        "questionId": 27182,
+        "category": "high_school_science",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 5739,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 5090,
+          "category": 541
+        },
+        "serverTime": "2026-12-13T15:36:52.544Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "Fleet, rain, snow, and hail are forms of",
+        "option_texts": [
+          "Erosion.",
+          "Precipitation!",
+          "Groundwater.",
+          "Evaporation."
+        ],
+        "download_seconds": 0.29,
+        "transcription_seconds": 3.124,
+        "worker_seconds": 1.503,
+        "audio_bytes": 572380,
+        "repair": {
+          "cleaned_question": "Fleet, rain, snow, and hail are forms of",
+          "cleaned_options": [
+            "Erosion.",
+            "Precipitation!",
+            "Groundwater.",
+            "Evaporation."
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 0,
+          "model_question": "Fleet, rain, snow, and hail are forms of",
+          "model_options": [
+            "Erosion.",
+            "Precipitation.",
+            "Groundwater.",
+            "Evaporation."
+          ],
+          "repair_seconds": 1.601,
+          "question_text": "Fleet, rain, snow, and hail are forms of",
+          "option_texts": [
+            "Erosion.",
+            "Precipitation!",
+            "Groundwater.",
+            "Evaporation."
+          ]
+        }
+      },
+      "inference_seconds": 0.671,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.9929558918343603,
+        "elephant_probabilities": {
+          "0": 0.0014500909527058378,
+          "1": 0.9951327361805433,
+          "2": 0.001240328520567707,
+          "3": 0.0021768443461830317
+        },
+        "elephant_label_mass": 0.8964224183639692,
+        "elephant_seconds": 0.671,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 27183,
+          "category": "university_knowledge",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/27183/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/27183/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/27183/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/27183/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/27183/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-13T15:36:52.595Z",
+        "deadline": "2026-12-13T15:37:52.595Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59997,
+        "serverTime": "2026-12-13T15:36:52.598Z"
+      },
+      "requested_category": "university_knowledge",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.12482048320199549, \"B\": 0.1172579924266446, \"C\": 0.08314836736993131, \"D\": 0.6747731570014286}, \"confidence\": 0.21199056651224718}",
+      "option_id": 0,
+      "confidence": null,
+      "answer": {
+        "questionId": 27183,
+        "category": "university_knowledge",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 5,
+        "elapsedMs": 15153,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 5095,
+          "category": 495
+        },
+        "serverTime": "2026-12-13T15:37:07.752Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "Time the order of the factor group Z eleven by Z uh fifteen. Divided divide dust dust dust dust d X O K uh O one one na co o",
+        "option_texts": [
+          "One.",
+          "Bye.",
+          "Two, two.",
+          "Eleven."
+        ],
+        "download_seconds": 0.385,
+        "transcription_seconds": 2.302,
+        "worker_seconds": 0.724,
+        "audio_bytes": 1033180,
+        "repair": {
+          "cleaned_question": "Time the order of the factor group Z eleven by Z fifteen. Divided divide dust dust dust dust d X O K O one one na co o",
+          "cleaned_options": [
+            "One.",
+            "Bye.",
+            "Two, two.",
+            "Eleven."
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 2,
+          "model_question": "Time the order of the factor group Z eleven by Z fifteen. Divided by X O (11, 15)",
+          "model_options": [
+            "One.",
+            "Bye.",
+            "Two, two.",
+            "Eleven."
+          ],
+          "repair_seconds": 1.834,
+          "question_text": "Time the order of the factor group Z eleven by Z fifteen. Divided divide dust dust dust dust d X O K O one one na co o",
+          "option_texts": [
+            "One.",
+            "Bye.",
+            "Two, two.",
+            "Eleven."
+          ]
+        }
+      },
+      "inference_seconds": 10.582,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.5499526737994331,
+        "elephant_probabilities": {
+          "0": 0.12482048320199549,
+          "1": 0.1172579924266446,
+          "2": 0.08314836736993131,
+          "3": 0.6747731570014286
+        },
+        "elephant_label_mass": 0.3141656782173959,
+        "elephant_seconds": 1.454,
+        "ensemble_status": "pooled",
+        "answer_changed": true,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 1.0,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 10.582,
+        "rotations": [
+          {
+            "shift": 1,
+            "probabilities": {
+              "1": 0.036595080234001355,
+              "2": 0.09947574161108666,
+              "3": 0.32616839971483763,
+              "0": 0.5377607784400744
+            },
+            "seconds": 1.021
+          },
+          {
+            "shift": 2,
+            "probabilities": {
+              "2": 0.058013374512539254,
+              "3": 0.2367307877928715,
+              "0": 0.6435009219828647,
+              "1": 0.0617549157117246
+            },
+            "seconds": 1.103
+          },
+          {
+            "shift": 3,
+            "probabilities": {
+              "3": 0.14698072460085346,
+              "0": 0.7012058199629335,
+              "1": 0.10101827620709507,
+              "2": 0.05079517922911798
+            },
+            "seconds": 1.218
+          }
+        ],
+        "votes": [
+          {
+            "index": 0,
+            "option_id": 0,
+            "reasoning": "The user's question is unclear and nonsensical ('dust dust dust' and 'Z eleven by Z fifteen' seem unrelated). If interpreted as a group theory question asking for the order of the factor group Z₁₁/Z₁₅, this is invalid because Z₁₅ is not a subgroup of Z₁₁ (15 > 11). The phrasing appears garbled. No valid mathematical interpretation exists here. Assuming a typo, none of the options (A-D) meaningfully relate.",
+            "seconds": 2.751
+          },
+          {
+            "index": 1,
+            "option_id": 0,
+            "reasoning": "The notation is unclear, but interpreting as the order of the factor group ℤ/11ℤ × ℤ/15ℤ (direct product of cyclic groups), the order is the product of the orders of each group. Since |ℤ/11ℤ| = 11 and |ℤ/15ℤ| = 15, the order of ℤ/11ℤ × ℤ/15ℤ is 11 × 15 = 165. None of the provided options match 165. If the question refers to something else, the context must be clarified.",
+            "seconds": 4.841
+          },
+          {
+            "index": 2,
+            "option_id": 2,
+            "reasoning": "The input appears to be a corrupted or nonsensical sequence of characters. No meaningful mathematical question can be extracted from the provided text ('d X O K O one one na co o'). Factor groups of cyclic groups Z/11Z × Z/15Z are not relevant here. The options are also unclear or unrelated to valid answers.",
+            "seconds": 6.054
+          }
+        ],
+        "programs": [
+          {
+            "index": 0,
+            "attempts": [
+              {
+                "attempt": 0,
+                "code": "from sympy import symbols, gcd\n",
+                "status": "error",
+                "error": "ValueError: Program did not assign answer"
+              },
+              {
+                "attempt": 1,
+                "code": "from sympy import symbols, gcd\n\nx, y = symbols('x y')\nanswer = gcd(11, 15)",
+                "status": "ok",
+                "answer": 1
+              }
+            ],
+            "status": "ok",
+            "code": "from sympy import symbols, gcd\n\nx, y = symbols('x y')\nanswer = gcd(11, 15)",
+            "answer": 1,
+            "error": null,
+            "option_id": null,
+            "match": "no_numeric_match",
+            "seconds": 9.122
+          },
+          {
+            "index": 1,
+            "attempts": [
+              {
+                "attempt": 0,
+                "code": "from sympy import symbols, gcd\n\nn1, n2 = 11, 15\nanswer = gcd(n1, n2) if n1 != 0 and n2 != 0 else 0\nanswer = answer if answer != 0 else 1  # Handle case where gcd is 0 (unlikely here)",
+                "status": "ok",
+                "answer": 1
+              }
+            ],
+            "status": "ok",
+            "code": "from sympy import symbols, gcd\n\nn1, n2 = 11, 15\nanswer = gcd(n1, n2) if n1 != 0 and n2 != 0 else 0\nanswer = answer if answer != 0 else 1  # Handle case where gcd is 0 (unlikely here)",
+            "answer": 1,
+            "error": null,
+            "option_id": null,
+            "match": "no_numeric_match",
+            "seconds": 8.457
+          }
+        ],
+        "component_failures": [],
+        "averaged_probabilities": {
+          "0": 0.501822000896967,
+          "1": 0.07915656614486641,
+          "2": 0.0728581656806688,
+          "3": 0.3461632672774978
+        },
+        "averaged_option_id": 0,
+        "pooled_probabilities": {
+          "0": 0.7957838740254242,
+          "1": 0.025105124426079053,
+          "2": 0.06932261228417488,
+          "3": 0.10978838926432193
+        },
+        "pooled_margin": 0.6859954847611023,
+        "override_guarded": false,
+        "ensemble_option_id": 0
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 27186,
+          "category": "science_nature",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/27186/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/27186/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/27186/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/27186/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/27186/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-13T15:37:07.801Z",
+        "deadline": "2026-12-13T15:38:07.801Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59994,
+        "serverTime": "2026-12-13T15:37:07.807Z"
+      },
+      "requested_category": "science_nature",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.0018619085285236708, \"B\": 0.9951088560247738, \"C\": 0.0021767916057773423, \"D\": 0.0008524438409252317}, \"confidence\": 0.922539161847565}",
+      "option_id": 1,
+      "confidence": null,
+      "answer": {
+        "questionId": 27186,
+        "category": "science_nature",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 8804,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 5096,
+          "category": 1074
+        },
+        "serverTime": "2026-12-13T15:37:16.610Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "What is latent heat?",
+        "option_texts": [
+          "An energy required to change the temperature of a substance.",
+          "The energy absorbed or released during a phase change at constant temperature.",
+          "The energy transferred is heat with the result in temperature change.",
+          "The energy used to increase the volume of a substance."
+        ],
+        "download_seconds": 0.346,
+        "transcription_seconds": 5.846,
+        "worker_seconds": 0.746,
+        "audio_bytes": 879580,
+        "repair": {
+          "cleaned_question": "What is latent heat?",
+          "cleaned_options": [
+            "An energy required to change the temperature of a substance.",
+            "The energy absorbed or released during a phase change at constant temperature.",
+            "The energy transferred is heat with the result in temperature change.",
+            "The energy used to increase the volume of a substance."
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 1,
+          "model_question": "What is latent heat?",
+          "model_options": [
+            "An energy required to change the temperature of a substance.",
+            "The energy absorbed or released during a phase change at constant temperature.",
+            "The energy transferred as heat with the result in temperature change.",
+            "The energy used to increase the volume of a substance."
+          ],
+          "repair_seconds": 1.892,
+          "question_text": "What is latent heat?",
+          "option_texts": [
+            "An energy required to change the temperature of a substance.",
+            "The energy absorbed or released during a phase change at constant temperature.",
+            "The energy transferred is heat with the result in temperature change.",
+            "The energy used to increase the volume of a substance."
+          ]
+        }
+      },
+      "inference_seconds": 0.671,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.9929320644189965,
+        "elephant_probabilities": {
+          "0": 0.0018619085285236708,
+          "1": 0.9951088560247738,
+          "2": 0.0021767916057773423,
+          "3": 0.0008524438409252317
+        },
+        "elephant_label_mass": 0.927073612361257,
+        "elephant_seconds": 0.671,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 27187,
+          "category": "ancient_history",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/27187/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/27187/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/27187/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/27187/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/27187/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-13T15:37:16.662Z",
+        "deadline": "2026-12-13T15:38:16.662Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59996,
+        "serverTime": "2026-12-13T15:37:16.666Z"
+      },
+      "requested_category": "ancient_history",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.004592592718257626, \"B\": 0.9917240329335937, \"C\": 0.0022382509320771635, \"D\": 0.0014451234160714765}, \"confidence\": 0.8706133766920037}",
+      "option_id": 1,
+      "confidence": null,
+      "answer": {
+        "questionId": 27187,
+        "category": "ancient_history",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 5,
+        "elapsedMs": 7420,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 5101,
+          "category": 716
+        },
+        "serverTime": "2026-12-13T15:37:24.086Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "What is the fundamental principle of the Macedonian expansion as described in the article?",
+        "option_texts": [
+          "Colonization of territories in Central Asia.",
+          "Subjugation of neighboring tribes and states before leading a pan-Hellenic military force.",
+          "Expansion was solely focused on conquering Persia.",
+          "Establishment of trade routes with distant regions."
+        ],
+        "download_seconds": 0.393,
+        "transcription_seconds": 4.241,
+        "worker_seconds": 0.963,
+        "audio_bytes": 1186780,
+        "repair": {
+          "cleaned_question": "What is the fundamental principle of the Macedonian expansion as described in the article?",
+          "cleaned_options": [
+            "Colonization of territories in Central Asia.",
+            "Subjugation of neighboring tribes and states before leading a pan-Hellenic military force.",
+            "Expansion was solely focused on conquering Persia.",
+            "Establishment of trade routes with distant regions."
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 0,
+          "model_question": "What is the fundamental principle of the **Macedonian** expansion as described in the article?",
+          "model_options": [
+            "Colonization of territories in Central Asia.",
+            "Subjugation of neighboring tribes and states before leading a **pan-Hellenic** military force.",
+            "Expansion was solely focused on conquering **Persia**.",
+            "Establishment of trade routes with distant regions."
+          ],
+          "repair_seconds": 2.059,
+          "question_text": "What is the fundamental principle of the Macedonian expansion as described in the article?",
+          "option_texts": [
+            "Colonization of territories in Central Asia.",
+            "Subjugation of neighboring tribes and states before leading a pan-Hellenic military force.",
+            "Expansion was solely focused on conquering Persia.",
+            "Establishment of trade routes with distant regions."
+          ]
+        }
+      },
+      "inference_seconds": 0.672,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.987131440215336,
+        "elephant_probabilities": {
+          "0": 0.004592592718257626,
+          "1": 0.9917240329335937,
+          "2": 0.0022382509320771635,
+          "3": 0.0014451234160714765
+        },
+        "elephant_label_mass": 0.8778786716670205,
+        "elephant_seconds": 0.672,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 27190,
+          "category": "entertainment",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/27190/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/27190/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/27190/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/27190/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/27190/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-13T15:37:24.139Z",
+        "deadline": "2026-12-13T15:38:24.139Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59995,
+        "serverTime": "2026-12-13T15:37:24.144Z"
+      },
+      "requested_category": "entertainment",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.014559332757651509, \"B\": 0.0225499357029471, \"C\": 0.00404298069057881, \"D\": 0.9588477508488227}, \"confidence\": 0.7337867349010296}",
+      "option_id": 3,
+      "confidence": null,
+      "answer": {
+        "questionId": 27190,
+        "category": "entertainment",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 4653,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 5102,
+          "category": 1076
+        },
+        "serverTime": "2026-12-13T15:37:28.794Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "Which concept refers to the letters of transit that Ugarde possesses in the film?",
+        "option_texts": [
+          "Prophecy.",
+          "Foreshadowing",
+          "Climax",
+          "The Guffin!"
+        ],
+        "download_seconds": 0.254,
+        "transcription_seconds": 2.037,
+        "worker_seconds": 0.594,
+        "audio_bytes": 464860,
+        "repair": {
+          "cleaned_question": "Which concept refers to the letters of transit that Ugarde possesses in the film?",
+          "cleaned_options": [
+            "Prophecy.",
+            "Foreshadowing",
+            "Climax",
+            "The Guffin!"
+          ],
+          "repair_status": "repaired",
+          "accepted_edits": 2,
+          "rejected_edits": 0,
+          "model_question": "Which concept refers to the letters of transit that **Ugarte** possesses in the film?",
+          "model_options": [
+            "Prophecy.",
+            "Foreshadowing",
+            "Climax",
+            "The MacGuffin!"
+          ],
+          "repair_seconds": 1.551,
+          "question_text": "Which concept refers to the letters of transit that Ugarte possesses in the film?",
+          "option_texts": [
+            "Prophecy.",
+            "Foreshadowing",
+            "Climax",
+            "The MacGuffin!"
+          ]
+        }
+      },
+      "inference_seconds": 0.672,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.9362978151458756,
+        "elephant_probabilities": {
+          "0": 0.014559332757651509,
+          "1": 0.0225499357029471,
+          "2": 0.00404298069057881,
+          "3": 0.9588477508488227
+        },
+        "elephant_label_mass": 0.7652797164632684,
+        "elephant_seconds": 0.672,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 27191,
+          "category": "philosophy_psychology",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/27191/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/27191/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/27191/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/27191/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/27191/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-13T15:37:28.845Z",
+        "deadline": "2026-12-13T15:38:28.845Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59995,
+        "serverTime": "2026-12-13T15:37:28.850Z"
+      },
+      "requested_category": "philosophy_psychology",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.5674824900845028, \"B\": 0.12272669539116488, \"C\": 0.2518188284931112, \"D\": 0.057971986031221126}, \"confidence\": 0.13468750851201192}",
+      "option_id": 0,
+      "confidence": null,
+      "answer": {
+        "questionId": 27191,
+        "category": "philosophy_psychology",
+        "outcome": "wrong",
+        "counted": true,
+        "correct": false,
+        "points": -1,
+        "elapsedMs": 9409,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 5101,
+          "category": 1199
+        },
+        "serverTime": "2026-12-13T15:37:38.258Z"
+      },
+      "outcome": "wrong",
+      "transcript": {
+        "question_text": "Which concept explains why people may overestimate the frequency of less common events due to skewed information processing?",
+        "option_texts": [
+          "Split category effect.",
+          "Information loss account.",
+          "Selective attention.",
+          "Confirmation bias."
+        ],
+        "download_seconds": 0.35,
+        "transcription_seconds": 2.481,
+        "worker_seconds": 0.725,
+        "audio_bytes": 687580,
+        "repair": {
+          "cleaned_question": "Which concept explains why people may overestimate the frequency of less common events due to skewed information processing?",
+          "cleaned_options": [
+            "Split category effect.",
+            "Information loss account.",
+            "Selective attention.",
+            "Confirmation bias."
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 0,
+          "model_question": "Which concept explains why people may overestimate the frequency of less common events due to skewed information processing?",
+          "model_options": [
+            "Split **category** effect.",
+            "Information **loss** account.",
+            "Selective attention.",
+            "Confirmation bias."
+          ],
+          "repair_seconds": 1.713,
+          "question_text": "Which concept explains why people may overestimate the frequency of less common events due to skewed information processing?",
+          "option_texts": [
+            "Split category effect.",
+            "Information loss account.",
+            "Selective attention.",
+            "Confirmation bias."
+          ]
+        }
+      },
+      "inference_seconds": 4.808,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.3156636615913916,
+        "elephant_probabilities": {
+          "0": 0.5674824900845028,
+          "1": 0.12272669539116488,
+          "2": 0.2518188284931112,
+          "3": 0.057971986031221126
+        },
+        "elephant_label_mass": 0.23734213982876518,
+        "elephant_seconds": 0.794,
+        "ensemble_status": "pooled",
+        "answer_changed": false,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 0.5,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 4.808,
+        "rotations": [
+          {
+            "shift": 1,
+            "probabilities": {
+              "1": 0.10514724854482545,
+              "2": 0.202676626266457,
+              "3": 0.06788816608091386,
+              "0": 0.6242879591078037
+            },
+            "seconds": 0.654
+          },
+          {
+            "shift": 2,
+            "probabilities": {
+              "2": 0.17961789409925,
+              "3": 0.08484548544626336,
+              "0": 0.6673613576228073,
+              "1": 0.06817526283167928
+            },
+            "seconds": 1.042
+          },
+          {
+            "shift": 3,
+            "probabilities": {
+              "3": 0.06352498958021285,
+              "0": 0.7270050073359854,
+              "1": 0.10473500154190092,
+              "2": 0.10473500154190092
+            },
+            "seconds": 0.817
+          }
+        ],
+        "votes": [
+          {
+            "index": 0,
+            "option_id": 0,
+            "reasoning": "The concept where rare events seem more frequent because they are processed separately (e.g., 'sharks' vs. 'fatal shark attacks') is called the split category effect, creating skewed perceptions of frequency.",
+            "seconds": 1.64
+          },
+          {
+            "index": 1,
+            "option_id": 0,
+            "reasoning": "The split category effect describes how items or events are split into subcategories in memory, making rare events appear more frequent. For example, a rare disease might be split into subtypes, increasing perceived frequency. This explains overestimation of uncommon events due to skewed mental categorization.",
+            "seconds": 4.004
+          },
+          {
+            "index": 2,
+            "option_id": 0,
+            "reasoning": "Less common events are more memorable and vivid, making them more likely to be recalled. The split category effect describes how uncommon items are more easily remembered and therefore overestimated in frequency due to being treated as distinct categories. Confirmation bias refers to favoring information that confirms preexisting beliefs. Selective attention focuses on focusing on specific stimuli. The information loss account relates to loss of information over time, not overestimation of frequency. ",
+            "seconds": 3.018
+          }
+        ],
+        "programs": [],
+        "component_failures": [],
+        "averaged_probabilities": {
+          "0": 0.6465342035377748,
+          "1": 0.10019605207739263,
+          "2": 0.1847120876001798,
+          "3": 0.0685576567846528
+        },
+        "averaged_option_id": 0,
+        "pooled_probabilities": {
+          "0": 0.8287500551878572,
+          "1": 0.048543787151076725,
+          "2": 0.08949079408606078,
+          "3": 0.03321536357500525
+        },
+        "pooled_margin": 0.7392592611017964,
+        "override_guarded": false,
+        "ensemble_option_id": 0
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 27195,
+          "category": "high_school_science",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/27195/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/27195/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/27195/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/27195/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/27195/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-13T15:37:38.310Z",
+        "deadline": "2026-12-13T15:38:38.310Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59993,
+        "serverTime": "2026-12-13T15:37:38.317Z"
+      },
+      "requested_category": "high_school_science",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.051512860260751796, \"B\": 0.9130872414071705, \"C\": 0.020172725924326083, \"D\": 0.015227172407751628}, \"confidence\": 0.4243351547941518}",
+      "option_id": 1,
+      "confidence": null,
+      "answer": {
+        "questionId": 27195,
+        "category": "high_school_science",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 4808,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 5102,
+          "category": 542
+        },
+        "serverTime": "2026-12-13T15:37:43.121Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "All of the following events occurred during prophase and mitosis, except...",
+        "option_texts": [
+          "Spindle formation.",
+          "Crossing over.",
+          "Condensation of DNA",
+          "Pairing of chromosomes."
+        ],
+        "download_seconds": 0.239,
+        "transcription_seconds": 2.115,
+        "worker_seconds": 0.671,
+        "audio_bytes": 476380,
+        "repair": {
+          "cleaned_question": "All of the following events occurred during prophase and mitosis, except.",
+          "cleaned_options": [
+            "Spindle formation.",
+            "Crossing over.",
+            "Condensation of DNA",
+            "Pairing of chromosomes."
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 0,
+          "model_question": "All of the following events occurred during prophase **and** mitosis, except.",
+          "model_options": [
+            "Spindle formation.",
+            "Crossing over.",
+            "Condensation of DNA",
+            "Pairing of chromosomes."
+          ],
+          "repair_seconds": 1.541,
+          "question_text": "All of the following events occurred during prophase and mitosis, except.",
+          "option_texts": [
+            "Spindle formation.",
+            "Crossing over.",
+            "Condensation of DNA",
+            "Pairing of chromosomes."
+          ]
+        }
+      },
+      "inference_seconds": 0.728,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.8615743811464187,
+        "elephant_probabilities": {
+          "0": 0.051512860260751796,
+          "1": 0.9130872414071705,
+          "2": 0.020172725924326083,
+          "3": 0.015227172407751628
+        },
+        "elephant_label_mass": 0.4647257518790904,
+        "elephant_seconds": 0.728,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 27201,
+          "category": "university_knowledge",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/27201/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/27201/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/27201/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/27201/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/27201/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-13T15:37:43.176Z",
+        "deadline": "2026-12-13T15:38:43.176Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59997,
+        "serverTime": "2026-12-13T15:37:43.179Z"
+      },
+      "requested_category": "university_knowledge",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.002620019558635906, \"B\": 0.0016395663446456283, \"C\": 0.9929514177942941, \"D\": 0.002788996302424338}, \"confidence\": 0.8319107623508114}",
+      "option_id": 2,
+      "confidence": null,
+      "answer": {
+        "questionId": 27201,
+        "category": "university_knowledge",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 5,
+        "elapsedMs": 6268,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 5107,
+          "category": 500
+        },
+        "serverTime": "2026-12-13T15:37:49.447Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "Let G denoted the set of all NXN non singular matrices with rational numbers as entries. Then, under multiplication, G is a N",
+        "option_texts": [
+          "Inonite, a billion.",
+          "Finite abelian group. Bud",
+          "Infinite non-abelian group.",
+          "Subgroup."
+        ],
+        "download_seconds": 0.323,
+        "transcription_seconds": 3.288,
+        "worker_seconds": 0.883,
+        "audio_bytes": 1079260,
+        "repair": {
+          "cleaned_question": "Let G denoted the set of all NXN non singular matrices with rational numbers as entries. Then, under multiplication, G is a N",
+          "cleaned_options": [
+            "Inonite, a billion.",
+            "Finite abelian group. Bud",
+            "Infinite non-abelian group.",
+            "Subgroup."
+          ],
+          "repair_status": "repaired",
+          "accepted_edits": 4,
+          "rejected_edits": 1,
+          "model_question": "Let G denote the set of all N×N non-singular matrices with rational numbers as entries. Then, under multiplication, G is a N",
+          "model_options": [
+            "Infinite, a group.",
+            "Finite abelian group. But",
+            "Infinite non-abelian group.",
+            "Subgroup."
+          ],
+          "repair_seconds": 1.861,
+          "question_text": "Let G denote the set of all N×N non-singular matrices with rational numbers as entries. Then, under multiplication, G is a N",
+          "option_texts": [
+            "Infinite, a billion.",
+            "Finite abelian group. But",
+            "Infinite non-abelian group.",
+            "Subgroup."
+          ]
+        }
+      },
+      "inference_seconds": 0.738,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.9901624214918697,
+        "elephant_probabilities": {
+          "0": 0.002620019558635906,
+          "1": 0.0016395663446456283,
+          "2": 0.9929514177942941,
+          "3": 0.002788996302424338
+        },
+        "elephant_label_mass": 0.8378161785586524,
+        "elephant_seconds": 0.738,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 27203,
+          "category": "science_nature",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/27203/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/27203/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/27203/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/27203/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/27203/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-13T15:37:49.496Z",
+        "deadline": "2026-12-13T15:38:49.496Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59995,
+        "serverTime": "2026-12-13T15:37:49.501Z"
+      },
+      "requested_category": "science_nature",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.1878953933111983, \"B\": 0.21291337426896728, \"C\": 0.5787585563112334, \"D\": 0.020432676108600945}, \"confidence\": 0.17027679634512943}",
+      "option_id": 2,
+      "confidence": null,
+      "answer": {
+        "questionId": 27203,
+        "category": "science_nature",
+        "outcome": "wrong",
+        "counted": true,
+        "correct": false,
+        "points": -1,
+        "elapsedMs": 6908,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 5106,
+          "category": 1073
+        },
+        "serverTime": "2026-12-13T15:37:56.409Z"
+      },
+      "outcome": "wrong",
+      "transcript": {
+        "question_text": "What is the primary difference between Parsons and Molina's approaches to rocket research?",
+        "option_texts": [
+          "Molina was more disciplined and Parsons was more creative.",
+          "Parsons used traditional methods while Melina was innovative.",
+          "Parsons focused on theory while Molina emphasized practical experimentation.",
+          "Both had the same approach, but differed in funding sources."
+        ],
+        "download_seconds": 0.408,
+        "transcription_seconds": 2.724,
+        "worker_seconds": 0.555,
+        "audio_bytes": 1133020,
+        "repair": {
+          "cleaned_question": "What is the primary difference between Parsons and Molina's approaches to rocket research?",
+          "cleaned_options": [
+            "Molina was more disciplined and Parsons was more creative.",
+            "Parsons used traditional methods while Melina was innovative.",
+            "Parsons focused on theory while Molina emphasized practical experimentation.",
+            "Both had the same approach, but differed in funding sources."
+          ],
+          "repair_status": "repaired",
+          "accepted_edits": 1,
+          "rejected_edits": 0,
+          "model_question": "What is the primary difference between Parsons and **Molina**'s approaches to rocket research?",
+          "model_options": [
+            "Molina was more disciplined and Parsons was more creative.",
+            "Parsons used traditional methods while **Molina** was innovative.",
+            "Parsons focused on theory while Molina emphasized practical experimentation.",
+            "Both had the same approach, but differed in funding sources."
+          ],
+          "repair_seconds": 2.059,
+          "question_text": "What is the primary difference between Parsons and Molina's approaches to rocket research?",
+          "option_texts": [
+            "Molina was more disciplined and Parsons was more creative.",
+            "Parsons used traditional methods while Molina was innovative.",
+            "Parsons focused on theory while Molina emphasized practical experimentation.",
+            "Both had the same approach, but differed in funding sources."
+          ]
+        }
+      },
+      "inference_seconds": 1.66,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.3658451820422661,
+        "elephant_probabilities": {
+          "0": 0.1878953933111983,
+          "1": 0.21291337426896728,
+          "2": 0.5787585563112334,
+          "3": 0.020432676108600945
+        },
+        "elephant_label_mass": 0.2942104172600108,
+        "elephant_seconds": 0.684,
+        "ensemble_status": "pooled",
+        "answer_changed": false,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 0.0,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 1.66,
+        "rotations": [
+          {
+            "shift": 1,
+            "probabilities": {
+              "1": 0.1228482762024598,
+              "2": 0.7069429347031962,
+              "3": 0.022025482249713287,
+              "0": 0.14818330684463063
+            },
+            "seconds": 0.83
+          },
+          {
+            "shift": 2,
+            "probabilities": {
+              "2": 0.49867218668889224,
+              "3": 0.021910131990171205,
+              "0": 0.2841348471463432,
+              "1": 0.19528283417459333
+            },
+            "seconds": 0.875
+          },
+          {
+            "shift": 3,
+            "probabilities": {
+              "3": 0.02336333258617716,
+              "0": 0.28462359027344986,
+              "1": 0.2511794368188265,
+              "2": 0.4408336403215465
+            },
+            "seconds": 0.969
+          }
+        ],
+        "votes": [],
+        "programs": [],
+        "component_failures": [],
+        "averaged_probabilities": {
+          "0": 0.2262092843939055,
+          "1": 0.19555598036621172,
+          "2": 0.5563018295062171,
+          "3": 0.021932905733665648
+        },
+        "averaged_option_id": 2,
+        "pooled_probabilities": {
+          "0": 0.22620928439390553,
+          "1": 0.19555598036621172,
+          "2": 0.5563018295062171,
+          "3": 0.02193290573366564
+        },
+        "pooled_margin": 0.33009254511231156,
+        "override_guarded": false,
+        "ensemble_option_id": 2
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 27205,
+          "category": "ancient_history",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/27205/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/27205/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/27205/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/27205/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/27205/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-13T15:37:56.459Z",
+        "deadline": "2026-12-13T15:38:56.459Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59996,
+        "serverTime": "2026-12-13T15:37:56.463Z"
+      },
+      "requested_category": "ancient_history",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.2888776887012979, \"B\": 0.1546250843215209, \"C\": 0.47627878999251994, \"D\": 0.0802184369846614}, \"confidence\": 0.11670500419548846}",
+      "option_id": 0,
+      "confidence": null,
+      "answer": {
+        "questionId": 27205,
+        "category": "ancient_history",
+        "outcome": "wrong",
+        "counted": true,
+        "correct": false,
+        "points": -1,
+        "elapsedMs": 10294,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 5105,
+          "category": 715
+        },
+        "serverTime": "2026-12-13T15:38:06.757Z"
+      },
+      "outcome": "wrong",
+      "transcript": {
+        "question_text": "What term describes the legal process by which a Roman master could break up a family of slaves?",
+        "option_texts": [
+          "Patria Patesters.",
+          "Manu Missio Vindicta.",
+          "Dismiss yo.",
+          "Pate Nasisque Potesters."
+        ],
+        "download_seconds": 0.341,
+        "transcription_seconds": 2.177,
+        "worker_seconds": 0.675,
+        "audio_bytes": 599260,
+        "repair": {
+          "cleaned_question": "What term describes the legal process by which a Roman master could break up a family of slaves?",
+          "cleaned_options": [
+            "Patria Patesters.",
+            "Manu Missio Vindicta.",
+            "Dismiss yo.",
+            "Pate Nasisque Potesters."
+          ],
+          "repair_status": "repaired",
+          "accepted_edits": 2,
+          "rejected_edits": 0,
+          "model_question": "What term describes the legal process by which a Roman master could break up a family of slaves?",
+          "model_options": [
+            "Patria Potestas.",
+            "Manu Missio Vindicta.",
+            "Dismiss yo.",
+            "Pater Noster Potestas."
+          ],
+          "repair_seconds": 1.574,
+          "question_text": "What term describes the legal process by which a Roman master could break up a family of slaves?",
+          "option_texts": [
+            "Patria Potestas.",
+            "Manu Missio Vindicta.",
+            "Dismiss yo.",
+            "Pater Noster Potestas."
+          ]
+        }
+      },
+      "inference_seconds": 6.146,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.18740110129122206,
+        "elephant_probabilities": {
+          "0": 0.2888776887012979,
+          "1": 0.1546250843215209,
+          "2": 0.47627878999251994,
+          "3": 0.0802184369846614
+        },
+        "elephant_label_mass": 0.24503506485628163,
+        "elephant_seconds": 0.69,
+        "ensemble_status": "pooled",
+        "answer_changed": true,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 0.5,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 6.146,
+        "rotations": [
+          {
+            "shift": 1,
+            "probabilities": {
+              "1": 0.1975198719289131,
+              "2": 0.3690157022437222,
+              "3": 0.17984388996973272,
+              "0": 0.253620535857632
+            },
+            "seconds": 0.731
+          },
+          {
+            "shift": 2,
+            "probabilities": {
+              "2": 0.1626439083065545,
+              "3": 0.13483653588079678,
+              "0": 0.567683019931852,
+              "1": 0.13483653588079678
+            },
+            "seconds": 0.927
+          },
+          {
+            "shift": 3,
+            "probabilities": {
+              "3": 0.1265472715275542,
+              "0": 0.3661766716381334,
+              "1": 0.2220973782200534,
+              "2": 0.285178678614259
+            },
+            "seconds": 0.779
+          }
+        ],
+        "votes": [
+          {
+            "index": 0,
+            "option_id": 1,
+            "reasoning": "The Latin phrase *manu missio vindicta* refers to the Roman legal process where a master could formally separate a slave from their family by a symbolic sale, breaking their family ties. The other options are unrelated: B is nonsensical, C and D refer to paternal authority (potestas) over children, not slaves.",
+            "seconds": 5.453
+          },
+          {
+            "index": 1,
+            "option_id": 1,
+            "reasoning": "The Latin term *patria potestas* refers to the absolute authority of a Roman father (pater familias) over his children, including slaves, allowing him to control their lives. *Manu missio vindicta* describes a formal legal process where a slave could be freed or transferred ownership. The question asks specifically about breaking up a slave family, which aligns with *manu missio vindicta*, a legal act of separation or sale. *Pater noster potestas* is not a recognized term, and *Dismiss yo* is nonsense.",
+            "seconds": 2.541
+          },
+          {
+            "index": 2,
+            "option_id": 0,
+            "reasoning": "Roman law used *patria potestas* to denote a father’s absolute authority over family members (including slaves). *Manu Missio Vindicta* refers to a symbolic transfer of property, not family breakup. *Dismiss yo* is irrelevant. *Pater Noster Potestas* is not a recognized legal term. Therefore, *Patria Potestas* is the closest concept—though the process itself had no single term for breaking up slave families, it was exercised under this power. If forced to pick, B is most plausible.",
+            "seconds": 4.258
+          }
+        ],
+        "programs": [],
+        "component_failures": [],
+        "averaged_probabilities": {
+          "0": 0.36908947903222883,
+          "1": 0.17726971758782104,
+          "2": 0.3232792697892639,
+          "3": 0.13036153359068628
+        },
+        "averaged_option_id": 0,
+        "pooled_probabilities": {
+          "0": 0.4292470142611714,
+          "1": 0.2661549482976942,
+          "2": 0.21706652133039794,
+          "3": 0.0875315161107365
+        },
+        "pooled_margin": 0.1630920659634772,
+        "override_guarded": false,
+        "ensemble_option_id": 0
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 27214,
+          "category": "entertainment",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/27214/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/27214/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/27214/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/27214/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/27214/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-13T15:38:06.811Z",
+        "deadline": "2026-12-13T15:39:06.811Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59993,
+        "serverTime": "2026-12-13T15:38:06.818Z"
+      },
+      "requested_category": "entertainment",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.02898795512828826, \"B\": 0.9304147578474623, \"C\": 0.021881256511512313, \"D\": 0.018716030512737174}, \"confidence\": 0.5577608170442395}",
+      "option_id": 1,
+      "confidence": null,
+      "answer": {
+        "questionId": 27214,
+        "category": "entertainment",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 5743,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 5106,
+          "category": 1077
+        },
+        "serverTime": "2026-12-13T15:38:12.558Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "What term describes Aretha Franklin's significant contributions to American music and culture as recognized by the Pulitzer Prize?",
+        "option_texts": [
+          "Prime Living Legend Award.",
+          "Uh special citation.",
+          "Presidential Medal of Freedom.",
+          "National Medal of Arts"
+        ],
+        "download_seconds": 0.393,
+        "transcription_seconds": 2.801,
+        "worker_seconds": 0.89,
+        "audio_bytes": 1140700,
+        "repair": {
+          "cleaned_question": "What term describes Aretha Franklin's significant contributions to American music and culture as recognized by the Pulitzer Prize?",
+          "cleaned_options": [
+            "Prime Living Legend Award.",
+            "Special citation.",
+            "Presidential Medal of Freedom.",
+            "National Medal of Arts"
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 0,
+          "model_question": "What term describes Aretha Franklin's significant contributions to American music and culture as recognized by the **Pulitzer** Prize?",
+          "model_options": [
+            "Prime Living Legend Award.",
+            "Special citation.",
+            "Presidential Medal of Freedom.",
+            "National Medal of Arts"
+          ],
+          "repair_seconds": 1.58,
+          "question_text": "What term describes Aretha Franklin's significant contributions to American music and culture as recognized by the Pulitzer Prize?",
+          "option_texts": [
+            "Prime Living Legend Award.",
+            "Special citation.",
+            "Presidential Medal of Freedom.",
+            "National Medal of Arts"
+          ]
+        }
+      },
+      "inference_seconds": 0.909,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.9014268027191741,
+        "elephant_probabilities": {
+          "0": 0.02898795512828826,
+          "1": 0.9304147578474623,
+          "2": 0.021881256511512313,
+          "3": 0.018716030512737174
+        },
+        "elephant_label_mass": 0.5994754622493661,
+        "elephant_seconds": 0.909,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 27220,
+          "category": "philosophy_psychology",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/27220/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/27220/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/27220/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/27220/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/27220/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-13T15:38:12.619Z",
+        "deadline": "2026-12-13T15:39:12.619Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59995,
+        "serverTime": "2026-12-13T15:38:12.624Z"
+      },
+      "requested_category": "philosophy_psychology",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.9987410000499898, \"B\": 0.00029567208135168615, \"C\": 0.0006066794302861944, \"D\": 0.00035664843837239653}, \"confidence\": 0.9437337837638378}",
+      "option_id": 0,
+      "confidence": null,
+      "answer": {
+        "questionId": 27220,
+        "category": "philosophy_psychology",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 5702,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 5109,
+          "category": 1202
+        },
+        "serverTime": "2026-12-13T15:38:18.326Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "What is the connection between communitarianism and the work of political philosophers like Michael Sandel and Charles Taylor?",
+        "option_texts": [
+          "They criticize liberal theories for overlooking the importance of shared values and social embeddedness.",
+          "They advocate for the elimination of all forms of community.",
+          "They support the expansion of state control to enforce community norms.",
+          "They argue for the primacy of individual rights over community values."
+        ],
+        "download_seconds": 0.416,
+        "transcription_seconds": 2.463,
+        "worker_seconds": 0.551,
+        "audio_bytes": 1282780,
+        "repair": {
+          "cleaned_question": "What is the connection between communitarianism and the work of political philosophers like Michael Sandel and Charles Taylor?",
+          "cleaned_options": [
+            "They criticize liberal theories for overlooking the importance of shared values and social embeddedness.",
+            "They advocate for the elimination of all forms of community.",
+            "They support the expansion of state control to enforce community norms.",
+            "They argue for the primacy of individual rights over community values."
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 0,
+          "model_question": "What is the connection between communitarianism and the work of political philosophers like Michael Sandel and Charles Taylor?",
+          "model_options": [
+            "They criticize liberal theories for overlooking the importance of shared values and social embeddedness.",
+            "They advocate for the elimination of all forms of community.",
+            "They support the expansion of state control to enforce community norms.",
+            "They argue for the primacy of individual rights over community values."
+          ],
+          "repair_seconds": 2.069,
+          "question_text": "What is the connection between communitarianism and the work of political philosophers like Michael Sandel and Charles Taylor?",
+          "option_texts": [
+            "They criticize liberal theories for overlooking the importance of shared values and social embeddedness.",
+            "They advocate for the elimination of all forms of community.",
+            "They support the expansion of state control to enforce community norms.",
+            "They argue for the primacy of individual rights over community values."
+          ]
+        }
+      },
+      "inference_seconds": 0.694,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.9981343206197035,
+        "elephant_probabilities": {
+          "0": 0.9987410000499898,
+          "1": 0.00029567208135168615,
+          "2": 0.0006066794302861944,
+          "3": 0.00035664843837239653
+        },
+        "elephant_label_mass": 0.9449234423304953,
+        "elephant_seconds": 0.694,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 27226,
+          "category": "high_school_science",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/27226/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/27226/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/27226/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/27226/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/27226/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-13T15:38:18.379Z",
+        "deadline": "2026-12-13T15:39:18.379Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59991,
+        "serverTime": "2026-12-13T15:38:18.388Z"
+      },
+      "requested_category": "high_school_science",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.025030349589369366, \"B\": 0.023513837371041502, \"C\": 0.9392569949131958, \"D\": 0.012198818126393347}, \"confidence\": 0.5070869468474356}",
+      "option_id": 2,
+      "confidence": null,
+      "answer": {
+        "questionId": 27226,
+        "category": "high_school_science",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 6404,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 5110,
+          "category": 543
+        },
+        "serverTime": "2026-12-13T15:38:24.787Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "Which energy transformation occurs during active transport in a cell?",
+        "option_texts": [
+          "Mechanical energy! Electrical energy!",
+          "Ty Dean and their sop at babe Senel. Fight you, join fight bloverls up Gaw Sound Make you, no one assists the dabber, inner bride, tinkled septic thorway, logand, conblude, tensile dat",
+          "Chemical energy, mechanical energy.",
+          "Light energy, chemical energy."
+        ],
+        "download_seconds": 0.464,
+        "transcription_seconds": 2.95,
+        "worker_seconds": 0.716,
+        "audio_bytes": 1605340,
+        "repair": {
+          "cleaned_question": "Which energy transformation occurs during active transport in a cell?",
+          "cleaned_options": [
+            "Mechanical energy! Electrical energy!",
+            "Ty Dean and their sop at babe Senel. Fight you, join fight bloverls up Gaw Sound Make you, no one assists the dabber, inner bride, tinkled septic thorway, logand, conblude, tensile dat",
+            "Chemical energy, mechanical energy.",
+            "Light energy, chemical energy."
+          ],
+          "repair_status": "repaired",
+          "accepted_edits": 2,
+          "rejected_edits": 3,
+          "model_question": "Which energy transformation occurs during active transport in a cell?",
+          "model_options": [
+            "Mechanical energy to electrical energy.",
+            "Ty Dean and their stop at base Senel. Fight you, join fight bloverls up Gaw Sound Make you, no one assists the dabber, inner bride, tinkled septic thorway, logand, conblude, tensile dat",
+            "Chemical energy to mechanical energy.",
+            "Light energy to chemical energy."
+          ],
+          "repair_seconds": 2.26,
+          "question_text": "Which energy transformation occurs during active transport in a cell?",
+          "option_texts": [
+            "Mechanical energy! Electrical energy!",
+            "Ty Dean and their stop at base Senel. Fight you, join fight bloverls up Gaw Sound Make you, no one assists the dabber, inner bride, tinkled septic thorway, logand, conblude, tensile dat",
+            "Chemical energy, mechanical energy.",
+            "Light energy, chemical energy."
+          ]
+        }
+      },
+      "inference_seconds": 0.665,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.9142266453238265,
+        "elephant_probabilities": {
+          "0": 0.025030349589369366,
+          "1": 0.023513837371041502,
+          "2": 0.9392569949131958,
+          "3": 0.012198818126393347
+        },
+        "elephant_label_mass": 0.5398809373725234,
+        "elephant_seconds": 0.665,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 27229,
+          "category": "university_knowledge",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/27229/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/27229/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/27229/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/27229/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/27229/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-13T15:38:24.837Z",
+        "deadline": "2026-12-13T15:39:24.837Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59996,
+        "serverTime": "2026-12-13T15:38:24.841Z"
+      },
+      "requested_category": "university_knowledge",
+      "model_response": null,
+      "option_id": null,
+      "confidence": null,
+      "answer": null,
+      "outcome": "inference_or_validation_failed",
+      "transcript": {
+        "question_text": "Find all positive values of c, so that the inequality x squared 6 to minus claths minus 6 x plus 6 plus is dollars plus sig. Express your answer in interval notation.",
+        "option_texts": [
+          "",
+          "Zero Gotti? Something up they say bid yell dude.",
+          "Six! God rhyme the blane, Cyril.",
+          "One, come a one."
+        ],
+        "download_seconds": 0.448,
+        "transcription_seconds": 7.38,
+        "worker_seconds": 0.886,
+        "audio_bytes": 1586140,
+        "repair": {
+          "cleaned_question": "Find all positive values of c, so that the inequality x squared 6 to minus claths minus 6 x plus 6 plus is dollars plus sig. Express your answer in interval notation.",
+          "cleaned_options": [
+            "",
+            "Zero Gotti? Something up they say bid yell dude.",
+            "Six! God rhyme the blane, Cyril.",
+            "One, come a one."
+          ],
+          "repair_status": "repaired",
+          "accepted_edits": 1,
+          "rejected_edits": 6,
+          "model_question": "Find all positive values of c, so that the inequality x squared plus 6x minus c squared minus 6x plus 6 plus is greater than or equal to 0. Express your answer in interval notation.",
+          "model_options": [
+            "",
+            "Zero",
+            "Six",
+            "One, two"
+          ],
+          "repair_seconds": 1.82,
+          "question_text": "Find all positive values of c, so that the inequality x squared 6 to minus claths minus 6x plus 6 plus is dollars plus sig. Express your answer in interval notation.",
+          "option_texts": [
+            "",
+            "Zero Gotti? Something up they say bid yell dude.",
+            "Six! God rhyme the blane, Cyril.",
+            "One, come a one."
+          ]
+        }
+      },
+      "error_type": "ValueError",
+      "error_message": "Empty transcription"
+    }
+  ],
+  "stop_reason": "question_unanswered; allow it to expire before restarting",
+  "summary": {
+    "questions_received": 32,
+    "answer_responses_received": 31,
+    "correct": 23,
+    "wrong": 8,
+    "late": 0,
+    "skipped": 0,
+    "assessed": 31,
+    "accuracy_on_assessed": 0.7419354838709677,
+    "uncertain_submissions": 0,
+    "points": 55
+  },
+  "finished_at": "2026-12-13T15:38:34.524984+00:00"
+}

@@ -1,0 +1,2447 @@
+{
+  "started_at": "2026-12-14T22:48:25.444235+00:00",
+  "round_id": 4,
+  "practice": false,
+  "mode": "voice",
+  "category": null,
+  "categories": [
+    "high_school_science",
+    "university_knowledge",
+    "science_nature",
+    "ancient_history",
+    "entertainment",
+    "philosophy_psychology"
+  ],
+  "questions_per_category": 10,
+  "architecture": "elephant_ensemble",
+  "architecture_sha256": "394fdb9381c5444364703bf6f9036fb1bcb9ea737c68cd890012a720f6f3e97c",
+  "architecture_config": {
+    "model": "elephant-4bit",
+    "think": false,
+    "backend": "vLLM /v1/systemone",
+    "chat_model": "ministral-3:14b",
+    "chat_think": false,
+    "confident_margin": 0.6,
+    "permutations": 4,
+    "no_rotation_categories": [
+      "entertainment"
+    ],
+    "votes": 3,
+    "programs": 2,
+    "program_categories": [
+      "university_knowledge"
+    ],
+    "weights": {
+      "elephant": 1.0,
+      "votes": 0.5,
+      "programs": 1.25
+    },
+    "category_weights": {
+      "entertainment": {
+        "votes": 0.0
+      },
+      "science_nature": {
+        "votes": 0.0
+      },
+      "university_knowledge": {
+        "votes": 1.0
+      }
+    },
+    "program_retries": 1,
+    "override_margin": 0.1,
+    "smoothing": 0.5,
+    "ensemble_seconds": 14.0,
+    "reserve_seconds": 0.5,
+    "vote_max_tokens": 512,
+    "program_max_tokens": 900,
+    "vote_temperature": 0.7,
+    "program_temperature": 0.5,
+    "program_seconds": 4.0
+  },
+  "confidence_threshold": null,
+  "transcript_repair": {
+    "strip_fillers": true,
+    "llm_model": "ministral-3:14b",
+    "seconds": 8.0,
+    "max_tokens": 512
+  },
+  "requested_questions": 60,
+  "questions": [
+    {
+      "served": {
+        "question": {
+          "id": 57833,
+          "category": "high_school_science",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/57833/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/57833/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/57833/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/57833/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/57833/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-14T22:48:25.483Z",
+        "deadline": "2026-12-14T22:49:25.483Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59992,
+        "serverTime": "2026-12-14T22:48:25.491Z"
+      },
+      "requested_category": "high_school_science",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.00042999842837394624, \"B\": 0.0005186771115081349, \"C\": 0.0007786265651642003, \"D\": 0.9982726978949537}, \"confidence\": 0.9333075101910345}",
+      "option_id": 3,
+      "confidence": null,
+      "answer": {
+        "questionId": 57833,
+        "category": "high_school_science",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 5259,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 447,
+          "category": 46
+        },
+        "serverTime": "2026-12-14T22:48:30.744Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "During science class, students combined one kilogram of iron filings with one kilogram of sand to create a mixture. Which of the following methods would be best for separating the iron filings from the sand?",
+        "option_texts": [
+          "Shake the mixture to cause the iron filings to settle to the bottom.",
+          "Stir the mixture into hot water to dissolve the sand.",
+          "Strain the mixture through a paper filter to collect the sand.",
+          "Drag a magnet through the mixture to attract the iron filings."
+        ],
+        "download_seconds": 0.424,
+        "transcription_seconds": 1.835,
+        "worker_seconds": 0.413,
+        "audio_bytes": 1229020,
+        "repair": {
+          "cleaned_question": "During science class, students combined one kilogram of iron filings with one kilogram of sand to create a mixture. Which of the following methods would be best for separating the iron filings from the sand?",
+          "cleaned_options": [
+            "Shake the mixture to cause the iron filings to settle to the bottom.",
+            "Stir the mixture into hot water to dissolve the sand.",
+            "Strain the mixture through a paper filter to collect the sand.",
+            "Drag a magnet through the mixture to attract the iron filings."
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 0,
+          "model_question": "During science class, students combined one kilogram of iron filings with one kilogram of sand to create a mixture. Which of the following methods would be best for separating the iron filings from the sand?",
+          "model_options": [
+            "Shake the mixture to cause the iron filings to settle to the bottom.",
+            "Stir the mixture into hot water to dissolve the sand.",
+            "Strain the mixture through a paper filter to collect the sand.",
+            "Drag a magnet through the mixture to attract the iron filings."
+          ],
+          "repair_seconds": 2.275,
+          "question_text": "During science class, students combined one kilogram of iron filings with one kilogram of sand to create a mixture. Which of the following methods would be best for separating the iron filings from the sand?",
+          "option_texts": [
+            "Shake the mixture to cause the iron filings to settle to the bottom.",
+            "Stir the mixture into hot water to dissolve the sand.",
+            "Strain the mixture through a paper filter to collect the sand.",
+            "Drag a magnet through the mixture to attract the iron filings."
+          ]
+        }
+      },
+      "inference_seconds": 0.682,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.9974940713297894,
+        "elephant_probabilities": {
+          "0": 0.00042999842837394624,
+          "1": 0.0005186771115081349,
+          "2": 0.0007786265651642003,
+          "3": 0.9982726978949537
+        },
+        "elephant_label_mass": 0.9349224036268742,
+        "elephant_seconds": 0.682,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 57839,
+          "category": "university_knowledge",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/57839/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/57839/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/57839/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/57839/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/57839/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-14T22:48:30.795Z",
+        "deadline": "2026-12-14T22:49:30.795Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59996,
+        "serverTime": "2026-12-14T22:48:30.799Z"
+      },
+      "requested_category": "university_knowledge",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.15529460275344056, \"B\": 0.2993381814459844, \"C\": 0.26416501795138686, \"D\": 0.28120219784918815}, \"confidence\": 0.0699717175167058}",
+      "option_id": 3,
+      "confidence": null,
+      "answer": {
+        "questionId": 57839,
+        "category": "university_knowledge",
+        "outcome": "wrong",
+        "counted": true,
+        "correct": false,
+        "points": -1,
+        "elapsedMs": 18787,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 446,
+          "category": 66
+        },
+        "serverTime": "2026-12-14T22:48:49.588Z"
+      },
+      "outcome": "wrong",
+      "transcript": {
+        "question_text": "How many palindromes arrangements reading the same for this backward of two letters or more containing the letter M can be formed by rearranging any subset of the letters Mississippi?",
+        "option_texts": [
+          "Sixty-six.",
+          "Eighty nine.",
+          "2012.",
+          "86."
+        ],
+        "download_seconds": 0.359,
+        "transcription_seconds": 1.952,
+        "worker_seconds": 0.302,
+        "audio_bytes": 852700,
+        "repair": {
+          "cleaned_question": "How many palindromes arrangements reading the same for this backward of two letters or more containing the letter M can be formed by rearranging any subset of the letters Mississippi?",
+          "cleaned_options": [
+            "Sixty-six.",
+            "Eighty nine.",
+            "2012.",
+            "86."
+          ],
+          "repair_status": "repaired",
+          "accepted_edits": 2,
+          "rejected_edits": 1,
+          "model_question": "How many palindrome arrangements reading the same forward and backward of two letters or more containing the letter M can be formed by rearranging any subset of the letters Mississippi?",
+          "model_options": [
+            "Sixty-six.",
+            "Eighty-nine.",
+            "2012.",
+            "86."
+          ],
+          "repair_seconds": 1.729,
+          "question_text": "How many palindrome arrangements reading the same for this backward of two letters or more containing the letter M can be formed by rearranging any subset of the letters Mississippi?",
+          "option_texts": [
+            "Sixty-six.",
+            "Eighty-nine.",
+            "2012.",
+            "86."
+          ]
+        }
+      },
+      "inference_seconds": 14.704,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.018135983596796246,
+        "elephant_probabilities": {
+          "0": 0.15529460275344056,
+          "1": 0.2993381814459844,
+          "2": 0.26416501795138686,
+          "3": 0.28120219784918815
+        },
+        "elephant_label_mass": 0.2337547357931424,
+        "elephant_seconds": 0.692,
+        "ensemble_status": "pooled",
+        "answer_changed": true,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 1.0,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 14.704,
+        "rotations": [
+          {
+            "shift": 1,
+            "probabilities": {
+              "1": 0.21815102323195937,
+              "2": 0.23222055543768197,
+              "3": 0.23222055543768197,
+              "0": 0.31740786589267667
+            },
+            "seconds": 0.74
+          },
+          {
+            "shift": 2,
+            "probabilities": {
+              "2": 0.08554099983284069,
+              "3": 0.19276961885630575,
+              "0": 0.3383212172942212,
+              "1": 0.3833681640166324
+            },
+            "seconds": 0.988
+          },
+          {
+            "shift": 3,
+            "probabilities": {
+              "3": 0.12220808118482876,
+              "0": 0.30246790581402233,
+              "1": 0.41342460965398803,
+              "2": 0.16189940334716096
+            },
+            "seconds": 1.123
+          }
+        ],
+        "votes": [
+          {
+            "index": 0,
+            "option_id": 3,
+            "reasoning": "The letters in 'Mississippi' are M, I, S, S, I, S, S, I, P, P. To form a palindrome ≥2 letters with at least one M, we need odd counts for all letters except possibly one. The only usable M forces the palindrome to be of length 3: M must be the center. The remaining 2 letters must be symmetric and non-M (from {I,S,P}). There are C(3,2)=3 pairs (II, SS, PP), all valid. Since no other lengths (≥2) can include M, the total is 3. But wait—this contradicts the options; likely the question refers to all palindromic subsets (≥2 letters) containing M, not just single-center ones. Recalculating: total ",
+            "seconds": 12.267
+          },
+          {
+            "index": 1,
+            "option_id": 3,
+            "reasoning": "Mississippi has letters: 4i, 4s, 2p. For a palindrome with ≥2 letters and containing M, we must use the M (only one available). A palindrome reads the same forwards/backwards, so the non-M letters must mirror around the center. With M included, the palindrome length must be odd (since M is unique and cannot be mirrored). Possible lengths: 3, 5, 7, etc. Count valid palindromes by selecting mirrored pairs (i/s/p) around M, then verify inclusion of M. Total valid palindromes sum to 86.",
+            "seconds": 2.98
+          },
+          {
+            "index": 2,
+            "option_id": 3,
+            "reasoning": "The letters in 'Mississippi' are M(1), I(4), S(4), P(2). We count all palindromic subsets of size ≥2 containing M. Each palindrome has one central letter or mirror symmetry. Cases: (1) M-centered (even length): choose 1 I, 0/1 S, 0/1 P (4*2*2=16). (2) M not centered (odd length): pairs of S/I/P mirrored around M (e.g. SS, II, PP) (C(4,2)+C(4,2)+C(2,2)=6+6+1=13 for each), plus combinations with other letters. Total=86 (calculated via inclusion-exclusion over valid mirror arrangements).",
+            "seconds": 5.331
+          }
+        ],
+        "programs": [
+          {
+            "index": 0,
+            "attempts": [
+              {
+                "attempt": 0,
+                "code": "from itertools import combinations\nfrom math import factorial\n\nletters = list('Mississippi')\ncounts = {c: letters.count(c) for c in set(letters)}\n\n# Filter letters with at least one 'M' (since M must be included)\nvalid_subsets = []\nfor r in range(2, len(letters)+1):\n    for subset in combinations(letters, r):\n        if 'M' in subset:\n            valid_subsets.append(subset)\n\npalindromes = 0\nfor subset in valid_subsets:\n    subset_counts = {c: subset.count(c) for c in set(subset)}\n    half_len = sum(subset_counts.values()) // 2\n    half_counts = {c: subset_counts[c] // 2 for c in subset_counts}\n    \n    # Check if a palindrome arrangement is possible\n    if all(v % 2 == 0 for v in subset_counts.values()) or any(v % 2 == 1 for v in subset_counts.values()) == 1:\n        # Calculate arrangements for half\n        half_arrangements = factorial(half_len) // factorial(half_len)\n        for v in half_counts.values():\n            half_arrangements //= factorial(v)\n        \n        palindromes += half_arrangements\n\n# Adjust for palindromes with odd counts (middle character)\nanswer = palindromes",
+                "status": "ok",
+                "answer": 899
+              }
+            ],
+            "status": "ok",
+            "code": "from itertools import combinations\nfrom math import factorial\n\nletters = list('Mississippi')\ncounts = {c: letters.count(c) for c in set(letters)}\n\n# Filter letters with at least one 'M' (since M must be included)\nvalid_subsets = []\nfor r in range(2, len(letters)+1):\n    for subset in combinations(letters, r):\n        if 'M' in subset:\n            valid_subsets.append(subset)\n\npalindromes = 0\nfor subset in valid_subsets:\n    subset_counts = {c: subset.count(c) for c in set(subset)}\n    half_len = sum(subset_counts.values()) // 2\n    half_counts = {c: subset_counts[c] // 2 for c in subset_counts}\n    \n    # Check if a palindrome arrangement is possible\n    if all(v % 2 == 0 for v in subset_counts.values()) or any(v % 2 == 1 for v in subset_counts.values()) == 1:\n        # Calculate arrangements for half\n        half_arrangements = factorial(half_len) // factorial(half_len)\n        for v in half_counts.values():\n            half_arrangements //= factorial(v)\n        \n        palindromes += half_arrangements\n\n# Adjust for palindromes with odd counts (middle character)\nanswer = palindromes",
+            "answer": 899,
+            "error": null,
+            "option_id": null,
+            "match": "no_numeric_match",
+            "seconds": 9.569
+          }
+        ],
+        "component_failures": [
+          {
+            "kind": "program",
+            "index": 1,
+            "status": "failed",
+            "error": "TimeoutError: Ollama exceeded the 13.9837s request budget"
+          }
+        ],
+        "averaged_probabilities": {
+          "0": 0.2783728979385902,
+          "1": 0.32857049458714105,
+          "2": 0.18595649414226761,
+          "3": 0.20710011333200115
+        },
+        "averaged_option_id": 1,
+        "pooled_probabilities": {
+          "0": 0.12412949858714148,
+          "1": 0.146513152126714,
+          "2": 0.0829200204036906,
+          "3": 0.6464373288824539
+        },
+        "pooled_margin": 0.49992417675573986,
+        "override_guarded": false,
+        "ensemble_option_id": 3
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 57855,
+          "category": "science_nature",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/57855/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/57855/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/57855/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/57855/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/57855/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-14T22:48:49.637Z",
+        "deadline": "2026-12-14T22:49:49.637Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59994,
+        "serverTime": "2026-12-14T22:48:49.643Z"
+      },
+      "requested_category": "science_nature",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.030123079574060782, \"B\": 0.9371015099202685, \"C\": 0.02829801444404249, \"D\": 0.004477396061628096}, \"confidence\": 0.6918053345212674}",
+      "option_id": 1,
+      "confidence": null,
+      "answer": {
+        "questionId": 57855,
+        "category": "science_nature",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 5328,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 449,
+          "category": 94
+        },
+        "serverTime": "2026-12-14T22:48:54.971Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "Which of the following assumptions is crucial for the validity of the difference in the ye, that technique?",
+        "option_texts": [
+          "The treatment and control groups are randomly assigned.",
+          "The treatment and control groups have parallel trends in the outcome variable before the treatment.",
+          "The treatment and control groups have identical outcomes before the treatment.",
+          "The treatment and control groups have the same sample size."
+        ],
+        "download_seconds": 0.422,
+        "transcription_seconds": 1.752,
+        "worker_seconds": 0.372,
+        "audio_bytes": 1067740,
+        "repair": {
+          "cleaned_question": "Which of the following assumptions is crucial for the validity of the difference in the ye, that technique?",
+          "cleaned_options": [
+            "The treatment and control groups are randomly assigned.",
+            "The treatment and control groups have parallel trends in the outcome variable before the treatment.",
+            "The treatment and control groups have identical outcomes before the treatment.",
+            "The treatment and control groups have the same sample size."
+          ],
+          "repair_status": "repaired",
+          "accepted_edits": 1,
+          "rejected_edits": 0,
+          "model_question": "Which of the following assumptions is crucial for the validity of the difference in the **year**, that technique?",
+          "model_options": [
+            "The treatment and control groups are randomly assigned.",
+            "The treatment and control groups have parallel trends in the outcome variable before the treatment.",
+            "The treatment and control groups have identical outcomes before the treatment.",
+            "The treatment and control groups have the same sample size."
+          ],
+          "repair_seconds": 2.401,
+          "question_text": "Which of the following assumptions is crucial for the validity of the difference in the year, that technique?",
+          "option_texts": [
+            "The treatment and control groups are randomly assigned.",
+            "The treatment and control groups have parallel trends in the outcome variable before the treatment.",
+            "The treatment and control groups have identical outcomes before the treatment.",
+            "The treatment and control groups have the same sample size."
+          ]
+        }
+      },
+      "inference_seconds": 0.712,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.9069784303462077,
+        "elephant_probabilities": {
+          "0": 0.030123079574060782,
+          "1": 0.9371015099202685,
+          "2": 0.02829801444404249,
+          "3": 0.004477396061628096
+        },
+        "elephant_label_mass": 0.7382394833406344,
+        "elephant_seconds": 0.712,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 57858,
+          "category": "ancient_history",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/57858/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/57858/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/57858/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/57858/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/57858/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-14T22:48:55.019Z",
+        "deadline": "2026-12-14T22:49:55.019Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59994,
+        "serverTime": "2026-12-14T22:48:55.025Z"
+      },
+      "requested_category": "ancient_history",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.3574382058261241, \"B\": 0.018943526391474452, \"C\": 0.03430229487598015, \"D\": 0.5893159729064212}, \"confidence\": 0.20527900418997552}",
+      "option_id": 0,
+      "confidence": null,
+      "answer": {
+        "questionId": 57858,
+        "category": "ancient_history",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 10880,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 452,
+          "category": 74
+        },
+        "serverTime": "2026-12-14T22:49:05.902Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "In ancient Greek male homosexual relationships, which term describes the younger and passive partner?",
+        "option_texts": [
+          "An Armeno. Ho.",
+          "RAST The Vodo, you nine to B's, why non sit dried, not pros, nines, thir, once oh huh?",
+          "Eras days.",
+          "Hevromenos."
+        ],
+        "download_seconds": 0.487,
+        "transcription_seconds": 3.37,
+        "worker_seconds": 0.386,
+        "audio_bytes": 1735900,
+        "repair": {
+          "cleaned_question": "In ancient Greek male homosexual relationships, which term describes the younger and passive partner?",
+          "cleaned_options": [
+            "An Armeno. Ho.",
+            "RAST The Vodo, you nine to B's, why non sit dried, not pros, nines, thir, once oh huh?",
+            "Eras days.",
+            "Hevromenos."
+          ],
+          "repair_status": "repaired",
+          "accepted_edits": 2,
+          "rejected_edits": 1,
+          "model_question": "In ancient Greek male homosexual relationships, which term describes the younger and passive partner?",
+          "model_options": [
+            "An **eromenos**. Ho.",
+            "RAST The **erastês**, you nine to B's, why non sit dried, not pros, nines, thir, once oh huh?",
+            "**Erasmus** days.",
+            "**Hevromenos**."
+          ],
+          "repair_seconds": 2.068,
+          "question_text": "In ancient Greek male homosexual relationships, which term describes the younger and passive partner?",
+          "option_texts": [
+            "An eromenos. Ho.",
+            "RAST The Vodo, you nine to B's, why non sit dried, not pros, nines, thir, once oh huh?",
+            "Erasmus days.",
+            "Hevromenos."
+          ]
+        }
+      },
+      "inference_seconds": 4.912,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.23187776708029711,
+        "elephant_probabilities": {
+          "0": 0.3574382058261241,
+          "1": 0.018943526391474452,
+          "2": 0.03430229487598015,
+          "3": 0.5893159729064212
+        },
+        "elephant_label_mass": 0.34833436327471173,
+        "elephant_seconds": 0.672,
+        "ensemble_status": "pooled",
+        "answer_changed": true,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 0.5,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 4.912,
+        "rotations": [
+          {
+            "shift": 1,
+            "probabilities": {
+              "1": 0.012111742335516455,
+              "2": 0.0050489253718090845,
+              "3": 0.0789784810019474,
+              "0": 0.903860851290727
+            },
+            "seconds": 0.963
+          },
+          {
+            "shift": 2,
+            "probabilities": {
+              "2": 0.017965413976691526,
+              "3": 0.07803820104710205,
+              "0": 0.8930998105849131,
+              "1": 0.010896574391293276
+            },
+            "seconds": 0.962
+          },
+          {
+            "shift": 3,
+            "probabilities": {
+              "3": 0.13099901860274216,
+              "0": 0.8024661812580605,
+              "1": 0.03015768646842702,
+              "2": 0.036377113670770456
+            },
+            "seconds": 0.958
+          }
+        ],
+        "votes": [
+          {
+            "index": 0,
+            "option_id": 0,
+            "reasoning": "In ancient Greece, male homosexual relationships often involved an older *erastes* (lover) and a younger *eromenos* (beloved). The *eromenos* was typically the passive partner in age-structured pederastic bonds, as described by sources like Plato and Athenian social norms. The term fits the question’s context perfectly: 'younger and passive'.",
+            "seconds": 4.23
+          },
+          {
+            "index": 1,
+            "option_id": 0,
+            "reasoning": "Ancient Greek terms for same-sex relations: the older, active partner was the *erastes* (lover), while the younger, passive partner was the *eromenos* (beloved). This matches the question's description. The other options are irrelevant or nonsensical.",
+            "seconds": 1.904
+          },
+          {
+            "index": 2,
+            "option_id": 0,
+            "reasoning": "The term for the younger, passive partner in ancient Greek male homosexual relationships is *erōmenos*. The *hetaireōs* was a male friend or companion (not necessarily passive), while *hetaira* refers to courtesans (female). The other options are either unrelated or nonsensical.",
+            "seconds": 2.952
+          }
+        ],
+        "programs": [],
+        "component_failures": [],
+        "averaged_probabilities": {
+          "0": 0.7392162622399562,
+          "1": 0.0180273823966778,
+          "2": 0.023423436973812804,
+          "3": 0.2193329183895532
+        },
+        "averaged_option_id": 0,
+        "pooled_probabilities": {
+          "0": 0.8823478650567127,
+          "1": 0.008133022575049324,
+          "2": 0.010567443320466293,
+          "3": 0.09895166904777168
+        },
+        "pooled_margin": 0.7833961960089411,
+        "override_guarded": false,
+        "ensemble_option_id": 0
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 57868,
+          "category": "entertainment",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/57868/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/57868/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/57868/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/57868/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/57868/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-14T22:49:05.951Z",
+        "deadline": "2026-12-14T22:50:05.951Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59994,
+        "serverTime": "2026-12-14T22:49:05.957Z"
+      },
+      "requested_category": "entertainment",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.06280996193085878, \"B\": 0.0051557544094338915, \"C\": 0.9229856528732868, \"D\": 0.009048630786420545}, \"confidence\": 0.6168200811259287}",
+      "option_id": 2,
+      "confidence": null,
+      "answer": {
+        "questionId": 57868,
+        "category": "entertainment",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 5,
+        "elapsedMs": 6297,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 457,
+          "category": 89
+        },
+        "serverTime": "2026-12-14T22:49:12.251Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "How did Freddie Mercury's personal and professional life reflect the cultural and social changes of his time in terms of sexuality and gender expression?",
+        "option_texts": [
+          "He was a pioneer in the LGBTQ plus rights movement.",
+          "He focussed solely on his music and avoided any personal commentary on social issues.",
+          "He openly embraced and expressed his homosexuality in a conservative society.",
+          "He remained closeted and avoided any public displays of nonconformity."
+        ],
+        "download_seconds": 0.457,
+        "transcription_seconds": 2.746,
+        "worker_seconds": 0.39,
+        "audio_bytes": 1440220,
+        "repair": {
+          "cleaned_question": "How did Freddie Mercury's personal and professional life reflect the cultural and social changes of his time in terms of sexuality and gender expression?",
+          "cleaned_options": [
+            "He was a pioneer in the LGBTQ plus rights movement.",
+            "He focussed solely on his music and avoided any personal commentary on social issues.",
+            "He openly embraced and expressed his homosexuality in a conservative society.",
+            "He remained closeted and avoided any public displays of nonconformity."
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 1,
+          "model_question": "How did Freddie Mercury's personal and professional life reflect the cultural and social changes of his time in terms of sexuality and gender expression?",
+          "model_options": [
+            "He was a pioneer in the LGBTQ+ rights movement.",
+            "He focussed solely on his music and avoided any personal commentary on social issues.",
+            "He openly embraced and expressed his homosexuality in a conservative society.",
+            "He remained closeted and avoided any public displays of nonconformity."
+          ],
+          "repair_seconds": 2.335,
+          "question_text": "How did Freddie Mercury's personal and professional life reflect the cultural and social changes of his time in terms of sexuality and gender expression?",
+          "option_texts": [
+            "He was a pioneer in the LGBTQ plus rights movement.",
+            "He focussed solely on his music and avoided any personal commentary on social issues.",
+            "He openly embraced and expressed his homosexuality in a conservative society.",
+            "He remained closeted and avoided any public displays of nonconformity."
+          ]
+        }
+      },
+      "inference_seconds": 0.714,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.8601756909424281,
+        "elephant_probabilities": {
+          "0": 0.06280996193085878,
+          "1": 0.0051557544094338915,
+          "2": 0.9229856528732868,
+          "3": 0.009048630786420545
+        },
+        "elephant_label_mass": 0.6682878322168346,
+        "elephant_seconds": 0.714,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 57875,
+          "category": "philosophy_psychology",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/57875/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/57875/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/57875/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/57875/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/57875/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-14T22:49:12.299Z",
+        "deadline": "2026-12-14T22:50:12.299Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59994,
+        "serverTime": "2026-12-14T22:49:12.305Z"
+      },
+      "requested_category": "philosophy_psychology",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.006845541272619091, \"B\": 0.004024286110280117, \"C\": 0.9847103589818329, \"D\": 0.004419813635267833}, \"confidence\": 0.8272832974868766}",
+      "option_id": 2,
+      "confidence": null,
+      "answer": {
+        "questionId": 57875,
+        "category": "philosophy_psychology",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 5,
+        "elapsedMs": 5477,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 462,
+          "category": 93
+        },
+        "serverTime": "2026-12-14T22:49:17.779Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "How does the third international theory view the concept of wage labor?",
+        "option_texts": [
+          "It supports the traditional capitalist wage labor system.",
+          "It promotes wage labor as a means to increase productivity.",
+          "It views wage labor as similar to slavery and advocates for worker ownership.",
+          "It has no stance on wage labor."
+        ],
+        "download_seconds": 0.433,
+        "transcription_seconds": 2.339,
+        "worker_seconds": 0.359,
+        "audio_bytes": 1209820,
+        "repair": {
+          "cleaned_question": "How does the third international theory view the concept of wage labor?",
+          "cleaned_options": [
+            "It supports the traditional capitalist wage labor system.",
+            "It promotes wage labor as a means to increase productivity.",
+            "It views wage labor as similar to slavery and advocates for worker ownership.",
+            "It has no stance on wage labor."
+          ],
+          "repair_status": "repaired",
+          "accepted_edits": 1,
+          "rejected_edits": 0,
+          "model_question": "How does the **third internationalist** theory view the concept of wage labor?",
+          "model_options": [
+            "It supports the traditional capitalist wage labor system.",
+            "It promotes wage labor as a means to increase productivity.",
+            "It views wage labor as similar to slavery and advocates for worker ownership.",
+            "It has no stance on wage labor."
+          ],
+          "repair_seconds": 1.847,
+          "question_text": "How does the third internationalist theory view the concept of wage labor?",
+          "option_texts": [
+            "It supports the traditional capitalist wage labor system.",
+            "It promotes wage labor as a means to increase productivity.",
+            "It views wage labor as similar to slavery and advocates for worker ownership.",
+            "It has no stance on wage labor."
+          ]
+        }
+      },
+      "inference_seconds": 0.814,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.9778648177092139,
+        "elephant_probabilities": {
+          "0": 0.006845541272619091,
+          "1": 0.004024286110280117,
+          "2": 0.9847103589818329,
+          "3": 0.004419813635267833
+        },
+        "elephant_label_mass": 0.840128561602894,
+        "elephant_seconds": 0.814,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 57881,
+          "category": "high_school_science",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/57881/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/57881/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/57881/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/57881/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/57881/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-14T22:49:17.827Z",
+        "deadline": "2026-12-14T22:50:17.827Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59995,
+        "serverTime": "2026-12-14T22:49:17.832Z"
+      },
+      "requested_category": "high_school_science",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.023039996928421253, \"B\": 0.030523036771932355, \"C\": 0.02610773687810497, \"D\": 0.9203292294215414}, \"confidence\": 0.42149790269245613}",
+      "option_id": 3,
+      "confidence": null,
+      "answer": {
+        "questionId": 57881,
+        "category": "high_school_science",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 6155,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 465,
+          "category": 49
+        },
+        "serverTime": "2026-12-14T22:49:23.984Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "An airplane takes off from Boston for the 980 kilometer trip to Detroit. The plane lands two hours later. Which of the following best describes the average speed and direction of the airplane's flight?",
+        "option_texts": [
+          "325 kilometers per hour.",
+          "980 kilometers per hour W.",
+          "Tod. 960 kilometers per hour W.",
+          "490 kilometers per hour. W."
+        ],
+        "download_seconds": 0.416,
+        "transcription_seconds": 2.647,
+        "worker_seconds": 0.403,
+        "audio_bytes": 1409500,
+        "repair": {
+          "cleaned_question": "An airplane takes off from Boston for the 980 kilometer trip to Detroit. The plane lands two hours later. Which of the following best describes the average speed and direction of the airplane's flight?",
+          "cleaned_options": [
+            "325 kilometers per hour.",
+            "980 kilometers per hour W.",
+            "Tod. 960 kilometers per hour W.",
+            "490 kilometers per hour. W."
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 2,
+          "model_question": "An airplane takes off from Boston for the 980 kilometer trip to Detroit. The plane lands two hours later. Which of the following best describes the average speed and direction of the airplane's flight?",
+          "model_options": [
+            "490 kilometers per hour.",
+            "980 kilometers per hour W.",
+            "490 kilometers per hour W.",
+            "490 kilometers per hour W."
+          ],
+          "repair_seconds": 2.056,
+          "question_text": "An airplane takes off from Boston for the 980 kilometer trip to Detroit. The plane lands two hours later. Which of the following best describes the average speed and direction of the airplane's flight?",
+          "option_texts": [
+            "325 kilometers per hour.",
+            "980 kilometers per hour W.",
+            "Tod. 960 kilometers per hour W.",
+            "490 kilometers per hour. W."
+          ]
+        }
+      },
+      "inference_seconds": 0.93,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.889806192649609,
+        "elephant_probabilities": {
+          "0": 0.023039996928421253,
+          "1": 0.030523036771932355,
+          "2": 0.02610773687810497,
+          "3": 0.9203292294215414
+        },
+        "elephant_label_mass": 0.4579860002462185,
+        "elephant_seconds": 0.93,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 57888,
+          "category": "university_knowledge",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/57888/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/57888/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/57888/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/57888/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/57888/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-14T22:49:24.039Z",
+        "deadline": "2026-12-14T22:50:24.039Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59994,
+        "serverTime": "2026-12-14T22:49:24.045Z"
+      },
+      "requested_category": "university_knowledge",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.450557886155055, \"B\": 0.16575098337410796, \"C\": 0.27327717192835504, \"D\": 0.11041395854248204}, \"confidence\": 0.1045664853824072}",
+      "option_id": 2,
+      "confidence": null,
+      "answer": {
+        "questionId": 57888,
+        "category": "university_knowledge",
+        "outcome": "wrong",
+        "counted": true,
+        "correct": false,
+        "points": -1,
+        "elapsedMs": 17821,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 464,
+          "category": 65
+        },
+        "serverTime": "2026-12-14T22:49:41.863Z"
+      },
+      "outcome": "wrong",
+      "transcript": {
+        "question_text": "How many arithmetic sequences of consecutive odd integers sum to 240?",
+        "option_texts": [
+          "Four.",
+          "Ape.",
+          "Ten.",
+          "Twelve."
+        ],
+        "download_seconds": 0.254,
+        "transcription_seconds": 1.392,
+        "worker_seconds": 0.302,
+        "audio_bytes": 422620,
+        "repair": {
+          "cleaned_question": "How many arithmetic sequences of consecutive odd integers sum to 240?",
+          "cleaned_options": [
+            "Four.",
+            "Ape.",
+            "Ten.",
+            "Twelve."
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 1,
+          "model_question": "How many arithmetic sequences of consecutive odd integers sum to 240?",
+          "model_options": [
+            "Four.",
+            "Four.",
+            "Ten.",
+            "Twelve."
+          ],
+          "repair_seconds": 1.443,
+          "question_text": "How many arithmetic sequences of consecutive odd integers sum to 240?",
+          "option_texts": [
+            "Four.",
+            "Ape.",
+            "Ten.",
+            "Twelve."
+          ]
+        }
+      },
+      "inference_seconds": 14.686,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.17728071422669994,
+        "elephant_probabilities": {
+          "0": 0.450557886155055,
+          "1": 0.16575098337410796,
+          "2": 0.27327717192835504,
+          "3": 0.11041395854248204
+        },
+        "elephant_label_mass": 0.23208224424779395,
+        "elephant_seconds": 0.672,
+        "ensemble_status": "pooled",
+        "answer_changed": true,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 1.0,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 14.685,
+        "rotations": [
+          {
+            "shift": 1,
+            "probabilities": {
+              "1": 0.031376257639893004,
+              "2": 0.3943747032302182,
+              "3": 0.15443935280394624,
+              "0": 0.41980968632594257
+            },
+            "seconds": 0.673
+          },
+          {
+            "shift": 2,
+            "probabilities": {
+              "2": 0.1590172330192746,
+              "3": 0.12777393633656062,
+              "0": 0.5213974339970909,
+              "1": 0.1918113966470738
+            },
+            "seconds": 1.089
+          },
+          {
+            "shift": 3,
+            "probabilities": {
+              "3": 0.17455857340293046,
+              "0": 0.5376782589188013,
+              "1": 0.16398260408079782,
+              "2": 0.1237805635974704
+            },
+            "seconds": 0.969
+          }
+        ],
+        "votes": [
+          {
+            "index": 0,
+            "option_id": 2,
+            "reasoning": "We want sequences of consecutive odd integers that sum to 240. Let the sequence have k terms: the average of the first and last term must be 240/k. Since terms are odd, their sum is even, so k must be even. Testing even k from 2 upwards, we find k=6 (59+61+...+69), k=8 (47+49+...+61), k=10 (35+37+...+59), k=12 (23+25+...+53), and k=24 (5+7+...+47). No other even k works. That’s 5 sequences, but wait—each sequence can be reversed, so total is 5×2=10 sequences.",
+            "seconds": 3.404
+          },
+          {
+            "index": 1,
+            "option_id": 3,
+            "reasoning": "A single number: 240 is odd → impossible (sum of odd count of odd integers is odd). Two numbers: 120 + 121 = 241 ≠ 240 → impossible. Three numbers: n-2 + n + n+2 = 3n = 240 → n not integer. General case: k terms sum to k*(first + last)/2 = k*(2a + (k-1)*2)/2 = k*(a + k-1) = 240. Find integer solutions where k ≥1, a odd, first term a ≥1. Testing k=5: 5*(a +4)=240 → a=40 not odd. k=6: 6*(a+5)=240 → a=35 valid → one sequence. k=8: a=25 valid → another. k=10: a=19 valid → another. k=15: a=5 valid → another. k=24: a=3 valid → another. k=30: a=1 valid → another. Total 6 sequences. But counting all p",
+            "seconds": 7.436
+          },
+          {
+            "index": 2,
+            "option_id": 2,
+            "reasoning": "Sequences of consecutive odd integers have an even sum if the count of terms is even, or odd sum if the count is odd. 240 is even, so the sequence length must be even (2k). Let n be the first term and m the last: sum = k(n + m)/2 = 240. Also, m = n + 2(k-1). Substituting: k(2n + 2k - 2)/2 = 240 → k(n + k - 1) = 240. For each even k dividing 240, solve for n. Valid positive-integer solutions exist for k=2,4,6,8,10,12 → six sequences. If k=24, n=-241 (invalid). Total valid sequences: 5. None match the options except D (Ten) is closest in magnitude; however, the correct count is 5, so the best pr",
+            "seconds": 11.524
+          }
+        ],
+        "programs": [
+          {
+            "index": 1,
+            "attempts": [
+              {
+                "attempt": 0,
+                "code": "from sympy import symbols, Eq, solve\n\nn = symbols('n', integer=True, positive=True)\nanswer = len(solve(Eq(n*(n+1)*2, 240), n)) + len(solve(Eq(n*(2*n-1), 240), n))",
+                "status": "ok",
+                "answer": 0
+              }
+            ],
+            "status": "ok",
+            "code": "from sympy import symbols, Eq, solve\n\nn = symbols('n', integer=True, positive=True)\nanswer = len(solve(Eq(n*(n+1)*2, 240), n)) + len(solve(Eq(n*(2*n-1), 240), n))",
+            "answer": 0,
+            "error": null,
+            "option_id": null,
+            "match": "no_numeric_match",
+            "seconds": 8.705
+          }
+        ],
+        "component_failures": [
+          {
+            "kind": "program",
+            "index": 0,
+            "status": "failed",
+            "error": "TimeoutError: Ollama exceeded the 13.9855s request budget"
+          }
+        ],
+        "averaged_probabilities": {
+          "0": 0.48236081634922245,
+          "1": 0.13823031043546816,
+          "2": 0.23761241794382956,
+          "3": 0.14179645527147983
+        },
+        "averaged_option_id": 0,
+        "pooled_probabilities": {
+          "0": 0.2159138864079637,
+          "1": 0.06187451910250784,
+          "2": 0.5317992141789389,
+          "3": 0.19041238031058955
+        },
+        "pooled_margin": 0.3158853277709752,
+        "override_guarded": false,
+        "ensemble_option_id": 2
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 57905,
+          "category": "science_nature",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/57905/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/57905/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/57905/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/57905/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/57905/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-14T22:49:41.916Z",
+        "deadline": "2026-12-14T22:50:41.916Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59995,
+        "serverTime": "2026-12-14T22:49:41.921Z"
+      },
+      "requested_category": "science_nature",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.021191711272822388, \"B\": 0.005033472619555227, \"C\": 0.9592099801505779, \"D\": 0.014564835957044614}, \"confidence\": 0.6008834838297907}",
+      "option_id": 2,
+      "confidence": null,
+      "answer": {
+        "questionId": 57905,
+        "category": "science_nature",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 5034,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 467,
+          "category": 97
+        },
+        "serverTime": "2026-12-14T22:49:46.953Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "Which of the following is a key distinction between whole grain flour and refined flour?",
+        "option_texts": [
+          "Refined flour has a longer shelf life.",
+          "Refined flour is typically used for making bread.",
+          "Whole grain flour retains the German bran, providing more nutrients.",
+          "All grain flours higher in protein content."
+        ],
+        "download_seconds": 0.303,
+        "transcription_seconds": 1.919,
+        "worker_seconds": 0.35,
+        "audio_bytes": 914140,
+        "repair": {
+          "cleaned_question": "Which of the following is a key distinction between whole grain flour and refined flour?",
+          "cleaned_options": [
+            "Refined flour has a longer shelf life.",
+            "Refined flour is typically used for making bread.",
+            "Whole grain flour retains the German bran, providing more nutrients.",
+            "All grain flours higher in protein content."
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 3,
+          "model_question": "Which of the following is a key distinction between whole grain flour and refined flour?",
+          "model_options": [
+            "Refined flour has a longer shelf life.",
+            "Whole grain flour is typically used for making bread.",
+            "Whole grain flour retains the **bran**, providing more nutrients.",
+            "All grain flours are higher in protein content."
+          ],
+          "repair_seconds": 2.066,
+          "question_text": "Which of the following is a key distinction between whole grain flour and refined flour?",
+          "option_texts": [
+            "Refined flour has a longer shelf life.",
+            "Refined flour is typically used for making bread.",
+            "Whole grain flour retains the German bran, providing more nutrients.",
+            "All grain flours higher in protein content."
+          ]
+        }
+      },
+      "inference_seconds": 0.7,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.9380182688777555,
+        "elephant_probabilities": {
+          "0": 0.021191711272822388,
+          "1": 0.005033472619555227,
+          "2": 0.9592099801505779,
+          "3": 0.014564835957044614
+        },
+        "elephant_label_mass": 0.6264358130797006,
+        "elephant_seconds": 0.7,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 57911,
+          "category": "ancient_history",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/57911/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/57911/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/57911/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/57911/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/57911/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-14T22:49:47.093Z",
+        "deadline": "2026-12-14T22:50:47.093Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59996,
+        "serverTime": "2026-12-14T22:49:47.097Z"
+      },
+      "requested_category": "ancient_history",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.00722030648030636, \"B\": 0.01481510696134054, \"C\": 0.0022719702368604474, \"D\": 0.9756926163214926}, \"confidence\": 0.8171409474982241}",
+      "option_id": 3,
+      "confidence": null,
+      "answer": {
+        "questionId": 57911,
+        "category": "ancient_history",
+        "outcome": "wrong",
+        "counted": true,
+        "correct": false,
+        "points": -1,
+        "elapsedMs": 4946,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 466,
+          "category": 73
+        },
+        "serverTime": "2026-12-14T22:49:52.042Z"
+      },
+      "outcome": "wrong",
+      "transcript": {
+        "question_text": "Which of the following best describes the significance of the 9-4 ratio in the Parthenon's design?",
+        "option_texts": [
+          "It represented the proportions of the statue of Athena.",
+          "It reflects a musical scale used by the ancient Greeks.",
+          "It was a random choice made by the architects.",
+          "It was used to create a sense of harmony and balance."
+        ],
+        "download_seconds": 0.306,
+        "transcription_seconds": 1.757,
+        "worker_seconds": 0.353,
+        "audio_bytes": 906460,
+        "repair": {
+          "cleaned_question": "Which of the following best describes the significance of the 9-4 ratio in the Parthenon's design?",
+          "cleaned_options": [
+            "It represented the proportions of the statue of Athena.",
+            "It reflects a musical scale used by the ancient Greeks.",
+            "It was a random choice made by the architects.",
+            "It was used to create a sense of harmony and balance."
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 0,
+          "model_question": "Which of the following best describes the significance of the **9-4** ratio in the **Parthenon**'s design?",
+          "model_options": [
+            "It represented the proportions of the statue of **Athena**.",
+            "It reflects a musical scale used by the ancient Greeks.",
+            "It was a random choice made by the architects.",
+            "It was used to create a sense of harmony and balance."
+          ],
+          "repair_seconds": 2.169,
+          "question_text": "Which of the following best describes the significance of the 9-4 ratio in the Parthenon's design?",
+          "option_texts": [
+            "It represented the proportions of the statue of Athena.",
+            "It reflects a musical scale used by the ancient Greeks.",
+            "It was a random choice made by the architects.",
+            "It was used to create a sense of harmony and balance."
+          ]
+        }
+      },
+      "inference_seconds": 0.669,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.960877509360152,
+        "elephant_probabilities": {
+          "0": 0.00722030648030636,
+          "1": 0.01481510696134054,
+          "2": 0.0022719702368604474,
+          "3": 0.9756926163214926
+        },
+        "elephant_label_mass": 0.8374983410030998,
+        "elephant_seconds": 0.669,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 57916,
+          "category": "entertainment",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/57916/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/57916/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/57916/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/57916/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/57916/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-14T22:49:52.092Z",
+        "deadline": "2026-12-14T22:50:52.092Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59998,
+        "serverTime": "2026-12-14T22:49:52.094Z"
+      },
+      "requested_category": "entertainment",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.008537235033024775, \"B\": 0.9269847635652816, \"C\": 0.05566976543810003, \"D\": 0.008808235963593697}, \"confidence\": 0.6636218316742126}",
+      "option_id": 1,
+      "confidence": null,
+      "answer": {
+        "questionId": 57916,
+        "category": "entertainment",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 4666,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 469,
+          "category": 92
+        },
+        "serverTime": "2026-12-14T22:49:56.760Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "What is the fundamental principle behind Humphrey Bogart's acting style according to his biographers?",
+        "option_texts": [
+          "Strict adherence to scripts without improvisation.",
+          "Self-taught honing skills through practice and experience.",
+          "Brilliant mimicry of other actors.",
+          "Reliance on formal acting lessons."
+        ],
+        "download_seconds": 0.367,
+        "transcription_seconds": 1.615,
+        "worker_seconds": 0.325,
+        "audio_bytes": 1006300,
+        "repair": {
+          "cleaned_question": "What is the fundamental principle behind Humphrey Bogart's acting style according to his biographers?",
+          "cleaned_options": [
+            "Strict adherence to scripts without improvisation.",
+            "Self-taught honing skills through practice and experience.",
+            "Brilliant mimicry of other actors.",
+            "Reliance on formal acting lessons."
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 1,
+          "model_question": "What is the fundamental principle behind Humphrey Bogart's acting style according to his biographers?",
+          "model_options": [
+            "Strict adherence to scripts without improvisation.",
+            "Self-taught honing of skills through practice and experience.",
+            "Brilliant mimicry of other actors.",
+            "Reliance on formal acting lessons."
+          ],
+          "repair_seconds": 1.962,
+          "question_text": "What is the fundamental principle behind Humphrey Bogart's acting style according to his biographers?",
+          "option_texts": [
+            "Strict adherence to scripts without improvisation.",
+            "Self-taught honing skills through practice and experience.",
+            "Brilliant mimicry of other actors.",
+            "Reliance on formal acting lessons."
+          ]
+        }
+      },
+      "inference_seconds": 0.676,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.8713149981271816,
+        "elephant_probabilities": {
+          "0": 0.008537235033024775,
+          "1": 0.9269847635652816,
+          "2": 0.05566976543810003,
+          "3": 0.008808235963593697
+        },
+        "elephant_label_mass": 0.7158929226860782,
+        "elephant_seconds": 0.676,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 57922,
+          "category": "philosophy_psychology",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/57922/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/57922/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/57922/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/57922/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/57922/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-14T22:49:56.811Z",
+        "deadline": "2026-12-14T22:50:56.811Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59994,
+        "serverTime": "2026-12-14T22:49:56.817Z"
+      },
+      "requested_category": "philosophy_psychology",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.0066441026276886726, \"B\": 0.9860723779259869, \"C\": 0.004425926514293063, \"D\": 0.0028575929320314533}, \"confidence\": 0.7526548115564479}",
+      "option_id": 1,
+      "confidence": null,
+      "answer": {
+        "questionId": 57922,
+        "category": "philosophy_psychology",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 4998,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 472,
+          "category": 96
+        },
+        "serverTime": "2026-12-14T22:50:01.813Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "What is the primary reason for the shift to Sangun after Kim Il-sung's death?",
+        "option_texts": [
+          "to promote cultural exchanges with Western countries.",
+          "To consolidate power within the Korean People's Army under Kim Jong-il.",
+          "To strengthen economic ties with South Korea.",
+          "To establish a democratic government."
+        ],
+        "download_seconds": 0.42,
+        "transcription_seconds": 1.856,
+        "worker_seconds": 0.362,
+        "audio_bytes": 1163740,
+        "repair": {
+          "cleaned_question": "What is the primary reason for the shift to Sangun after Kim Il-sung's death?",
+          "cleaned_options": [
+            "to promote cultural exchanges with Western countries.",
+            "To consolidate power within the Korean People's Army under Kim Jong-il.",
+            "To strengthen economic ties with South Korea.",
+            "To establish a democratic government."
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 0,
+          "model_question": "What is the primary reason for the shift to **Sangun** after Kim Il-sung's death?",
+          "model_options": [
+            "to promote cultural exchanges with Western countries.",
+            "To consolidate power within the Korean People's Army under Kim Jong-il.",
+            "To strengthen economic ties with South Korea.",
+            "To establish a democratic government."
+          ],
+          "repair_seconds": 1.964,
+          "question_text": "What is the primary reason for the shift to Sangun after Kim Il-sung's death?",
+          "option_texts": [
+            "to promote cultural exchanges with Western countries.",
+            "To consolidate power within the Korean People's Army under Kim Jong-il.",
+            "To strengthen economic ties with South Korea.",
+            "To establish a democratic government."
+          ]
+        }
+      },
+      "inference_seconds": 0.708,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.9794282752982982,
+        "elephant_probabilities": {
+          "0": 0.0066441026276886726,
+          "1": 0.9860723779259869,
+          "2": 0.004425926514293063,
+          "3": 0.0028575929320314533
+        },
+        "elephant_label_mass": 0.7632855644324122,
+        "elephant_seconds": 0.708,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 57927,
+          "category": "high_school_science",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/57927/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/57927/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/57927/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/57927/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/57927/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-14T22:50:01.869Z",
+        "deadline": "2026-12-14T22:51:01.869Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59996,
+        "serverTime": "2026-12-14T22:50:01.873Z"
+      },
+      "requested_category": "high_school_science",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.000625759488529972, \"B\": 0.00043007778756837207, \"C\": 0.99845682074422, \"D\": 0.00048734197968150397}, \"confidence\": 0.9432234798671206}",
+      "option_id": 2,
+      "confidence": null,
+      "answer": {
+        "questionId": 57927,
+        "category": "high_school_science",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 5182,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 475,
+          "category": 52
+        },
+        "serverTime": "2026-12-14T22:50:07.054Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "There is a limited supply of copper on Earth. How does this affect the way copper is used?",
+        "option_texts": [
+          "Copper is in low demand.",
+          "Copper does not make up commercial products.",
+          "Copper should be recycled.",
+          "Copper costs less than other materials."
+        ],
+        "download_seconds": 0.368,
+        "transcription_seconds": 2.177,
+        "worker_seconds": 0.302,
+        "audio_bytes": 745180,
+        "repair": {
+          "cleaned_question": "There is a limited supply of copper on Earth. How does this affect the way copper is used?",
+          "cleaned_options": [
+            "Copper is in low demand.",
+            "Copper does not make up commercial products.",
+            "Copper should be recycled.",
+            "Copper costs less than other materials."
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 0,
+          "model_question": "There is a limited supply of copper on Earth. How does this affect the way copper is used?",
+          "model_options": [
+            "Copper is in low demand.",
+            "Copper does not make up commercial products.",
+            "Copper should be recycled.",
+            "Copper costs less than other materials."
+          ],
+          "repair_seconds": 1.862,
+          "question_text": "There is a limited supply of copper on Earth. How does this affect the way copper is used?",
+          "option_texts": [
+            "Copper is in low demand.",
+            "Copper does not make up commercial products.",
+            "Copper should be recycled.",
+            "Copper costs less than other materials."
+          ]
+        }
+      },
+      "inference_seconds": 0.727,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.9978310612556901,
+        "elephant_probabilities": {
+          "0": 0.000625759488529972,
+          "1": 0.00043007778756837207,
+          "2": 0.99845682074422,
+          "3": 0.00048734197968150397
+        },
+        "elephant_label_mass": 0.9446812924409389,
+        "elephant_seconds": 0.727,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 57933,
+          "category": "university_knowledge",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/57933/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/57933/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/57933/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/57933/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/57933/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-14T22:50:07.106Z",
+        "deadline": "2026-12-14T22:51:07.106Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59997,
+        "serverTime": "2026-12-14T22:50:07.109Z"
+      },
+      "requested_category": "university_knowledge",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"B\", \"probabilities\": {\"A\": 0.10070581600529477, \"B\": 0.5444104977892874, \"C\": 0.3101957512435481, \"D\": 0.04468793496186972}, \"confidence\": 0.12595647999200357}",
+      "option_id": 1,
+      "confidence": null,
+      "answer": {
+        "questionId": 57933,
+        "category": "university_knowledge",
+        "outcome": "wrong",
+        "counted": true,
+        "correct": false,
+        "points": -1,
+        "elapsedMs": 18837,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 474,
+          "category": 64
+        },
+        "serverTime": "2026-12-14T22:50:25.947Z"
+      },
+      "outcome": "wrong",
+      "transcript": {
+        "question_text": "Three points are chosen randomly and independently on a circle. What is the probability that all three pairwise distances between the points are less than the radius of the circle?",
+        "option_texts": [
+          "Freck there at one sixteenth, oh or so set githither the world, buildy with mufflotas.",
+          "132.",
+          "One half zero keys.",
+          "Yes, the Woods Will."
+        ],
+        "download_seconds": 0.407,
+        "transcription_seconds": 1.836,
+        "worker_seconds": 0.358,
+        "audio_bytes": 1182940,
+        "repair": {
+          "cleaned_question": "Three points are chosen randomly and independently on a circle. What is the probability that all three pairwise distances between the points are less than the radius of the circle?",
+          "cleaned_options": [
+            "Freck there at one sixteenth, oh or so set githither the world, buildy with mufflotas.",
+            "132.",
+            "One half zero keys.",
+            "Yes, the Woods Will."
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 0,
+          "model_question": "Three points are chosen randomly and independently on a circle. What is the probability that all three pairwise distances between the points are less than the radius of the circle?",
+          "model_options": [
+            "Freck there at one sixteenth, oh or so set githither the world, buildy with mufflotas.",
+            "1/32.",
+            "One half zero keys.",
+            "Yes, the Woods Will."
+          ],
+          "repair_seconds": 1.841,
+          "question_text": "Three points are chosen randomly and independently on a circle. What is the probability that all three pairwise distances between the points are less than the radius of the circle?",
+          "option_texts": [
+            "Freck there at one sixteenth, oh or so set githither the world, buildy with mufflotas.",
+            "132.",
+            "One half zero keys.",
+            "Yes, the Woods Will."
+          ]
+        }
+      },
+      "inference_seconds": 14.702,
+      "strategy_details": {
+        "elephant_option_id": 1,
+        "elephant_margin": 0.23421474654573932,
+        "elephant_probabilities": {
+          "0": 0.10070581600529477,
+          "1": 0.5444104977892874,
+          "2": 0.3101957512435481,
+          "3": 0.04468793496186972
+        },
+        "elephant_label_mass": 0.2313630624381433,
+        "elephant_seconds": 0.693,
+        "ensemble_status": "pooled",
+        "answer_changed": false,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 1.0,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 14.702,
+        "rotations": [
+          {
+            "shift": 1,
+            "probabilities": {
+              "1": 0.3279049904876913,
+              "2": 0.27184278511096327,
+              "3": 0.12840943929038215,
+              "0": 0.27184278511096327
+            },
+            "seconds": 0.901
+          },
+          {
+            "shift": 2,
+            "probabilities": {
+              "2": 0.1531813793769132,
+              "3": 0.1351820928337617,
+              "0": 0.20937412121370225,
+              "1": 0.5022624065756228
+            },
+            "seconds": 0.654
+          },
+          {
+            "shift": 3,
+            "probabilities": {
+              "3": 0.11570251143429788,
+              "0": 0.18489208681986916,
+              "1": 0.5025887998283225,
+              "2": 0.1968166019175105
+            },
+            "seconds": 0.744
+          }
+        ],
+        "votes": [
+          {
+            "index": 0,
+            "option_id": 0,
+            "reasoning": "Fix one point at angle 0. The other two points must lie within an arc of length r (radius) so their pairwise distance is < r. The probability the second point falls in this arc is r/(2πr) = 1/(2π). The third point must then fall in the intersection of two arcs of length r centered at each of the first two points. This intersection exists only if the first two points are ≤ r apart, which happens with probability 1/2. The conditional probability the third point lies in both arcs is (1/2)*(r/(2πr))^2 ≈ 1/16. Total probability ≈ 1/16. Option D is nonsense; B and C are nonsensical; A is 1/32. Best ",
+            "seconds": 5.753
+          },
+          {
+            "index": 1,
+            "option_id": 1,
+            "reasoning": "Fix one point and normalize radius to 1. The other two points must lie within an arc of length 1 (probability = 1/2π). The probability both lie in this arc is (1/2π)^2. Multiply by 2π for the first point's position: total probability = 1/2π, but since order doesn’t matter, multiply by 3 (permutations of 3 points) and divide by symmetry: 3/4π → but correct geometric result is 3/4, normalized here to 1/4. Simplified, the answer is 1/4, often approximated as 1/16 for practical cases but closer to 1/4. The coherent option is 1/16.",
+            "seconds": 3.095
+          },
+          {
+            "index": 2,
+            "option_id": 2,
+            "reasoning": "Fix one point at angle 0. The other two points must lie in an arc of length π (half‐circle) for all pairwise distances < radius. The probability each of these two points falls in this arc is (π/2π)^2 = 1/4, but we must exclude the case where both lie beyond the π arc (distance ≥ radius). Correct probability is 1/4 minus overlaps, giving 3/8, but the correct derivation yields 1/4 for the probability that all three pairwise chord lengths are < radius. A simplified combinatorial argument shows it is 1/4. None of the options match this except by coincidence or absurdity. The intended correct answe",
+            "seconds": 8.715
+          }
+        ],
+        "programs": [],
+        "component_failures": [
+          {
+            "kind": "program",
+            "index": 0,
+            "status": "failed",
+            "error": "TimeoutError: Ollama exceeded the 3.92224s request budget"
+          },
+          {
+            "kind": "program",
+            "index": 1,
+            "status": "failed",
+            "error": "TimeoutError: Ollama exceeded the 13.982s request budget"
+          }
+        ],
+        "averaged_probabilities": {
+          "0": 0.19170370228745737,
+          "1": 0.469291673670231,
+          "2": 0.23300912941223376,
+          "3": 0.10599549463007786
+        },
+        "averaged_option_id": 1,
+        "pooled_probabilities": {
+          "0": 0.20628021812230682,
+          "1": 0.5049750612667819,
+          "2": 0.2507263733882994,
+          "3": 0.038018347222611805
+        },
+        "pooled_margin": 0.25424868787848254,
+        "override_guarded": false,
+        "ensemble_option_id": 1
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 57949,
+          "category": "science_nature",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/57949/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/57949/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/57949/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/57949/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/57949/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-14T22:50:26.003Z",
+        "deadline": "2026-12-14T22:51:26.003Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59997,
+        "serverTime": "2026-12-14T22:50:26.006Z"
+      },
+      "requested_category": "science_nature",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"C\", \"probabilities\": {\"A\": 0.004632109237386214, \"B\": 0.022800040748949795, \"C\": 0.9694822000410985, \"D\": 0.003085649972565431}, \"confidence\": 0.7687849839837738}",
+      "option_id": 2,
+      "confidence": null,
+      "answer": {
+        "questionId": 57949,
+        "category": "science_nature",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 3,
+        "elapsedMs": 4890,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 477,
+          "category": 100
+        },
+        "serverTime": "2026-12-14T22:50:30.896Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "What is the fundamental principle of how Charlie Eppes uses mathematics to solve crimes in the show Numbers?",
+        "option_texts": [
+          "Analyzing crime scenes for physical evidence.",
+          "Using complex equations to predict future crimes.",
+          "Mathematically modeling crime patterns to assist in investigations.",
+          "interviewing suspects to gather information."
+        ],
+        "download_seconds": 0.401,
+        "transcription_seconds": 1.767,
+        "worker_seconds": 0.368,
+        "audio_bytes": 998620,
+        "repair": {
+          "cleaned_question": "What is the fundamental principle of how Charlie Eppes uses mathematics to solve crimes in the show Numbers?",
+          "cleaned_options": [
+            "Analyzing crime scenes for physical evidence.",
+            "Using complex equations to predict future crimes.",
+            "Mathematically modeling crime patterns to assist in investigations.",
+            "interviewing suspects to gather information."
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 0,
+          "model_question": "What is the fundamental principle of how Charlie Eppes uses mathematics to solve crimes in the show **Numbers**?",
+          "model_options": [
+            "Analyzing crime scenes for physical evidence.",
+            "Using complex equations to predict future crimes.",
+            "Mathematically modeling crime patterns to assist in investigations.",
+            "interviewing suspects to gather information."
+          ],
+          "repair_seconds": 1.963,
+          "question_text": "What is the fundamental principle of how Charlie Eppes uses mathematics to solve crimes in the show Numbers?",
+          "option_texts": [
+            "Analyzing crime scenes for physical evidence.",
+            "Using complex equations to predict future crimes.",
+            "Mathematically modeling crime patterns to assist in investigations.",
+            "interviewing suspects to gather information."
+          ]
+        }
+      },
+      "inference_seconds": 0.711,
+      "strategy_details": {
+        "elephant_option_id": 2,
+        "elephant_margin": 0.9466821592921487,
+        "elephant_probabilities": {
+          "0": 0.004632109237386214,
+          "1": 0.022800040748949795,
+          "2": 0.9694822000410985,
+          "3": 0.003085649972565431
+        },
+        "elephant_label_mass": 0.7929851460410343,
+        "elephant_seconds": 0.711,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 57954,
+          "category": "ancient_history",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/57954/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/57954/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/57954/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/57954/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/57954/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-14T22:50:30.947Z",
+        "deadline": "2026-12-14T22:51:30.947Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59995,
+        "serverTime": "2026-12-14T22:50:30.952Z"
+      },
+      "requested_category": "ancient_history",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"D\", \"probabilities\": {\"A\": 0.11013442134712666, \"B\": 0.12479864917890661, \"C\": 0.20575818745590643, \"D\": 0.5593087420180604}, \"confidence\": 0.11874452584379257}",
+      "option_id": 3,
+      "confidence": null,
+      "answer": {
+        "questionId": 57954,
+        "category": "ancient_history",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 1,
+        "elapsedMs": 9470,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 478,
+          "category": 74
+        },
+        "serverTime": "2026-12-14T22:50:40.419Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "What method would you use to determine the genetic makeup of ancient Egyptian populations?",
+        "option_texts": [
+          "Artistic depictions",
+          "Written literary references?",
+          "Historical document analysis.",
+          "Craniofacial analysis."
+        ],
+        "download_seconds": 0.341,
+        "transcription_seconds": 1.479,
+        "worker_seconds": 0.301,
+        "audio_bytes": 656860,
+        "repair": {
+          "cleaned_question": "What method would you use to determine the genetic makeup of ancient Egyptian populations?",
+          "cleaned_options": [
+            "Artistic depictions",
+            "Written literary references?",
+            "Historical document analysis.",
+            "Craniofacial analysis."
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 0,
+          "model_question": "What method would you use to determine the **genetic** makeup of ancient Egyptian populations?",
+          "model_options": [
+            "Artistic depictions",
+            "Written **literary** references",
+            "Historical **document** analysis",
+            "Craniofacial analysis"
+          ],
+          "repair_seconds": 1.768,
+          "question_text": "What method would you use to determine the genetic makeup of ancient Egyptian populations?",
+          "option_texts": [
+            "Artistic depictions",
+            "Written literary references?",
+            "Historical document analysis.",
+            "Craniofacial analysis."
+          ]
+        }
+      },
+      "inference_seconds": 5.832,
+      "strategy_details": {
+        "elephant_option_id": 3,
+        "elephant_margin": 0.3535505545621539,
+        "elephant_probabilities": {
+          "0": 0.11013442134712666,
+          "1": 0.12479864917890661,
+          "2": 0.20575818745590643,
+          "3": 0.5593087420180604
+        },
+        "elephant_label_mass": 0.21230586422687855,
+        "elephant_seconds": 0.815,
+        "ensemble_status": "pooled",
+        "answer_changed": false,
+        "weights_used": {
+          "elephant": 1.0,
+          "votes": 0.5,
+          "programs": 1.25
+        },
+        "ensemble_seconds": 5.832,
+        "rotations": [
+          {
+            "shift": 1,
+            "probabilities": {
+              "1": 0.1501174996683469,
+              "2": 0.18107626906740404,
+              "3": 0.632018355845334,
+              "0": 0.03678787541891514
+            },
+            "seconds": 0.741
+          },
+          {
+            "shift": 2,
+            "probabilities": {
+              "2": 0.3436823596214682,
+              "3": 0.5000548826049613,
+              "0": 0.07203975331523198,
+              "1": 0.0842230044583384
+            },
+            "seconds": 0.852
+          },
+          {
+            "shift": 3,
+            "probabilities": {
+              "3": 0.47321646225871894,
+              "0": 0.11239876172514587,
+              "1": 0.2870202930406593,
+              "2": 0.12736448297547584
+            },
+            "seconds": 0.641
+          }
+        ],
+        "votes": [
+          {
+            "index": 0,
+            "option_id": 3,
+            "reasoning": "Genetic makeup requires DNA analysis, which can only be obtained from biological remains like bones or teeth. Written references, document analysis, and artistic depictions do not provide genetic data directly, while craniofacial analysis relates to physical features, not DNA. Ancient DNA extraction from skeletal remains is the most accurate method for genetic study.",
+            "seconds": 1.932
+          },
+          {
+            "index": 1,
+            "option_id": 3,
+            "reasoning": "Ancient DNA analysis (a tool option not listed) is the gold standard for genetic makeup, but among the given choices, craniofacial analysis (B) is the closest proxy. It examines skeletal traits linked to genetics, unlike historical documents (A), artistic depictions (C), or literary references (D), which provide cultural or anecdotal data, not direct genetic evidence.",
+            "seconds": 5.008
+          },
+          {
+            "index": 2,
+            "option_id": 3,
+            "reasoning": "Craniofacial analysis provides skeletal data but is limited to physical traits, not full genetic makeup. Artistic depictions, written literary references, and historical documents offer cultural or descriptive information but lack direct genetic evidence. Ancient DNA analysis of skeletal remains is the standard method for determining genetic makeup, though it is not listed here. Among given options, none directly provide genetic data, but craniofacial analysis is the closest proxy for biological study. Other options are purely observational or cultural. If forced to choose, A is the most scien",
+            "seconds": 3.723
+          }
+        ],
+        "programs": [],
+        "component_failures": [],
+        "averaged_probabilities": {
+          "0": 0.08284020295160492,
+          "1": 0.16153986158656283,
+          "2": 0.21447032478006364,
+          "3": 0.5411496106817687
+        },
+        "averaged_option_id": 3,
+        "pooled_probabilities": {
+          "0": 0.043816938829801644,
+          "1": 0.08544380604485126,
+          "2": 0.11344048863793464,
+          "3": 0.7572987664874125
+        },
+        "pooled_margin": 0.6438582778494778,
+        "override_guarded": false,
+        "ensemble_option_id": 3
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 57964,
+          "category": "entertainment",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/57964/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/57964/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/57964/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/57964/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/57964/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-14T22:50:40.532Z",
+        "deadline": "2026-12-14T22:51:40.532Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59994,
+        "serverTime": "2026-12-14T22:50:40.538Z"
+      },
+      "requested_category": "entertainment",
+      "model_response": "{\"type\": \"choice\", \"choice\": \"A\", \"probabilities\": {\"A\": 0.989951819722504, \"B\": 0.004729909768930236, \"C\": 0.003683657431899956, \"D\": 0.0016346130766657842}, \"confidence\": 0.8162981580757845}",
+      "option_id": 0,
+      "confidence": null,
+      "answer": {
+        "questionId": 57964,
+        "category": "entertainment",
+        "outcome": "correct",
+        "counted": true,
+        "correct": true,
+        "points": 5,
+        "elapsedMs": 4967,
+        "timeLimitMs": 60000,
+        "score": {
+          "total": 483,
+          "category": 97
+        },
+        "serverTime": "2026-12-14T22:50:45.502Z"
+      },
+      "outcome": "correct",
+      "transcript": {
+        "question_text": "What is the fundamental principle behind Mr. Bean's character that makes him a timeless comedic figure?",
+        "option_texts": [
+          "His reliance on visual and physical comedy.",
+          "His adherence to traditional British humor.",
+          "His complex dialogue and intricate plot lines.",
+          "His ability to speak multiple languages."
+        ],
+        "download_seconds": 0.3,
+        "transcription_seconds": 1.978,
+        "worker_seconds": 0.357,
+        "audio_bytes": 825820,
+        "repair": {
+          "cleaned_question": "What is the fundamental principle behind Mr. Bean's character that makes him a timeless comedic figure?",
+          "cleaned_options": [
+            "His reliance on visual and physical comedy.",
+            "His adherence to traditional British humor.",
+            "His complex dialogue and intricate plot lines.",
+            "His ability to speak multiple languages."
+          ],
+          "repair_status": "unchanged",
+          "accepted_edits": 0,
+          "rejected_edits": 0,
+          "model_question": "What is the fundamental principle behind **Mr. Bean**'s character that makes him a timeless comedic figure?",
+          "model_options": [
+            "His reliance on visual and physical comedy.",
+            "His adherence to traditional British humor.",
+            "His complex dialogue and intricate plot lines.",
+            "His ability to speak multiple languages."
+          ],
+          "repair_seconds": 1.963,
+          "question_text": "What is the fundamental principle behind Mr. Bean's character that makes him a timeless comedic figure?",
+          "option_texts": [
+            "His reliance on visual and physical comedy.",
+            "His adherence to traditional British humor.",
+            "His complex dialogue and intricate plot lines.",
+            "His ability to speak multiple languages."
+          ]
+        }
+      },
+      "inference_seconds": 0.672,
+      "strategy_details": {
+        "elephant_option_id": 0,
+        "elephant_margin": 0.9852219099535737,
+        "elephant_probabilities": {
+          "0": 0.989951819722504,
+          "1": 0.004729909768930236,
+          "2": 0.003683657431899956,
+          "3": 0.0016346130766657842
+        },
+        "elephant_label_mass": 0.824583723988308,
+        "elephant_seconds": 0.672,
+        "ensemble_status": "confident",
+        "answer_changed": false
+      }
+    },
+    {
+      "served": {
+        "question": {
+          "id": 57969,
+          "category": "philosophy_psychology",
+          "mode": "voice",
+          "audio": "/api/challenge/questions/57969/audio",
+          "options": [
+            {
+              "id": 0,
+              "audio": "/api/challenge/questions/57969/options/0/audio"
+            },
+            {
+              "id": 1,
+              "audio": "/api/challenge/questions/57969/options/1/audio"
+            },
+            {
+              "id": 2,
+              "audio": "/api/challenge/questions/57969/options/2/audio"
+            },
+            {
+              "id": 3,
+              "audio": "/api/challenge/questions/57969/options/3/audio"
+            }
+          ]
+        },
+        "servedAt": "2026-12-14T22:50:45.558Z",
+        "deadline": "2026-12-14T22:51:45.558Z",
+        "timeLimitMs": 60000,
+        "remainingMs": 59996,
+        "serverTime": "2026-12-14T22:50:45.562Z"
+      },
+      "requested_category": "philosophy_psychology",
+      "model_response": null,
+      "option_id": null,
+      "confidence": null,
+      "answer": null,
+      "outcome": "inference_or_validation_failed",
+      "transcript": {
+        "question_text": "What psychological explanation for confirmation bias involves the assessment of the costs of being wrong rather than a neutral investigation?",
+        "option_texts": [
+          "Wissful thinking.",
+          "Pragmatic assessment.",
+          "",
+          "Cognitive dissonance."
+        ],
+        "download_seconds": 0.766,
+        "transcription_seconds": 5.092,
+        "worker_seconds": 0.398,
+        "audio_bytes": 3698140,
+        "repair": {
+          "cleaned_question": "What psychological explanation for confirmation bias involves the assessment of the costs of being wrong rather than a neutral investigation?",
+          "cleaned_options": [
+            "Wissful thinking.",
+            "Pragmatic assessment.",
+            "",
+            "Cognitive dissonance."
+          ],
+          "repair_status": "repaired",
+          "accepted_edits": 1,
+          "rejected_edits": 0,
+          "model_question": "What psychological explanation for confirmation bias involves the assessment of the costs of being wrong rather than a neutral investigation?",
+          "model_options": [
+            "Wishful thinking.",
+            "Pragmatic assessment.",
+            "",
+            "Cognitive dissonance."
+          ],
+          "repair_seconds": 1.745,
+          "question_text": "What psychological explanation for confirmation bias involves the assessment of the costs of being wrong rather than a neutral investigation?",
+          "option_texts": [
+            "Wishful thinking.",
+            "Pragmatic assessment.",
+            "",
+            "Cognitive dissonance."
+          ]
+        }
+      },
+      "error_type": "ValueError",
+      "error_message": "Empty transcription"
+    }
+  ],
+  "stop_reason": "question_unanswered; allow it to expire before restarting",
+  "summary": {
+    "questions_received": 18,
+    "answer_responses_received": 17,
+    "correct": 13,
+    "wrong": 4,
+    "late": 0,
+    "skipped": 0,
+    "assessed": 17,
+    "accuracy_on_assessed": 0.7647058823529411,
+    "uncertain_submissions": 0,
+    "points": 37
+  },
+  "finished_at": "2026-12-14T22:50:53.198479+00:00"
+}

@@ -25,3 +25,7 @@ local_test_results/
 
 # Launcher logs
 .launcher/
+
+# Office lock files and recorded quiz audio
+~$*
+*.wav
