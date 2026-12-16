@@ -36,12 +36,13 @@
 \color{ink}
 {\sffamily\bfseries\fontsize{26}{30}\selectfont The Million Token Question\par}
 {\sffamily Michelangelo Bettini, Mehmet Fatih Tekin and Andrii Zhuravlov\par}
+{\sffamily\small\urlstyle{same}\url{https://github.com/BettiM7/NLP-Project}\par}
 
 \section{Overall objective}
-The goal was to maximise the score on a six-category quiz. Each question has four options. Correct answers earn one, three or five points. Wrong answers cost one point. Skipped or late answers score zero. With 30 seconds for text, 60 for voice, one 24\,GB GPU and a 14-billion-parameter limit per model, when is a second opinion worth the time? We explored three architectures. The Elephant ensemble tests whether option order changes the answer. The checked hybrid asks one model to review its own work. The ensemble with RAG uses disagreement between models to decide when to consult Wikipedia.
+We aimed to maximise our six-category quiz score. Correct answers earn one, three or five points, wrong answers cost one, and skips or timeouts score zero. With 30 seconds for text, 60 for voice, one 24\,GB GPU and at most 14 billion parameters per model, when is a second opinion worthwhile? The Elephant ensemble tests whether option order changes the answer. The checked hybrid asks one model to review its own work. The ensemble with RAG uses disagreement between models to decide when to consult Wikipedia.
 
 \section{Architecture}
-The team merged all three branches into \file{merge-branches}, one folder per system. To switch systems, set \file{SYSTEM} in \file{launcher.ipynb} to a folder name below and rerun the notebook from the top. The default is \file{ensemble\_rag\_escalation}. No Git checkout is needed.
+On \file{merge-branches}, set \file{SYSTEM} in \file{launcher.ipynb} to a folder below and rerun the notebook. The default is \file{ensemble\_rag\_escalation}.
 
 \begin{pipeline}
 \node[b] (v) at (1,0) {Voice};
@@ -66,9 +67,9 @@ Checked hybrid & Qwen3.5 9B & Whisper small.en\\
 Ensemble + RAG & Qwen3.5 9B, Gemma 4 12B, Ministral 3 14B & Whisper large-v3-turbo\\
 \bottomrule
 \end{tabularx}\par}
-{\small For voice, the ensemble with RAG drops Ministral to fit Whisper on the GPU. The checked hybrid runs Whisper on the CPU. The Elephant ensemble uses Ministral to correct transcription errors.
+{\small Each system transcribes the question and four options before applying its text solver. The Elephant ensemble uses Ministral to correct transcripts. The checked hybrid runs Whisper on the CPU. The ensemble with RAG omits Ministral to fit Whisper on the GPU.
 
-For voice, each system transcribes the question and four options before using its text solver. The launcher uses \file{launcher.py} to prepare separate environments and check credentials and services. Each folder contains \file{src/mtq/}, \file{tests/} and \file{run.py} for offline evaluation, rehearsal and competition.
+\file{launcher.py} prepares separate environments and checks credentials and services. Each folder includes \file{src/mtq/}, \file{tests/} and \file{run.py} for offline evaluation, rehearsal and competition.
 
 \system{elephant_ensemble}{Elephant ensemble / elephant\_ensemble}\hfill\break
 \file{main.ipynb} selects the strategy. Live and offline runs use \file{strategies/ensemble.py} to combine predictions. A separate worker runs generated Python with a time limit.
@@ -103,7 +104,7 @@ Depending on the category, Ministral adds votes or runs Python to verify calcula
 
 \vfill
 \sub{Checked hybrid with local retrieval}
-The math solver handles supported question patterns and accepts a result only when it matches exactly one option. Otherwise, Qwen drafts an answer and checks every option in a fresh call without seeing the draft. Reusing Qwen saves memory.
+For supported problems, the maths solver accepts a result only if it matches exactly one option. Otherwise, Qwen drafts an answer, then checks every option in a fresh call without seeing its draft. Reusing Qwen saves memory.
 
 \begin{pipeline}
 \node[test] (a) at (2.1,0) {Calculation matches\\one option?};
@@ -119,14 +120,14 @@ The math solver handles supported question patterns and accepts a result only wh
 \draw[edge] (e)--(f);
 \draw[edge] (d.east)-|node[tag,pos=.25]{No}(c.south);
 \end{pipeline}
-Qwen reviews up to five passages from a frozen collection of 12,908 Wikipedia passages, ranked by keywords and Nomic embeddings. The system validates the selected option ID and can abstain. If optional evidence processing fails, it can retain an earlier agreed answer while time remains. Local search avoids network delays but cannot find facts missing from the collection.
+Qwen reviews up to five of 12,908 local Wikipedia passages ranked by keywords and Nomic embeddings. This fixed collection avoids network delays but limits coverage. The system validates the option ID and can abstain. If evidence processing fails, it can keep an earlier agreed answer while time remains.
 
-The text and voice pipelines share this solver. CPU Whisper retries empty or repetitive clips, and the voice pipeline withholds answers when the question or selected option remains unintelligible. The Competition run scored 52/60 on text (86.7\%) and 44/60 on voice, for 96/120 overall and 261 points.
+Whisper retries empty or repetitive clips. If the question or selected option remains unintelligible, the system abstains. The Competition run scored 52/60 on text (86.7\%) and 44/60 on voice, for 96/120 overall and 261 points.
 \vfill
 \newpage
 \section*{\textcolor{blue}{3}\quad Approach \textnormal{\small (continued)}}
 \sub{Ensemble routing with Wikipedia}
-University questions and those with formulas or numerical calculation cues go to Qwen, which can execute Python. Otherwise, each model assigns probabilities to the four options. For example, if three models give option B probabilities of 0.3, 0.6 and 0.9, its average is 0.6.
+Qwen can run Python for university questions and those involving formulas or calculations. Otherwise, we average each option's probability across models.
 
 \begin{pipeline}
 \node[test] (a) at (2.1,0) {University or maths?};
@@ -147,9 +148,9 @@ To save time, only disagreements in ancient history, entertainment, science/natu
 
 
 \section{Future improvements}
-A useful next experiment would replay the same held-out questions through all three systems. The Competition runs used different questions, so their scores cannot isolate the effect of each design choice. A paired evaluation could count how often each extra check corrects an answer, changes a correct answer to a wrong one, or consumes the remaining time. Logging the answer before and after each check would make these changes directly measurable.
+Competition runs used different questions, so scores alone cannot isolate each design choice's effect. Replaying identical held-out questions across systems and logging answers before and after each check would reveal how often checks fix errors, introduce errors or cause timeouts.
 
-A second experiment could test when agreement is misleading. In a \href{https://github.com/BettiM7/NLP-Project/blob/merge-branches/checked_hybrid/docs/dec13-live-candidate.md}{40-question rehearsal}, both Qwen calls agreed on all four wrong text answers. Testing retrieval on a sample of unanimous decisions could reveal which categories benefit from checking an external source.
+In a \href{https://github.com/BettiM7/NLP-Project/blob/merge-branches/checked_hybrid/docs/dec13-live-candidate.md}{40-question rehearsal}, both Qwen calls agreed on all four wrong text answers. Retrieving evidence for a sample of unanimous answers could reveal where agreement masks errors.
 
-Finally, comparing each voice recording with a manually verified transcript would help separate recognition errors from reasoning errors. Short options, proper names and spoken formulas would be useful starting points.
+Comparing performance on recordings and verified transcripts would help separate recognition errors from reasoning errors, especially for short options, proper names and spoken formulas.
 \end{document}
