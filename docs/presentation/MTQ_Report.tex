@@ -38,7 +38,7 @@
 {\sffamily Michelangelo Bettini, Mehmet Fatih Tekin and Andrii Zhuravlov\par}
 
 \section{Overall objective}
-The goal was to maximise the score on a six-category quiz. Each question has four options. Correct answers earn one, three or five points. Wrong answers cost one point. Skipped or late answers score zero. With 30 seconds for text, 60 for voice, one 24\,GB GPU and a 14-billion-parameter limit per model, when is a second opinion worth the time? Three independent systems explore this question. Michelangelo tests whether option order changes the answer, Fatih asks one model to check its own work, and Andrii uses disagreement between models to decide when to consult Wikipedia.
+The goal was to maximise the score on a six-category quiz. Each question has four options. Correct answers earn one, three or five points. Wrong answers cost one point. Skipped or late answers score zero. With 30 seconds for text, 60 for voice, one 24\,GB GPU and a 14-billion-parameter limit per model, when is a second opinion worth the time? We explored three architectures. The Elephant ensemble tests whether option order changes the answer. The checked hybrid asks one model to review its own work. The ensemble with RAG uses disagreement between models to decide when to consult Wikipedia.
 
 \section{Architecture}
 The team merged all three branches into \file{merge-branches}, one folder per system. To switch systems, set \file{SYSTEM} in \file{launcher.ipynb} to a folder name below and rerun the notebook from the top. The default is \file{ensemble\_rag\_escalation}. No Git checkout is needed.
@@ -59,29 +59,29 @@ The team merged all three branches into \file{merge-branches}, one folder per sy
 {\sffamily\small\renewcommand{\arraystretch}{1.19}
 \begin{tabularx}{\linewidth}{@{}lXl@{}}
 \toprule
-\textbf{Author} & \textbf{Language models for text} & \textbf{Speech recognition}\\
+\textbf{System} & \textbf{Language models for text} & \textbf{Speech recognition}\\
 \midrule
-Michelangelo & Elephant-1, Ministral 3 14B & Parakeet TDT 0.6B v2\\
-Fatih & Qwen3.5 9B & Whisper small.en\\
-Andrii & Qwen3.5 9B, Gemma 4 12B, Ministral 3 14B & Whisper large-v3-turbo\\
+Elephant ensemble & Elephant-1, Ministral 3 14B & Parakeet TDT 0.6B v2\\
+Checked hybrid & Qwen3.5 9B & Whisper small.en\\
+Ensemble + RAG & Qwen3.5 9B, Gemma 4 12B, Ministral 3 14B & Whisper large-v3-turbo\\
 \bottomrule
 \end{tabularx}\par}
-{\small For voice, Andrii drops Ministral to fit Whisper on the GPU. Fatih runs Whisper on the CPU. Michelangelo uses Ministral to correct transcription errors.
+{\small For voice, the ensemble with RAG drops Ministral to fit Whisper on the GPU. The checked hybrid runs Whisper on the CPU. The Elephant ensemble uses Ministral to correct transcription errors.
 
 For voice, each system transcribes the question and four options before using its text solver. The launcher uses \file{launcher.py} to prepare separate environments and check credentials and services. Each folder contains \file{src/mtq/}, \file{tests/} and \file{run.py} for offline evaluation, rehearsal and competition.
 
-\system{elephant_ensemble}{Michelangelo (branch mike) / elephant\_ensemble}\hfill\break
+\system{elephant_ensemble}{Elephant ensemble / elephant\_ensemble}\hfill\break
 \file{main.ipynb} selects the strategy. Live and offline runs use \file{strategies/ensemble.py} to combine predictions. A separate worker runs generated Python with a time limit.
 
-\system{checked_hybrid}{Fatih (branch fatih) / checked\_hybrid}\hfill\break
+\system{checked_hybrid}{Checked hybrid / checked\_hybrid}\hfill\break
 The runner \file{scripts/run\_final\_quiz.py} calls \file{checked\_hybrid.py} to coordinate calculation and verification. \file{selective\_v4.py} searches \file{local\_corpus/}.
 
-\system{ensemble_rag_escalation}{Andrii (branch andrii/text) / ensemble\_rag\_escalation}\hfill\break
+\system{ensemble_rag_escalation}{Ensemble with RAG / ensemble\_rag\_escalation}\hfill\break
 \file{scripts/play.py} manages deadlines. \file{router.py} selects a solver and \file{escalation.py} decides when to search Wikipedia. Logs in \file{data/runs/} record predictions, timings and server verdicts.\par}
 
 \newpage
 \section{Approach}
-\sub{Michelangelo \quad Does the answer depend on option order?}
+\sub{Elephant ensemble and option order}
 Elephant assigns each option a probability. A narrow gap between the two highest probabilities signals uncertainty. Averaging each option's probability across four positions reduces position bias.
 
 \begin{pipeline}
@@ -102,12 +102,12 @@ Elephant assigns each option a probability. A narrow gap between the two highest
 Depending on the category, Ministral adds votes or runs Python to verify calculations. A smaller lead leaves Elephant's averaged choice unchanged. Entertainment skips these checks because reordering \href{https://github.com/BettiM7/NLP-Project/blob/merge-branches/elephant_ensemble/README.md}{corrected one validation error but introduced seven}.
 
 \vfill
-\sub{Fatih \quad Can one model check its own answer?}
-A calculation can settle the question immediately. Otherwise, Qwen drafts an answer and independently checks every option. Hiding the draft limits bias. Reusing Qwen saves memory.
+\sub{Checked hybrid with local retrieval}
+The math solver handles supported question patterns and accepts a result only when it matches exactly one option. Otherwise, Qwen drafts an answer and checks every option in a fresh call without seeing the draft. Reusing Qwen saves memory.
 
 \begin{pipeline}
 \node[test] (a) at (2.1,0) {Calculation matches\\one option?};
-\node[b] (b) at (8,0) {Draft, then check\\independently};
+\node[b] (b) at (8,0) {Draft, then check\\all options};
 \node[resultbox] (c) at (14.5,0) {Accept answer};
 \node[test] (d) at (8,-1.9) {Disagreement or\\evidence requested?};
 \node[b] (e) at (2.1,-1.9) {Search local\\Wikipedia passages};
@@ -119,11 +119,13 @@ A calculation can settle the question immediately. Otherwise, Qwen drafts an ans
 \draw[edge] (e)--(f);
 \draw[edge] (d.east)-|node[tag,pos=.25]{No}(c.south);
 \end{pipeline}
-Qwen can review up to five passages selected by keyword overlap and similarity in meaning. Local search avoids network delays but cannot find facts missing from the collection.
+Qwen reviews up to five passages from a frozen collection of 12,908 Wikipedia passages, ranked by keywords and Nomic embeddings. The system validates the selected option ID and can abstain. If optional evidence processing fails, it can retain an earlier agreed answer while time remains. Local search avoids network delays but cannot find facts missing from the collection.
+
+The text and voice pipelines share this solver. CPU Whisper retries empty or repetitive clips, and the voice pipeline withholds answers when the question or selected option remains unintelligible. The Competition run scored 52/60 on text (86.7\%) and 44/60 on voice, for 96/120 overall and 261 points.
 \vfill
 \newpage
 \section*{\textcolor{blue}{3}\quad Approach \textnormal{\small (continued)}}
-\sub{Andrii \quad When should the models consult Wikipedia?}
+\sub{Ensemble routing with Wikipedia}
 University questions and those with formulas or numerical calculation cues go to Qwen, which can execute Python. Otherwise, each model assigns probabilities to the four options. For example, if three models give option B probabilities of 0.3, 0.6 and 0.9, its average is 0.6.
 
 \begin{pipeline}
