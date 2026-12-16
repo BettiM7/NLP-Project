@@ -1,5 +1,5 @@
 % Compile twice with pdflatex MTQ_Report.tex
-\documentclass[11pt,a4paper]{article}
+\documentclass[12pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage[margin=23mm,top=21mm,bottom=23mm]{geometry}
@@ -20,36 +20,102 @@
 \newcommand{\file}[1]{{\small\ttfamily #1}}
 \newcommand{\system}[2]{\href{https://github.com/BettiM7/NLP-Project/tree/merge-branches/#1}{\textsf{\textbf{#2}}}}
 \newcommand{\topic}[1]{\textsf{\textbf{#1}}}
+\usepackage{tikz,tabularx,booktabs}
+\usetikzlibrary{arrows.meta}
+\definecolor{muted}{HTML}{45566B}
+\newcommand{\sub}[1]{\par\medskip{\sffamily\bfseries\large #1\par}}
+\newcommand{\flowstart}{\par\smallskip\noindent\begin{tikzpicture}[x=1cm,y=1cm,
+box/.style={rounded corners=3pt,fill=blue!7,text width=3.4cm,align=center,inner sep=5pt,minimum height=1.12cm,font=\sffamily\small},
+choice/.style={box,fill=teal!9,text width=5.3cm},
+edge/.style={->,>=stealth,draw=muted,line width=.7pt,rounded corners=2pt},
+tag/.style={font=\sffamily\footnotesize\bfseries,text=teal,fill=white,inner sep=1.5pt}]
+\path (-2,-1.95) rectangle (14.3,1.95);}
+\newcommand{\flowend}{\end{tikzpicture}\par}
 \begin{document}
 \color{ink}
 {\sffamily\bfseries\fontsize{26}{30}\selectfont The Million Token Question\par}
 {\sffamily Michelangelo Bettini, Mehmet Fatih Tekin and Andrii Zhuravlov\par}
-
 \section{Overall objective}
-The goal was to maximise the team’s score on a live multiple-choice quiz spanning six categories. Each question offers four options. The server allows 30 seconds for text and 60 seconds for voice, including audio download, transcription and answer submission. A correct answer earns one, three or five points depending on difficulty. A wrong answer costs one point, while a skipped or late answer earns zero. With one 24\,GB GPU and a limit of 14 billion parameters per language model, the team explored when an open-weight model could answer directly and when an extra check justified its cost.
+The goal was to maximise the team's score on a live multiple-choice quiz spanning six categories. Each question offers four options. The server allows 30 seconds for text and 60 seconds for voice, including audio download, transcription and answer submission. A correct answer earns one, three or five points depending on difficulty. A wrong answer costs one point, while a skipped or late answer earns zero. With one 24\,GB GPU and a limit of 14 billion parameters per language model, the team explored when an extra check justified its cost.
 
 \section{Architecture}
-The repository contains three implementations, one folder each, named after its architecture and merged from the authors’ Git branches. Each folder is a self-contained project with reusable Python code in \file{src/mtq/}, tests in \file{tests/} and a \file{run.py} whose \file{status}, \file{offline}, \file{rehearsal} and \file{competition} commands use that system’s final configuration. At the root, \file{launcher.ipynb} selects one system (Andrii’s by default), installs its environment in the background, reports missing credentials, models or services, and runs whatever is available. The quiz client requests one question at a time. For voice questions, the system transcribes five WAV files, one for the question and one per option. The solver then receives text in either mode. Because the server shuffles the choices, the client must submit the option ID from the current question.
+At the repository root, \file{launcher.ipynb} uses \file{launcher.py} to select a system, create its environment and check credentials, models and services. Separate environments prevent conflicts between the three copies of the same package. Each folder contains its own \file{src/mtq/} package, tests in \file{tests/} and a \file{run.py} entry point for status checks, offline evaluation, rehearsal and competition.
 
-\system{elephant_ensemble}{Michelangelo’s system (elephant\_ensemble).} The notebook \file{main.ipynb} selects a strategy from \file{strategies/}. The live runner in \file{live.py} and the offline evaluator in \file{local\_test.py} call the same prediction interface. The final strategy, \file{strategies/ensemble.py}, combines model scores and votes. A separate process in \file{program\_worker.py} runs generated Python under time and import restrictions. For voice, Parakeet TDT 0.6B v2 transcribes the clips and Ministral corrects individual words.
+The client requests one question at a time. For voice, it downloads five WAV files and transcribes the question and each option separately. Both modes then use the same text solver. The client submits the selected option's current ID because the server shuffles the choices.
 
-\system{checked_hybrid}{Fatih’s system (checked\_hybrid).} The script \file{scripts/run\_final\_quiz.py} connects the quiz client to the text and speech pipelines. The module \file{checked\_hybrid.py} coordinates the maths solver, two model calls and optional retrieval. The retriever in \file{selective\_v4.py} searches a fixed index under \file{local\_corpus/}. If retrieval fails, \file{reliable\_hybrid.py} can keep a valid answer that both calls selected before the deadline.
+{\sffamily\small\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\linewidth}{@{}lXXl@{}}
+\toprule
+\textbf{System} & \textbf{Initial decision} & \textbf{Extra checks} & \textbf{Voice model}\\
+\midrule
+Michelangelo & Elephant-1 scores & Rotations, votes, Python & Parakeet TDT v2\\
+Fatih & Calculation or Qwen draft & Blind check, local search & Whisper small.en\\
+Andrii & Maths expert or ensemble & Python or Wikipedia & Whisper large-v3-turbo\\
+\bottomrule
+\end{tabularx}\par}
 
-\system{ensemble_rag_escalation}{Andrii’s system (ensemble\_rag\_escalation).} The runner in \file{scripts/play.py} reserves time for submission. The \file{System} class in \file{system.py} uses \file{router.py} to select an expert. The modules \file{math\_expert.py} and \file{escalation.py} handle calculations and optional Wikipedia searches. For each question, \file{tracing.py} records model calls, tool outputs, timings and the server verdict under \file{data/runs/}.
+\system{elephant_ensemble}{Michelangelo / elephant\_ensemble}\par\nopagebreak
+\file{main.ipynb} selects a strategy. Both \file{live.py} and \file{local\_test.py} call the same prediction interface. The final strategy in \file{strategies/ensemble.py} combines scores and votes. A worker in \file{program\_worker.py} runs generated Python with time and import restrictions.
 
+\system{checked_hybrid}{Fatih / checked\_hybrid}\par\nopagebreak
+\file{scripts/run\_final\_quiz.py} connects the client to \file{checked\_hybrid.py}, which coordinates calculation, verification and retrieval. The retriever in \file{selective\_v4.py} searches \file{local\_corpus/}. If retrieval fails, \file{reliable\_hybrid.py} can retain an answer both calls selected.
+
+\system{ensemble_rag_escalation}{Andrii / ensemble\_rag\_escalation}\par\nopagebreak
+\file{scripts/play.py} reserves submission time. The solver in \file{system.py} calls \file{router.py} to dispatch questions to \file{math\_expert.py}, \file{escalation.py} or the baseline. The module \file{tracing.py} records calls, tool outputs, timings and verdicts in \file{data/runs/}.
 \newpage
 \section{Approach}
-\topic{Michelangelo used the gap between the two highest probabilities.}
-Elephant-1 scores all four choices in one vLLM call. A gap of at least 0.60 ends the search. Otherwise, the category determines which checks run in parallel for up to 14 seconds. Averaging four option orders reduces sensitivity to position. On the \href{https://github.com/BettiM7/NLP-Project/blob/merge-branches/elephant_ensemble/README.md}{validation set}, rotations broke seven correct entertainment answers and fixed only one, so entertainment keeps the original answer. Science and nature uses rotations alone. The other categories add three Ministral 3 14B votes. University questions give those votes double weight and allow two Python programs. Only calculations matching one option count. A different answer must lead by at least 0.10 after log-linear pooling to replace Elephant’s averaged choice.
+\sub{Michelangelo \quad Checking close calls}
+\flowstart
+\node[box] (a) at (0,0) {Elephant-1\\scores A--D};
+\node[choice] (b) at (6.15,1.15) {Gap $\geq 0.60$ or entertainment};
+\node[choice] (c) at (6.15,-1.15) {Smaller gap elsewhere};
+\node[box] (d) at (12.3,1.15) {Keep first choice};
+\node[box] (e) at (12.3,-1.15) {Run checks\\and pool scores};
+\draw[edge] (a.east) -- (2.55,0) |- (b);
+\draw[edge] (a.east) -- (2.55,0) |- (c);
+\draw[edge] (b)--(d);\draw[edge] (c)--(e);
+\flowend
+A small gap between the top two probabilities triggers up to 14 seconds of parallel checks. Averaging four option orders reduces position bias. On the \href{https://github.com/BettiM7/NLP-Project/blob/merge-branches/elephant_ensemble/README.md}{validation set}, rotations cost seven correct entertainment answers and recovered one, so that category bypasses checks.
 
-\topic{Fatih used one language model with two prompts.}
-A verified calculation can settle a question immediately. Otherwise, Qwen3.5 9B drafts an answer and then checks every option without seeing the draft. This avoids loading a second language model. Disagreement or a request for evidence triggers a local search combining keyword matches with Nomic embeddings. Qwen reviews up to five passages. The fixed index keeps retrieval independent of network delays, but its coverage limits which claims the system can verify. For voice, Whisper small.en runs on the CPU and retries suspect clips once.
+Science and nature uses rotations alone. Other eligible categories add three Ministral 3 14B votes. University questions double their weight and allow two Python programs. Only results matching one option count. After log-linear pooling, a challenger must lead by 0.10 to replace Elephant's averaged choice. For voice, Ministral corrects individual words.
 
-\topic{Andrii routed questions by category and content.}
-For university questions and mathematical expressions, Qwen3.5 9B can run Python before scoring the options. For other text questions, Qwen, Gemma 4 12B and Ministral 3 14B average their probabilities. In four Wikipedia-based categories, disagreement triggers a search. Qwen reads the four highest-ranked passages according to BM25. The system gives the new scores and the ensemble average equal weight. This saves retrieval time on unanimous answers. In voice mode, removing Ministral leaves room for Whisper large-v3-turbo on the GPU.
+\vfill
+\sub{Fatih \quad Verifying a draft independently}
+\flowstart
+\node[box] (a) at (0,0) {Try calculation};
+\node[choice] (b) at (6.15,1.15) {Verified result};
+\node[choice] (c) at (6.15,-1.15) {Otherwise, draft and check};
+\node[box] (d) at (12.3,1.15) {Answer directly};
+\node[box] (e) at (12.3,-1.15) {Retrieve evidence\\and reassess};
+\draw[edge] (a.east) -- (2.55,0) |- (b);
+\draw[edge] (a.east) -- (2.55,0) |- (c);
+\draw[edge] (b)--(d);\draw[edge] (c)--(e);
+\draw[edge] (c.north) -- (6.15,0) -- node[tag,above]{Agree, no evidence needed} (12.3,0) -- (d.south);
+\flowend
+Qwen3.5 9B drafts an answer, then checks each option without seeing the draft. This reduces anchoring without loading another model. Disagreement or a request for evidence triggers retrieval.
+
+Keyword matching and Nomic embeddings find up to five passages for Qwen to review. A fixed local index avoids network delays but limits coverage. For voice, Whisper runs on the CPU and retries suspect clips once.
+\vfill
+\newpage
+\section*{\textcolor{blue}{3}\quad Approach \textnormal{\small (continued)}}
+\sub{Andrii \quad Routing by category and content}
+\flowstart
+\node[box] (a) at (0,0) {Route question};
+\node[choice] (b) at (6.15,1.15) {University or maths};
+\node[choice] (c) at (6.15,-1.15) {Otherwise, average scores};
+\node[box] (d) at (12.3,1.15) {Qwen with\\optional Python};
+\node[box] (e) at (12.3,-1.15) {Disputed wiki items\\50/50 blend};
+\draw[edge] (a.east) -- (2.55,0) |- (b);
+\draw[edge] (a.east) -- (2.55,0) |- (c);
+\draw[edge] (b)--(d);\draw[edge] (c)--(e);
+\flowend
+The router detects formulas or calculation cues with numeric options. The maths expert can run Python before scoring A--D.
+
+Elsewhere, Qwen3.5 9B, Gemma 4 12B and Ministral 3 14B average their option probabilities. Only disputes in the four Wikipedia-based categories trigger retrieval. Otherwise the ensemble decides immediately. Qwen rescores the options using the top four BM25 passages. Both scores receive equal weight. Voice mode drops Ministral to fit Whisper on the GPU.
+
 
 \section{Future improvements}
-A useful next experiment would replay the same held-out questions through all three systems. The Competition runs used different questions, so their scores cannot isolate the effect of each design choice. A paired evaluation could count how often each extra check corrects an answer, changes a correct answer to a wrong one, or consumes the remaining time.
+A useful next experiment would replay the same held-out questions through all three systems. The Competition runs used different questions, so their scores cannot isolate the effect of each design choice. A paired evaluation could count how often each extra check corrects an answer, changes a correct answer to a wrong one, or consumes the remaining time. Logging the answer before and after each check would make these changes directly measurable.
 
 A second experiment could test when agreement is misleading. In a \href{https://github.com/BettiM7/NLP-Project/blob/merge-branches/checked_hybrid/docs/dec13-live-candidate.md}{40-question rehearsal}, both Qwen calls agreed on all four wrong text answers. Testing retrieval on a sample of unanimous decisions could reveal which categories benefit from checking an external source.
 
