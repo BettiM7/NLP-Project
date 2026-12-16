@@ -1,7 +1,7 @@
 # The Million Token Question: Attention Finds Money (team05)
 
 Three independent systems for the USI NLP 2026 quiz challenge, one per team member, each in a
-folder named after its architecture. Each folder is the complete tree of that member's branch,
+folder named after its architecture. Each folder contains that member's system,
 including its own copy of the shared `mtq` skeleton, dependencies and documentation. The merge
 commit keeps each branch's history.
 
@@ -14,7 +14,7 @@ until you set their flags.
 | --- | --- | --- | --- | --- |
 | [`elephant_ensemble/`](elephant_ensemble/) (Mike, `mike`) | Architecture 8, Elephant ensemble: Elephant-1 option scoring, escalating to Ministral votes and sandboxed programs when unsure; Parakeet ASR for voice | Elephant-1 (vLLM), Ministral 3 14B (Ollama) | text 49/60, voice 43/60 (2026-11-30) | [README](elephant_ensemble/README.md), [EVALUATION](elephant_ensemble/EVALUATION.md), [Vast.ai](elephant_ensemble/VASTAI_setup.md) |
 | [`ensemble_rag_escalation/`](ensemble_rag_escalation/) (Andrii, `andrii/text`) | Router + 3-model letter ensemble with Wikipedia RAG escalation on disputed questions; Whisper large-v3-turbo for voice | qwen3.5:9b, ministral-3:14b, gemma4:12b (Ollama) | text 53/60, voice 47/60 (2026-12-13) | [README](ensemble_rag_escalation/README.md), [AGENTS](ensemble_rag_escalation/AGENTS.md) |
-| [`checked_hybrid/`](checked_hybrid/) (Fatih, `fatih`) | Reliable checked hybrid: draft + check with a frozen local retrieval index; two faster-whisper small.en transcribers for voice | qwen3.5:9b, nomic-embed-text (Ollama) | text 49/60, voice 41/60 (2026-12-13) | [SUBMISSION](checked_hybrid/SUBMISSION.md), [setup](checked_hybrid/docs/submission-dec13.md) |
+| [`checked_hybrid/`](checked_hybrid/) (Fatih, `fatih`) | Reliable checked hybrid: draft + check with a frozen local retrieval index; two faster-whisper small.en transcribers for voice | qwen3.5:9b, nomic-embed-text (Ollama) | text 49/60, voice 41/60 (2026-12-13) | [Setup and final results](checked_hybrid/README.md) |
 
 ## Running a system from the command line
 
@@ -49,7 +49,7 @@ creates `<folder>/.venv` for you.
 - **ensemble_rag_escalation:** `pip install -r requirements.txt`; GPU host with `python scripts/vast.py up` and
   `python scripts/vast.py tunnel` (see `README.md` → "Running it").
 - **checked_hybrid:** use Python 3.12–3.14; `pip install -e '.[audio,math]'`, the Ollama models and Whisper weights listed in
-  `docs/submission-dec13.md`.
+  [the system README](checked_hybrid/README.md).
 
 ## Layout
 

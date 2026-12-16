@@ -326,7 +326,7 @@ def _ollama_check(label: str, base_url: str, models: tuple, blocks: set, fix_ser
         found = installed.get(model, installed.get(f"{model}:latest", ""))
         if found and found != digest:
             checks.append(Check(f"{model} digest", False, f"{found[:12]}… differs from the frozen {digest[:12]}…",
-                                "restore the team's model build (docs/submission-dec13.md)", blocks))
+                                "restore the team's model build (checked_hybrid/README.md)", blocks))
     return checks
 
 

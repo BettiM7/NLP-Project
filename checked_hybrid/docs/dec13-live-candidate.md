@@ -64,16 +64,4 @@ laughter. Two changed decisions on previously wrong or abstained cases
 have unknown grades. The evidence supports retaining CPU Whisper with
 its existing rescue policy for this candidate.
 
-## Competition deliverable
-
-The assignment asks for a notebook with actual system outputs for the
-Competition round and every category. Include submitted option IDs, the
-server's feedback and points, and a table of the six category totals.
-The project must explicitly address both text and voice. The handout
-does not prescribe a quota for each mode in each category. The candidate
-runner offers a conservative plan that covers both modes in all six.
-
-The rehearsal audit, saved questions and full traces are under
-`local_test_results/dec13-candidate-live*`. The branch package contains
-the notebook, entry points, the local retrieval assets and compact
-results. It excludes live question text and credentials.
+For the subsequent official run, see the [Competition summary](../results/competition_summary.json).

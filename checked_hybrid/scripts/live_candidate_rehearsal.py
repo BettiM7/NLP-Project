@@ -16,7 +16,7 @@ from mtq.speech import WhisperTranscriber
 from mtq.text_baseline_batch import CATEGORIES, TextBaselineBatch
 from mtq.voice_practice import VoicePracticeBatch
 from mtq.voice_profile_v4 import build_voice_profile
-from scripts.checked_hybrid_experiment import ROOT, save, setup
+from mtq.runtime import ROOT, save, setup
 
 
 def main():

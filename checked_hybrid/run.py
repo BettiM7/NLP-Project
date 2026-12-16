@@ -2,7 +2,7 @@
 
 Text questions go to ReliableHybridSolver(CheckedHybridSolver), voice questions through two
 faster-whisper small.en transcribers and voice profile v4 into the same solver. Setup is in
-docs/submission-dec13.md (pip install -e '.[audio,math]', Ollama models, Whisper weights).
+README.md (pip install -e '.[audio,math]', Ollama models, Whisper weights).
 
     python run.py status                                    # login and show the round; no questions
     python run.py rehearsal [--per-mode-category 10]        # balanced live Rehearsal, text + voice
@@ -66,6 +66,7 @@ def main():
     competition.add_argument("--output", type=Path)
     competition.add_argument("--play-competition", action="store_true", required=True,
                              help="required confirmation for the scored round")
+    competition.add_argument("--resume-from", type=Path, help="previous checkpoint; write to a fresh output")
     args = parser.parse_args()
 
     if args.command == "status":
@@ -79,7 +80,8 @@ def main():
                    ["--play-competition", "--round-id", str(args.round_id),
                     "--text-per-category", str(args.text_per_category),
                     "--voice-per-category", str(args.voice_per_category),
-                    "--output", str(args.output or default_output("competition"))])
+                    "--output", str(args.output or default_output("competition")),
+                    *(["--resume-from", str(args.resume_from)] if args.resume_from else [])])
 
 
 if __name__ == "__main__":
