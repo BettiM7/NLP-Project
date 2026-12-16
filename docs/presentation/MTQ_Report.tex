@@ -22,96 +22,126 @@
 \newcommand{\topic}[1]{\textsf{\textbf{#1}}}
 \usepackage{tikz,tabularx,booktabs}
 \usetikzlibrary{arrows.meta}
-\definecolor{muted}{HTML}{45566B}
-\newcommand{\sub}[1]{\par\medskip{\sffamily\bfseries\large #1\par}}
-\newcommand{\flowstart}{\par\smallskip\noindent\begin{tikzpicture}[x=1cm,y=1cm,
-box/.style={rounded corners=3pt,fill=blue!7,text width=3.4cm,align=center,inner sep=5pt,minimum height=1.12cm,font=\sffamily\small},
-choice/.style={box,fill=teal!9,text width=5.3cm},
-edge/.style={->,>=stealth,draw=muted,line width=.7pt,rounded corners=2pt},
-tag/.style={font=\sffamily\footnotesize\bfseries,text=teal,fill=white,inner sep=1.5pt}]
-\path (-2,-1.95) rectangle (14.3,1.95);}
-\newcommand{\flowend}{\end{tikzpicture}\par}
+\definecolor{muted}{HTML}{465973}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large #1\par}}
+\newenvironment{pipeline}{\par\smallskip\noindent\begin{tikzpicture}[
+ b/.style={rounded corners=3pt,fill=blue!7,align=center,inner xsep=6pt,inner ysep=5pt,minimum height=9mm,font=\sffamily\small},
+ test/.style={b,fill=teal!10,text=teal!80!black},
+ resultbox/.style={b,fill=ink,text=white},
+ edge/.style={->,>=stealth,draw=muted,line width=.8pt,rounded corners=2pt},
+ tag/.style={font=\sffamily\footnotesize\bfseries,text=teal,fill=white,inner sep=2pt}]
+ \path (0,0) -- (16.3,0);}
+ {\end{tikzpicture}\par\smallskip}
 \begin{document}
 \color{ink}
 {\sffamily\bfseries\fontsize{26}{30}\selectfont The Million Token Question\par}
 {\sffamily Michelangelo Bettini, Mehmet Fatih Tekin and Andrii Zhuravlov\par}
+
 \section{Overall objective}
-The goal was to maximise the team's score on a live multiple-choice quiz spanning six categories. Each question offers four options. The server allows 30 seconds for text and 60 seconds for voice, including audio download, transcription and answer submission. A correct answer earns one, three or five points depending on difficulty. A wrong answer costs one point, while a skipped or late answer earns zero. With one 24\,GB GPU and a limit of 14 billion parameters per language model, the team explored when an extra check justified its cost.
+The goal was to maximise the score on a six-category quiz. Each question has four options. Correct answers earn one, three or five points. Wrong answers cost one point. Skipped or late answers score zero. With 30 seconds for text, 60 for voice, one 24\,GB GPU and a 14-billion-parameter limit per model, when is a second opinion worth the time? Three independent systems explore this question. Michelangelo tests whether option order changes the answer, Fatih asks one model to check its own work, and Andrii uses disagreement between models to decide when to consult Wikipedia.
 
 \section{Architecture}
-At the repository root, \file{launcher.ipynb} uses \file{launcher.py} to select a system, create its environment and check credentials, models and services. Separate environments prevent conflicts between the three copies of the same package. Each folder contains its own \file{src/mtq/} package, tests in \file{tests/} and a \file{run.py} entry point for status checks, offline evaluation, rehearsal and competition.
+The team merged all three branches into \file{merge-branches}, one folder per system. To switch systems, set \file{SYSTEM} in \file{launcher.ipynb} to a folder name below and rerun the notebook from the top. The default is \file{ensemble\_rag\_escalation}. No Git checkout is needed.
 
-The client requests one question at a time. For voice, it downloads five WAV files and transcribes the question and each option separately. Both modes then use the same text solver. The client submits the selected option's current ID because the server shuffles the choices.
+\begin{pipeline}
+\node[b] (v) at (1,0) {Voice};
+\node[b] (t) at (1,1.18) {Text};
+\node[b] (s) at (4,0) {Transcribe};
+\node[b] (q) at (7.6,.59) {Question and\\four options};
+\node[test] (m) at (11.3,.59) {Selected\\system};
+\node[resultbox] (o) at (14.9,.59) {Submit\\option ID};
+\draw[edge] (v)--(s);
+\draw[edge] (t.east)--(5.65,1.18)|-(q.west);
+\draw[edge] (s.east)--(5.65,0)|-(q.west);
+\draw[edge] (q)--(m);\draw[edge] (m)--(o);
+\end{pipeline}
 
-{\sffamily\small\renewcommand{\arraystretch}{1.28}
-\begin{tabularx}{\linewidth}{@{}lXXl@{}}
+{\sffamily\small\renewcommand{\arraystretch}{1.19}
+\begin{tabularx}{\linewidth}{@{}lXl@{}}
 \toprule
-\textbf{System} & \textbf{Initial decision} & \textbf{Extra checks} & \textbf{Voice model}\\
+\textbf{Author} & \textbf{Language models for text} & \textbf{Speech recognition}\\
 \midrule
-Michelangelo & Elephant-1 scores & Rotations, votes, Python & Parakeet TDT v2\\
-Fatih & Calculation or Qwen draft & Blind check, local search & Whisper small.en\\
-Andrii & Maths expert or ensemble & Python or Wikipedia & Whisper large-v3-turbo\\
+Michelangelo & Elephant-1, Ministral 3 14B & Parakeet TDT 0.6B v2\\
+Fatih & Qwen3.5 9B & Whisper small.en\\
+Andrii & Qwen3.5 9B, Gemma 4 12B, Ministral 3 14B & Whisper large-v3-turbo\\
 \bottomrule
 \end{tabularx}\par}
+{\small For voice, Andrii drops Ministral to fit Whisper on the GPU. Fatih runs Whisper on the CPU. Michelangelo uses Ministral to correct transcription errors.
 
-\system{elephant_ensemble}{Michelangelo / elephant\_ensemble}\par\nopagebreak
-\file{main.ipynb} selects a strategy. Both \file{live.py} and \file{local\_test.py} call the same prediction interface. The final strategy in \file{strategies/ensemble.py} combines scores and votes. A worker in \file{program\_worker.py} runs generated Python with time and import restrictions.
+For voice, each system transcribes the question and four options before using its text solver. The launcher uses \file{launcher.py} to prepare separate environments and check credentials and services. Each folder contains \file{src/mtq/}, \file{tests/} and \file{run.py} for offline evaluation, rehearsal and competition.
 
-\system{checked_hybrid}{Fatih / checked\_hybrid}\par\nopagebreak
-\file{scripts/run\_final\_quiz.py} connects the client to \file{checked\_hybrid.py}, which coordinates calculation, verification and retrieval. The retriever in \file{selective\_v4.py} searches \file{local\_corpus/}. If retrieval fails, \file{reliable\_hybrid.py} can retain an answer both calls selected.
+\system{elephant_ensemble}{Michelangelo (branch mike) / elephant\_ensemble}\hfill\break
+\file{main.ipynb} selects the strategy. Live and offline runs use \file{strategies/ensemble.py} to combine predictions. A separate worker runs generated Python with a time limit.
 
-\system{ensemble_rag_escalation}{Andrii / ensemble\_rag\_escalation}\par\nopagebreak
-\file{scripts/play.py} reserves submission time. The solver in \file{system.py} calls \file{router.py} to dispatch questions to \file{math\_expert.py}, \file{escalation.py} or the baseline. The module \file{tracing.py} records calls, tool outputs, timings and verdicts in \file{data/runs/}.
+\system{checked_hybrid}{Fatih (branch fatih) / checked\_hybrid}\hfill\break
+The runner \file{scripts/run\_final\_quiz.py} calls \file{checked\_hybrid.py} to coordinate calculation and verification. \file{selective\_v4.py} searches \file{local\_corpus/}.
+
+\system{ensemble_rag_escalation}{Andrii (branch andrii/text) / ensemble\_rag\_escalation}\hfill\break
+\file{scripts/play.py} manages deadlines. \file{router.py} selects a solver and \file{escalation.py} decides when to search Wikipedia. Logs in \file{data/runs/} record predictions, timings and server verdicts.\par}
+
 \newpage
 \section{Approach}
-\sub{Michelangelo \quad Checking close calls}
-\flowstart
-\node[box] (a) at (0,0) {Elephant-1\\scores A--D};
-\node[choice] (b) at (6.15,1.15) {Gap $\geq 0.60$ or entertainment};
-\node[choice] (c) at (6.15,-1.15) {Smaller gap elsewhere};
-\node[box] (d) at (12.3,1.15) {Keep first choice};
-\node[box] (e) at (12.3,-1.15) {Run checks\\and pool scores};
-\draw[edge] (a.east) -- (2.55,0) |- (b);
-\draw[edge] (a.east) -- (2.55,0) |- (c);
-\draw[edge] (b)--(d);\draw[edge] (c)--(e);
-\flowend
-A small gap between the top two probabilities triggers up to 14 seconds of parallel checks. Averaging four option orders reduces position bias. On the \href{https://github.com/BettiM7/NLP-Project/blob/merge-branches/elephant_ensemble/README.md}{validation set}, rotations cost seven correct entertainment answers and recovered one, so that category bypasses checks.
+\sub{Michelangelo \quad Does the answer depend on option order?}
+Elephant assigns each option a probability. A narrow gap between the two highest probabilities signals uncertainty. Averaging each option's probability across four positions reduces position bias.
 
-Science and nature uses rotations alone. Other eligible categories add three Ministral 3 14B votes. University questions double their weight and allow two Python programs. Only results matching one option count. After log-linear pooling, a challenger must lead by 0.10 to replace Elephant's averaged choice. For voice, Ministral corrects individual words.
+\begin{pipeline}
+\node[b] (a) at (1.45,0) {Score options};
+\node[test] (b) at (7,0) {Gap $\geq 0.60$ or entertainment?};
+\node[resultbox] (c) at (14.25,0) {Keep first choice};
+\node[b] (d) at (5.6,-1.78) {Reorder options};
+\node[b] (e) at (10.35,-1.78) {Optional votes\\and Python};
+\node[b] (f) at (8,-3.36) {Combine scores};
+\node[resultbox] (g) at (14.25,-3.36) {Switch only if\\lead $\geq 0.10$};
+\draw[edge] (a)--(b);\draw[edge] (b)--node[tag]{Yes}(c);
+\draw[edge] (b.south)--node[tag]{No}(7,-.94)-|(d.north);
+\draw[edge] (7,-.94)-|(e.north);
+\draw[edge] (d.south)|-(f.west);
+\draw[edge] (e.south)--++(0,-.3)-|([xshift=8mm]f.north);
+\draw[edge] (f.east)--(g.west);
+\end{pipeline}
+Depending on the category, Ministral adds votes or runs Python to verify calculations. A smaller lead leaves Elephant's averaged choice unchanged. Entertainment skips these checks because reordering \href{https://github.com/BettiM7/NLP-Project/blob/merge-branches/elephant_ensemble/README.md}{corrected one validation error but introduced seven}.
 
 \vfill
-\sub{Fatih \quad Verifying a draft independently}
-\flowstart
-\node[box] (a) at (0,0) {Try calculation};
-\node[choice] (b) at (6.15,1.15) {Verified result};
-\node[choice] (c) at (6.15,-1.15) {Otherwise, draft and check};
-\node[box] (d) at (12.3,1.15) {Answer directly};
-\node[box] (e) at (12.3,-1.15) {Retrieve evidence\\and reassess};
-\draw[edge] (a.east) -- (2.55,0) |- (b);
-\draw[edge] (a.east) -- (2.55,0) |- (c);
-\draw[edge] (b)--(d);\draw[edge] (c)--(e);
-\draw[edge] (c.north) -- (6.15,0) -- node[tag,above]{Agree, no evidence needed} (12.3,0) -- (d.south);
-\flowend
-Qwen3.5 9B drafts an answer, then checks each option without seeing the draft. This reduces anchoring without loading another model. Disagreement or a request for evidence triggers retrieval.
+\sub{Fatih \quad Can one model check its own answer?}
+A calculation can settle the question immediately. Otherwise, Qwen drafts an answer and independently checks every option. Hiding the draft limits bias. Reusing Qwen saves memory.
 
-Keyword matching and Nomic embeddings find up to five passages for Qwen to review. A fixed local index avoids network delays but limits coverage. For voice, Whisper runs on the CPU and retries suspect clips once.
+\begin{pipeline}
+\node[test] (a) at (2.1,0) {Calculation matches\\one option?};
+\node[b] (b) at (8,0) {Draft, then check\\independently};
+\node[resultbox] (c) at (14.5,0) {Accept answer};
+\node[test] (d) at (8,-1.9) {Disagreement or\\evidence requested?};
+\node[b] (e) at (2.1,-1.9) {Search local\\Wikipedia passages};
+\node[resultbox] (f) at (2.1,-3.45) {Reassess answer};
+\draw[edge] (a)--node[tag]{No}(b);
+\draw[edge] (a.north)--++(0,.52)-|node[tag,pos=.25]{Yes}(c.north);
+\draw[edge] (b)--(d);
+\draw[edge] (d)--node[tag]{Yes}(e);
+\draw[edge] (e)--(f);
+\draw[edge] (d.east)-|node[tag,pos=.25]{No}(c.south);
+\end{pipeline}
+Qwen can review up to five passages selected by keyword overlap and similarity in meaning. Local search avoids network delays but cannot find facts missing from the collection.
 \vfill
 \newpage
 \section*{\textcolor{blue}{3}\quad Approach \textnormal{\small (continued)}}
-\sub{Andrii \quad Routing by category and content}
-\flowstart
-\node[box] (a) at (0,0) {Route question};
-\node[choice] (b) at (6.15,1.15) {University or maths};
-\node[choice] (c) at (6.15,-1.15) {Otherwise, average scores};
-\node[box] (d) at (12.3,1.15) {Qwen with\\optional Python};
-\node[box] (e) at (12.3,-1.15) {Disputed wiki items\\50/50 blend};
-\draw[edge] (a.east) -- (2.55,0) |- (b);
-\draw[edge] (a.east) -- (2.55,0) |- (c);
-\draw[edge] (b)--(d);\draw[edge] (c)--(e);
-\flowend
-The router detects formulas or calculation cues with numeric options. The maths expert can run Python before scoring A--D.
+\sub{Andrii \quad When should the models consult Wikipedia?}
+University questions and those with formulas or numerical calculation cues go to Qwen, which can execute Python. Otherwise, each model assigns probabilities to the four options. For example, if three models give option B probabilities of 0.3, 0.6 and 0.9, its average is 0.6.
 
-Elsewhere, Qwen3.5 9B, Gemma 4 12B and Ministral 3 14B average their option probabilities. Only disputes in the four Wikipedia-based categories trigger retrieval. Otherwise the ensemble decides immediately. Qwen rescores the options using the top four BM25 passages. Both scores receive equal weight. Voice mode drops Ministral to fit Whisper on the GPU.
+\begin{pipeline}
+\node[test] (a) at (2.1,0) {University or maths?};
+\node[b] (b) at (8,0) {Qwen with optional Python};
+\node[resultbox] (c) at (14.4,0) {Select answer};
+\node[b] (d) at (2.1,-1.9) {Average model\\probabilities};
+\node[test] (e) at (8,-1.9) {Different top choices in a\\Wikipedia category?};
+\node[b] (f) at (8,-3.8) {Qwen scores again\\with Wikipedia};
+\node[b] (g) at (14.4,-3.8) {Average both\\predictions};
+\draw[edge] (a)--node[tag]{Yes}(b);\draw[edge] (b)--(c);
+\draw[edge] (a)--node[tag]{No}(d);\draw[edge] (d)--(e);
+\draw[edge] (e.east)--node[tag]{No}(13.44,-1.9)--([xshift=-9.6mm]c.south);
+\draw[edge] (e)--node[tag]{Yes}(f);\draw[edge] (f)--(g);
+\draw[edge] (d.south)--++(0,-3.32)-| (g.south);
+\draw[edge] ([xshift=6mm]g.north)--([xshift=6mm]c.south);
+\end{pipeline}
+To save time, only disagreements in ancient history, entertainment, science/nature or philosophy/psychology trigger retrieval. Qwen reads the four highest-ranked passages. Its revised probabilities and the original averages receive equal weight. The highest-scoring option wins.
 
 
 \section{Future improvements}
